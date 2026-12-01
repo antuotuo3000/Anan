@@ -375,6 +375,17 @@
   
     /* 研究分类 / 研究模块卡片 (AlignUI Pro Blocks 样式) */
     .tiles-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+    .tiles-grid.tiles-6col{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
+    .tiles-grid.tiles-6col .tile-tray{border-radius:16px;padding:10% 9%}
+    .tiles-grid.tiles-6col .tile-window{border-radius:11px;padding:10px 11px}
+    .tiles-grid.tiles-6col .tile-bar{left:11px;right:11px;top:9px}
+    .tiles-grid.tiles-6col .tile-dot{width:8px;height:8px}
+    .tiles-grid.tiles-6col .tile-lines{gap:3px}
+    .tiles-grid.tiles-6col .tile-lines b{width:14px;height:4px}
+    .tiles-grid.tiles-6col .tile-name{font-size:.9rem}
+    .tiles-grid.tiles-6col .tile-sub{font-size:.74rem}
+    .tiles-grid.tiles-6col .tile-label{margin-top:10px;font-size:.875rem}
+    .tiles-grid.tiles-6col .tile-count{font-size:.74rem;gap:4px;flex-wrap:wrap;justify-content:center}
     .tile{display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none;color:inherit;background:none;border:none;padding:0;cursor:pointer;font:inherit;text-align:center}
     .tile-tray{width:100%;aspect-ratio:1.36/1;border-radius:22px;background:var(--bg-weak-100);padding:11% 10%;display:flex;transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .2s}
     .tile-window{flex:1;border-radius:14px;background:var(--bg-white-0);box-shadow:0 1px 3px rgba(14,18,27,.08);padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;min-width:0;position:relative}
@@ -390,7 +401,9 @@
     .tile.is-active .tile-tray{box-shadow:0 0 0 2px var(--primary-base)}
     .tile.is-empty{opacity:.55;cursor:default}.tile.is-empty:hover .tile-tray{transform:none;background:var(--bg-weak-100)}
     .filter-chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--stroke-soft-200);background:var(--bg-weak-50);font-size:.8125rem;color:var(--text-strong-950);cursor:pointer}
+    @media(max-width:960px){.tiles-grid.tiles-6col{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}}
     @media(max-width:900px){.tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.group-inner{padding:36px 16px 40px}}
+    @media(max-width:600px){.tiles-grid.tiles-6col{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 </style>
   <link rel="stylesheet" href="./assets/site-header.css" />
   <script src="./assets/reports-catalog.js"></script>
@@ -560,7 +573,7 @@
                 <h2 class="group-title">${isEn ? 'Core Deep-Dive Collection' : '核心全景深度研报总集'}</h2>
                 <p class="group-desc">${isEn ? 'Uploaded deep-dive reports organised by research dimension.' : '已收录的深度研报，按研究维度分类。'}</p>
               </div><span class="group-meta">${countText(totalReports, totalNew, isEn).replace(/<[^>]+>/g, ' ')}</span></div>
-              <div class="tiles-grid">${catTiles}</div>
+              <div class="tiles-grid tiles-6col">${catTiles}</div>
             </div></div>
           </section>
           <section class="section-band" id="research-modules">

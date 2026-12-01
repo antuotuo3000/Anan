@@ -769,34 +769,136 @@
     [data-theme="dark"] .deck-explore-btn { background: #ffffff; color: #171717; }
 
     /* ==========================================================================
-       5. Interactive 5-Point Fundamental Checklist Workspace
+       5. Exact AlignUI "Components & Blocks PRO" 4×2 Company & Investor Archives
        ========================================================================== */
-    .checklist-split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: start; }
-    .interactive-principle-list { display: flex; flex-direction: column; gap: 10px; }
-    .principle-check-card {
-      display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px;
-      border-radius: var(--radius-lg); border: 1px solid var(--stroke-soft-200);
-      background: var(--bg-white-0); cursor: pointer; transition: all 150ms;
+    .cb-head {
+      text-align: center; max-width: 660px; margin: 0 auto 44px;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .principle-check-card:hover { border-color: var(--stroke-sub-300); background: var(--bg-weak-25); }
-    .principle-check-card.is-checked { border-color: var(--primary-alpha-24); background: var(--bg-weak-25); }
-    .principle-check-box {
-      width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--stroke-sub-300);
-      background: var(--bg-white-0); display: inline-flex; align-items: center; justify-content: center;
-      flex-shrink: 0; margin-top: 2px; color: transparent; transition: all 140ms;
+    .cb-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 32px; padding: 0 7px 0 10px; border-radius: 10px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 2px 6px rgba(14, 18, 27, 0.04);
+      font-size: 0.78rem; font-weight: 500; color: var(--text-sub-600);
     }
-    .principle-check-card.is-checked .principle-check-box {
-      background: var(--primary-base); border-color: var(--primary-base); color: var(--primary-on-fill);
+    .cb-pill-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-soft-400);
     }
+    .cb-pill-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 20px; padding: 0 7px; border-radius: 999px;
+      background: #fff1eb; color: #f2552c;
+      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    [data-theme="dark"] .cb-pill-badge {
+      background: rgba(242, 85, 44, 0.16); color: #ff7a55;
+    }
+    .cb-title {
+      font-size: clamp(2rem, 3.6vw, 2.85rem); font-weight: 600;
+      line-height: 1.15; letter-spacing: -0.032em; color: var(--text-strong-950);
+      margin: 18px 0 14px;
+    }
+    .cb-sub {
+      font-size: 0.96rem; line-height: 1.62; color: var(--text-sub-600);
+      margin: 0 0 18px;
+    }
+    .cb-sub strong { color: var(--text-strong-950); font-weight: 600; }
+    .cb-browse-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.9rem; font-weight: 600; color: var(--text-strong-950);
+      text-decoration: none; transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .cb-browse-link:hover { opacity: 0.72; }
+    .cb-browse-link svg { transition: transform 160ms ease; }
+    .cb-browse-link:hover svg { transform: translateX(3px); }
 
-    .checklist-live-card {
-      border-radius: var(--radius-xl); border: 1px solid var(--stroke-soft-200);
-      background: var(--bg-weak-25); padding: 24px; box-shadow: var(--shadow-regular-xs);
+    .cb-grid-stage {
+      position: relative; max-width: 1020px; margin: 0 auto;
     }
-    .score-ring-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 16px; border-radius: var(--radius-lg); background: var(--bg-white-0);
-      border: 1px solid var(--stroke-soft-200); margin-bottom: 16px;
+    .cb-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px 20px; position: relative; z-index: 1;
+    }
+    .cb-card {
+      display: flex; flex-direction: column; align-items: center;
+      text-decoration: none; color: inherit; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cb-thumb {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 176px;
+      border-radius: 16px; background: #f2f3f5;
+      border: 1px solid rgba(14, 18, 27, 0.035);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(.16, 1, .3, 1), box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
+    }
+    [data-theme="paper"] .cb-thumb { background: #eeeadf; border-color: rgba(28, 25, 23, 0.05); }
+    [data-theme="dark"] .cb-thumb { background: #1a1c20; border-color: rgba(255, 255, 255, 0.06); }
+    .cb-card:hover .cb-thumb {
+      transform: translateY(-3px);
+      border-color: var(--stroke-soft-200);
+      box-shadow: 0 14px 28px -14px rgba(14, 18, 27, 0.14);
+    }
+    .cb-mini-wrap {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%;
+      transition: transform 240ms cubic-bezier(.16, 1, .3, 1);
+    }
+    .cb-card:hover .cb-mini-wrap { transform: scale(1.035); }
+
+    /* AlignUI Tactile Miniature UI Illustrations inside .cb-thumb */
+    .cb-ui-surface {
+      background: #ffffff; border-radius: 12px;
+      border: 1px solid rgba(14, 18, 27, 0.05);
+      box-shadow: 0 10px 24px -10px rgba(14, 18, 27, 0.14), 0 2px 6px rgba(14, 18, 27, 0.04);
+    }
+    [data-theme="dark"] .cb-ui-surface {
+      background: #24262c; border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+    }
+    .cb-sk { background: #eceef2; border-radius: 999px; }
+    [data-theme="dark"] .cb-sk { background: rgba(255, 255, 255, 0.1); }
+    .cb-sk-soft { background: #f4f5f7; border-radius: 6px; border: 1px solid #eceef2; }
+    [data-theme="dark"] .cb-sk-soft { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+
+    .cb-card-title {
+      margin-top: 12px; font-size: 0.92rem; font-weight: 600;
+      color: var(--text-strong-950); text-align: center; line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .cb-card-meta {
+      margin-top: 3px; font-size: 0.79rem; color: var(--text-soft-400);
+      text-align: center; line-height: 1.3;
+    }
+    .cb-bottom-fade {
+      position: absolute; left: -6px; right: -6px; bottom: 0; height: 92px;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 78%, transparent) 58%, var(--bg-white-0) 100%);
+      pointer-events: none; z-index: 2;
+    }
+    .cb-float-cta-wrap {
+      position: relative; z-index: 4; display: flex; justify-content: center;
+      margin-top: -22px;
+    }
+    .cb-float-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 44px; padding: 0 22px; border-radius: 13px;
+      background: #1c1c1e; color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 14px 32px -10px rgba(14, 18, 27, 0.36);
+      font-size: 0.86rem; font-weight: 500; text-decoration: none;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .cb-float-cta:hover { background: #2c2c2e; transform: translateY(-1px); }
+    .cb-float-cta-muted { color: rgba(255, 255, 255, 0.62); font-weight: 400; }
+    [data-theme="dark"] .cb-float-cta { background: #ffffff; color: #171717; }
+    [data-theme="dark"] .cb-float-cta:hover { background: #ededed; }
+    [data-theme="dark"] .cb-float-cta-muted { color: rgba(23, 23, 23, 0.56); }
+
+    @media (max-width: 960px) {
+      .cb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
     }
 
     /* ==========================================================================
@@ -1630,10 +1732,19 @@
       }
       [data-theme="dark"] .dms-explore-btn { background: #ffffff; color: #171717; }
 
-      /* Section 3 Mobile Principles */
-      .principle-check-card { padding: 13px; gap: 10px; }
-      .checklist-live-card { padding: 16px; }
-      .score-ring-row { flex-wrap: wrap; gap: 10px; padding: 13px; }
+      /* Section 5 Mobile AlignUI Company & Investor Blocks Grid */
+      .cb-head { margin-bottom: 28px; }
+      .cb-title { font-size: 1.72rem; margin: 14px 0 10px; }
+      .cb-sub { font-size: 0.87rem; margin-bottom: 14px; }
+      .cb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+      .cb-thumb { min-height: 136px; border-radius: 14px; }
+      .cb-mini-wrap { transform: scale(0.8); }
+      .cb-card:hover .cb-mini-wrap { transform: scale(0.83); }
+      .cb-card-title { font-size: 0.85rem; margin-top: 9px; }
+      .cb-card-meta { font-size: 0.74rem; }
+      .cb-bottom-fade { height: 56px; }
+      .cb-float-cta-wrap { margin-top: 8px; }
+      .cb-float-cta { width: 100%; justify-content: center; height: 46px; border-radius: 14px; }
 
       /* Screenshot 4: Left-Aligned Stay Informed Mobile Newsletter Section */
       #customizer-section .custom-section-head,
@@ -1769,7 +1880,7 @@
 
         <a href="./blocks.html" class="nav-link" style="gap:6px;"><span data-i18n="navBlocks">研报库</span></a>
         <a href="#coverage" class="nav-link" data-i18n="navCoverage">研究覆盖</a>
-        <a href="#principles" class="nav-link" data-i18n="navPrinciples">核查原则</a>
+        <a href="#principles" class="nav-link" data-i18n="navPrinciples">公司档案</a>
 
         <div class="nav-item">
           <button type="button" class="nav-link" data-dd-trigger>
@@ -1866,7 +1977,7 @@
         <a class="fs-flat-row fs-stagger" style="--i:4;" href="./blocks.html"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg><span class="fs-row-label" data-i18n="navBlocks">研报库</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <button type="button" class="fs-flat-row fs-stagger" style="--i:5;" data-open="google-12-products"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span class="fs-row-label" data-i18n="resWorkT">Google 12 大产品中枢</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <a class="fs-flat-row fs-stagger" style="--i:6;" href="#coverage" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="fs-row-label" data-i18n="navCoverage">研究覆盖</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-        <a class="fs-flat-row fs-stagger" style="--i:7;" href="#principles" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="fs-row-label" data-i18n="navPrinciples">核查原则</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a class="fs-flat-row fs-stagger" style="--i:7;" href="#principles" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg><span class="fs-row-label" data-i18n="navPrinciples">公司档案</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <button type="button" class="fs-flat-row fs-stagger" style="--i:8;" data-open="framework-fcf-compounding"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="fs-row-label" data-i18n="resValT">估值与复利模型</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
       </nav>
     </div>
@@ -2078,43 +2189,35 @@
       </div>
     </section>
 
-    <!-- ==================== 5. Interactive 5-Item Fundamental Checklist Workspace ==================== -->
+    <!-- ==================== 5. AlignUI Components & Blocks PRO Style: 8 Flagship Company & Investor Hubs ==================== -->
     <section class="section-band" id="principles">
       <div class="framed crosshair-top">
         <div class="section-inner">
-          <div style="text-align:center;max-width:620px;margin:0 auto 34px;">
-            <span class="section-eyebrow-pill" data-i18n="prinPill">✓ 买入前基本面纪律</span>
-            <h2 class="title-h2" style="margin-bottom:8px;" data-i18n="prinTitle">买入前的五项基本面核查原则</h2>
-            <p class="paragraph-sm" data-i18n="prinSub">勾选下方任意原则，右侧实时推演该标的的安全边际与长期复利成色。</p>
+          <div class="cb-head">
+            <span class="cb-pill">
+              <span class="cb-pill-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+              </span>
+              <span data-i18n="prinPill">公司与投资人档案</span>
+              <span class="cb-pill-badge">PRO</span>
+            </span>
+            <h2 class="cb-title" data-i18n-html="prinTitle">深度追踪全球顶级企业<br/>与传奇投资人档案</h2>
+            <p class="cb-sub" data-i18n-html="prinSub">覆盖 <strong>8 大核心公司与投资人专题页</strong>，一站式直达高管图谱、企业文化、核心产品与商业模式全集</p>
+            <a class="cb-browse-link" id="cb-browse-all-link" href="./google-executives.html?company=google&theme=light&lang=zh">
+              <span data-i18n="cbBrowseAll">浏览全部公司档案</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
 
-          <div class="checklist-split">
-            <div class="interactive-principle-list" id="principles-list"></div>
-
-            <div class="checklist-live-card">
-              <div class="score-ring-row">
-                <div>
-                  <div class="paragraph-xs font-mono">INVESTMENT READINESS SCORE</div>
-                  <div class="title-h4 tabular-nums" id="checklist-score-text" style="margin-top:2px;">5 / 5 项全部通过</div>
-                </div>
-                <span class="badge badge-green" id="checklist-verdict-badge" style="height:26px;padding:0 10px;font-size:0.75rem;">进入击球区</span>
-              </div>
-
-              <div class="ui-progress-track" style="height:8px;margin-bottom:18px;">
-                <div class="ui-progress-fill" id="checklist-progress-bar" style="width:100%;"></div>
-              </div>
-
-              <div class="ui-card" style="margin-bottom:14px;">
-                <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;" data-i18n="formulaTitle">长期复利底层恒等式</div>
-                <div class="font-mono tabular-nums" style="font-size:0.82rem;padding:10px 12px;border-radius:8px;background:var(--bg-weak-50);border:1px solid var(--stroke-soft-200);">
-                  Total Return ≈ FCF Yield + (Reinvestment × ROIIC)
-                </div>
-              </div>
-
-              <div class="ui-card">
-                <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;" data-i18n="verdictHeading">当前核查结论</div>
-                <p class="paragraph-sm" id="checklist-summary-copy"></p>
-              </div>
+          <div class="cb-grid-stage">
+            <div class="cb-grid" id="company-blocks-grid"></div>
+            <div class="cb-bottom-fade" aria-hidden="true"></div>
+            <div class="cb-float-cta-wrap">
+              <a class="cb-float-cta" id="cb-float-cta-link" href="./blocks.html">
+                <span data-i18n="cbFloatMain">浏览全部</span>
+                <span class="cb-float-cta-muted" data-i18n="cbFloatMuted">- 公司与投资人专题库</span>
+                <span aria-hidden="true">›</span>
+              </a>
             </div>
           </div>
         </div>
@@ -2601,7 +2704,7 @@
           navResearch: '研究专栏',
           navBlocks: '研报库',
           navCoverage: '研究覆盖',
-          navPrinciples: '核查原则',
+          navPrinciples: '公司档案',
           navResources: '更多档案',
           ddCompanyT: '公司与产品拆解', ddCompanyD: '11 大爆款矩阵与 66.9% 毛利经济学',
           ddExecT: '高管全景图谱', ddExecD: '20 大核心高管权力版图与资本配置',
@@ -2625,9 +2728,12 @@
           heroCtaMuted: '- 全部免费开源',
           deckHeading: '多页面公司与专题<br/>深度研究覆盖库',
           catBiz: '商业模式', catProd: '产品与服务', catExec: '高管与董事', catCulture: '企业文化', catFin: '财报分析', catInvestor: '知名投资人',
-          prinPill: '✓ 买入前基本面纪律', prinTitle: '买入前的五项基本面核查原则',
-          prinSub: '勾选下方任意原则，右侧实时推演该标的的安全边际与长期复利成色。',
-          formulaTitle: '长期复利底层恒等式', verdictHeading: '当前核查结论',
+          prinPill: '公司与投资人档案',
+          prinTitle: '深度追踪全球顶级企业<br/>与传奇投资人档案',
+          prinSub: '覆盖 <strong>8 大核心公司与投资人专题页</strong>，一站式直达高管图谱、企业文化、核心产品与商业模式全集',
+          cbBrowseAll: '浏览全部公司档案',
+          cbFloatMain: '浏览全部',
+          cbFloatMuted: '- 公司与投资人专题库',
           custPill: 'Customization & Stay Informed',
           custTitle: '按你的阅读偏好<br/>实时定制与订阅研报',
           custSub: '点击右侧竖向工具条或顶部肤色菜单，实时切换全站<strong>主题色</strong>、<strong>肤色模式</strong>与<strong>圆角比例</strong>，并订阅王安安季度价值投资备忘录。',
@@ -2653,7 +2759,7 @@
           navResearch: 'Research',
           navBlocks: 'Blocks',
           navCoverage: 'Coverage',
-          navPrinciples: 'Principles',
+          navPrinciples: 'Companies',
           navResources: 'Archive',
           ddCompanyT: 'Company & Products', ddCompanyD: '11 blockbuster SKUs & 66.9% gross margin moat',
           ddExecT: 'Executive Profiles', ddExecD: '20 core Alphabet leaders & capital allocation',
@@ -2677,9 +2783,12 @@
           heroCtaMuted: "- It's free",
           deckHeading: 'Multi-page company &<br/>thematic research flows',
           catBiz: 'Business Model', catProd: 'Products & Services', catExec: 'Executives & Board', catCulture: 'Corporate Culture', catFin: 'Financial Analysis', catInvestor: 'Famous Investors',
-          prinPill: '✓ Pre-Buy Fundamental Discipline', prinTitle: 'Five Principles Before Any Purchase',
-          prinSub: 'Toggle any criterion below to evaluate business quality and margin of safety in real time.',
-          formulaTitle: 'Long-Term Compounding Identity', verdictHeading: 'Live Checklist Verdict',
+          prinPill: 'Company & Investor Archives',
+          prinTitle: 'Deep research archives on<br/>iconic companies & investors',
+          prinSub: 'Explore <strong>8 flagship company & investor hubs</strong> spanning leadership, culture, products & moats',
+          cbBrowseAll: 'Browse all company archives',
+          cbFloatMain: 'Browse All',
+          cbFloatMuted: '- Companies & Investors',
           custPill: 'Customization & Stay Informed',
           custTitle: 'Tailor your reading skin<br/>& subscribe to memos',
           custSub: 'Switch <strong>surface skin</strong>, <strong>accent color</strong>, and <strong>corner radius</strong> live — and receive quarterly deep-dive value investing letters.',
@@ -2700,12 +2809,15 @@
         en: ['Price & Value', 'Moat & Leaders', 'Culture & Cash', 'Time & Compounding']
       };
 
-      const PRINCIPLES = [
-        { num: '01', title: '能力圈第一性：能否用三句话讲清它如何赚钱？', enTitle: 'Circle of Competence: Can I explain how it makes money in three sentences?', body: '伟大生意的底层经济学必然清晰透明；看不懂的商业模式直接放进“太难”文件夹。', enBody: 'Great businesses have transparent unit economics. Anything opaque goes straight into the "too hard" pile.', checked: true },
-        { num: '02', title: '穿透管理层：高管图谱与激励契约是否与小股东对齐？', enTitle: 'Management Integrity: Are executive incentives aligned with owners?', body: '拆解 DEF 14A 真实考核指标与危机期逆向决策，优先选择懂资本配置的掌舵者。', enBody: 'Audit DEF 14A compensation metrics and crisis-era capital allocation decisions before trusting management.', checked: true },
-        { num: '03', title: '检验企业文化：组织能否在规模扩张后抵抗官僚熵增？', enTitle: 'Corporate Culture: Can the organization resist bureaucratic entropy?', body: '通过人均创收、研发杠杆与跨周期战略定力量化企业文化成色。', enBody: 'Measure culture quantitatively via revenue per employee, R&D leverage, and multi-cycle strategic focus.', checked: true },
-        { num: '04', title: '自由现金流为王：利润表必须得到现金流量表长期验证', enTitle: 'Free Cash Flow First: Earnings must convert into real owner cash', body: '区分维护性与扩张性 CapEx，确保每 1 美元留存利润创造超过 1 美元内在价值。', enBody: 'Separate maintenance from growth CapEx and verify incremental return on invested capital (ROIIC).', checked: true },
-        { num: '05', title: '安全边际纪律：只为保守情景付费，把上行留作保护垫', enTitle: 'Margin of Safety: Pay only for conservative baseline scenarios', body: '好公司不等于好价格，耐心等待市场先生过度悲观时出手。', enBody: 'A wonderful business is not a buy at any price. Wait patiently for Mr. Market to offer a wide cushion.', checked: true }
+      const FEATURED_COMPANY_BLOCKS = [
+        { id: 'google', zh: '谷歌 · Google', en: 'Google · Alphabet', ticker: 'GOOGL', count: 10, kind: 'auth' },
+        { id: 'amzn', zh: '亚马逊 · Amazon', en: 'Amazon', ticker: 'AMZN', count: 6, kind: 'check' },
+        { id: 'brk', zh: '伯克希尔 · BRK', en: 'Berkshire Hathaway', ticker: 'BRK', count: 2, kind: 'cmd' },
+        { id: 'spcx', zh: 'SpaceX', en: 'SpaceX', ticker: 'SPCX', count: 6, kind: 'dropdown' },
+        { id: 'ant', zh: 'Anthropic', en: 'Anthropic', ticker: 'ANT', count: 6, kind: 'upload' },
+        { id: 'ko', zh: '可口可乐 · KO', en: 'Coca-Cola', ticker: 'KO', count: 1, kind: 'modal' },
+        { id: 'dis', zh: '迪士尼 · Disney', en: 'Disney', ticker: 'DIS', count: 1, kind: 'avatar' },
+        { id: 'buffett', zh: '沃伦·巴菲特', en: 'Warren Buffett', ticker: 'WEB', count: 17, kind: 'radio' }
       ];
 
       function safeGet(key, fallback) {
@@ -3181,44 +3293,148 @@
         if (!isMobile) requestAnimationFrame(fitDeckIframeScale);
       }
 
-      function renderPrinciples() {
-        const isEn = state.lang === 'en';
-        const checkedCount = PRINCIPLES.filter(p => p.checked).length;
-        const pct = (checkedCount / PRINCIPLES.length) * 100;
-        document.getElementById('checklist-score-text').textContent = isEn
-          ? `${checkedCount} / ${PRINCIPLES.length} Criteria Passed`
-          : `${checkedCount} / ${PRINCIPLES.length} 项满足`;
-        document.getElementById('checklist-progress-bar').style.width = pct + '%';
-        const badge = document.getElementById('checklist-verdict-badge');
-        const copy = document.getElementById('checklist-summary-copy');
-        if (checkedCount === 5) {
-          badge.className = 'badge badge-green';
-          badge.textContent = isEn ? 'Fat Pitch Zone' : '进入击球区';
-          copy.textContent = isEn
-            ? 'All five fundamental pillars are satisfied: transparent moat, owner-aligned leadership, resilient culture, real FCF conversion, and a wide margin of safety.'
-            : '五项核心基本面原则全部满足：商业模式透明、管理层资本配置对齐、组织文化抗熵增、现金流真实且价格具备安全边际，可进入重点仓位评估。';
-        } else if (checkedCount >= 3) {
-          badge.className = 'badge badge-orange';
-          badge.textContent = isEn ? 'Watchlist Hold' : '继续观察等待';
-          copy.textContent = isEn
-            ? 'Promising fundamentals, but key moat or valuation criteria remain incomplete. Keep on the watchlist and wait for clearer evidence or a better price.'
-            : '具备一定基本面亮点，但仍有关键护城河或安全边际项未满足。建议放入跟踪观察池，等待更清晰证据或更优价格。';
-        } else {
-          badge.className = 'badge badge-neutral';
-          badge.textContent = isEn ? 'Too Hard Pile' : '放入“太难”文件夹';
-          copy.textContent = isEn
-            ? 'Fewer than half of the criteria are met. Follow Buffett & Munger discipline: skip forced swings and wait for the next high-conviction pitch.'
-            : '当前满足项不足半数。遵循巴菲特与芒格纪律：不做勉强挥棒，直接跳过等待下一个高确定性机会。';
+      function buildCompanyMiniGraphic(item) {
+        const t = item.ticker;
+        if (item.kind === 'auth') {
+          /* Card 1 (Google): Vertical floating Auth/Hub Card — 1:1 AlignUI top-left archetype */
+          return `
+            <div class="cb-ui-surface" style="width:104px;padding:12px 10px 10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;">
+              <div style="width:24px;height:24px;border-radius:999px;background:#5c4ce6;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 10px rgba(92,76,230,0.32);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+              </div>
+              <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <div class="cb-sk" style="width:46px;height:5px;"></div>
+                <div class="cb-sk" style="width:68px;height:4px;opacity:0.65;"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin-top:1px;">
+                <div class="cb-sk-soft" style="height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#8e95a2;">G</div>
+                <div class="cb-sk-soft" style="height:14px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#8e95a2;">AI</div>
+                <div class="cb-sk-soft" style="height:14px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#8e95a2;">YT</div>
+              </div>
+              <div class="cb-sk-soft" style="width:100%;height:13px;"></div>
+              <div class="cb-sk-soft" style="width:100%;height:13px;"></div>
+              <div style="width:100%;height:17px;border-radius:999px;background:#6846ff;box-shadow:0 4px 10px rgba(104,70,255,0.3);margin-top:2px;"></div>
+            </div>`;
         }
+        if (item.kind === 'check') {
+          /* Card 2 (Amazon): Elevated white squircle badge with bold green checkmark — 1:1 AlignUI card 2 */
+          return `
+            <div class="cb-ui-surface" style="width:70px;height:70px;border-radius:18px;display:flex;align-items:center;justify-content:center;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>`;
+        }
+        if (item.kind === 'cmd') {
+          /* Card 3 (Berkshire): Command Menu search bar + orange caret + ⌘K + pointer — 1:1 AlignUI card 3 */
+          return `
+            <div style="width:146px;display:flex;flex-direction:column;gap:6px;position:relative;">
+              <div class="cb-ui-surface" style="height:28px;border-radius:9px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9aa0ab" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                  <div class="cb-sk" style="width:44px;height:5px;"></div>
+                  <span style="width:2px;height:13px;border-radius:2px;background:#f2552c;"></span>
+                </div>
+                <span style="font-size:8px;font-family:var(--font-mono);font-weight:600;color:#8e95a2;background:var(--bg-weak-50);padding:2px 4px;border-radius:4px;">${t}</span>
+              </div>
+              <div class="cb-ui-surface" style="border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;gap:7px;">
+                <div class="cb-sk" style="width:92%;height:6px;"></div>
+                <div class="cb-sk" style="width:100%;height:6px;opacity:0.7;"></div>
+                <div class="cb-sk" style="width:76%;height:6px;opacity:0.55;"></div>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;top:16px;right:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.16));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#8e95a2" stroke="#fff" stroke-width="1.5"/></svg>
+            </div>`;
+        }
+        if (item.kind === 'dropdown') {
+          /* Card 4 (SpaceX): Dropdown trigger + list + blue cursor pointer — 1:1 AlignUI card 4 */
+          return `
+            <div style="width:146px;display:flex;flex-direction:column;gap:6px;position:relative;">
+              <div class="cb-ui-surface" style="height:24px;border-radius:8px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;">
+                <div class="cb-sk" style="width:74px;height:5px;"></div>
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="#9aa0ab"><path d="M12 7l7 10H5z"/></svg>
+              </div>
+              <div class="cb-ui-surface" style="border-radius:10px;padding:7px 7px;display:flex;flex-direction:column;gap:5px;">
+                <div style="padding:3px 5px;"><div class="cb-sk" style="width:82%;height:5px;"></div></div>
+                <div style="padding:5px 6px;border-radius:6px;background:var(--bg-weak-50);display:flex;align-items:center;justify-content:space-between;">
+                  <div class="cb-sk" style="width:74%;height:5px;background:#cfd4dc;"></div>
+                  <svg width="7" height="7" viewBox="0 0 24 24" fill="#9aa0ab"><path d="M9 5l9 7-9 7z"/></svg>
+                </div>
+                <div style="padding:3px 5px;"><div class="cb-sk" style="width:68%;height:5px;opacity:0.65;"></div></div>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;bottom:14px;right:20px;filter:drop-shadow(0 2px 4px rgba(51,92,255,0.35));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#335cff" stroke="#fff" stroke-width="1.5"/></svg>
+            </div>`;
+        }
+        if (item.kind === 'upload') {
+          /* Card 5 (Anthropic): File Upload / Constitutional Card with coral tag — 1:1 AlignUI card 5 */
+          return `
+            <div style="position:relative;width:142px;height:96px;display:flex;align-items:center;justify-content:center;">
+              <div class="cb-ui-surface" style="width:130px;height:82px;border-radius:13px;padding:9px;display:flex;align-items:center;justify-content:center;">
+                <div style="width:100%;height:100%;border-radius:9px;border:1.5px dashed var(--stroke-soft-200);display:flex;align-items:center;justify-content:center;">
+                  <div style="width:26px;height:26px;border-radius:999px;background:var(--bg-weak-50);display:flex;align-items:center;justify-content:center;color:#9aa0ab;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V8"/><polyline points="8.5 11.5 12 8 15.5 11.5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-.7A6 6 0 1 0 6 14.8"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div style="position:absolute;right:8px;bottom:4px;background:#fff;border:1px solid rgba(14,18,27,0.06);border-radius:8px;padding:4px 5px;box-shadow:0 6px 14px rgba(14,18,27,0.12);display:flex;align-items:center;">
+                <span style="background:#f26b4e;color:#fff;font-size:7.5px;font-weight:700;padding:2px 5px;border-radius:4px;letter-spacing:0.03em;">${t}</span>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;right:0px;bottom:-4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.16));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#9aa0ab" stroke="#fff" stroke-width="1.5"/></svg>
+            </div>`;
+        }
+        if (item.kind === 'modal') {
+          /* Card 6 (Coca-Cola): Modal Card with soft pill CTA + pointer — 1:1 AlignUI card 6 */
+          return `
+            <div style="position:relative;width:138px;">
+              <div class="cb-ui-surface" style="border-radius:14px;padding:13px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;">
+                <div style="width:20px;height:20px;border-radius:999px;background:#eceef2;"></div>
+                <div class="cb-sk" style="width:74px;height:5px;"></div>
+                <div class="cb-sk" style="width:94px;height:4px;opacity:0.65;"></div>
+                <div style="width:52px;height:15px;border-radius:999px;background:#6bd19b;margin-top:3px;"></div>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;bottom:4px;right:32px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.16));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#b4bac4" stroke="#fff" stroke-width="1.5"/></svg>
+            </div>`;
+        }
+        if (item.kind === 'avatar') {
+          /* Card 7 (Disney): Crisp elevated Avatar portrait circle — 1:1 AlignUI card 7 */
+          return `
+            <div class="cb-ui-surface" style="width:86px;height:86px;border-radius:999px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;">
+              <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="30" r="15" fill="#eceef2"/>
+                <path d="M14 74c2-15 13-24 26-24s24 9 26 24" fill="#eceef2"/>
+              </svg>
+            </div>`;
+        }
+        /* Card 8 (Buffett): Crisp elevated Radio / Circle-of-Competence bullseye — 1:1 AlignUI card 8 */
+        return `
+          <div class="cb-ui-surface" style="width:72px;height:72px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+            <span style="width:26px;height:26px;border-radius:999px;background:#44b97c;box-shadow:0 4px 12px rgba(68,185,124,0.34);"></span>
+          </div>`;
+      }
 
-        document.getElementById('principles-list').innerHTML = PRINCIPLES.map((p, i) => `
-          <div class="principle-check-card ${p.checked ? 'is-checked' : ''}" data-toggle-principle="${i}">
-            <span class="principle-check-box">✓</span>
-            <div style="flex:1;">
-              <div style="font-size:0.9rem;font-weight:500;margin-bottom:3px;"><span class="font-mono" style="color:var(--primary-base);margin-right:6px;">${p.num}</span>${isEn ? p.enTitle : p.title}</div>
-              <div class="paragraph-xs">${isEn ? p.enBody : p.body}</div>
-            </div>
-          </div>`).join('');
+      function renderPrinciples() {
+        const grid = document.getElementById('company-blocks-grid');
+        if (!grid) return;
+        const isEn = state.lang === 'en';
+        const qs = `theme=${encodeURIComponent(state.theme)}&lang=${encodeURIComponent(state.lang)}`;
+
+        const browseLink = document.getElementById('cb-browse-all-link');
+        if (browseLink) browseLink.href = `./google-executives.html?company=google&${qs}`;
+        const floatLink = document.getElementById('cb-float-cta-link');
+        if (floatLink) floatLink.href = `./blocks.html?${qs}`;
+
+        grid.innerHTML = FEATURED_COMPANY_BLOCKS.map(item => {
+          const href = `./google-executives.html?company=${encodeURIComponent(item.id)}&${qs}`;
+          const title = isEn ? item.en : item.zh;
+          const countLabel = isEn
+            ? `${item.count} ${item.count === 1 ? 'Report' : 'Reports'}`
+            : `${item.count} 篇深度研报`;
+          return `
+            <a class="cb-card" href="${href}" data-company-hub="${item.id}">
+              <div class="cb-thumb">
+                <div class="cb-mini-wrap">${buildCompanyMiniGraphic(item)}</div>
+              </div>
+              <div class="cb-card-title">${title}</div>
+              <div class="cb-card-meta">${countLabel}</div>
+            </a>`;
+        }).join('');
       }
 
       function buildNavUrl(baseUrl) {
@@ -3467,7 +3683,6 @@
         const tb = e.target.closest('[data-tab]'); if (tb) return renderShowcase(tb.dataset.tab);
         const dc = e.target.closest('[data-deck-company]'); if (dc) { state.deckCompany = dc.dataset.deckCompany; state.deckPageIdx = 0; return renderStackedDeck(); }
         const dp = e.target.closest('[data-deck-page]'); if (dp) { state.deckPageIdx = Number(dp.dataset.deckPage); return renderStackedDeck(); }
-        const pr = e.target.closest('[data-toggle-principle]'); if (pr) { const i = Number(pr.dataset.togglePrinciple); PRINCIPLES[i].checked = !PRINCIPLES[i].checked; return renderPrinciples(); }
         const ct = e.target.closest('[data-code-tab]'); if (ct) { state.codeTab = ct.dataset.codeTab; document.querySelectorAll('[data-code-tab]').forEach(b => b.classList.toggle('is-active', b === ct)); return renderLiveCode(); }
         const ou = e.target.closest('[data-open-url]'); if (ou && ou.dataset.openUrl) { setMobileMenu(false); return openReportUrl(ou.dataset.openUrl); }
         const op = e.target.closest('[data-open]'); if (op) { setMobileMenu(false); return openArticle(op.dataset.open); }
@@ -3490,9 +3705,9 @@
         });
       }
 
-      document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); renderStackedDeck(); });
+      document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); renderStackedDeck(); renderPrinciples(); });
       const dayNightBtn = document.getElementById('btn-day-night');
-      if (dayNightBtn) dayNightBtn.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); renderStackedDeck(); };
+      if (dayNightBtn) dayNightBtn.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); renderStackedDeck(); renderPrinciples(); };
       document.querySelectorAll('[data-set-accent]').forEach(b => b.onclick = () => { state.accent = b.dataset.setAccent; applyAppearance(); });
       document.querySelectorAll('[data-set-radius]').forEach(b => b.onclick = () => { state.radius = b.dataset.setRadius; applyAppearance(); });
       document.getElementById('btn-open-search').onclick = openCmd;

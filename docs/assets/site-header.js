@@ -108,7 +108,7 @@
 
         '<a href="' + base + 'blocks.html" class="sh-nav-link' + activeBlocks + '" data-sh-zh="研报库" data-sh-en="Blocks">研报库</a>' +
         '<a href="' + base + 'index.html#coverage" class="sh-nav-link" data-sh-zh="研究覆盖" data-sh-en="Coverage">研究覆盖</a>' +
-        '<a href="' + base + 'index.html#principles" class="sh-nav-link" data-sh-zh="核查原则" data-sh-en="Principles">核查原则</a>' +
+        '<a href="' + base + 'index.html#principles" class="sh-nav-link" data-sh-zh="公司档案" data-sh-en="Companies">公司档案</a>' +
 
         '<div class="sh-nav-item">' +
           '<button type="button" class="sh-nav-link" data-sh-dd>' +

@@ -253,6 +253,21 @@
       justify-content: center;
     }
     .tile-new { color: var(--primary-base); font-weight: 500; }
+    .tile-feat-tag { color: var(--accent-orange); font-weight: 600; }
+    .featured-title-row { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .featured-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 24px; padding: 0 10px; border-radius: 999px;
+      background: rgba(242, 85, 44, 0.10); color: var(--accent-orange);
+      border: 1px solid rgba(242, 85, 44, 0.24);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em;
+    }
+    .tile-featured .tile-tray {
+      background: color-mix(in srgb, var(--accent-orange) 8%, var(--bg-weak-100));
+    }
+    .tile-featured:hover .tile-tray {
+      background: color-mix(in srgb, var(--accent-orange) 13%, var(--bg-weak-50));
+    }
     .tile:hover .tile-tray {
       transform: translateY(-3px);
       background: var(--bg-weak-50);
@@ -335,7 +350,25 @@
       </div>
     </section>
 
-    <section class="section-band">
+    <section class="section-band" id="featured-section" style="display:none;">
+      <div class="framed">
+        <div class="group-inner">
+          <div class="group-head">
+            <div>
+              <div class="featured-title-row">
+                <h2 class="group-title" id="featured-heading" style="margin-bottom:0;">特别推荐</h2>
+                <span class="featured-badge" id="featured-badge">★ 全景交互中枢</span>
+              </div>
+              <p class="group-desc" id="featured-desc" style="margin-top:6px;">内置多产品 / 多高管全景切换中枢，可一键切换子专题并实时重绘全部图表。</p>
+            </div>
+            <span class="group-meta" id="featured-count">2 份特别推荐</span>
+          </div>
+          <div class="tiles-grid" id="featured-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="all-reports-section">
       <div class="framed">
         <div class="group-inner">
           <div class="group-head">
@@ -400,7 +433,8 @@
           enTitle: r.enTitle,
           zhCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].zh) || id; }).join(' · '),
           enCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].en) || id; }).join(' · '),
-          isNew: Boolean(r.isNew)
+          isNew: Boolean(r.isNew),
+          featured: Boolean(r.featured)
         };
       });
 
@@ -419,26 +453,39 @@
         safeSet('anan_theme', state.theme);
       }
 
+      function renderTile(r, isEn, isFeatured) {
+        var title = isEn ? r.enTitle : r.zhTitle;
+        var cat = isEn ? r.enCat : r.zhCat;
+        var tag = isFeatured
+          ? '<span class="tile-feat-tag">' + (isEn ? '★ Featured' : '★ 特别推荐') + '</span>'
+          : (r.isNew ? '<span class="tile-new">' + (isEn ? '+New' : '新增') + '</span>' : '');
+        return '<a class="tile' + (isFeatured ? ' tile-featured' : '') + '" href="' + r.href + '">' +
+          '<span class="tile-tray">' +
+            '<span class="tile-window">' +
+              '<span class="tile-bar"><i class="tile-dot"></i><span class="tile-lines"><b></b><b></b><b></b></span></span>' +
+              '<span class="tile-name">' + title + '</span>' +
+            '</span>' +
+          '</span>' +
+          '<span class="tile-label">' + title + '</span>' +
+          '<span class="tile-count"><span>' + cat + '</span>' + tag + '</span>' +
+        '</a>';
+      }
+
       function render() {
         var isEn = state.lang === 'en';
-        var co = COMPANIES.find(function (c) { return c.id === state.company; }) || COMPANIES[1];
+        var co = COMPANIES.find(function (c) { return c.id === state.company; }) || COMPANIES[0];
         var list = UPLOADED_HTML.filter(function (r) { return r.company === co.id; });
+        var featList = list.filter(function (r) { return r.featured; });
+        var restList = list.filter(function (r) { return !r.featured; });
 
         document.title = (isEn ? co.en + ' · Uploaded Reports' : co.zh + ' · 已上传研报') + ' | ' + (isEn ? 'Anan' : '王安安');
         document.getElementById('crumb-blocks').textContent = isEn ? 'Blocks' : '研报库';
         document.getElementById('crumb-company').textContent = isEn ? co.en : co.zh;
         document.getElementById('co-title').textContent = isEn ? co.en : co.zh;
         document.getElementById('co-sub').textContent = isEn ? co.subEn : co.subZh;
-        document.getElementById('list-heading').textContent = isEn ? 'Uploaded HTML Pages' : '已上传 HTML 研报页面';
-        document.getElementById('list-desc').textContent = isEn
-          ? 'Click any card to open the complete uploaded HTML report.'
-          : '点击任意卡片直接打开对应的完整 HTML 研报文件。';
-        document.getElementById('list-count').textContent = isEn
-          ? list.length + (list.length === 1 ? ' HTML Page' : ' HTML Pages')
-          : list.length + ' 份 HTML 页面';
         document.getElementById('footer-copy').textContent = isEn
           ? '© 2026 Anan Research. All rights reserved.'
-          : '© 2026 王安安数据中心 · All rights reserved.';
+          : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
 
         document.getElementById('company-pills').innerHTML = COMPANIES.map(function (c) {
           var cnt = UPLOADED_HTML.filter(function (r) { return r.company === c.id; }).length;
@@ -446,22 +493,38 @@
             (isEn ? c.en : c.zh) + ' <span style="opacity:.65;font-size:.75rem;">' + cnt + '</span></button>';
         }).join('');
 
-        document.getElementById('reports-grid').innerHTML = list.map(function (r) {
-          var title = isEn ? r.enTitle : r.zhTitle;
-          var cat = isEn ? r.enCat : r.zhCat;
-          var newTag = r.isNew ? '<span class="tile-new">' + (isEn ? '+New' : '新增') + '</span>' : '';
-          return '<a class="tile" href="' + r.href + '">' +
-            '<span class="tile-tray">' +
-              '<span class="tile-window">' +
-                '<span class="tile-bar"><i class="tile-dot"></i><span class="tile-lines"><b></b><b></b><b></b></span></span>' +
-                '<span class="tile-name">' + title + '</span>' +
-                '<span class="tile-sub">' + r.file + '</span>' +
-              '</span>' +
-            '</span>' +
-            '<span class="tile-label">' + title + '</span>' +
-            '<span class="tile-count"><span>' + cat + '</span>' + newTag + '</span>' +
-          '</a>';
-        }).join('');
+        var featSec = document.getElementById('featured-section');
+        if (featList.length > 0) {
+          featSec.style.display = '';
+          document.getElementById('featured-heading').textContent = isEn ? 'Featured Picks' : '特别推荐';
+          document.getElementById('featured-badge').textContent = isEn ? '★ Interactive Hub' : '★ 全景交互中枢';
+          document.getElementById('featured-desc').textContent = isEn
+            ? 'Interactive multi-product / multi-executive hub switchers with live chart re-rendering.'
+            : '内置多产品 / 多高管全景切换中枢，可一键切换子专题并实时重绘全部图表。';
+          document.getElementById('featured-count').textContent = isEn
+            ? featList.length + ' Featured'
+            : featList.length + ' 份特别推荐';
+          document.getElementById('featured-grid').innerHTML = featList.map(function (r) { return renderTile(r, isEn, true); }).join('');
+        } else {
+          featSec.style.display = 'none';
+        }
+
+        var allSec = document.getElementById('all-reports-section');
+        if (restList.length > 0) {
+          allSec.style.display = '';
+          document.getElementById('list-heading').textContent = featList.length > 0
+            ? (isEn ? 'More Uploaded Reports' : '更多已上传研报')
+            : (isEn ? 'Uploaded HTML Pages' : '已上传 HTML 研报页面');
+          document.getElementById('list-desc').textContent = isEn
+            ? 'Click any card to open the complete uploaded HTML report.'
+            : '点击任意卡片直接打开对应的完整 HTML 研报文件。';
+          document.getElementById('list-count').textContent = isEn
+            ? restList.length + (restList.length === 1 ? ' Report' : ' Reports')
+            : restList.length + ' 份研报';
+          document.getElementById('reports-grid').innerHTML = restList.map(function (r) { return renderTile(r, isEn, false); }).join('');
+        } else {
+          allSec.style.display = 'none';
+        }
       }
 
       document.addEventListener('click', function (e) {

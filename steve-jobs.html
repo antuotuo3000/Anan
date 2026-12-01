@@ -3024,10 +3024,10 @@
     /* 1. Exact Homepage Floating Header + Parallel Width with Sidebar & Main Content */
     header.mui-appbar.anan-home-header {
       position: sticky !important;
-      top: 10px !important;
+      top: 16px !important;
       z-index: 1150 !important;
       height: auto !important;
-      padding: 14px var(--portal-detail-gutter, 20px) 0 !important;
+      padding: 22px var(--portal-detail-gutter, 20px) 12px !important;
       background: transparent !important;
       border-bottom: none !important;
       backdrop-filter: none !important;
@@ -3218,16 +3218,17 @@
     body.sidebar-collapsed .layout-shell {
       max-width: var(--portal-detail-width, 1560px) !important;
     }
-    .layout-shell { padding-top: 20px !important; }
+    .layout-shell { padding-top: 28px !important; }
 
     @media (max-width: 1080px) {
       header.mui-appbar.anan-home-header .quick-search-wrap { display: none !important; }
     }
     @media (max-width: 720px) {
       header.mui-appbar.anan-home-header {
-        top: 8px !important;
-        padding: 8px 12px 0 !important;
+        top: 12px !important;
+        padding: 14px 12px 8px !important;
       }
+      .layout-shell { padding-top: 20px !important; }
       header.mui-appbar.anan-home-header .header-inner {
         height: 54px !important;
         border-radius: 14px !important;

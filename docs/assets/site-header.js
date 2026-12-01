@@ -520,6 +520,101 @@
       if (w > 400) host.style.setProperty('--sh-max-w', w + 'px');
     }
 
+    // 5-Column Numbered Series Collection Widget inside #muiSidebar (#companySubfolderHub)
+    function parseCnNum(s) {
+      var map = { '零': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+      if (!s) return 0;
+      if (s === '十') return 10;
+      var idx = s.indexOf('十');
+      if (idx !== -1) {
+        var left = idx === 0 ? 1 : (map[s.slice(0, idx)] || 0);
+        var right = idx === s.length - 1 ? 0 : (map[s.slice(idx + 1)] || 0);
+        return left * 10 + right;
+      }
+      var n = 0;
+      for (var i = 0; i < s.length; i++) n = n * 10 + (map[s[i]] || 0);
+      return n;
+    }
+
+    function extractVolOrder(rep) {
+      var t = (rep.zhTitle || '') + ' ' + (rep.enTitle || '') + ' ' + (rep.file || '');
+      var m = t.match(/第\s*(\d+)\s*卷|Vol\.?\s*(\d+)/i);
+      if (m) return parseInt(m[1] || m[2], 10);
+      var cm = (rep.zhTitle || '').match(/第([一二三四五六七八九十零]+)卷/);
+      if (cm) return parseCnNum(cm[1]);
+      return 9999;
+    }
+
+    function renderSeriesCollection() {
+      if (!isReport) return;
+      var hub = document.getElementById('companySubfolderHub');
+      var cat = window.ANAN_REPORTS_CATALOG;
+      if (!hub || !cat || !Array.isArray(cat.reports)) return;
+
+      var fname = curFile === 'steve-jobs.html' ? 'steve_jobs_1955_2011_15.html' : curFile;
+      var curRep = cat.reports.find(function (r) { return r.file === fname; });
+      if (!curRep) return;
+
+      var ent = (cat.entities || []).find(function (e) { return e.id === curRep.entity; }) || { id: curRep.entity, zh: curRep.entity, en: curRep.entity };
+      var catMap = {};
+      (cat.cats || []).forEach(function (c) { catMap[c.id] = c; });
+
+      var list = cat.reports.filter(function (r) { return r.entity === curRep.entity; }).slice();
+      list.sort(function (a, b) {
+        var oa = extractVolOrder(a), ob = extractVolOrder(b);
+        if (oa !== ob) return oa - ob;
+        return (a.file || '').localeCompare(b.file || '');
+      });
+
+      var en = isEn();
+      var prefix = inReports ? './' : './reports/';
+      var total = list.length;
+
+      function formatCaption(rep) {
+        var title = en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle;
+        var catNames = (rep.cats || []).map(function (id) {
+          return catMap[id] ? (en ? catMap[id].en : catMap[id].zh) : id;
+        }).join(' · ');
+        return en
+          ? ('Active: ' + title + (catNames ? ' (' + catNames + ').' : '.'))
+          : ('当前激活：' + title + (catNames ? '（' + catNames + '）。' : '。'));
+      }
+
+      var activeCaption = formatCaption(curRep);
+      var tilesHtml = list.map(function (rep, idx) {
+        var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+        var isAct = rep.file === curRep.file;
+        var href = isAct ? '#' : (prefix + rep.file);
+        var cap = formatCaption(rep).replace(/"/g, '&quot;');
+        var tip = (en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle).replace(/"/g, '&quot;');
+        return '<a class="co-series-num' + (isAct ? ' is-active' : '') + '" href="' + href + '" title="' + tip + '" data-cap="' + cap + '"' + (isAct ? ' aria-current="page"' : '') + '>' + num + '</a>';
+      }).join('');
+
+      hub.innerHTML = '' +
+        '<div class="co-series-head">' +
+          '<span class="co-series-title">' + (en ? (ent.en + ' · Series') : (ent.zh + ' · 系列总览')) + '</span>' +
+          '<span class="co-series-pill">' + total + '/' + total + ' ALL LIVE</span>' +
+        '</div>' +
+        '<div class="co-series-grid">' + tilesHtml + '</div>' +
+        '<div class="co-series-caption" id="co-series-cap">' + activeCaption + '</div>' +
+        '<div class="co-series-foot">' +
+          '<a href="' + base + 'index.html" class="co-series-link">' + (en ? '← Home' : '← 首页') + '</a>' +
+          '<a href="' + base + 'google-executives.html?company=' + encodeURIComponent(ent.id) + '" class="co-series-link">' + (en ? ('All ' + total + ' Reports →') : ('全部 ' + total + ' 份目录 →')) + '</a>' +
+        '</div>';
+
+      var capEl = document.getElementById('co-series-cap');
+      var gridEl = hub.querySelector('.co-series-grid');
+      if (gridEl && capEl) {
+        gridEl.addEventListener('mouseover', function (e) {
+          var a = e.target.closest('.co-series-num');
+          if (a && a.getAttribute('data-cap')) capEl.textContent = a.getAttribute('data-cap');
+        });
+        gridEl.addEventListener('mouseleave', function () {
+          capEl.textContent = activeCaption;
+        });
+      }
+    }
+
     window.addEventListener('scroll', function () {
       host.classList.toggle('sh-scrolled', window.scrollY > 8);
     }, { passive: true });
@@ -528,11 +623,13 @@
     new MutationObserver(function () {
       syncUI();
       syncReportWidth();
+      renderSeriesCollection();
     }).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang', 'data-lang', 'data-theme', 'data-sidebar-collapsed']
     });
 
+    renderSeriesCollection();
     syncReportWidth();
     syncUI();
   }

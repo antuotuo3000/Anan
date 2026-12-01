@@ -290,6 +290,94 @@ body.sidebar-collapsed #muiSidebar {
   text-overflow: ellipsis;
 }
 
+/* 5-Column Numbered Series Collection Grid (1:1 Series Overview Widget) */
+#muiSidebar .co-series-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#muiSidebar .co-series-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rs-text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#muiSidebar .co-series-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--rs-blue-dark);
+  background: var(--rs-blue-bg);
+  border: 1px solid var(--rs-blue-border);
+}
+#muiSidebar .co-series-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+#muiSidebar .co-series-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--rs-border);
+  background: var(--rs-bg-subtle);
+  color: var(--rs-text-sub);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+#muiSidebar .co-series-num:hover {
+  border-color: var(--rs-blue);
+  color: var(--rs-blue-dark);
+  background: var(--rs-bg-hover);
+  transform: translateY(-1px);
+}
+#muiSidebar .co-series-num.is-active {
+  background: var(--rs-blue);
+  border-color: var(--rs-blue);
+  color: #ffffff;
+  box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--rs-blue) 48%, transparent);
+}
+#muiSidebar .co-series-caption {
+  margin-top: 11px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--rs-text-sub);
+  min-height: 2.3em;
+}
+#muiSidebar .co-series-foot {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#muiSidebar .co-series-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rs-text-muted);
+  text-decoration: none !important;
+  transition: color 0.14s ease;
+}
+#muiSidebar .co-series-link:hover {
+  color: var(--rs-blue-dark);
+}
+
 /* Divider & Chapters TOC (Auto-height, no inner scrollbar) */
 #muiSidebar .nav-divider {
   height: 1px;

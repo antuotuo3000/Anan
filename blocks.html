@@ -404,7 +404,45 @@
     @media(max-width:960px){.tiles-grid.tiles-6col{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}}
     @media(max-width:900px){.tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.group-inner{padding:36px 16px 40px}}
     @media(max-width:600px){.tiles-grid.tiles-6col{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
-</style>
+
+    /* Footer (1:1 Homepage Outlined Giant Wordmark Footer) */
+    .crosshair-top::before, .crosshair-top::after {
+      content: ''; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--bg-white-0); border: 1.5px solid var(--stroke-sub-300); pointer-events: none; z-index: 2;
+    }
+    .crosshair-top::before { left: -4px; }
+    .crosshair-top::after { right: -4px; }
+    .footer-inner { padding: 28px 32px 0 !important; display: flex !important; flex-direction: column !important; gap: 20px !important; text-align: left !important; }
+    .disclaimer { padding: 12px 14px; border-radius: 10px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.75rem; line-height: 1.6; color: var(--text-sub-600); }
+    .footer-ruler-line { position: relative; width: 100%; height: 1px; background: var(--stroke-soft-200); margin: 8px 0 4px; }
+    .footer-ruler-line::before, .footer-ruler-line::after {
+      content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 6px; height: 6px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300); border-radius: 1.5px;
+    }
+    .footer-ruler-line::before { left: 0; }
+    .footer-ruler-line::after { right: 0; }
+    .footer-copyright-center { text-align: center; font-size: 0.8125rem; color: var(--text-soft-400); letter-spacing: -0.006em; padding: 6px 0 4px; }
+    .footer-wordmark-stage { position: relative; width: 100%; overflow: hidden; padding-top: 8px; user-select: none; pointer-events: none; }
+    .footer-wordmark-svg { display: block; width: 100%; height: auto; max-height: 250px; margin: 0 auto -12px; }
+    .footer-wordmark-text {
+      font-family: var(--font-sans); font-weight: 700; fill: none;
+      stroke: color-mix(in srgb, var(--stroke-sub-300) 68%, transparent);
+      stroke-width: 1.45; letter-spacing: 0.16em;
+    }
+    html[lang="en"] .footer-wordmark-text { letter-spacing: 0.04em; }
+    html[data-theme="dark"] .footer-wordmark-text { stroke: rgba(255, 255, 255, 0.12); }
+    .footer-wordmark-fade {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 78%, transparent) 72%, var(--bg-white-0) 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .footer-inner { padding: 24px 16px 0 !important; gap: 14px !important; }
+      .footer-wordmark-svg { max-height: 120px; margin-bottom: -6px; }
+    }
+
+  </style>
   <link rel="stylesheet" href="./assets/site-header.css" />
   <script src="./assets/reports-catalog.js"></script>
 </head>
@@ -436,16 +474,21 @@
     <div id="blocks-groups-mount"></div>
   </main>
 
-  <footer>
+    <footer>
     <div class="framed crosshair-top">
       <div class="footer-inner">
+        <div class="disclaimer" id="footer-disclaimer">
+          <strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。
+        </div>
         <div class="footer-ruler-line" aria-hidden="true"></div>
-        <div class="footer-copy" id="footer-copy">© 2026 王安安数据中心 · Anan Research Pro Blocks. All rights reserved.</div>
-        <div class="footer-wm-stage" aria-hidden="true">
-          <svg class="footer-wm-svg" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax meet">
-            <text id="footer-wm-text" class="footer-wm-text" x="512" y="196" text-anchor="middle" font-size="214">王安安</text>
+        <div class="footer-copyright-center" id="footer-copy">
+          © 2026 王安安数据中心 · Anan Research. All rights reserved.
+        </div>
+        <div class="footer-wordmark-stage" aria-hidden="true">
+          <svg class="footer-wordmark-svg" viewBox="0 0 1000 235" preserveAspectRatio="xMidYMax meet">
+            <text id="footer-wm-text" class="footer-wordmark-text" x="512" y="208" text-anchor="middle" font-size="224">王安安</text>
           </svg>
-          <div class="footer-wm-fade"></div>
+          <div class="footer-wordmark-fade"></div>
         </div>
       </div>
     </div>
@@ -649,6 +692,28 @@
 <script id="brandNameI18n">
 (function(){function s(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;document.querySelectorAll('.brand-name').forEach(function(e){e.textContent=en?'Anan':'王安安';});}
 s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+<script id="unifiedFooterI18n">
+(function(){
+  function sync(){
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var d = document.getElementById('footer-disclaimer');
+    if (d) d.innerHTML = en
+      ? '<strong>Disclaimer:</strong> All company analyses, executive dossiers, corporate culture studies, and valuation discussions on this site are independent personal research notes compiled from public disclosures for educational reflection only, and do not constitute investment advice.'
+      : '<strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。';
+    var c = document.getElementById('footer-copy');
+    if (c) c.textContent = en
+      ? '© 2026 Anan Research. All rights reserved.'
+      : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
+    var w = document.getElementById('footer-wm-text');
+    if (w) {
+      w.textContent = en ? 'Anan' : '王安安';
+      w.setAttribute('x', en ? '504' : '512');
+    }
+  }
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
 </script>
 </body>
 </html>

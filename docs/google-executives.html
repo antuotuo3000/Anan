@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>公司研报页面 · 王安安数据中心</title>
-  <link rel="stylesheet" href="./assets/site-header.css" />
-  <style>
+<style>
     :root {
       --bg-white-0: #ffffff;
       --bg-weak-25: #fafafa;
@@ -63,7 +62,7 @@
     .section-band { border-bottom: 1px solid var(--stroke-soft-200); }
     .framed {
       position: relative;
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       border-left: 1px solid var(--stroke-soft-200);
       border-right: 1px solid var(--stroke-soft-200);
@@ -262,9 +261,11 @@
       .tiles-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/site-header.css" />
 </head>
 <body>
-  <header class="site-header"></header>
+  <header id="anan-site-header" class="anan-sh" data-page-type="portal"></header>
+  <script src="./assets/site-header.js"></script>
 
   <main>
     <section class="section-band">
@@ -303,9 +304,7 @@
       <div class="footer-inner" id="footer-copy">© 2026 王安安数据中心 · All rights reserved.</div>
     </div>
   </footer>
-
-  <script defer src="./assets/site-header.js"></script>
-  <script>
+<script>
     (function () {
       function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
       function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }

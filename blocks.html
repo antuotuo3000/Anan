@@ -146,7 +146,7 @@
     /* Architectural Hairline Frame + Side Pixel Rulers (1:1 pro.alignui.com/blocks) */
     .section-band { border-bottom: 1px solid var(--stroke-soft-200); }
     .framed {
-      position: relative; width: 100%; max-width: 1120px; margin: 0 auto;
+      position: relative; width: 100%; max-width: 1100px; margin: 0 auto;
       border-left: 1px solid var(--stroke-soft-200); border-right: 1px solid var(--stroke-soft-200);
     }
     .crosshair-top::before, .crosshair-top::after {
@@ -395,50 +395,11 @@
   <link rel="stylesheet" href="./assets/site-header.css" />
 </head>
 <body>
-  <div class="announcement-bar">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    <span data-i18n="annText">已收录 4 份深度研报：苹果、谷歌、昂跑、奥驰亚</span>
-    <a class="announcement-cta" href="./reports/Google_20_Senior_Executives.single.html" data-i18n="annCta">立即浏览 →</a>
-  </div>
+  
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-left">
-        <a href="./index.html" class="brand-link">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-              <rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor" />
-              <rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72" />
-              <circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff" />
-            </svg>
-          </span>
-          <span class="brand-name">王安安</span>
-        </a>
-        
-      </div>
-
-      <nav class="main-nav" aria-label="主导航">
-        <a href="./index.html" class="nav-link" data-i18n="navHome">首页</a>
-        <a href="./blocks.html" class="nav-link is-active" data-i18n="navBlocks">研报模块库</a>
-        <a href="./index.html#coverage" class="nav-link" data-i18n="navCoverage">研究覆盖</a>
-        <a href="./index.html#principles" class="nav-link" data-i18n="navPrinciples">核查原则</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="./index.html" class="skin-btn" data-i18n="backHome">← 返回首页</a>
-        <div class="lang-switch" role="group" aria-label="中英文切换">
-          <button type="button" class="lang-btn is-active" data-set-lang="zh">中</button>
-          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
-        </div>
-        <button type="button" class="skin-btn" id="btn-cycle-skin" title="切换肤色">
-          <span class="skin-dot"></span>
-          <span id="skin-lbl">纯白</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
+  <header id="anan-site-header" class="anan-sh" data-page-type="portal"></header>
+  <script src="./assets/site-header.js"></script>
+<main>
     <!-- Hero Band -->
     <section class="section-band">
       <div class="framed">
@@ -688,6 +649,5 @@
 (function(){function s(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;document.querySelectorAll('.brand-name').forEach(function(e){e.textContent=en?'Anan':'王安安';});}
 s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
 </script>
-  <script defer src="./assets/site-header.js"></script>
 </body>
 </html>

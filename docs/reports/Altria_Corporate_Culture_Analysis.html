@@ -2339,44 +2339,8 @@
   <div id="muiSnackbar" role="status" aria-live="polite"></div>
 
   <!-- Sticky MUI Frosted Glass AppBar -->
-  <header class="mui-appbar">
-    <div class="mui-appbar-inner">
-      <div class="appbar-left">
-        <button type="button" id="sidebarToggleBtn" class="mui-icon-btn" aria-label="切换目录侧边栏" title="展开/收起章节目录">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        </button>
-        <span class="brand-monogram mono">MO</span>
-        <nav class="breadcrumbs" aria-label="面包屑导航">
-          <a class="crumb-link hide-sm" href="../index.html">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--mui-primary-main);"><path d="M2 5.2L9.5 9.5v8.3L2 13.5V5.2zm20 0L14.5 9.5v8.3L22 13.5V5.2zM12 2L4.6 6.2 12 10.4l7.4-4.2L12 2z"/></svg>
-            <span>数据中心</span>
-          </a>
-          <span class="hide-sm" style="opacity:0.45;">/</span>
-          <span class="crumb-current">奥驰亚 (Altria) 企业文化与组织架构研报</span>
-        </nav>
-        <span class="mui-chip mui-chip-primary mono hide-sm">NYSE: MO</span>
-        <span class="mui-chip mui-chip-success mono hide-sm">FY2025 10-K · 2026 Q3</span>
-      </div>
-
-      <div class="appbar-right">
-        <div class="quick-search-wrap">
-          <span class="quick-search-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </span>
-          <input type="search" id="quickJumpInput" class="quick-search-input" placeholder="检索章节或指标…" aria-label="快速跳转章节或指标" autocomplete="off" />
-          <span class="quick-search-kbd mono">⌘K</span>
-          <div id="quickJumpPopover" class="quick-jump-popover"></div>
-        </div>
-        <div id="langSwitchGroup" class="mui-lang-switch" role="group" aria-label="语言切换">
-          <button type="button" id="langZhBtn" class="mui-lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
-          <button type="button" id="langEnBtn" class="mui-lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button type="button" id="appbarThemeBtn" class="mui-theme-icon-btn" aria-label="切换深浅色主题" title="切换浅色 / 深色主题">
-          <span id="appbarThemeIcon" style="display:inline-flex;align-items:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
 
   <!-- Main Centered Shell -->
   <div class="layout-shell">
@@ -5110,6 +5074,5 @@
     })();
   </script>
   <script src="../js/report-alignui.js"></script>
-  <script defer src="../assets/site-header.js"></script>
 </body>
 </html>

@@ -15,6 +15,9 @@
   if (isReport) {
     document.documentElement.classList.add('sh-is-report');
   }
+  if (/[?&]preview=1\b/.test(window.location.search || '')) {
+    document.documentElement.classList.add('sh-preview-mode');
+  }
 
   function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
   function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }

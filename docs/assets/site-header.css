@@ -843,3 +843,22 @@ footer#anan-site-footer .sh-footer-wm-fade {
   footer#anan-site-footer .sh-footer-wm-svg { max-height: 120px; margin-bottom: -6px; }
 }
 
+/* Embedded preview mode (?preview=1): fixed viewport, zero scrollbars */
+html.sh-preview-mode,
+html.sh-preview-mode body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html.sh-preview-mode * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html.sh-preview-mode::-webkit-scrollbar,
+html.sh-preview-mode body::-webkit-scrollbar,
+html.sh-preview-mode *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

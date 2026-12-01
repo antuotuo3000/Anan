@@ -766,12 +766,12 @@
     }
     .deck-live-viewport {
       position: relative; width: 100%; height: 540px; overflow: hidden;
-      background: var(--bg-white-0);
+      background: var(--bg-white-0); cursor: pointer;
     }
     .deck-live-iframe {
       position: absolute; top: 0; left: 0; z-index: 1; width: 1280px; height: 820px;
       border: 0; background: var(--bg-white-0); transform-origin: top left;
-      display: block;
+      display: block; pointer-events: none; overflow: hidden;
     }
     .deck-live-loading {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -1742,12 +1742,12 @@
       }
       .dms-live-viewport {
         position: relative; width: 100%; height: 480px; overflow: hidden;
-        background: var(--bg-white-0);
+        background: var(--bg-white-0); cursor: pointer;
       }
       .dms-live-iframe {
         position: relative; z-index: 1;
         width: 100%; height: 480px; border: 0; display: block;
-        background: var(--bg-white-0);
+        background: var(--bg-white-0); pointer-events: none; overflow: hidden;
       }
       .dms-phone-fade {
         position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
@@ -3445,9 +3445,9 @@
                     <svg width="18" height="10" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="17" height="10" rx="2.5"/><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M20 4v4" stroke-linecap="round"/></svg>
                   </span>
                 </div>
-                <div class="dms-live-viewport">
+                <div class="dms-live-viewport" data-open-url="${activePage.url}">
                   <div class="deck-live-loading">${isEn ? 'Loading real mobile report…' : '正在加载手机端真实分析页面…'}</div>
-                  ${isMobile ? `<iframe class="dms-live-iframe" id="dms-live-iframe" src="${previewSrc}" title="${pTitle(activePage)}" loading="lazy"></iframe>` : ''}
+                  ${isMobile ? `<iframe class="dms-live-iframe" id="dms-live-iframe" src="${previewSrc}" title="${pTitle(activePage)}" scrolling="no" loading="lazy"></iframe>` : ''}
                   <div class="dms-phone-fade"></div>
                 </div>
               </div>
@@ -3498,9 +3498,9 @@
               ${chromeRightIcons}
             </div>
 
-            <div class="deck-live-viewport" id="deck-live-viewport">
+            <div class="deck-live-viewport" id="deck-live-viewport" data-open-url="${activePage.url}">
               <div class="deck-live-loading">${isEn ? 'Loading live analysis page…' : '正在加载真实深度分析页面…'}</div>
-              ${!isMobile ? `<iframe class="deck-live-iframe" id="deck-live-iframe" src="${previewSrc}" title="${pTitle(activePage)}" loading="lazy"></iframe>` : ''}
+              ${!isMobile ? `<iframe class="deck-live-iframe" id="deck-live-iframe" src="${previewSrc}" title="${pTitle(activePage)}" scrolling="no" loading="lazy"></iframe>` : ''}
             </div>
 
             <div class="browser-fade-veil" style="height:86px;"></div>
@@ -3521,6 +3521,15 @@
           activeIframe.addEventListener('load', () => {
             const loader = activeIframe.parentElement && activeIframe.parentElement.querySelector('.deck-live-loading');
             if (loader) loader.classList.add('is-hidden');
+            try {
+              const idoc = activeIframe.contentDocument;
+              if (idoc) {
+                idoc.documentElement.classList.add('sh-preview-mode');
+                idoc.documentElement.style.overflow = 'hidden';
+                if (idoc.body) idoc.body.style.overflow = 'hidden';
+              }
+              if (activeIframe.contentWindow) activeIframe.contentWindow.scrollTo(0, 0);
+            } catch (e) {}
           }, { once: true });
         }
         if (!isMobile) requestAnimationFrame(fitDeckIframeScale);

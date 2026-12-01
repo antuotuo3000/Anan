@@ -904,17 +904,107 @@
       pointer-events: none;
     }
 
-    /* Command Menu & Reader Overlays */
-    .overlay-backdrop { position: fixed; inset: 0; background: rgba(14,18,27,0.45); backdrop-filter: blur(4px); z-index: 120; display: flex; align-items: flex-start; justify-content: center; padding: 10vh 14px 20px; opacity: 0; pointer-events: none; transition: opacity 150ms; }
-    .overlay-backdrop.is-open { opacity: 1; pointer-events: auto; }
-    .command-dialog { width: 100%; max-width: 580px; border-radius: 18px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-lg); overflow: hidden; }
-    .command-input-bar { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-bottom: 1px solid var(--stroke-soft-200); }
-    .command-input { flex: 1; border: none; background: transparent; font-size: 0.9375rem; outline: none; }
-    .command-list { max-height: 330px; overflow-y: auto; padding: 8px; }
-    .command-group { padding: 7px 10px 4px; font-size: 0.7rem; font-weight: 500; color: var(--text-soft-400); text-transform: uppercase; letter-spacing: 0.05em; }
-    .command-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border: none; border-radius: 9px; background: transparent; text-align: left; cursor: pointer; }
-    .command-item:hover { background: var(--bg-weak-50); }
-    .command-footer { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 14px; border-top: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25); font-size: 0.75rem; color: var(--text-soft-400); }
+    /* ==================== 1:1 AlignUI Command Menu (Anti-Zoom 16px + Mobile Full-Screen) ==================== */
+    .overlay-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(14, 18, 27, 0.48); backdrop-filter: blur(8px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 11vh 16px 24px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
+    }
+    .overlay-backdrop.is-open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+    .command-dialog {
+      width: 100%; max-width: 600px; border-radius: 20px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 28px 64px -16px rgba(14, 18, 27, 0.28), 0 0 0 1px rgba(14, 18, 27, 0.04);
+      overflow: hidden; display: flex; flex-direction: column;
+      transform: translateY(-10px) scale(0.965);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-backdrop.is-open .command-dialog { transform: translateY(0) scale(1); }
+
+    .command-input-bar {
+      display: flex; align-items: center; gap: 10px;
+      height: 54px; padding: 0 14px 0 16px;
+      border-bottom: 1px solid var(--stroke-soft-200);
+      background: var(--bg-white-0); flex-shrink: 0;
+    }
+    .command-input {
+      flex: 1; min-width: 0; border: none; background: transparent;
+      font-size: 16px; line-height: 1.4; color: var(--text-strong-950);
+      outline: none; touch-action: manipulation;
+    }
+    .command-input::placeholder { color: var(--text-soft-400); }
+    .cmd-clear-btn {
+      display: none; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 999px; border: none;
+      background: var(--bg-weak-100); color: var(--text-sub-600);
+      cursor: pointer; flex-shrink: 0; font-size: 0.78rem;
+    }
+    .cmd-clear-btn.is-visible { display: inline-flex; }
+    .cmd-cancel-btn {
+      display: none; border: none; background: transparent;
+      font-size: 0.875rem; font-weight: 500; color: var(--text-sub-600);
+      padding: 6px 4px; cursor: pointer; flex-shrink: 0;
+    }
+    .cmd-chips-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-bottom: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-25); overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; flex-shrink: 0;
+    }
+    .cmd-chips-bar::-webkit-scrollbar { display: none; }
+    .cmd-chip {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+      height: 28px; padding: 0 10px; border-radius: 8px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      font-size: 0.75rem; font-weight: 500; color: var(--text-sub-600);
+      cursor: pointer; transition: all 140ms;
+    }
+    .cmd-chip:hover { border-color: var(--stroke-sub-300); color: var(--text-strong-950); }
+    .cmd-chip.is-active {
+      background: var(--text-strong-950); border-color: var(--text-strong-950);
+      color: var(--bg-white-0);
+    }
+
+    .command-list { max-height: 360px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px; flex: 1; }
+    .command-group {
+      padding: 8px 10px 5px; font-size: 0.6875rem; font-weight: 500;
+      color: var(--text-soft-400); text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .command-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 11px;
+      padding: 9px 10px; border: none; border-radius: 11px;
+      background: transparent; text-align: left; cursor: pointer;
+      transition: background 120ms;
+    }
+    .command-item:hover, .command-item.is-selected { background: var(--bg-weak-50); }
+    .command-item-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .command-item-icon {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-xs); color: var(--text-sub-600);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+    }
+    .command-item.is-selected .command-item-icon { border-color: var(--stroke-sub-300); color: var(--primary-base); }
+    .command-empty { padding: 34px 16px; text-align: center; font-size: 0.85rem; color: var(--text-soft-400); }
+    .command-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 42px; padding: 0 14px; border-top: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-25); font-size: 0.75rem; color: var(--text-soft-400);
+      flex-shrink: 0;
+    }
+    .cmd-kbd-hints { display: inline-flex; align-items: center; gap: 10px; }
+    .cmd-kbd-hints span { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* AlignUI Mobile-Specific Section Helper Elements (Hidden on Desktop) */
+    .deck-mobile-tabs { display: none; }
+    .custom-mobile-controls { display: none; }
 
     .reader-overlay { position: fixed; inset: 0; z-index: 100; background: var(--bg-white-0); display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 180ms var(--ease-out); }
     .reader-overlay.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
@@ -944,7 +1034,7 @@
     .toast-container { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
     .toast { display: flex; align-items: center; gap: 9px; padding: 11px 14px; border-radius: 14px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-md); font-size: 0.84rem; }
 
-    /* Mobile & iPad Portrait Floating Drawer + Header Icon Buttons */
+    /* ==================== AlignUI 1:1 Full-Screen Mobile/iPad Menu & Motion ==================== */
     html, body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
     .mobile-icon-btn {
       display: none;
@@ -952,59 +1042,191 @@
       width: 34px; height: 34px; border-radius: 999px;
       background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
       color: var(--text-sub-600); cursor: pointer; flex-shrink: 0;
-      transition: all 140ms var(--ease-out);
+      transition: background 160ms, border-color 160ms, color 160ms, transform 140ms;
     }
     .mobile-icon-btn:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); color: var(--text-strong-950); }
+    .mobile-icon-btn:active { transform: scale(0.94); }
     .mobile-icon-btn.is-open { background: var(--text-strong-950); border-color: var(--text-strong-950); color: var(--bg-white-0); }
-    .mobile-icon-btn .icon-close { display: none; }
-    .mobile-icon-btn.is-open .icon-open { display: none; }
-    .mobile-icon-btn.is-open .icon-close { display: block; }
 
-    .mobile-nav-drawer {
-      pointer-events: none;
-      max-width: 1080px; margin: 10px auto 0;
-      border-radius: 18px;
-      background: color-mix(in srgb, var(--bg-white-0) 97%, transparent);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--stroke-soft-200);
-      box-shadow: var(--shadow-regular-lg);
-      padding: 14px;
-      opacity: 0; transform: translateY(-8px) scale(0.985);
-      transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
-      display: none;
+    /* Morphing 2-Line Hamburger -> X */
+    .hb-lines { position: relative; width: 15px; height: 12px; display: block; }
+    .hb-bar {
+      position: absolute; left: 0; width: 15px; height: 1.75px; border-radius: 2px;
+      background: currentColor;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
     }
-    .mobile-nav-drawer.is-open {
-      display: block; pointer-events: auto;
-      opacity: 1; transform: translateY(0) scale(1);
+    .hb-bar-1 { top: 2px; }
+    .hb-bar-2 { bottom: 2px; }
+    .mobile-icon-btn.is-open .hb-bar-1 { transform: translateY(3.15px) rotate(45deg); }
+    .mobile-icon-btn.is-open .hb-bar-2 { transform: translateY(-3.15px) rotate(-45deg); }
+
+    /* Full-Screen 100dvh Viewport Overlay with Wipe Reveal */
+    .mobile-fullscreen-menu {
+      position: fixed; inset: 0; z-index: 95;
+      height: 100dvh; width: 100%;
+      background: var(--bg-white-0);
+      display: flex; flex-direction: column;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 260ms ease,
+        visibility 0s linear 420ms;
+      will-change: clip-path, opacity;
     }
-    .mobile-drawer-section-label {
-      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
-      color: var(--text-soft-400); text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 2px 6px 8px;
+    .mobile-fullscreen-menu.is-open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      clip-path: inset(0 0 0% 0);
+      transition:
+        clip-path 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 240ms ease,
+        visibility 0s linear 0s;
     }
-    .mobile-drawer-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-      margin-bottom: 12px;
+
+    /* Full-Screen Menu Top Bar */
+    .fs-topbar {
+      flex-shrink: 0; height: 64px; padding: 0 18px;
+      border-bottom: 1px solid var(--stroke-soft-200);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--bg-white-0);
     }
-    .mobile-drawer-card {
-      display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px;
-      border-radius: 12px; border: 1px solid var(--stroke-soft-200);
-      background: var(--bg-weak-25); text-align: left; cursor: pointer;
-      transition: all 140ms;
-    }
-    .mobile-drawer-card:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); }
-    .mobile-drawer-links {
-      display: flex; flex-wrap: wrap; gap: 6px;
-      padding-top: 10px; border-top: 1px solid var(--stroke-soft-200);
-    }
-    .mobile-drawer-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 36px; padding: 0 13px; border-radius: 10px;
+    .fs-topbar-right { display: flex; align-items: center; gap: 8px; }
+    .fs-close-btn {
+      width: 36px; height: 36px; border-radius: 999px;
       background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
-      font-size: 0.8125rem; font-weight: 500; color: var(--text-strong-950);
-      cursor: pointer; transition: all 140ms;
+      color: var(--text-strong-950); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms;
     }
-    .mobile-drawer-pill:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); }
+    .fs-close-btn:hover { background: var(--bg-weak-100); transform: rotate(90deg); }
+    .fs-close-btn:active { transform: rotate(90deg) scale(0.92); }
+
+    /* Scrollable Middle Area */
+    .fs-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 16px 20px 28px;
+      max-width: 720px; width: 100%; margin: 0 auto;
+    }
+
+    /* Staggered Cascade Entrance (Framer-Motion-style AlignUI feel) */
+    .fs-stagger {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 220ms ease,
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-fullscreen-menu.is-open .fs-stagger {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 380ms cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--i, 0) * 52ms),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--i, 0) * 52ms);
+    }
+
+    /* Full-Width Search Pill inside Full-Screen Menu */
+    .fs-search-bar {
+      width: 100%; height: 46px; padding: 0 14px; border-radius: 13px;
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      color: var(--text-soft-400); font-size: 0.9rem; cursor: pointer;
+      margin-bottom: 12px; transition: border-color 150ms, background 150ms;
+    }
+    .fs-search-bar:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); color: var(--text-sub-600); }
+
+    /* Hairline-Separated Full-Screen Nav Rows & Smooth Accordions */
+    .fs-nav-list { display: flex; flex-direction: column; }
+    .fs-nav-row {
+      border-bottom: 1px solid var(--stroke-soft-200);
+    }
+    .fs-nav-trigger {
+      width: 100%; height: 58px; padding: 0 4px;
+      background: transparent; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 1.125rem; font-weight: 500; letter-spacing: -0.015em;
+      color: var(--text-strong-950); text-align: left;
+      transition: color 150ms;
+    }
+    .fs-nav-trigger:hover { color: var(--primary-base); }
+    .fs-nav-arrow {
+      color: var(--text-soft-400); flex-shrink: 0;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms;
+    }
+    .fs-nav-trigger:hover .fs-nav-arrow { color: var(--text-strong-950); transform: translateX(3px); }
+    .fs-accordion.is-expanded > .fs-nav-trigger .fs-nav-chevron {
+      transform: rotate(180deg); color: var(--text-strong-950);
+    }
+
+    /* Smooth CSS Grid Accordion Panel */
+    .fs-acc-panel {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fs-accordion.is-expanded > .fs-acc-panel { grid-template-rows: 1fr; }
+    .fs-acc-inner {
+      overflow: hidden; opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .fs-accordion.is-expanded > .fs-acc-panel > .fs-acc-inner {
+      opacity: 1; transition: opacity 280ms ease 80ms;
+    }
+    .fs-sub-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px;
+      padding: 2px 0 18px;
+    }
+    .fs-sub-card {
+      display: flex; align-items: flex-start; gap: 11px; padding: 12px;
+      border-radius: 13px; border: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-25); text-align: left; cursor: pointer;
+      transition: background 150ms, border-color 150ms, transform 140ms;
+    }
+    .fs-sub-card:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); }
+    .fs-sub-card:active { transform: scale(0.985); }
+
+    /* Sticky Bottom Action Dock inside Full-Screen Menu */
+    .fs-footer {
+      flex-shrink: 0;
+      padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-25);
+    }
+    .fs-footer-inner {
+      max-width: 720px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .fs-appearance-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .fs-skin-pills {
+      display: inline-flex; align-items: center; padding: 3px; border-radius: 10px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+    }
+    .fs-skin-pill {
+      height: 28px; padding: 0 10px; border-radius: 7px; border: none;
+      background: transparent; font-size: 0.75rem; font-weight: 500;
+      color: var(--text-sub-600); cursor: pointer; transition: all 140ms;
+    }
+    .fs-skin-pill.is-active { background: var(--bg-weak-100); color: var(--text-strong-950); }
+    .fs-accent-dots { display: inline-flex; align-items: center; gap: 6px; }
+    .fs-cta-full {
+      width: 100%; height: 46px; border-radius: 13px;
+      background: #1c1c1e; color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 10px 24px -8px rgba(14,18,27,0.3);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: transform 140ms, background 140ms;
+    }
+    .fs-cta-full:hover { background: #2c2c2e; }
+    .fs-cta-full:active { transform: scale(0.985); }
+    [data-theme="dark"] .fs-cta-full { background: #ffffff; color: #171717; }
+
+    @media (max-width: 600px) {
+      .fs-sub-grid { grid-template-columns: 1fr; }
+      .fs-topbar { height: 58px; padding: 0 14px; }
+      .fs-body { padding: 14px 16px 24px; }
+      .fs-footer { padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
+    }
 
     /* ==================== Tier 1: iPad Landscape & Compact Desktop (<= 1120px) ==================== */
     @media (max-width: 1120px) {
@@ -1077,19 +1299,50 @@
 
     /* ==================== Tier 2.5: Compact Tablet Split Collapse (<= 820px) ==================== */
     @media (max-width: 820px) {
-      .checklist-split { grid-template-columns: 1fr; gap: 20px; }
+      /* Section 3 Mobile/Compact Tablet: Score Summary Dashboard on Top, 5 Cards Below */
+      .checklist-split { grid-template-columns: 1fr; gap: 18px; }
+      .checklist-live-card { order: -1; }
+
+      /* Section 4 AlignUI Mobile Customization Layout: Labeled Controls -> Live Preview -> Code */
+      .custom-mobile-controls {
+        display: flex; flex-direction: column; gap: 14px;
+        padding: 16px; border-bottom: 1px solid var(--stroke-soft-200);
+        background: var(--bg-weak-25);
+      }
+      .custom-mob-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      }
+      .custom-mob-label {
+        font-size: 0.75rem; font-weight: 500; color: var(--text-sub-600);
+      }
+      .custom-mob-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .custom-mob-pill {
+        height: 30px; padding: 0 11px; border-radius: 8px;
+        border: 1px solid var(--stroke-soft-200); background: var(--bg-white-0);
+        font-size: 0.75rem; font-weight: 500; color: var(--text-sub-600);
+        cursor: pointer; transition: all 140ms;
+      }
+      .custom-mob-pill.is-active {
+        background: var(--text-strong-950); border-color: var(--text-strong-950);
+        color: var(--bg-white-0);
+      }
+
       .custom-subbar { grid-template-columns: 1fr; }
       .custom-preview-label { display: none; }
       .custom-window-body { grid-template-columns: 1fr; }
-      .preview-pane { order: -1; border-bottom: 1px solid var(--stroke-soft-200); padding: 28px 20px; }
-      .right-tool-rail { order: 0; border-top: none; border-bottom: 1px solid var(--stroke-soft-200); }
-      .code-pane { order: 1; border-right: none; max-height: 280px; }
+      .right-tool-rail { display: none; }
+      .preview-pane { order: -1; border-right: none; border-bottom: 1px solid var(--stroke-soft-200); padding: 26px 18px; }
+      .code-pane { order: 1; border-right: none; max-height: 260px; }
     }
 
-    /* ==================== Tier 3: Mobile (<= 720px) ==================== */
+    /* ==================== Tier 3: Exact AlignUI Mobile Layout (<= 720px) ==================== */
     @media (max-width: 720px) {
       .framed { border-left: none; border-right: none; }
       .crosshair-top::before, .crosshair-top::after { display: none; }
+
+      /* Prevent iOS Safari auto-zoom on EVERY input */
+      input, .input-field, .command-input { font-size: 16px !important; }
+      button, a, input { touch-action: manipulation; }
 
       .announcement-bar {
         flex-wrap: wrap; text-align: center;
@@ -1100,7 +1353,6 @@
       .site-header { top: 8px; padding: 8px 10px 0; }
       .header-inner { height: 50px; border-radius: 14px; padding: 0 8px 0 11px; gap: 6px; }
       .header-actions { gap: 5px; }
-      .mobile-drawer-grid { grid-template-columns: 1fr; }
       .skin-popover { right: -4px; width: min(244px, calc(100vw - 24px)); }
 
       .section-inner { padding: 36px 16px; }
@@ -1123,8 +1375,19 @@
 
       .title-h2 { font-size: clamp(1.42rem, 6vw, 1.85rem); }
 
-      /* Mobile 2x2 Showcase Tabs & Single-Col Browser Stage */
-      .showcase-tab { padding: 15px 10px 14px; gap: 5px; }
+      /* Section 1 AlignUI Mobile: Horizontal Swipeable Feature Strip + Clean 2-Card Focus Preview */
+      .showcase-tabs-row {
+        display: flex; overflow-x: auto; scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .showcase-tabs-row::-webkit-scrollbar { display: none; }
+      .showcase-tab {
+        flex: 0 0 168px; scroll-snap-align: start;
+        padding: 16px 12px 14px; gap: 5px;
+        border-right: 1px solid var(--stroke-soft-200) !important;
+        border-bottom: none !important;
+      }
+      .showcase-tab:last-child { border-right: none !important; }
       .showcase-tab-icon { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
       .showcase-tab-title { font-size: 0.8125rem; }
       .showcase-tab-desc {
@@ -1132,54 +1395,88 @@
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .browser-stage { padding: 18px 12px 34px; }
-      .browser-window { border-radius: 14px; }
+      .browser-window { border-radius: 15px; }
       .browser-chrome { padding: 0 12px; gap: 8px; }
       .browser-url { max-width: 68%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .browser-chrome-icons { display: none; }
-      .browser-canvas { grid-template-columns: 1fr; padding: 14px 12px 86px; }
+      .browser-canvas { grid-template-columns: 1fr; gap: 12px; padding: 14px 12px 76px; }
+      .bento-col:nth-child(2) { display: none; }
+      .bento-col:first-child .ui-action-strip { display: none; }
       .bento-col:last-child { display: flex; flex-direction: column; }
-      .browser-fade-veil { height: 112px; }
+      .bento-col:last-child .ui-card:last-child { display: none; }
+      .browser-fade-veil { height: 96px; }
       .floating-cta-pill {
         max-width: 100%; flex-direction: column; align-items: stretch;
-        gap: 12px; margin-top: -36px; padding: 13px; border-radius: 15px;
+        gap: 12px; margin-top: -32px; padding: 13px; border-radius: 15px;
       }
       .floating-cta-pill .btn { width: 100%; height: 40px; }
 
-      /* Mobile Swipeable Company Pills & Stacked Coverage Deck */
+      /* Section 2 AlignUI Mobile: Swipeable Company Pills + Clean 3-Tab Switcher (No Cramped Stack) */
       .company-pills-wrap {
         flex-wrap: nowrap; justify-content: flex-start;
         overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-        padding: 2px 2px 8px; margin: 0 0 22px; gap: 8px;
+        padding: 2px 2px 8px; margin: 0 0 18px; gap: 8px;
       }
       .company-pills-wrap::-webkit-scrollbar { display: none; }
       .company-pill-btn { flex: 0 0 auto; height: 38px; padding: 0 12px 0 8px; font-size: 0.8125rem; }
 
-      .deck-layer-back-2 { width: 90%; }
-      .deck-layer-back-1 { width: 95%; }
-      .deck-layer-tab { height: 40px; padding: 0 12px; }
-      .deck-layer-desc { display: none; }
-      .deck-front-window { border-radius: 15px; }
+      .deck-layer-back-2, .deck-layer-back-1, .deck-stepper-col { display: none !important; }
+      .deck-mobile-tabs {
+        display: flex; flex-direction: column; gap: 10px;
+        margin-bottom: 14px;
+      }
+      .deck-mob-seg {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+        padding: 4px; border-radius: 12px;
+        background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      }
+      .deck-mob-tab-btn {
+        height: 36px; padding: 0 6px; border-radius: 8px; border: none;
+        background: transparent; font-size: 0.76rem; font-weight: 500;
+        color: var(--text-sub-600); cursor: pointer;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        transition: all 160ms var(--ease-out);
+      }
+      .deck-mob-tab-btn.is-active {
+        background: var(--bg-white-0); color: var(--text-strong-950);
+        box-shadow: var(--shadow-regular-xs);
+      }
+      .deck-mob-desc {
+        text-align: center; font-size: 0.8125rem; line-height: 1.5;
+        color: var(--text-sub-600); padding: 0 6px;
+      }
+      .deck-front-window { border-radius: 16px; }
       .deck-front-bar { padding: 0 12px; }
+      .deck-layer-desc { display: none; }
       .deck-front-body { grid-template-columns: 1fr; }
       .deck-preview-col { border-right: none; border-bottom: 1px solid var(--stroke-soft-200); padding: 16px 14px; }
-      .deck-detail-col { padding: 16px 14px; }
-      .deck-explore-btn { max-width: calc(100% - 20px); height: 40px; padding: 0 16px; font-size: 0.8125rem; }
+      .deck-detail-col { padding: 16px 14px 48px; }
+      .deck-explore-btn { width: calc(100% - 20px); justify-content: center; height: 42px; font-size: 0.84rem; }
 
-      /* Mobile Principles & Customizer */
-      .principle-check-card { padding: 13px 13px; gap: 10px; }
+      /* Section 3 & 4 Mobile Padding */
+      .principle-check-card { padding: 13px; gap: 10px; }
       .checklist-live-card { padding: 16px; }
       .score-ring-row { flex-wrap: wrap; gap: 10px; padding: 13px; }
       .custom-window { border-radius: 16px; }
       .preview-pane { padding: 24px 16px; }
       .code-pane { padding: 14px 12px; font-size: 0.72rem; }
-      .right-tool-rail { padding: 10px 10px; gap: 10px; }
+
+      /* Mobile Full-Screen AlignUI Search Overlay */
+      .overlay-backdrop { padding: 0; background: var(--bg-white-0); backdrop-filter: none; }
+      .command-dialog {
+        max-width: 100%; height: 100dvh; border-radius: 0; border: none; box-shadow: none;
+        transform: translateY(16px);
+      }
+      .command-input-bar { height: 58px; padding: 0 14px; }
+      .command-input-bar .kbd { display: none; }
+      .cmd-cancel-btn { display: inline-flex; }
+      .command-list { max-height: none; flex: 1; padding: 8px 10px calc(18px + env(safe-area-inset-bottom, 0px)); }
+      .command-footer { display: none; }
 
       /* Mobile Footer & Reader Overlay */
       .footer-inner { padding: 24px 16px 0; gap: 14px; }
       .footer-wordmark-svg { max-height: 120px; margin-bottom: -6px; }
       .reader-topbar { height: auto; min-height: 52px; padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
-      .overlay-backdrop { padding: 6vh 10px 16px; }
-      .command-dialog { border-radius: 15px; }
       .toast-container { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
     }
 
@@ -1189,7 +1486,6 @@
       #header-skin-label { display: none; }
       .skin-btn { padding: 0 8px; gap: 5px; }
       .lang-btn { padding: 0 7px; }
-      .showcase-tab-title-row .badge { display: none; }
       #reader-ticker { display: none; }
       .footer-wordmark-svg { max-height: 98px; }
     }
@@ -1323,46 +1619,157 @@
           </div>
         </div>
 
-        <!-- Mobile & iPad Portrait Quick Search + Hamburger Menu -->
+        <!-- Mobile & iPad Portrait Quick Search + Morphing Hamburger Menu -->
         <button type="button" class="mobile-icon-btn" id="btn-mobile-search" aria-label="搜索研报" title="搜索研报">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button type="button" class="mobile-icon-btn" id="btn-mobile-menu" aria-label="打开导航菜单" aria-expanded="false">
-          <svg class="icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          <svg class="icon-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        <button type="button" class="mobile-icon-btn" id="btn-mobile-menu" aria-label="打开全屏导航菜单" aria-expanded="false">
+          <span class="hb-lines" aria-hidden="true">
+            <span class="hb-bar hb-bar-1"></span>
+            <span class="hb-bar hb-bar-2"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== AlignUI 1:1 Full-Screen Mobile / iPad Menu ==================== -->
+  <div class="mobile-fullscreen-menu" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="导航菜单" aria-hidden="true">
+    <div class="fs-topbar">
+      <a href="#top" class="brand-link" data-close-drawer>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72" />
+            <circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-name">Anan</span>
+        <span class="brand-version" style="display:inline-flex;">v2.6</span>
+      </a>
+
+      <div class="fs-topbar-right">
+        <div class="lang-switch" role="group" aria-label="中英文切换">
+          <button type="button" class="lang-btn is-active" data-set-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="fs-close-btn" id="btn-mobile-menu-close" aria-label="关闭全屏菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- AlignUI Floating Mobile / iPad Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
-      <div class="mobile-drawer-section-label" data-i18n="navResearch">研究专栏</div>
-      <div class="mobile-drawer-grid">
-        <button type="button" class="mobile-drawer-card" data-jump-tab="company">
-          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-green">ONON</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
-        </button>
-        <button type="button" class="mobile-drawer-card" data-jump-tab="executive">
-          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
-          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
-        </button>
-        <button type="button" class="mobile-drawer-card" data-jump-tab="culture">
-          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
-        </button>
-        <button type="button" class="mobile-drawer-card" data-jump-tab="framework">
-          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
-          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-blue">AAPL</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
-        </button>
-      </div>
-      <div class="mobile-drawer-links">
-        <a href="#coverage" class="mobile-drawer-pill" data-close-drawer data-i18n="navCoverage">研究覆盖</a>
-        <a href="#principles" class="mobile-drawer-pill" data-close-drawer data-i18n="navPrinciples">核查原则</a>
-        <a href="#customizer-section" class="mobile-drawer-pill" data-close-drawer data-i18n="resSubT">订阅与外观定制</a>
-        <button type="button" class="mobile-drawer-pill" data-open="framework-fcf-compounding" data-close-drawer data-i18n="resValT">估值与复利模型</button>
+    <div class="fs-body">
+      <!-- Stagger 0: Quick Search -->
+      <button type="button" class="fs-search-bar fs-stagger" style="--i:0;" id="btn-fs-search">
+        <span style="display:inline-flex;align-items:center;gap:9px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span data-i18n="quickSearch">Quick search...</span>
+        </span>
+        <span class="kbd">/</span>
+      </button>
+
+      <nav class="fs-nav-list" aria-label="全屏导航">
+        <!-- Stagger 1: Research Accordion (Expanded by default like AlignUI Products) -->
+        <div class="fs-nav-row fs-accordion is-expanded fs-stagger" style="--i:1;">
+          <button type="button" class="fs-nav-trigger" data-fs-acc>
+            <span data-i18n="navResearch">研究专栏</span>
+            <svg class="fs-nav-arrow fs-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="fs-acc-panel">
+            <div class="fs-acc-inner">
+              <div class="fs-sub-grid">
+                <button type="button" class="fs-sub-card" data-jump-tab="company">
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-green">ONON</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
+                </button>
+                <button type="button" class="fs-sub-card" data-jump-tab="executive">
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
+                </button>
+                <button type="button" class="fs-sub-card" data-jump-tab="culture">
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
+                </button>
+                <button type="button" class="fs-sub-card" data-jump-tab="framework">
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
+                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-blue">AAPL</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stagger 2: Coverage -->
+        <div class="fs-nav-row fs-stagger" style="--i:2;">
+          <a href="#coverage" class="fs-nav-trigger" data-close-drawer>
+            <span data-i18n="navCoverage">研究覆盖</span>
+            <svg class="fs-nav-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <!-- Stagger 3: Principles -->
+        <div class="fs-nav-row fs-stagger" style="--i:3;">
+          <a href="#principles" class="fs-nav-trigger" data-close-drawer>
+            <span data-i18n="navPrinciples">核查原则</span>
+            <svg class="fs-nav-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+
+        <!-- Stagger 4: Resources / Archive Accordion -->
+        <div class="fs-nav-row fs-accordion fs-stagger" style="--i:4;">
+          <button type="button" class="fs-nav-trigger" data-fs-acc>
+            <span data-i18n="navResources">更多档案</span>
+            <svg class="fs-nav-arrow fs-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="fs-acc-panel">
+            <div class="fs-acc-inner">
+              <div class="fs-sub-grid">
+                <a href="#showcase" class="fs-sub-card" data-close-drawer>
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+                  <span><span class="nav-dd-title" data-i18n="resWorkT">公司拆解工作台</span><span class="nav-dd-desc" data-i18n="resWorkD">浏览 4 大专题的交互式研报卡片</span></span>
+                </a>
+                <a href="#customizer-section" class="fs-sub-card" data-close-drawer>
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                  <span><span class="nav-dd-title" data-i18n="resSubT">订阅与外观定制</span><span class="nav-dd-desc" data-i18n="resSubD">订阅季度研究备忘录与主题切换</span></span>
+                </a>
+                <button type="button" class="fs-sub-card" data-open="framework-fcf-compounding">
+                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+                  <span><span class="nav-dd-title" data-i18n="resValT">估值与复利模型</span><span class="nav-dd-desc" data-i18n="resValD">自由现金流与安全边际保守情景矩阵</span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Sticky Bottom Dock (Stagger 5) -->
+    <div class="fs-footer fs-stagger" style="--i:5;">
+      <div class="fs-footer-inner">
+        <div class="fs-appearance-bar">
+          <div class="fs-skin-pills" role="group" aria-label="肤色模式">
+            <button type="button" class="fs-skin-pill is-active" data-set-theme="light" data-i18n="skinLight">纯白</button>
+            <button type="button" class="fs-skin-pill" data-set-theme="paper" data-i18n="skinPaper">暖纸</button>
+            <button type="button" class="fs-skin-pill" data-set-theme="dark" data-i18n="skinDark">暗夜</button>
+          </div>
+          <div class="fs-accent-dots" role="group" aria-label="主题色">
+            <button type="button" class="skin-swatch-btn is-active" data-set-accent="blue" title="Align Blue"><span class="rail-color-dot" style="background:#335cff;"></span></button>
+            <button type="button" class="skin-swatch-btn" data-set-accent="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#f2552c;"></span></button>
+            <button type="button" class="skin-swatch-btn" data-set-accent="green" title="Emerald Green"><span class="rail-color-dot" style="background:#1fc16b;"></span></button>
+            <button type="button" class="skin-swatch-btn" data-set-accent="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#22d3bb;"></span></button>
+            <button type="button" class="skin-swatch-btn" data-set-accent="neutral" title="Monochrome"><span class="rail-color-dot" style="background:#7b7b7b;"></span></button>
+          </div>
+        </div>
+
+        <a href="#showcase" class="fs-cta-full" data-close-drawer>
+          <span data-i18n="heroCtaMain">开始阅读研报</span>
+          <span class="hero-cta-muted" data-i18n="heroCtaMuted">- 全部免费开源</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="top">
     <!-- Hero (1:1 AlignUI Dynamic Typewriter Hero) -->
@@ -1579,6 +1986,36 @@
               <span class="browser-chrome-icons"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
             </div>
 
+            <!-- AlignUI Mobile-Only Labeled Controls (Primary colors / Theme options / Corner radius) -->
+            <div class="custom-mobile-controls" aria-label="移动端外观定制">
+              <div class="custom-mob-row">
+                <span class="custom-mob-label" data-i18n="skinAccentTitle">强调配色 (Accent)</span>
+                <div class="custom-mob-group">
+                  <button type="button" class="skin-swatch-btn is-active" data-set-accent="blue" title="Align Blue"><span class="rail-color-dot" style="background:#335cff;"></span></button>
+                  <button type="button" class="skin-swatch-btn" data-set-accent="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#f2552c;"></span></button>
+                  <button type="button" class="skin-swatch-btn" data-set-accent="green" title="Emerald Green"><span class="rail-color-dot" style="background:#1fc16b;"></span></button>
+                  <button type="button" class="skin-swatch-btn" data-set-accent="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#22d3bb;"></span></button>
+                  <button type="button" class="skin-swatch-btn" data-set-accent="neutral" title="Monochrome"><span class="rail-color-dot" style="background:#7b7b7b;"></span></button>
+                </div>
+              </div>
+              <div class="custom-mob-row">
+                <span class="custom-mob-label" data-i18n="skinSurfaceTitle">页面肤色 (Skin)</span>
+                <div class="custom-mob-group">
+                  <button type="button" class="custom-mob-pill is-active" data-set-theme="light" data-i18n="skinLight">纯白</button>
+                  <button type="button" class="custom-mob-pill" data-set-theme="paper" data-i18n="skinPaper">暖纸</button>
+                  <button type="button" class="custom-mob-pill" data-set-theme="dark" data-i18n="skinDark">暗夜</button>
+                </div>
+              </div>
+              <div class="custom-mob-row">
+                <span class="custom-mob-label" data-i18n="radiusTitle">圆角比例 (Radius)</span>
+                <div class="custom-mob-group">
+                  <button type="button" class="custom-mob-pill" data-set-radius="small">Small</button>
+                  <button type="button" class="custom-mob-pill is-active" data-set-radius="medium">Medium</button>
+                  <button type="button" class="custom-mob-pill" data-set-radius="large">Large</button>
+                </div>
+              </div>
+            </div>
+
             <div class="custom-subbar">
               <div class="code-file-tabs">
                 <button type="button" class="code-file-tab" data-code-tab="subscribe"><span class="file-dot">❖</span> subscribe.tsx</button>
@@ -1683,16 +2120,35 @@
     </div>
   </footer>
 
-  <!-- Command Menu -->
-  <div class="overlay-backdrop" id="command-backdrop">
+  <!-- 1:1 AlignUI Command Menu (Desktop Modal / Mobile Full-Screen Sheet) -->
+  <div class="overlay-backdrop" id="command-backdrop" role="dialog" aria-modal="true" aria-label="快捷搜索">
     <div class="command-dialog">
       <div class="command-input-bar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="command-input" class="command-input" placeholder="搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)..." autocomplete="off" />
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="command-input" class="command-input" placeholder="搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <button type="button" class="cmd-clear-btn" id="btn-cmd-clear" aria-label="清空搜索">✕</button>
         <span class="kbd">ESC</span>
+        <button type="button" class="cmd-cancel-btn" id="btn-cmd-close" data-i18n="cmdCancel">取消</button>
+      </div>
+      <div class="cmd-chips-bar" id="cmd-chips-bar">
+        <button type="button" class="cmd-chip is-active" data-cmd-filter="all" data-i18n="cmdFilterAll">全部</button>
+        <button type="button" class="cmd-chip" data-cmd-filter="GOOGL">GOOGL</button>
+        <button type="button" class="cmd-chip" data-cmd-filter="ONON">ONON</button>
+        <button type="button" class="cmd-chip" data-cmd-filter="MO">MO</button>
+        <button type="button" class="cmd-chip" data-cmd-filter="AAPL">AAPL</button>
       </div>
       <div class="command-list" id="command-list"></div>
-      <div class="command-footer"><span data-i18n="cmdHint">点击或回车打开 · ESC 关闭</span><span>Anan Command Menu</span></div>
+      <div class="command-footer">
+        <div class="cmd-kbd-hints">
+          <span><span class="kbd">↑</span><span class="kbd">↓</span> <em style="font-style:normal;" data-i18n="cmdNav">选择</em></span>
+          <span><span class="kbd">↵</span> <em style="font-style:normal;" data-i18n="cmdOpen">打开</em></span>
+          <span><span class="kbd">ESC</span> <em style="font-style:normal;" data-i18n="cmdClose">关闭</em></span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--text-sub-600);">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--accent-orange);"></span>
+          Anan Search
+        </span>
+      </div>
     </div>
   </div>
 
@@ -2070,6 +2526,7 @@
           skinLabel: '肤色',
           skinSurfaceTitle: '页面肤色 (Skin)',
           skinAccentTitle: '强调配色 (Accent)',
+          radiusTitle: '圆角比例 (Radius)',
           skinLight: '纯白', skinPaper: '暖纸', skinDark: '暗夜',
           heroTrust: '<strong>王安安数据中心</strong> · 持续深研 20+ 核心高管与标杆企业',
           heroLine2: '终将精准对齐',
@@ -2093,6 +2550,7 @@
           copyright: '© 2026 王安安数据中心 · Anan Research. All rights reserved.',
           footerWordmark: '王安安',
           cmdHint: '点击或回车打开 · ESC 关闭',
+          cmdCancel: '取消', cmdFilterAll: '全部', cmdNav: '选择', cmdOpen: '打开', cmdClose: '关闭',
           cmdPlaceholder: '搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)...'
         },
         en: {
@@ -2113,6 +2571,7 @@
           skinLabel: 'Skin',
           skinSurfaceTitle: 'Surface Skin',
           skinAccentTitle: 'Accent Palette',
+          radiusTitle: 'Corner Radius',
           skinLight: 'Light', skinPaper: 'Paper', skinDark: 'Dark',
           heroTrust: '<strong>Anan Research</strong> · Deep dossiers on 20+ leaders & compounders',
           heroLine2: 'perfectly aligned',
@@ -2136,6 +2595,7 @@
           copyright: '© 2026 Anan Research. All rights reserved.',
           footerWordmark: 'Anan',
           cmdHint: 'Click or Enter to open · ESC to close',
+          cmdCancel: 'Cancel', cmdFilterAll: 'All', cmdNav: 'Navigate', cmdOpen: 'Open', cmdClose: 'Close',
           cmdPlaceholder: 'Search reports, tickers (GOOGL / ONON / MO / AAPL)...'
         }
       };
@@ -2440,6 +2900,13 @@
           : ['商业模式与定位', '高管与组织架构', '财务与资本配置', '护城河与竞争对比', '估值与安全边际'];
 
         document.getElementById('stacked-deck-mount').innerHTML = `
+          <div class="deck-mobile-tabs">
+            <div class="deck-mob-seg" role="tablist">
+              ${pages.map((p, idx) => `<button type="button" class="deck-mob-tab-btn ${idx === activeIdx ? 'is-active' : ''}" data-deck-page="${idx}">${p.title}</button>`).join('')}
+            </div>
+            <div class="deck-mob-desc">${activePage.desc}</div>
+          </div>
+
           <div class="deck-layer-tab deck-layer-back-2" data-deck-page="${backIndices[0]}" title="${back2.title}">
             <div class="deck-layer-title">
               <span class="badge badge-neutral font-mono">P${backIndices[0] + 1}</span>
@@ -2636,18 +3103,97 @@
       }
 
       function closeReader() { document.getElementById('reader-overlay').classList.remove('is-open'); document.body.style.overflow = ''; state.readerId = null; }
-      function openCmd() { state.cmdOpen = true; document.getElementById('command-backdrop').classList.add('is-open'); const inp = document.getElementById('command-input'); inp.value = ''; renderCmd(''); setTimeout(() => inp.focus(), 30); }
-      function closeCmd() { state.cmdOpen = false; document.getElementById('command-backdrop').classList.remove('is-open'); }
+      let cmdFilter = 'all';
+      let cmdSelectedIdx = 0;
+
+      function updateCmdSelection() {
+        const items = document.querySelectorAll('#command-list .command-item');
+        items.forEach((el, idx) => el.classList.toggle('is-selected', idx === cmdSelectedIdx));
+        items[cmdSelectedIdx]?.scrollIntoView?.({ block: 'nearest' });
+      }
+
+      function openCmd() {
+        state.cmdOpen = true;
+        cmdFilter = 'all';
+        cmdSelectedIdx = 0;
+        document.querySelectorAll('[data-cmd-filter]').forEach(c => c.classList.toggle('is-active', c.dataset.cmdFilter === 'all'));
+        document.getElementById('command-backdrop').classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        const inp = document.getElementById('command-input');
+        inp.value = '';
+        document.getElementById('btn-cmd-clear')?.classList.remove('is-visible');
+        renderCmd('');
+        setTimeout(() => inp.focus({ preventScroll: true }), 40);
+      }
+
+      function closeCmd() {
+        state.cmdOpen = false;
+        document.getElementById('command-backdrop').classList.remove('is-open');
+        if (!state.readerId && !document.getElementById('mobile-nav-drawer')?.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
       function renderCmd(q) {
-        const s = q.trim().toLowerCase();
-        const arts = Object.values(ARTICLES).filter(a => !s || (a.title + ' ' + a.ticker + ' ' + a.categoryLabel).toLowerCase().includes(s));
-        state.cmdItems = [];
-        let html = `<div class="command-group">${state.lang === 'en' ? 'Research Monographs & Notes' : '深度研报与文章'}</div>`;
-        arts.forEach(a => {
-          const idx = state.cmdItems.length;
-          state.cmdItems.push(() => openArticle(a.id));
-          html += `<button type="button" class="command-item" data-cidx="${idx}"><div style="min-width:0;"><div style="font-size:0.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title}</div><div class="paragraph-xs">${a.ticker} · ${a.categoryLabel}</div></div><span class="badge ${a.badgeClass}">${a.categoryLabel}</span></button>`;
+        const isEn = state.lang === 'en';
+        const s = (q || '').trim().toLowerCase();
+        document.getElementById('btn-cmd-clear')?.classList.toggle('is-visible', s.length > 0);
+        const arts = Object.values(ARTICLES).filter(a => {
+          const matchFilter = cmdFilter === 'all' || a.ticker.toUpperCase().includes(cmdFilter);
+          const matchQuery = !s || (a.title + ' ' + a.subtitle + ' ' + a.ticker + ' ' + a.categoryLabel).toLowerCase().includes(s);
+          return matchFilter && matchQuery;
         });
+
+        state.cmdItems = [];
+        let html = '';
+
+        if (arts.length) {
+          html += `<div class="command-group">${isEn ? 'Research Monographs & Notes' : '深度研报与档案'}</div>`;
+          arts.forEach(a => {
+            const idx = state.cmdItems.length;
+            state.cmdItems.push(() => openArticle(a.id));
+            html += `<button type="button" class="command-item ${idx === 0 ? 'is-selected' : ''}" data-cidx="${idx}">
+              <div class="command-item-left">
+                <span class="command-item-icon">${a.ticker.slice(0, 2)}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:0.86rem;font-weight:500;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title}</div>
+                  <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.ticker} · ${a.categoryLabel} · ${a.readTime}</div>
+                </div>
+              </div>
+              <span class="badge ${a.badgeClass}">${a.ticker}</span>
+            </button>`;
+          });
+        }
+
+        const quickActions = [
+          { icon: '▤', title: isEn ? 'Company Breakdown Showcase' : '公司与产品拆解工作台', sub: isEn ? 'Jump to 4-pillar interactive workbench' : '跳转至 4 栏交互式研报工作台', tag: isEn ? 'Section' : '板块', run: () => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }) },
+          { icon: '❐', title: isEn ? 'Multi-Page Research Coverage' : '多页面公司研究覆盖库', sub: isEn ? 'Switch company views & archived decks' : '切换公司专题视角与研究文档', tag: isEn ? 'Section' : '板块', run: () => document.getElementById('coverage')?.scrollIntoView({ behavior: 'smooth' }) },
+          { icon: '✓', title: isEn ? '5 Pre-Buy Fundamental Principles' : '买入前五项基本面核查原则', sub: isEn ? 'Interactive safety-margin checklist' : '实时勾选评估安全边际与击球区', tag: isEn ? 'Checklist' : '清单', run: () => document.getElementById('principles')?.scrollIntoView({ behavior: 'smooth' }) },
+          { icon: '文', title: isEn ? 'Switch Language to Chinese (中文)' : '切换界面语言为英文 (English)', sub: isEn ? 'Toggle full site bilingual view' : '全站标题、研报卡片与页脚即时切换', tag: isEn ? '中文' : 'EN', run: () => { state.lang = isEn ? 'zh' : 'en'; safeSet('anan_lang', state.lang); applyLanguage(); renderLiveCode(); toast(state.lang === 'en' ? 'Switched to English' : '已切换为中文'); } }
+        ].filter(act => cmdFilter === 'all' && (!s || (act.title + ' ' + act.sub).toLowerCase().includes(s)));
+
+        if (quickActions.length) {
+          html += `<div class="command-group">${isEn ? 'Quick Navigation & Actions' : '快捷导航与操作'}</div>`;
+          quickActions.forEach(act => {
+            const idx = state.cmdItems.length;
+            state.cmdItems.push(act.run);
+            html += `<button type="button" class="command-item ${idx === 0 ? 'is-selected' : ''}" data-cidx="${idx}">
+              <div class="command-item-left">
+                <span class="command-item-icon">${act.icon}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:0.86rem;font-weight:500;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${act.title}</div>
+                  <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${act.sub}</div>
+                </div>
+              </div>
+              <span class="badge badge-neutral">${act.tag}</span>
+            </button>`;
+          });
+        }
+
+        if (!html) {
+          html = `<div class="command-empty">${isEn ? 'No matching reports or commands found.' : '未找到匹配的研报或快捷指令，试试搜索 GOOGL / ONON / MO / AAPL'}</div>`;
+        }
+        cmdSelectedIdx = 0;
         document.getElementById('command-list').innerHTML = html;
       }
 
@@ -2660,9 +3206,29 @@
         drawer.setAttribute('aria-hidden', String(!next));
         btn.classList.toggle('is-open', next);
         btn.setAttribute('aria-expanded', String(next));
+        if (!state.readerId && !state.cmdOpen) {
+          document.body.style.overflow = next ? 'hidden' : '';
+        }
       }
 
       document.addEventListener('click', e => {
+        const cmdChip = e.target.closest('[data-cmd-filter]');
+        if (cmdChip) {
+          cmdFilter = cmdChip.dataset.cmdFilter;
+          document.querySelectorAll('[data-cmd-filter]').forEach(c => c.classList.toggle('is-active', c === cmdChip));
+          renderCmd(document.getElementById('command-input')?.value || '');
+          return;
+        }
+        if (e.target.closest('#btn-cmd-clear')) {
+          const inp = document.getElementById('command-input');
+          if (inp) { inp.value = ''; inp.focus({ preventScroll: true }); }
+          renderCmd('');
+          return;
+        }
+        if (e.target.closest('#btn-cmd-close')) {
+          closeCmd();
+          return;
+        }
         const langBtn = e.target.closest('[data-set-lang]');
         if (langBtn) {
           state.lang = langBtn.dataset.setLang;
@@ -2679,7 +3245,16 @@
           setMobileMenu();
           return;
         }
-        const mobSearchBtn = e.target.closest('#btn-mobile-search');
+        if (e.target.closest('#btn-mobile-menu-close')) {
+          setMobileMenu(false);
+          return;
+        }
+        const fsAccBtn = e.target.closest('[data-fs-acc]');
+        if (fsAccBtn) {
+          fsAccBtn.closest('.fs-accordion')?.classList.toggle('is-expanded');
+          return;
+        }
+        const mobSearchBtn = e.target.closest('#btn-mobile-search, #btn-fs-search');
         if (mobSearchBtn) {
           setMobileMenu(false);
           openCmd();
@@ -2723,8 +3298,13 @@
           document.getElementById('header-skin-popover')?.classList.remove('is-open');
           document.getElementById('btn-header-skin')?.setAttribute('aria-expanded', 'false');
         }
-        if (!e.target.closest('.site-header')) setMobileMenu(false);
       });
+
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 960) setMobileMenu(false);
+        });
+      }
 
       document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); });
       document.querySelectorAll('[data-set-accent]').forEach(b => b.onclick = () => { state.accent = b.dataset.setAccent; applyAppearance(); });
@@ -2749,6 +3329,20 @@
         const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); state.cmdOpen ? closeCmd() : openCmd(); }
         else if (e.key === '/' && !inInput && !state.cmdOpen && !state.readerId) { e.preventDefault(); openCmd(); }
+        else if (state.cmdOpen && e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (state.cmdItems.length) { cmdSelectedIdx = (cmdSelectedIdx + 1) % state.cmdItems.length; updateCmdSelection(); }
+        }
+        else if (state.cmdOpen && e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (state.cmdItems.length) { cmdSelectedIdx = (cmdSelectedIdx - 1 + state.cmdItems.length) % state.cmdItems.length; updateCmdSelection(); }
+        }
+        else if (state.cmdOpen && e.key === 'Enter') {
+          e.preventDefault();
+          const fn = state.cmdItems[cmdSelectedIdx];
+          closeCmd();
+          if (fn) fn();
+        }
         else if (e.key === 'Escape') {
           if (state.cmdOpen) closeCmd();
           else if (state.readerId) closeReader();

@@ -2391,7 +2391,7 @@
     <div class="command-dialog">
       <div class="command-input-bar">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="command-input" class="command-input" placeholder="搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <input type="search" id="command-input" class="command-input" placeholder="搜索研报、股票代码…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
         <button type="button" class="cmd-clear-btn" id="btn-cmd-clear" aria-label="清空搜索">✕</button>
         <span class="kbd">ESC</span>
         <button type="button" class="cmd-cancel-btn" id="btn-cmd-close" data-i18n="cmdCancel">取消</button>
@@ -2824,7 +2824,7 @@
           footerWordmark: '王安安',
           cmdHint: '点击或回车打开 · ESC 关闭',
           cmdCancel: '取消', cmdFilterAll: '全部', cmdNav: '选择', cmdOpen: '打开', cmdClose: '关闭',
-          cmdPlaceholder: '搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)...'
+          cmdPlaceholder: '搜索研报、股票代码…'
         },
         en: {
           annText: 'New Deep-Dive Monograph: Alphabet & Google 20 Senior Executives Breakdown',
@@ -2876,7 +2876,7 @@
           footerWordmark: 'Anan',
           cmdHint: 'Click or Enter to open · ESC to close',
           cmdCancel: 'Cancel', cmdFilterAll: 'All', cmdNav: 'Navigate', cmdOpen: 'Open', cmdClose: 'Close',
-          cmdPlaceholder: 'Search reports, tickers (GOOGL / ONON / MO / AAPL)...'
+          cmdPlaceholder: 'Search reports, tickers…'
         }
       };
 
@@ -3881,6 +3881,13 @@ window.addEventListener('scroll',sc,{passive:true});sc();
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center/contain no-repeat}
 .command-item-icon{width:24px;height:24px;border:none;background:transparent;box-shadow:none;border-radius:0;font-size:.95rem}
 .command-item:hover,.command-item.is-selected{background:color-mix(in srgb,var(--text-strong-950) 5%,transparent)}
+}
+</style>
+<style id="searchCancelFix">
+@media (max-width:720px){
+.command-input-bar{padding:0 0 0 16px!important}
+.command-input-bar .cmd-cancel-btn{display:inline-flex!important;align-items:center;justify-content:center;min-width:68px;height:100%;padding:0 18px!important;margin:0;border:none!important;border-left:1px solid var(--stroke-soft-200)!important;font-size:.9375rem!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;color:var(--text-strong-950)!important;white-space:nowrap}
+.command-input-bar .cmd-clear-btn{margin-right:10px}
 }
 </style>
 </body>

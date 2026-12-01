@@ -527,13 +527,14 @@
       function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
       function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
+      const urlParams = new URLSearchParams(window.location.search);
       const state = {
-        lang: safeGet('anan_lang', 'zh'),
-        theme: safeGet('anan_theme', 'light'),
-        accent: safeGet('anan_accent', 'blue'),
-        radius: safeGet('anan_radius', 'medium'),
-        cat: 'all',
-        q: ''
+        lang: urlParams.get('lang') || safeGet('anan_lang', 'zh'),
+        theme: urlParams.get('theme') || safeGet('anan_theme', 'light'),
+        accent: urlParams.get('accent') || safeGet('anan_accent', 'blue'),
+        radius: urlParams.get('radius') || safeGet('anan_radius', 'medium'),
+        cat: urlParams.get('cat') || 'all',
+        q: urlParams.get('q') || ''
       };
 
       const I18N = {

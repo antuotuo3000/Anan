@@ -100,18 +100,13 @@
     }
     .company-pills {
       display: flex;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
-      max-width: 100%;
-      overflow-x: auto;
-      padding: 4px 2px 8px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      max-width: 760px;
+      padding: 2px 0;
     }
-    .company-pills::-webkit-scrollbar { display: none; }
     .company-pill {
-      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -127,6 +122,9 @@
       cursor: pointer;
       white-space: nowrap;
       transition: all 140ms ease;
+    }
+    .company-pill.is-zero {
+      opacity: 0.48;
     }
     .company-pill:hover {
       background: var(--bg-white-0);
@@ -414,10 +412,20 @@
       var params = new URLSearchParams(window.location.search);
       var state = {
         company: (params.get('company') || 'google').toLowerCase(),
+        cat: (params.get('cat') || 'all').toLowerCase(),
         lang: params.get('lang') || safeGet('anan_lang', 'zh'),
         theme: params.get('theme') || safeGet('anan_theme', 'light')
       };
 
+      var CATS_LIST = [
+        { id: 'all',      zh: '全部',       en: 'All' },
+        { id: 'biz',      zh: '商业模式',   en: 'Business Model' },
+        { id: 'prod',     zh: '产品与服务', en: 'Products & Services' },
+        { id: 'exec',     zh: '高管与董事', en: 'Executives & Directors' },
+        { id: 'culture',  zh: '企业文化',   en: 'Corporate Culture' },
+        { id: 'fin',      zh: '财报分析',   en: 'Financial Analysis' },
+        { id: 'investor', zh: '知名投资人', en: 'Famous Investors' }
+      ];
       var CAT_MAP = {};
       ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.cats) || []).forEach(function (c) { CAT_MAP[c.id] = c; });
       var COMPANIES = ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.entities) || []).map(function (e) {
@@ -434,6 +442,7 @@
           href: './reports/' + r.file,
           zhTitle: r.zhTitle,
           enTitle: r.enTitle,
+          cats: r.cats || [],
           zhCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].zh) || id; }).join(' · '),
           enCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].en) || id; }).join(' · '),
           isNew: Boolean(r.isNew),
@@ -477,7 +486,11 @@
       function render() {
         var isEn = state.lang === 'en';
         var co = COMPANIES.find(function (c) { return c.id === state.company; }) || COMPANIES[0];
-        var list = UPLOADED_HTML.filter(function (r) { return r.company === co.id; });
+        var coAll = UPLOADED_HTML.filter(function (r) { return r.company === co.id; });
+        var activeCat = state.cat || 'all';
+        var list = activeCat === 'all'
+          ? coAll
+          : coAll.filter(function (r) { return r.cats.indexOf(activeCat) !== -1; });
         var featList = list.filter(function (r) { return r.featured; });
         var restList = list.filter(function (r) { return !r.featured; });
 
@@ -490,9 +503,12 @@
           ? '© 2026 Anan Research. All rights reserved.'
           : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
 
-        document.getElementById('company-pills').innerHTML = COMPANIES.map(function (c) {
-          var cnt = UPLOADED_HTML.filter(function (r) { return r.company === c.id; }).length;
-          return '<button type="button" class="company-pill' + (c.id === co.id ? ' is-active' : '') + '" data-co="' + c.id + '">' +
+        document.getElementById('company-pills').innerHTML = CATS_LIST.map(function (c) {
+          var cnt = c.id === 'all'
+            ? coAll.length
+            : coAll.filter(function (r) { return r.cats.indexOf(c.id) !== -1; }).length;
+          var cls = 'company-pill' + (activeCat === c.id ? ' is-active' : '') + (cnt === 0 && c.id !== 'all' ? ' is-zero' : '');
+          return '<button type="button" class="' + cls + '" data-cat="' + c.id + '">' +
             (isEn ? c.en : c.zh) + ' <span style="opacity:.65;font-size:.75rem;">' + cnt + '</span></button>';
         }).join('');
 
@@ -513,7 +529,7 @@
         }
 
         var allSec = document.getElementById('all-reports-section');
-        if (restList.length > 0) {
+        if (restList.length > 0 || featList.length === 0) {
           allSec.style.display = '';
           document.getElementById('list-heading').textContent = featList.length > 0
             ? (isEn ? 'More Uploaded Reports' : '更多已上传研报')
@@ -524,19 +540,19 @@
           document.getElementById('list-count').textContent = isEn
             ? restList.length + (restList.length === 1 ? ' Report' : ' Reports')
             : restList.length + ' 份研报';
-          document.getElementById('reports-grid').innerHTML = restList.map(function (r) { return renderTile(r, isEn, false); }).join('');
+          document.getElementById('reports-grid').innerHTML = restList.length
+            ? restList.map(function (r) { return renderTile(r, isEn, false); }).join('')
+            : '<div style="grid-column:1/-1;padding:36px 12px;text-align:center;color:var(--text-soft-400);font-size:.9rem;">' +
+              (isEn ? 'No reports under this category for this company yet.' : '该分类下暂无此公司的已上传研报。') + '</div>';
         } else {
           allSec.style.display = 'none';
         }
       }
 
       document.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-co]');
+        var btn = e.target.closest('[data-cat]');
         if (!btn) return;
-        state.company = btn.getAttribute('data-co');
-        var url = new URL(window.location.href);
-        url.searchParams.set('company', state.company);
-        window.history.replaceState({}, '', url.toString());
+        state.cat = btn.getAttribute('data-cat') || 'all';
         render();
       });
 

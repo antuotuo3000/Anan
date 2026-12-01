@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>王安安数据中心 · Anan Research — AlignUI 价值投资博客</title>
+  <script src="./assets/reports-catalog.js"></script>
   <style>
     /* ==========================================================================
        AlignUI v1.2 Design System Tokens
@@ -755,6 +756,10 @@
     .deck-file-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 9px 11px; border-radius: 10px; border: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
+      cursor: pointer; transition: border-color 0.16s, background-color 0.16s, transform 0.16s;
+    }
+    .deck-file-row:hover {
+      border-color: var(--primary-base); background: var(--bg-white-0); transform: translateX(2px);
     }
     .deck-floating-btn-wrap { position: relative; z-index: 6; text-align: center; margin-top: -22px; }
     .deck-explore-btn {
@@ -1737,19 +1742,19 @@
             <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="nav-dropdown">
-            <button type="button" class="nav-dd-item" data-jump-tab="company">
+            <button type="button" class="nav-dd-item" data-open="on-11-blockbuster-products">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
               <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
             </button>
-            <button type="button" class="nav-dd-item" data-jump-tab="executive">
+            <button type="button" class="nav-dd-item" data-open="google-20-executives">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
               <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
             </button>
-            <button type="button" class="nav-dd-item" data-jump-tab="culture">
+            <button type="button" class="nav-dd-item" data-open="altria-corporate-culture">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
               <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
             </button>
-            <button type="button" class="nav-dd-item" data-jump-tab="framework">
+            <button type="button" class="nav-dd-item" data-open="steve-jobs-monograph">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
               <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
             </button>
@@ -1848,10 +1853,10 @@
 
     <div class="fs-body">
       <nav class="fs-nav-list fs-flat" aria-label="全屏导航">
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:0;" data-jump-tab="company"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="fs-row-label" data-i18n="ddCompanyT">公司与产品拆解</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:1;" data-jump-tab="executive"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="fs-row-label" data-i18n="ddExecT">高管全景图谱</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:2;" data-jump-tab="culture"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="fs-row-label" data-i18n="ddCultureT">企业文化与组织</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:3;" data-jump-tab="framework"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span class="fs-row-label" data-i18n="ddFrameT">领袖专论与框架</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:0;" data-open="on-11-blockbuster-products"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="fs-row-label" data-i18n="ddCompanyT">公司与产品拆解</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:1;" data-open="google-20-executives"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="fs-row-label" data-i18n="ddExecT">高管全景图谱</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:2;" data-open="altria-corporate-culture"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="fs-row-label" data-i18n="ddCultureT">企业文化与组织</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:3;" data-open="steve-jobs-monograph"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span class="fs-row-label" data-i18n="ddFrameT">领袖专论与框架</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <a class="fs-flat-row fs-stagger" style="--i:4;" href="./blocks.html"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg><span class="fs-row-label" data-i18n="navBlocks">研报库</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <a class="fs-flat-row fs-stagger" style="--i:5;" href="#showcase" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span class="fs-row-label" data-i18n="resWorkT">公司拆解工作台</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <a class="fs-flat-row fs-stagger" style="--i:6;" href="#coverage" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="fs-row-label" data-i18n="navCoverage">研究覆盖</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
@@ -1926,7 +1931,7 @@
           </div>
 
           <!-- Single Dark Capsule Primary CTA (Mirrors "Get Started - It's free >") -->
-          <a href="#showcase" class="hero-cta-dark">
+          <a href="./blocks.html" class="hero-cta-dark">
             <span data-i18n="heroCtaMain">开始阅读研报</span>
             <span class="hero-cta-muted" data-i18n="heroCtaMuted">- 全部免费开源</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
@@ -2055,7 +2060,7 @@
             <button type="button" class="company-pill-btn" data-deck-company="cost">
               <span class="pill-app-icon" style="background:#fb3748;">CO</span>
               <span data-i18n="pillCost">Costco 会员飞轮</span>
-              <span class="badge badge-neutral">SOON</span>
+              <span class="badge badge-green">LIVE</span>
             </button>
           </div>
 
@@ -2304,6 +2309,7 @@
         <button type="button" class="cmd-chip" data-cmd-filter="ONON">ONON</button>
         <button type="button" class="cmd-chip" data-cmd-filter="MO">MO</button>
         <button type="button" class="cmd-chip" data-cmd-filter="AAPL">AAPL</button>
+        <button type="button" class="cmd-chip" data-cmd-filter="COST">COST</button>
       </div>
       <div class="command-list" id="command-list"></div>
       <div class="command-footer">
@@ -2341,6 +2347,7 @@
       const SHOWCASE = {
         executive: {
           url: 'anan.research/googl/20-executives', articleId: 'google-20-executives',
+          libraryUrl: './google-executives.html?company=google', secondaryOpen: 'google-culture-org',
           pillTitle: 'Alphabet & Google 20 大核心高管全景研报',
           pillSub: '完整 6 大章节 · 20 位高管权力图谱与单季 $513.6 亿 CapEx 资本配置沙盘',
           ctaLabel: '阅读研报 · GOOGL',
@@ -2352,21 +2359,22 @@
             { label: '新三年最高激励', val: '$692M (TSR挂钩)' }
           ],
           footVersion: 'v2.6 · SEC 10-Q & DEF 14A',
-          progressCard: { code: 'CAPEX', title: '2026-Q3-AI-CapEx-Sandbox.pdf', status: '已完成拆解', pct: 88, sub: '单季 $513.6 亿 CapEx 首次反超经营现金流', chip1: '自研 TPU 集群', chip2: '全栈 AI 转型' },
+          progressCard: { code: 'CAPEX', title: '谷歌商业模式架构深度拆解', status: '已完成拆解', pct: 88, sub: '单季 $513.6 亿 CapEx 首次反超经营现金流', chip1: '自研 TPU 集群', chip2: '全栈 AI 转型', open: 'google-biz-model' },
           listCard: {
-            title: '核心权力中枢高管', sub: '直报 CEO 的 20 位关键业务掌门人',
+            title: '核心权力中枢高管与研报', sub: '点击直达对应已上传深度分析页面',
             rows: [
-              { av: 'AA', name: 'Anat Ashkenazi', sub: 'CFO · 资本配置与折旧纪律', role: '财务中枢', open: 'google-20-executives' },
-              { av: 'DH', name: 'Demis Hassabis', sub: 'Google DeepMind CEO · Gemini', role: '模型引擎', open: 'google-20-executives' },
-              { av: 'TK', name: 'Thomas Kurian', sub: 'Google Cloud CEO · 企业云变现', role: '云增长极', open: 'google-20-executives' },
-              { av: 'RP', name: 'Ruth Porat', sub: 'President & CIO · Other Bets', role: '资产组合', open: 'google-20-executives' }
+              { av: 'AA', name: 'Anat Ashkenazi · 20 大高管图谱', sub: 'CFO · 资本配置与折旧纪律', role: '高管研报', open: 'google-20-executives' },
+              { av: 'DH', name: '全线 12 款核心产品商业中枢', sub: 'Search · YouTube · Cloud · Gemini', role: '产品研报', open: 'google-12-products' },
+              { av: 'TK', name: 'Alphabet 商业模式架构拆解', sub: '算力变现与搜索广告双轮护城河', role: '商业模式', open: 'google-biz-model' },
+              { av: 'RP', name: '谷歌未来十年（2026–2032）战略', sub: 'AI 基础设施周期与 Other Bets', role: '长期战略', open: 'google-future-strategy' }
             ]
           },
-          centerCard: { title: '核心研究结论', sub: '不设 COO 架构下的全栈 AI 执行力检验', thesis: '皮查伊通过扁平事业群直管与自研 TPU 算力底座，在单季 $513.6 亿资本开支爬坡期依然维持 31.8% 营业利润率。', btnLabel: '打开 20 大高管深度研报', secondary: '查看股东治理核查清单' },
+          centerCard: { title: '核心研究结论', sub: '不设 COO 架构下的全栈 AI 执行力检验', thesis: '皮查伊通过扁平事业群直管与自研 TPU 算力底座，在单季 $513.6 亿资本开支爬坡期依然维持 31.8% 营业利润率。', btnLabel: '打开 20 大高管深度研报', secondary: '阅读谷歌企业文化与组织架构研报 →' },
           tags: ['GOOGL', '高管全景', '无 COO', '全栈 AI', '资本配置', 'DEF 14A']
         },
         company: {
           url: 'anan.research/onon/11-blockbuster-products', articleId: 'on-11-blockbuster-products',
+          libraryUrl: './google-executives.html?company=on', secondaryOpen: 'on-biz-model',
           pillTitle: '昂跑 On Holding (ONON) 11 大核心爆款产品研报',
           pillSub: 'Cloud 6 常青宇宙 · 单品商业经济学如何托举 66.9% 集团毛利率',
           ctaLabel: '阅读研报 · ONON',
@@ -2378,21 +2386,22 @@
             { label: 'RTINGS 稳定/耐磨', val: '9.0/10 · 0.5mm' }
           ],
           footVersion: 'v2.6 · 11 款主力单品拆解',
-          progressCard: { code: 'SKU', title: 'ONON-Gross-Margin-Bridge.pdf', status: '高全价率验证', pct: 92, sub: '66.9% 毛利率 · 严控渠道折扣与 DTC 占比跃升', chip1: '常青 SKU 矩阵', chip2: '提价锚点 $160+' },
+          progressCard: { code: 'SKU', title: '昂跑商业模式架构深度拆解', status: '高全价率验证', pct: 92, sub: '66.9% 毛利率 · 严控渠道折扣与 DTC 占比跃升', chip1: '常青 SKU 矩阵', chip2: '提价锚点 $160+', open: 'on-biz-model' },
           listCard: {
-            title: '核心爆款产品矩阵', sub: '从常青通勤底座到顶级竞速科技树',
+            title: '核心爆款产品与全景研报', sub: '点击直达昂跑已上传深度分析页面',
             rows: [
-              { av: 'C6', name: 'Cloud 6 常青宇宙', sub: '免系带一脚蹬心智 · $160–$180', role: '现金奶牛', open: 'on-11-blockbuster-products' },
-              { av: 'CM', name: 'Cloudmonster', sub: '超厚缓震跑鞋破圈 · $170–$190', role: '增长引擎', open: 'on-11-blockbuster-products' },
-              { av: 'LS', name: 'LightSpray 竞速', sub: '自动化喷织科技壁垒 · $330', role: '技术光环', open: 'on-11-blockbuster-products' },
-              { av: 'TR', name: 'THE ROGER / Tilt', sub: '生活方式与网球全天候 · $160–$220', role: '场景扩张', open: 'on-11-blockbuster-products' }
+              { av: 'C6', name: 'Cloud 6 与 11 大爆款矩阵', sub: '免系带一脚蹬心智 · $160–$180', role: '产品研报', open: 'on-11-blockbuster-products' },
+              { av: 'BM', name: 'On Holding 商业模式深度拆解', sub: '高全价率纪律与 66.9% 毛利密码', role: '商业模式', open: 'on-biz-model' },
+              { av: 'LS', name: '2026–2032 未来战略与增长曲线', sub: 'LightSpray 自动化喷织与多场景扩张', role: '未来战略', open: 'on-future-strategy' },
+              { av: 'EX', name: '18 大核心高管与董事会全景', sub: '创始人联席共治与全球执行梯队', role: '高管图谱', open: 'on-18-executives' }
             ]
           },
-          centerCard: { title: '单品商业经济学', sub: '把爆品沉淀为跨越十年的常青树', thesis: '昂跑通过 Cloud 6 宽楦人体工学升级、严苛批发准入与高全价销售纪律，将集团毛利率稳稳托举至 66.9%。', btnLabel: '打开 11 大爆款深度研报', secondary: '查看 6 项产品护城河核查' },
+          centerCard: { title: '单品商业经济学', sub: '把爆品沉淀为跨越十年的常青树', thesis: '昂跑通过 Cloud 6 宽楦人体工学升级、严苛批发准入与高全价销售纪律，将集团毛利率稳稳托举至 66.9%。', btnLabel: '打开 11 大爆款深度研报', secondary: '阅读昂跑商业模式架构深度拆解 →' },
           tags: ['ONON', 'Cloud 6', '66.9% 毛利', '高全价率', '品牌定价权', 'DTC']
         },
         culture: {
           url: 'anan.research/mo/corporate-culture', articleId: 'altria-corporate-culture',
+          libraryUrl: './google-executives.html?company=altria', secondaryOpen: 'altria-10-products',
           pillTitle: '奥驰亚 Altria (MO) 企业文化与组织架构研报',
           pillSub: '5,900 人极简控股中台 · 人均创收 $341 万与连续 57 年 61 次加息奇迹',
           ctaLabel: '阅读研报 · MO',
@@ -2404,24 +2413,25 @@
             { label: '连续股息增长', val: '57 年 · 61 次' }
           ],
           footVersion: 'v2.6 · FY2025 10-K & 2026 Q3',
-          progressCard: { code: 'DIV', title: 'Altria-57Y-Dividend-Track.pdf', status: '连续 57 年加息', pct: 96, sub: '年化股息 $4.44/股 · 62.4% 调整后 OCI 利润率', chip1: '控股+共享中台', chip2: '无烟双轨转型' },
+          progressCard: { code: 'DIV', title: '奥驰亚 10 大爆款产品矩阵中枢', status: '连续 57 年加息', pct: 96, sub: '年化股息 $4.44/股 · 62.4% 调整后 OCI 利润率', chip1: '控股+共享中台', chip2: '无烟双轨转型', open: 'altria-10-products' },
           listCard: {
-            title: '运营子公司与转型矩阵', sub: '母公司聚焦资本配置，子公司专业作战',
+            title: '运营子公司与转型研报矩阵', sub: '点击直达奥驰亚文化与产品深度分析',
             rows: [
-              { av: 'PM', name: 'Philip Morris USA', sub: 'Marlboro 强定价权现金牛底座', role: '核心利润', open: 'altria-corporate-culture' },
-              { av: 'HX', name: 'Helix (on! / PLUS)', sub: '口服尼古丁袋高增长无烟曲线', role: '转型主力', open: 'altria-corporate-culture' },
-              { av: 'NJ', name: 'NJOY / Ploom', sub: '电子烟与加热不燃烧合规布局', role: '期权矩阵', open: 'altria-corporate-culture' },
-              { av: 'US', name: 'USSTC 无烟烟草', sub: 'Copenhagen 高黏性品类护城河', role: '稳健现金', open: 'altria-corporate-culture' }
+              { av: 'PM', name: 'Philip Morris USA · 企业文化研报', sub: '5,900 人极简架构与强定价权现金牛', role: '企业文化', open: 'altria-corporate-culture' },
+              { av: 'HX', name: '10 大爆款产品矩阵商业中枢', sub: 'Marlboro · on! · Black & Mild 全拆解', role: '产品研报', open: 'altria-10-products' },
+              { av: 'NJ', name: 'NJOY / Ploom 合规期权矩阵', sub: '无烟双轨转型与 FDA 监管护城河', role: '产品研报', open: 'altria-10-products' },
+              { av: 'US', name: 'USSTC 与 57 年股息复利纪律', sub: '62.4% OCI 利润率与股东回报复盘', role: '企业文化', open: 'altria-corporate-culture' }
             ]
           },
-          centerCard: { title: '组织文化与资本纪律', sub: 'Moving Beyond Smoking 与极致人效平衡', thesis: '以仅 5,900 人架构创造 $1.18M 人均净利，将 FDA 严监管门槛转化为护城河，连续 57 年诚实返还股东现金。', btnLabel: '打开奥驰亚文化深度研报', secondary: '查看现金牛文化法则清单' },
+          centerCard: { title: '组织文化与资本纪律', sub: 'Moving Beyond Smoking 与极致人效平衡', thesis: '以仅 5,900 人架构创造 $1.18M 人均净利，将 FDA 严监管门槛转化为护城河，连续 57 年诚实返还股东现金。', btnLabel: '打开奥驰亚文化深度研报', secondary: '阅读奥驰亚 10 大爆款产品矩阵中枢 →' },
           tags: ['MO', '企业文化', '57 年加息', '人均 $3.41M', 'FDA 壁垒', '高股息']
         },
         framework: {
-          url: 'anan.research/aapl/steve-jobs-and-framework', articleId: 'steve-jobs-monograph',
+          url: 'anan.research/jobs/steve-jobs-and-framework', articleId: 'steve-jobs-monograph',
+          libraryUrl: './google-executives.html?company=jobs', secondaryOpen: 'framework-fcf-compounding',
           pillTitle: '史蒂夫·乔布斯专论 & 价值投资核心框架',
           pillSub: 'Apple 2×2 救亡四宫格、2.2% 极简研发杠杆与自由现金流安全边际方法论',
-          ctaLabel: '阅读专论 · AAPL',
+          ctaLabel: '阅读专论 · JOBS',
           profile: { av: 'SJ', name: 'Steve Jobs (1955–2011)', sub: 'Apple / Pixar / NeXT 商业复盘', tag: '115× 市值', tagClass: 'badge-blue' },
           metrics: [
             { label: '二次执掌市值跃升', val: '$3B → $350B' },
@@ -2430,194 +2440,205 @@
             { label: '零负债现金储备池', val: '$81.6B (FY11)' }
           ],
           footVersion: 'v2.6 · SEC 10-K (1997–2011)',
-          progressCard: { code: '10-K', title: 'Whole-Widget-Compounding.pdf', status: '全栈闭环验证', pct: 100, sub: '2×2 产品聚焦 + 单一损益表 + 专家治企操作系统', chip1: 'Pixar $7.4B', chip2: '450+ 核心专利' },
+          progressCard: { code: '10-K', title: '巴菲特 · 财报洞察与商业周期', status: '全栈闭环验证', pct: 100, sub: '2×2 产品聚焦 + 单一损益表 + 专家治企操作系统', chip1: 'Pixar $7.4B', chip2: '450+ 核心专利', open: 'framework-fcf-compounding' },
           listCard: {
-            title: '关联专论与方法论长文', sub: '点击任意篇目直接进入深度阅读器',
+            title: '关联专论与投资大师长文', sub: '点击任意篇目直接跳转对应已上传研报',
             rows: [
-              { av: 'SJ', name: '史蒂夫·乔布斯深度商业研报', sub: 'Whole Widget 全栈闭环与 2.2% 研发杠杆', role: '领袖专论', open: 'steve-jobs-monograph' },
-              { av: 'M1', name: '为什么优先看高管图谱与文化？', sub: '财报是后视镜，人与组织决定十年斜率', role: '研究框架', open: 'framework-people-culture-moat' },
-              { av: 'M2', name: '自由现金流与安全边际数学', sub: 'ROIC × 再投资率与保守情景矩阵', role: '估值模型', open: 'framework-fcf-compounding' }
+              { av: 'SJ', name: '史蒂夫·乔布斯深度商业研报', sub: 'Whole Widget 全栈闭环与 2.2% 研发杠杆', role: '人物传记', open: 'steve-jobs-monograph' },
+              { av: 'CM', name: '查理·芒格 · 品牌定价与组织文化', sub: '潮汐游泳、护城河与组织文化复利', role: '投资大师', open: 'framework-people-culture-moat' },
+              { av: 'WB', name: '巴菲特 · 财报洞察、杠杆与周期', sub: '自由现金流、债务纪律与安全边际', role: '财报分析', open: 'framework-fcf-compounding' }
             ]
           },
-          centerCard: { title: '“乔布斯法则”与减法艺术', sub: '决定不做什么，与决定做什么同样重要', thesis: '1997 年回归苹果砍掉 70% 产品线聚焦 2×2 四宫格，以 2.2% 极简研发费率撬动全球最高零售坪效。', btnLabel: '打开乔布斯商业专论', secondary: '阅读自由现金流估值框架' },
-          tags: ['AAPL', '乔布斯', 'Whole Widget', '2×2 聚焦', 'ROIC', '安全边际']
+          centerCard: { title: '“乔布斯法则”与减法艺术', sub: '决定不做什么，与决定做什么同样重要', thesis: '1997 年回归苹果砍掉 70% 产品线聚焦 2×2 四宫格，以 2.2% 极简研发费率撬动全球最高零售坪效。', btnLabel: '打开乔布斯商业专论', secondary: '阅读巴菲特财报洞察与估值框架 →' },
+          tags: ['JOBS', '乔布斯', 'Whole Widget', '2×2 聚焦', 'ROIC', '安全边际']
         }
       };
 
-      // Multi-Page Stacked Deck Data (Exact image.png)
+      // Multi-Page Stacked Deck Data (All files wired directly to uploaded HTML reports)
       const DECK_COMPANIES = {
         googl: {
-          name: 'Alphabet & Google', ticker: 'NASDAQ: GOOGL', color: '#1fc16b', articleId: 'google-20-executives',
+          name: 'Alphabet & Google', ticker: 'NASDAQ: GOOGL', color: '#1fc16b',
+          articleId: 'google-20-executives', libraryUrl: './google-executives.html?company=google',
           pages: [
             {
-              title: '资本配置与 CapEx 沙盘', desc: '单季 $513.6 亿 CapEx 与 TPU 全栈自研算力经济模型',
+              title: '资本配置与商业模式', desc: '单季 $513.6 亿 CapEx 与 Alphabet 商业模式及未来十年战略',
               stepIndex: 2,
               previewTag: 'TICKER: NASDAQ: GOOGL', previewName: 'Alphabet 全栈 AI 资本周期', previewVal: '$127.58B', previewSub: 'Q3 2026 营收 (+25%) · 营业利润率 31.8%',
-              detailTitle: '核心资本配置证据链', detailSub: '区分扩张性 AI 算力 CapEx 与核心搜索现金奶牛',
+              detailTitle: '已上传核心分析页面（点击直达）', detailSub: '区分扩张性 AI 算力 CapEx 与核心搜索现金奶牛',
               files: [
-                { name: 'Google_20_Senior_Executives.html', meta: '874 KB · 主研报', tag: 'Primary' },
-                { name: 'Q3-2026-CapEx-vs-OCF-Model.xlsx', meta: '单季 $51.36B 拆解', tag: 'Valuation' },
-                { name: 'DEF-14A-Pichai-TSR-Package.pdf', meta: '$692M 三年激励', tag: 'Governance' }
+                { name: 'Google 20 大核心高管全景深度研报', meta: '核心主研报 · 20 位高管与 CapEx 沙盘', tag: '高管与董事', url: './reports/Google_20_Senior_Executives.single.html' },
+                { name: '谷歌 Alphabet 商业模式架构深度拆解', meta: '商业模式 · 搜索 / 云 / AI 算力闭环', tag: '商业模式', url: './reports/drv_google_03.html' },
+                { name: '谷歌未来十年（2026–2032）战略图谱', meta: '长期战略 · TPU 与下一代增长曲线', tag: '战略图谱', url: './reports/drv_google_04.html' }
               ]
             },
             {
-              title: '20 位核心高管图谱', desc: '不设 COO 架构下直报 CEO 的 20 位业务掌门人档案',
+              title: '20 位核心高管与文化', desc: '不设 COO 架构下的高管梯队、控股伞隔离与组织操作系统',
               stepIndex: 1,
               previewTag: 'ORG: FLAT EXECUTIVE MATRIX', previewName: 'Sundar Pichai 权力中枢', previewVal: '20 位高管', previewSub: '直管 20.4 万员工 · 涵盖 DeepMind / Cloud / YouTube',
-              detailTitle: '核心高管梯队密度检验', detailSub: '从 Ashkenazi 到 Hassabis 的跨业务协同能力',
+              detailTitle: '高管与组织文化研报（点击直达）', detailSub: '从 Ashkenazi 到 Hassabis 的跨业务协同能力',
               files: [
-                { name: 'Anat-Ashkenazi-CFO-Profile.md', meta: '前礼来 CFO · 成本纪律', tag: 'Primary' },
-                { name: 'Demis-Hassabis-DeepMind.md', meta: 'Gemini 全栈模型引擎', tag: 'AI Core' },
-                { name: 'Thomas-Kurian-Cloud-Scale.md', meta: '企业云利润率释放', tag: 'Cloud' }
+                { name: 'Google 20 大核心高管全景深度研报', meta: '20 位核心业务掌门人完整履历与激励', tag: '高管主报', url: './reports/Google_20_Senior_Executives.single.html' },
+                { name: '谷歌企业文化与组织架构深度研究报告', meta: '组织架构 · 实证人才科学与创新纪律', tag: '企业文化', url: './reports/drv_google_05.html' },
+                { name: '谷歌企业文化与组织操作系统图谱', meta: '控股伞隔离 · AI 大一统组织演进', tag: '组织图谱', url: './reports/drv_google_02.html' }
               ]
             },
             {
-              title: '全栈护城河五步核查', desc: '从搜索生态、云基础设施到股东治理的完整闭环评估',
+              title: '12 款核心产品中枢', desc: 'Search、YouTube、Cloud、Gemini 全线 12 款核心产品深度拆解',
               stepIndex: 3,
-              previewTag: 'MOAT SCORE: 9.2 / 10', previewName: 'Alphabet 长期复利评估', previewVal: '31.8% OPM', previewSub: '搜索现金牛 + TPU 算力成本壁垒 + 回购对冲稀释',
-              detailTitle: '投资研究交付档案', detailSub: '已收录于王安安数据中心高管与公司深度库',
+              previewTag: 'MOAT SCORE: 9.2 / 10', previewName: 'Alphabet 12 款核心产品矩阵', previewVal: '31.8% OPM', previewSub: '搜索现金牛 + TPU 算力成本壁垒 + 10 份研报全集',
+              detailTitle: '产品矩阵与研报合集（点击直达）', detailSub: '已收录于王安安数据中心谷歌深度研报库',
               files: [
-                { name: '01-Organization-Without-COO.md', meta: '第一章 · 权力架构', tag: 'Primary' },
-                { name: '03-Hyperscaler-CEO-Benchmark.md', meta: '第三章 · 巨头横评', tag: 'Compare' },
-                { name: '06-Governance-Checklist.md', meta: '第六章 · 核查清单', tag: 'Checklist' }
+                { name: 'Google 全线 12 款核心产品商业研报中枢', meta: '特别推荐 · Search · YouTube · Cloud · Gemini', tag: '产品中枢', url: './reports/drv_google_09.html' },
+                { name: '谷歌商业模式架构深度拆解（高管视角）', meta: '商业模式与资本配置交叉验证', tag: '商业模式', url: './reports/drv_google_07.html' },
+                { name: '查看 Alphabet & Google 全部 10 份研报', meta: '进入谷歌专属研报目录页', tag: '全部 10 份', url: './google-executives.html?company=google' }
               ]
             }
           ]
         },
         onon: {
-          name: 'On Holding 昂跑', ticker: 'NYSE: ONON', color: '#f2552c', articleId: 'on-11-blockbuster-products',
+          name: 'On Holding 昂跑', ticker: 'NYSE: ONON', color: '#f2552c',
+          articleId: 'on-11-blockbuster-products', libraryUrl: './google-executives.html?company=on',
           pages: [
             {
-              title: '单品毛利桥接模型', desc: '高全价率常青款如何托举 66.9% 行业顶尖毛利率',
+              title: '单品毛利与商业模式', desc: '高全价率常青款如何托举 66.9% 行业顶尖毛利率',
               stepIndex: 2,
               previewTag: 'TICKER: NYSE: ONON', previewName: 'Cloud 6 常青产品宇宙', previewVal: '66.9% GM', previewSub: '主力价带 $160–$180 · 前掌拓宽 +6.9mm',
-              detailTitle: '11 大爆款产品拆解档案', detailSub: '全价率纪律、DTC 占比与 SKU 生命周期',
+              detailTitle: '昂跑核心分析页面（点击直达）', detailSub: '全价率纪律、DTC 占比与商业模式拆解',
               files: [
-                { name: 'On_11_Blockbuster_Products.html', meta: '583 KB · 主研报', tag: 'Primary' },
-                { name: 'Cloud-6-Biomechanics-Test.pdf', meta: 'RTINGS 9.0/10 稳定', tag: 'Lab Data' },
-                { name: 'LightSpray-Unit-Economics.xlsx', meta: '自动化喷织壁垒', tag: 'Margin' }
+                { name: '昂跑 On Holding 11 大核心爆款产品研报', meta: '特别推荐 · Cloud 6 / LightSpray 全拆解', tag: '产品主报', url: './reports/On_11_Blockbuster_Products.html' },
+                { name: '昂跑 On Holding 商业模式架构深度拆解', meta: '66.9% 毛利经济学与批发/DTC 双引擎', tag: '商业模式', url: './reports/drv_on_04.html' },
+                { name: '昂跑 2026–2032 未来战略与新增长曲线', meta: '服饰、网球与全球门店扩张观测站', tag: '长期战略', url: './reports/drv_on_01.html' }
               ]
             },
             {
-              title: '11 款爆款产品矩阵', desc: 'Cloud 6、Cloudmonster、LightSpray 与 THE ROGER 梯队',
+              title: '18 大高管与组织图谱', desc: '创始人联席共治、椋鸟群智文化与 18 位高管董事会全景',
               stepIndex: 1,
-              previewTag: 'MATRIX: 11 HERO SKUS', previewName: '多场景梯队协同', previewVal: '$160–$330', previewSub: '通勤基本盘 + 缓震跑鞋 + 顶级竞速 + 生活方式',
-              detailTitle: '渠道健康度与定价权', detailSub: '严苛批发合作伙伴筛选，拒绝低价清库存',
+              previewTag: 'MATRIX: 18 EXECUTIVES', previewName: '创始人联席共治梯队', previewVal: '18 位高管', previewSub: 'Allemann · Coppetti · Caspar · Hoffmann 治理架构',
+              detailTitle: '高管与组织文化研报（点击直达）', detailSub: '透视昂跑高执行力背后的组织基因',
               files: [
-                { name: 'Cloudmonster-Running-Growth.md', meta: '专业跑者破圈主力', tag: 'Primary' },
-                { name: 'THE-ROGER-Lifestyle-Expansion.md', meta: '网球与日常穿搭', tag: 'Growth' }
+                { name: '昂跑 18 大核心高管与董事会全景深度中枢', meta: '特别推荐 · 18 位核心高管与董事履历', tag: '高管中枢', url: './reports/drv_on_05.html' },
+                { name: '昂跑企业文化与组织操作系统图谱', meta: '椋鸟群智 · 全价北极星与联席治理', tag: '企业文化', url: './reports/drv_on_02.html' }
               ]
             },
             {
-              title: '品牌护城河 6 项核查', desc: '评估消费品是否具备跨越十年的复购心智',
+              title: '企业文化与全部研报', desc: '从产品力到组织文化，完整检视昂跑十年复购护城河',
               stepIndex: 3,
-              previewTag: 'MOAT CHECK: 6 METRICS', previewName: '昂跑长期定价权检验', previewVal: '0.5mm 磨损', previewSub: '工程性能兑现溢价 · 品牌势能仍在扩张期',
-              detailTitle: '关键跟踪风险指标', detailSub: '持续追踪库存周转天数与全价销售比例',
+              previewTag: 'MOAT CHECK: 6 REPORTS', previewName: '昂跑长期定价权检验', previewVal: '6 份全集', previewSub: '工程性能兑现溢价 · 品牌势能仍在扩张期',
+              detailTitle: '企业文化与合集入口（点击直达）', detailSub: '进入昂跑全部 6 份已上传深度研报',
               files: [
-                { name: '04-Unit-Economics-66.9-GM.md', meta: '第四章 · 毛利拆解', tag: 'Primary' },
-                { name: '06-Six-Point-Moat-Checklist.md', meta: '第六章 · 量化核查', tag: 'Checklist' }
+                { name: '昂跑 On Holding 企业文化与组织架构研报', meta: '深度研究报告 · 文化基因与激励机制', tag: '企业文化', url: './reports/drv_on_03.html' },
+                { name: '查看 On Holding 昂跑全部 6 份研报', meta: '进入昂跑专属研报目录页', tag: '全部 6 份', url: './google-executives.html?company=on' }
               ]
             }
           ]
         },
         mo: {
-          name: 'Altria Group 奥驰亚', ticker: 'NYSE: MO', color: '#335cff', articleId: 'altria-corporate-culture',
+          name: 'Altria Group 奥驰亚', ticker: 'NYSE: MO', color: '#335cff',
+          articleId: 'altria-corporate-culture', libraryUrl: './google-executives.html?company=altria',
           pages: [
             {
-              title: '57 年股息复利引擎', desc: '连续 57 年 61 次加息与 $4.44/股年化现金返还',
+              title: '57 年股息复利与文化', desc: '连续 57 年 61 次加息、5,900 人极简中台与 $4.44/股返还',
               stepIndex: 2,
               previewTag: 'TICKER: NYSE: MO', previewName: '防御型现金牛复利机器', previewVal: '62.4% OCI', previewSub: '5,900 人极简架构 · 人均创收 $3.41M',
-              detailTitle: '企业文化与资本纪律档案', detailSub: 'Moving Beyond Smoking 与极致人效',
+              detailTitle: '奥驰亚已上传研报（点击直达）', detailSub: 'Moving Beyond Smoking 与极致人效拆解',
               files: [
-                { name: 'Altria_Corporate_Culture.html', meta: '287 KB · 主研报', tag: 'Primary' },
-                { name: '57Y-Dividend-Compounding.xlsx', meta: '61 次连续加息记录', tag: 'Dividend' },
-                { name: 'FDA-PMTA-Regulatory-Moat.pdf', meta: '合规制度护城河', tag: 'Moat' }
+                { name: '奥驰亚集团企业文化与组织架构深度研报', meta: '核心主研报 · 5,900 人架构与 57 年加息', tag: '企业文化', url: './reports/Altria_Corporate_Culture_Analysis.html' },
+                { name: '奥驰亚 10 大爆款产品矩阵深度商业中枢', meta: '特别推荐 · Marlboro · on! · Black & Mild', tag: '产品中枢', url: './reports/drv_altria_01.html' },
+                { name: '查看 Altria 奥驰亚全部已上传研报', meta: '进入奥驰亚专属研报目录页', tag: '研报合集', url: './google-executives.html?company=altria' }
               ]
             },
             {
-              title: '运营子公司与共享中台', desc: '母公司专司资本配置，子公司深耕垂直品类',
+              title: '10 大爆款产品矩阵', desc: 'Marlboro 现金牛底座与 on! / NJOY 无烟双轨转型',
               stepIndex: 1,
               previewTag: 'HEADCOUNT: 5,900 STAFF', previewName: '人均净利 $1.18M 效率', previewVal: '$3.41M/人', previewSub: 'Philip Morris USA / USSTC / Helix / NJOY 协同',
-              detailTitle: '四大企业文化支柱', detailSub: '塑造未来 · 坚守正道 · 彼此关怀 · 并肩迎战',
+              detailTitle: '产品矩阵与组织文化（点击直达）', detailSub: '母公司专司资本配置，子公司深耕垂直品类',
               files: [
-                { name: 'Helix-on-PLUS-Growth.md', meta: '口服尼古丁袋转型', tag: 'Primary' },
-                { name: 'Capital-Allocation-Review.md', meta: '历史并购教训与纪律', tag: 'Governance' }
+                { name: '奥驰亚 10 大爆款产品矩阵深度商业中枢', meta: '10 大核心品牌营收利润与定价权拆解', tag: '产品中枢', url: './reports/drv_altria_01.html' },
+                { name: '奥驰亚集团企业文化与组织架构深度研报', meta: '四大文化支柱与历史资本配置复盘', tag: '企业文化', url: './reports/Altria_Corporate_Culture_Analysis.html' }
               ]
             },
             {
               title: '现金牛转型核查流', desc: '在缩量与转型行业中识别高确定性股东回报',
               stepIndex: 3,
               previewTag: 'YIELD & DISCIPLINE', previewName: '奥驰亚文化法则清单', previewVal: '$4.44/股', previewSub: '提价覆盖销量下滑 + 无烟矩阵接力',
-              detailTitle: '核心观察变量', detailSub: '跟踪 on! 市占率与非法一次性电子烟执法力度',
+              detailTitle: '核心分析页面（点击直达）', detailSub: '持续追踪 on! 增速与股息自由现金流覆盖率',
               files: [
-                { name: '04-Capital-Discipline.md', meta: '第四章 · 股息复利', tag: 'Primary' },
-                { name: '06-Culture-Checklist.md', meta: '第六章 · 核查清单', tag: 'Checklist' }
+                { name: '奥驰亚集团企业文化与组织架构深度研报', meta: '资本纪律、FDA 壁垒与股东回报核查', tag: '企业文化', url: './reports/Altria_Corporate_Culture_Analysis.html' },
+                { name: '查看 Altria 奥驰亚全部已上传研报', meta: '进入奥驰亚专属研报目录页', tag: '研报合集', url: './google-executives.html?company=altria' }
               ]
             }
           ]
         },
         aapl: {
-          name: 'Apple · 乔布斯专论', ticker: 'NASDAQ: AAPL', color: '#171717', articleId: 'steve-jobs-monograph',
+          name: '史蒂夫·乔布斯专论', ticker: 'BIOGRAPHY · JOBS', color: '#171717',
+          articleId: 'steve-jobs-monograph', libraryUrl: './google-executives.html?company=jobs',
           pages: [
             {
               title: '2×2 救亡四宫格战略', desc: '1997 年砍掉 70% 产品线后的极致减法商业复盘',
               stepIndex: 2,
               previewTag: 'SEC 10-K: 1997–2011', previewName: '史蒂夫·乔布斯全栈帝国', previewVal: '$3B→$350B', previewSub: 'FY11 营收 $108.2B · 净利 $25.9B · 2.2% 研发率',
-              detailTitle: '跨产业领袖研究档案', detailSub: 'Apple / Pixar / NeXT 商业逆转深度复盘',
+              detailTitle: '乔布斯已上传深度研报（点击直达）', detailSub: 'Apple / Pixar / NeXT 商业逆转与人物传记全集',
               files: [
-                { name: 'steve_jobs_1955_2011_15.html', meta: '257 KB · 主研报', tag: 'Primary' },
-                { name: 'Whole-Widget-R&D-Leverage.pdf', meta: '2.2% 研发率解析', tag: 'Moat' },
-                { name: 'Zero-Debt-Cash-Pool-81B.xlsx', meta: '$816亿现金复利', tag: 'Cash' }
+                { name: '史蒂夫·乔布斯 (1955–2011) 深度商业报告', meta: '核心主研报 · Whole Widget 全栈与 10-K 复盘', tag: '主研报', url: './reports/steve_jobs_1955_2011_15.html' },
+                { name: '第 07 卷 · 极简减法、创意破局与笃信前行', meta: '乔布斯人物传记专题卷', tag: '商业模式', url: './reports/jobs_vol_07.html' },
+                { name: '第 10 卷 · 产品矩阵、空间美学与十年复利', meta: '零售坪效与端到端体验闭环', tag: '产品美学', url: './reports/jobs_vol_10.html' }
               ]
             },
             {
               title: '2.2% 极简研发杠杆', desc: '单一损益表与职能型专家治企的组织奇迹',
               stepIndex: 1,
               previewTag: 'R&D / REV: 2.2%', previewName: '全球最高零售坪效', previewVal: '450+ 专利', previewSub: 'Pixar $7.4B 并购 · 软硬服一体化体验闭环',
-              detailTitle: '组织操作系统洞察', detailSub: '用战略克制换取惊人的单位投入产出比',
+              detailTitle: '工艺执念与领导力专题（点击直达）', detailSub: '用战略克制换取惊人的单位投入产出比',
               files: [
-                { name: 'Functional-Org-Chart.md', meta: '单一损益表组织学', tag: 'Primary' },
-                { name: 'Retail-Sales-Per-Sqft.md', meta: '零售坪效横向对比', tag: 'Compare' }
+                { name: '第 06 卷 · 工艺执念、教育启迪与商业本质', meta: '极简研发杠杆与产品定义权', tag: '工艺本质', url: './reports/jobs_vol_06.html' },
+                { name: '乔布斯经典语录 · 第三卷（领导力与商业洞察）', meta: '逆境重生与职能型专家治企', tag: '领导力', url: './reports/drv_apple_03.html' }
               ]
             },
             {
-              title: '“乔布斯法则”评估清单', desc: '用于筛选当代伟大产品驱动型公司的量化标准',
+              title: '人物传记全集与框架', desc: '11 份乔布斯专论 + 巴菲特财报洞察方法论交叉验证',
               stepIndex: 3,
-              previewTag: 'FRAMEWORK: JOBS LAW', previewName: '产品定义权筛选器', previewVal: '$81.6B 现金', previewSub: '是否掌控端到端体验 · 是否敢做减法',
-              detailTitle: '方法论延伸阅读', detailSub: '结合高管图谱与自由现金流模型交叉验证',
+              previewTag: 'BIOGRAPHY: 11 REPORTS', previewName: '产品定义权与复利筛选器', previewVal: '11 份全集', previewSub: '是否掌控端到端体验 · 是否具备真实自由现金流',
+              detailTitle: '全集与估值框架入口（点击直达）', detailSub: '直达乔布斯全集或巴菲特财报分析',
               files: [
-                { name: '06-Jobs-Law-Checklist.md', meta: '第六章 · 评估清单', tag: 'Primary' },
-                { name: 'People-Culture-Framework.md', meta: '四维研究方法论', tag: 'Essay' }
+                { name: '查看史蒂夫·乔布斯全部 11 份传记研报', meta: '进入史蒂夫·乔布斯人物传记目录页', tag: '全部 11 份', url: './google-executives.html?company=jobs' },
+                { name: '巴菲特 · 财报洞察、债务杠杆与商业周期', meta: '自由现金流与安全边际估值框架', tag: '财报分析', url: './reports/drv_buffett_10.html' }
               ]
             }
           ]
         },
         cost: {
-          name: 'Costco 会员飞轮', ticker: 'NASDAQ: COST', color: '#fb3748', articleId: null,
+          name: 'Costco 好市多', ticker: 'NASDAQ: COST', color: '#fb3748',
+          articleId: 'costco-12-segments', libraryUrl: './google-executives.html?company=cost',
           pages: [
             {
-              title: '会员续费飞轮模型', desc: '92.9% 北美续费率与极低商品加价率纪律（调研中）',
+              title: 'FY2026 12 大板块全景', desc: 'FY2026 $303.15B 营收拆解、会员费飞轮与 Kirkland 护城河',
               stepIndex: 1,
-              previewTag: 'STATUS: RESEARCHING', previewName: 'Costco 规模共享经济', previewVal: '92.9% 续费', previewSub: '精选 ~3,800 SKU · Kirkland 自有品牌护城河',
-              detailTitle: '正在整理的研究素材', detailSub: '预计下月发布完整公司与高管文化研报',
+              previewTag: 'FY2026: $303.15B FULL HUB', previewName: 'Costco 规模共享经济', previewVal: '$303.15B', previewSub: '92.9% 北美续费率 · 12 大产品与服务板块全景拆解',
+              detailTitle: 'Costco 已上传研报（点击直达）', detailSub: '含 FY2026 全产品线财报拆解与 24 位高管全景中枢',
               files: [
-                { name: 'Costco-Membership-Fee-Model.md', meta: '草稿阶段 · 整理中', tag: 'Draft' },
-                { name: 'Ron-Vachris-CEO-Transition.md', meta: '新任 CEO 履历梳理', tag: 'Exec' }
+                { name: 'Costco 全产品与服务 12 大板块深度研报中枢', meta: '特别推荐 · FY2026 $303.15B 财报与业务全景', tag: '财报分析', url: './reports/drv_cost_01.html' },
+                { name: 'Costco 24 位核心高管团队全景深度研报中枢', meta: '特别推荐 · Vachris · Millerchip 等 24 位高管', tag: '高管与董事', url: './reports/drv_cost_02.html' }
               ]
             },
             {
-              title: '极简 SKU 与供应链', desc: '用极少品规换取全球最强采购议价权',
+              title: '24 位核心高管与治理', desc: 'Ron Vachris 与 Gary Millerchip 领衔的内部晋升管理梯队',
               stepIndex: 2,
-              previewTag: 'SKU COUNT: ~3,800', previewName: '极致库存周转效率', previewVal: '14% 上限', previewSub: '严格恪守毛利加价上限，把规模红利返还会员',
-              detailTitle: '文化基因对照', detailSub: '高员工时薪与极低门店员工流失率的正循环',
-              files: [{ name: 'Employee-Retention-Culture.md', meta: '员工文化与服务质量', tag: 'Draft' }]
+              previewTag: 'EXECUTIVES: 24 LEADERS', previewName: '极低流失率与内部传承', previewVal: '24 位高管', previewSub: '严格恪守毛利加价上限，把规模红利持续返还会员',
+              detailTitle: '高管团队与合集入口（点击直达）', detailSub: '深度拆解 Costco 高员工留存与高管治理密码',
+              files: [
+                { name: 'Costco 24 位核心高管团队全景深度研报中枢', meta: 'CEO / CFO / 全球采销与运营核心人物全档案', tag: '高管中枢', url: './reports/drv_cost_02.html' },
+                { name: '查看 Costco 好市多全部已上传研报', meta: '进入 Costco 专属研报目录页', tag: '研报合集', url: './google-executives.html?company=cost' }
+              ]
             },
             {
-              title: '估值与安全边际观察', desc: '好公司等待合理击球区的耐心追踪',
+              title: '财报与安全边际追踪', desc: '将会员飞轮财报拆解与全站 75 份财报分析横向对照',
               stepIndex: 3,
-              previewTag: 'WATCHLIST: PATIENCE', previewName: '等待市场先生报价', previewVal: '持续跟踪', previewSub: '卓越商业模式，但当前估值隐含较高预期',
-              detailTitle: '跟踪结论', detailSub: '纳入长期能力圈核心观察库，静待安全边际',
-              files: [{ name: 'Valuation-Sensitivity-Grid.md', meta: '安全边际测算表', tag: 'Draft' }]
+              previewTag: 'FINANCIAL DEEP DIVE', previewName: '好市多长期复利引擎', previewVal: '92.9% 续费', previewSub: '极致库存周转 + 极简 SKU + 会员费纯利支撑',
+              detailTitle: '财报分析直达（点击直达）', detailSub: '直达 Costco FY2026 财报拆解或全站财报分析库',
+              files: [
+                { name: 'Costco 全产品与服务 12 大板块深度研报中枢', meta: 'FY2026 $303.15B 收入、毛利与会员费结构', tag: '财报分析', url: './reports/drv_cost_01.html' },
+                { name: '浏览全站 75 份财报分析深度研报库', meta: '按「财报分析」维度筛选全部已上传公司研报', tag: '财报全集', url: './blocks.html?cat=fin' }
+              ]
             }
           ]
         }
@@ -2625,9 +2646,24 @@
 
       const REPORT_URLS = {
         'google-20-executives': './reports/Google_20_Senior_Executives.single.html',
+        'google-12-products': './reports/drv_google_09.html',
+        'google-biz-model': './reports/drv_google_03.html',
+        'google-future-strategy': './reports/drv_google_04.html',
+        'google-culture-org': './reports/drv_google_05.html',
         'on-11-blockbusters': './reports/On_11_Blockbuster_Products.html',
+        'on-11-blockbuster-products': './reports/On_11_Blockbuster_Products.html',
+        'on-18-executives': './reports/drv_on_05.html',
+        'on-biz-model': './reports/drv_on_04.html',
+        'on-future-strategy': './reports/drv_on_01.html',
         'altria-culture': './reports/Altria_Corporate_Culture_Analysis.html',
-        'steve-jobs-biographical': './reports/steve_jobs_1955_2011_15.html'
+        'altria-corporate-culture': './reports/Altria_Corporate_Culture_Analysis.html',
+        'altria-10-products': './reports/drv_altria_01.html',
+        'steve-jobs-biographical': './reports/steve_jobs_1955_2011_15.html',
+        'steve-jobs-monograph': './reports/steve_jobs_1955_2011_15.html',
+        'costco-12-segments': './reports/drv_cost_01.html',
+        'costco-24-executives': './reports/drv_cost_02.html',
+        'framework-people-culture-moat': './reports/munger_vol_11.html',
+        'framework-fcf-compounding': './reports/drv_buffett_10.html'
       };
 
       const ARTICLES = {
@@ -3082,7 +3118,7 @@
               </div>
             </div>
             <div class="bento-col">
-              <div class="ui-card">
+              <div class="ui-card" style="cursor:pointer;" data-open="${d.progressCard.open || d.articleId}">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">
                   <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                     <span class="ui-file-badge">${d.progressCard.code}</span>
@@ -3096,7 +3132,7 @@
               <div class="ui-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
                   <div><div style="font-size:0.875rem;font-weight:600;">${d.listCard.title}</div><div class="paragraph-xs">${d.listCard.sub}</div></div>
-                  <button type="button" class="btn btn-stroke btn-xs" data-open="${d.articleId}">${isEn ? 'All →' : '全部 →'}</button>
+                  <button type="button" class="btn btn-stroke btn-xs" data-open-url="${d.libraryUrl}">${isEn ? 'All →' : '全部 →'}</button>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   ${d.listCard.rows.map(r => `<div class="ui-member-row" data-open="${r.open}"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="ui-member-av">${r.av}</span><div style="min-width:0;"><div style="font-size:0.825rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div><div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.sub}</div></div></div><span class="badge badge-neutral">${r.role}</span></div>`).join('')}
@@ -3111,7 +3147,7 @@
                 <div class="ui-divider-dashed"></div>
                 <div class="ui-thesis-box">${d.centerCard.thesis}</div>
                 <button type="button" class="btn btn-fancy-neutral" style="width:100%;" data-open="${d.articleId}">${isEn ? 'Open Full Monograph' : d.centerCard.btnLabel}</button>
-                <div style="margin-top:10px;"><button type="button" class="announcement-cta-inline" style="font-size:0.75rem;" data-open="${d.articleId}">${d.centerCard.secondary}</button></div>
+                <div style="margin-top:10px;"><button type="button" class="announcement-cta-inline" style="font-size:0.75rem;" data-open="${d.secondaryOpen || d.articleId}">${d.centerCard.secondary}</button></div>
               </div>
               <div class="ui-card">
                 <div style="font-size:0.84rem;font-weight:600;margin-bottom:8px;">${isEn ? 'Research Anchor Tags' : '研究锚点标签'} <span class="paragraph-xs">(max.6)</span></div>
@@ -3176,7 +3212,7 @@
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   ${activePage.files.map(f => `
-                    <div class="deck-file-row">
+                    <div class="deck-file-row" data-open-url="${f.url || ''}">
                       <div style="min-width:0;">
                         <div class="font-mono" style="font-size:0.74rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
                         <div class="paragraph-xs">${f.meta}</div>
@@ -3187,8 +3223,8 @@
                 <div class="dms-phone-fade"></div>
               </div>
               <div class="dms-cta-wrap">
-                <button type="button" class="dms-explore-btn" ${comp.articleId ? `data-open="${comp.articleId}"` : `data-toast-soon="${comp.name}"`}>
-                  <span>${comp.articleId ? (isEn ? 'Explore Report' : '阅读完整研报') : (isEn ? 'Notify Me' : '加入更新提醒')}</span>
+                <button type="button" class="dms-explore-btn" data-open="${comp.articleId}">
+                  <span>${isEn ? 'Explore Report' : '阅读完整研报'}</span>
                   <span style="opacity:0.65;">- ${comp.name}</span>
                   <span>›</span>
                 </button>
@@ -3244,7 +3280,7 @@
                 <div style="font-size:0.84rem;font-weight:600;">${isEn ? 'Preview' : '研究摘要预览'}</div>
                 <div class="paragraph-xs">${isEn ? 'Click stacked page headers above to switch research views.' : '点击上方露出的分页条可无缝切换不同研究视角。'}</div>
 
-                <div class="deck-preview-card">
+                <div class="deck-preview-card" style="cursor:pointer;" data-open="${comp.articleId}">
                   <div class="paragraph-xs font-mono" style="color:var(--text-soft-400);margin-bottom:14px;">${activePage.previewTag}</div>
                   <div style="padding:20px 14px;border-radius:12px;background:var(--bg-weak-50);border:1px dashed var(--stroke-soft-200);text-align:center;margin-bottom:14px;">
                     <div class="font-mono tabular-nums" style="font-size:1.65rem;font-weight:600;color:var(--text-strong-950);">${activePage.previewVal}</div>
@@ -3262,13 +3298,16 @@
                   <div class="paragraph-xs">${activePage.detailSub}</div>
                 </div>
                 <div style="padding:14px;border-radius:12px;border:1px dashed var(--stroke-sub-300);background:var(--bg-weak-25);text-align:center;">
-                  <div style="font-size:0.8rem;font-weight:500;margin-bottom:4px;">${comp.articleId ? (isEn ? 'Full Interactive Report Archived' : '完整交互研报已归档') : (isEn ? 'Research in Progress' : '资料持续调研归档中')}</div>
-                  <div class="paragraph-xs" style="margin-bottom:10px;">${isEn ? 'Open the monograph directly from below' : '点击下方按钮即可展开完整内容'}</div>
-                  ${comp.articleId ? `<button type="button" class="btn btn-stroke btn-xs" data-open="${comp.articleId}">${isEn ? 'Open Report' : '直接打开完整研报'}</button>` : `<span class="badge badge-neutral">${isEn ? 'Coming Soon' : '即将发布'}</span>`}
+                  <div style="font-size:0.8rem;font-weight:500;margin-bottom:4px;">${isEn ? 'Full Interactive Report Archived' : '完整交互研报已归档'}</div>
+                  <div class="paragraph-xs" style="margin-bottom:10px;">${isEn ? 'Jump straight to the uploaded report or company library' : '点击下方按钮直接跳转已上传研报或公司合集'}</div>
+                  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-stroke btn-xs" data-open="${comp.articleId}">${isEn ? 'Open Report' : '打开核心研报'}</button>
+                    <button type="button" class="btn btn-stroke btn-xs" data-open-url="${comp.libraryUrl}">${isEn ? 'All Reports →' : '该公司全部研报 →'}</button>
+                  </div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   ${activePage.files.map(f => `
-                    <div class="deck-file-row">
+                    <div class="deck-file-row" data-open-url="${f.url || ''}">
                       <div style="min-width:0;">
                         <div class="font-mono" style="font-size:0.78rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
                         <div class="paragraph-xs">${f.meta}</div>
@@ -3331,77 +3370,24 @@
           </div>`).join('');
       }
 
-      function openArticle(id, mode = 'full') {
-        const a = ARTICLES[id];
-        if (!a) return;
-        state.readerId = id;
-        const isEn = state.lang === 'en';
-        const reportUrl = REPORT_URLS[id];
-        const useIframe = Boolean(reportUrl && mode === 'full');
-        document.getElementById('reader-ticker').textContent = a.ticker;
-        document.getElementById('reader-title').textContent = a.title;
-        document.getElementById('btn-reader-close').textContent = isEn ? '← Back' : '← 返回博客';
-        const actions = document.getElementById('reader-actions');
-        const scroll = document.getElementById('reader-scroll');
+      function buildNavUrl(baseUrl) {
+        if (!baseUrl) return './blocks.html';
         const qs = `theme=${encodeURIComponent(state.theme)}&accent=${encodeURIComponent(state.accent)}&radius=${encodeURIComponent(state.radius)}&lang=${encodeURIComponent(state.lang)}`;
-        const skinLabelMap = isEn
-          ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
-          : { light: '纯白', paper: '暖纸', dark: '暗夜' };
+        return baseUrl + (baseUrl.includes('?') ? '&' : '?') + qs;
+      }
+
+      function openReportUrl(url) {
+        if (!url) return;
+        window.location.href = buildNavUrl(url);
+      }
+
+      function openArticle(id) {
+        const reportUrl = REPORT_URLS[id];
         if (reportUrl) {
-          const embedSrc = `${reportUrl}?embed=1&${qs}`;
-          const tabSrc = `${reportUrl}?${qs}`;
-          actions.innerHTML = `
-            <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              <button type="button" class="btn btn-stroke btn-sm" id="btn-reader-skin" title="切换阅读肤色">${skinLabelMap[state.theme] || '纯白'}</button>
-              <button type="button" class="btn ${useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-full">${isEn ? 'Full Report' : '完整原版研报'}</button>
-              <button type="button" class="btn ${!useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-brief">${isEn ? 'Brief' : '摘要导读'}</button>
-              <a href="${tabSrc}" target="_blank" rel="noopener noreferrer" class="btn btn-stroke btn-sm">${isEn ? 'New Tab ↗' : '新窗口 ↗'}</a>
-            </div>`;
-          document.getElementById('btn-reader-skin').onclick = () => {
-            const order = ['light', 'paper', 'dark'];
-            state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
-            applyAppearance();
-          };
-          document.getElementById('btn-mode-full').onclick = () => openArticle(id, 'full');
-          document.getElementById('btn-mode-brief').onclick = () => openArticle(id, 'brief');
-          if (useIframe) {
-            scroll.innerHTML = `<iframe id="report-live-iframe" src="${embedSrc}" title="${a.title}" style="width:100%;height:calc(100dvh - 56px);border:none;display:block;background:var(--bg-white-0);"></iframe>`;
-            document.getElementById('reader-progress-fill').style.width = '100%';
-          }
-        } else {
-          actions.innerHTML = `<button type="button" class="btn btn-stroke btn-sm" id="btn-font">${state.largeFont ? (isEn ? 'Normal Text' : '标准字号') : (isEn ? 'Large Text' : '舒适大字')}</button>`;
-          document.getElementById('btn-font').onclick = () => {
-            state.largeFont = !state.largeFont;
-            document.getElementById('prose-body')?.classList.toggle('is-large', state.largeFont);
-            document.getElementById('btn-font').textContent = state.largeFont ? (isEn ? 'Normal Text' : '标准字号') : (isEn ? 'Large Text' : '舒适大字');
-          };
+          openReportUrl(reportUrl);
+          return;
         }
-        if (!useIframe) {
-          scroll.innerHTML = `
-            <div class="prose-layout">
-              <article>
-                <header class="prose-header">
-                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
-                    <span class="badge ${a.badgeClass}">${a.categoryLabel}</span>
-                    <span class="badge badge-neutral font-mono">${a.ticker}</span>
-                    <span class="paragraph-xs font-mono">${a.date} · ${a.readTime}</span>
-                  </div>
-                  <h1 class="title-h2" style="margin-bottom:10px;">${a.title}</h1>
-                  <p class="paragraph-lg">${a.subtitle}</p>
-                </header>
-                <div class="prose-content ${state.largeFont ? 'is-large' : ''}" id="prose-body">${a.content}</div>
-              </article>
-              <aside class="prose-toc">
-                <div class="paragraph-xs font-mono">${isEn ? 'ON THIS PAGE' : '目录索引'}</div>
-                <ul class="toc-list">${(a.toc || []).map((t, i) => `<li><a href="#${t.id}" class="toc-link ${i === 0 ? 'is-active' : ''}" data-toc="${t.id}">${t.t}</a></li>`).join('')}</ul>
-              </aside>
-            </div>`;
-          scroll.querySelectorAll('[data-toc]').forEach(l => l.onclick = e => { e.preventDefault(); scroll.querySelector('#' + l.dataset.toc)?.scrollIntoView({ behavior: 'smooth' }); });
-          document.getElementById('reader-progress-fill').style.width = '0%';
-        }
-        scroll.scrollTop = 0;
-        document.getElementById('reader-overlay').classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        openReportUrl('./blocks.html');
       }
 
       function closeReader() { document.getElementById('reader-overlay').classList.remove('is-open'); document.body.style.overflow = ''; state.readerId = null; }
@@ -3440,36 +3426,77 @@
         const isEn = state.lang === 'en';
         const s = (q || '').trim().toLowerCase();
         document.getElementById('btn-cmd-clear')?.classList.toggle('is-visible', s.length > 0);
-        const arts = Object.values(ARTICLES).filter(a => {
-          const matchFilter = cmdFilter === 'all' || a.ticker.toUpperCase().includes(cmdFilter);
-          const matchQuery = !s || (a.title + ' ' + a.subtitle + ' ' + a.ticker + ' ' + a.categoryLabel).toLowerCase().includes(s);
-          return matchFilter && matchQuery;
-        });
+        const catData = window.ANAN_REPORTS_CATALOG || { entities: [], reports: [], cats: [] };
+        const entityById = Object.fromEntries((catData.entities || []).map(e => [e.id, e]));
+        const catById = Object.fromEntries((catData.cats || []).map(c => [c.id, c]));
+        const chipEntityMap = { GOOGL: 'google', ONON: 'on', MO: 'altria', AAPL: 'jobs', COST: 'cost' };
+        const filterEntId = chipEntityMap[cmdFilter] || null;
 
         state.cmdItems = [];
         let html = '';
 
-        if (arts.length) {
-          html += `<div class="command-group">${isEn ? 'Research Monographs & Notes' : '深度研报与档案'}</div>`;
-          arts.forEach(a => {
+        // 1. Matching companies / investors (entity libraries)
+        const matchedEntities = (catData.entities || []).filter(en => {
+          if (filterEntId && en.id !== filterEntId) return false;
+          if (!s && !filterEntId) return ['google', 'on', 'altria', 'jobs', 'cost', 'buffett', 'munger'].includes(en.id);
+          const hay = `${en.zh || ''} ${en.en || ''} ${en.ticker || ''} ${en.sub || ''} ${en.id || ''}`.toLowerCase();
+          return !s || hay.includes(s);
+        }).slice(0, s ? 8 : 5);
+
+        if (matchedEntities.length) {
+          html += `<div class="command-group">${isEn ? 'Companies & Figures (Uploaded Libraries)' : '公司与名人研报合集（直达目录页）'}</div>`;
+          matchedEntities.forEach(en => {
+            const count = (catData.reports || []).filter(r => r.entity === en.id).length;
             const idx = state.cmdItems.length;
-            state.cmdItems.push(() => openArticle(a.id));
+            state.cmdItems.push(() => openReportUrl(`./google-executives.html?company=${encodeURIComponent(en.id)}`));
             html += `<button type="button" class="command-item ${idx === 0 ? 'is-selected' : ''}" data-cidx="${idx}">
               <div class="command-item-left">
-                <span class="command-item-icon">${a.ticker.slice(0, 2)}</span>
+                <span class="command-item-icon">${(en.ticker || en.id || 'AN').slice(0, 2).toUpperCase()}</span>
                 <div style="min-width:0;">
-                  <div style="font-size:0.86rem;font-weight:500;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title}</div>
-                  <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.ticker} · ${a.categoryLabel} · ${a.readTime}</div>
+                  <div style="font-size:0.86rem;font-weight:500;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isEn ? (en.en || en.zh) : en.zh} · ${en.sub || en.en || ''}</div>
+                  <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${en.ticker || en.id.toUpperCase()} · ${count} ${isEn ? 'uploaded reports' : '份已上传深度研报'}</div>
                 </div>
               </div>
-              <span class="badge ${a.badgeClass}">${a.ticker}</span>
+              <span class="badge badge-neutral">${count} ${isEn ? 'Reports' : '份'}</span>
+            </button>`;
+          });
+        }
+
+        // 2. Matching individual uploaded HTML reports
+        const matchedReports = (catData.reports || []).filter(r => {
+          const en = entityById[r.entity] || {};
+          if (filterEntId && r.entity !== filterEntId) return false;
+          if (!s && !filterEntId) {
+            return ['Google_20_Senior_Executives.single.html', 'On_11_Blockbuster_Products.html', 'Altria_Corporate_Culture_Analysis.html', 'steve_jobs_1955_2011_15.html', 'drv_cost_01.html', 'drv_cost_02.html', 'drv_buffett_10.html'].includes(r.file);
+          }
+          const catLabels = (r.cats || []).map(cid => `${catById[cid]?.zh || ''} ${catById[cid]?.en || ''}`).join(' ');
+          const hay = `${r.zhTitle || ''} ${r.enTitle || ''} ${en.zh || ''} ${en.en || ''} ${en.ticker || ''} ${catLabels}`.toLowerCase();
+          return !s || hay.includes(s);
+        }).slice(0, s ? 18 : 10);
+
+        if (matchedReports.length) {
+          html += `<div class="command-group">${isEn ? 'Uploaded Financial & Analysis Reports' : '已上传财报与深度分析页面（点击直达）'}</div>`;
+          matchedReports.forEach(r => {
+            const en = entityById[r.entity] || { zh: r.entity, en: r.entity, ticker: '' };
+            const firstCat = (r.cats && r.cats[0] && catById[r.cats[0]]) ? (isEn ? catById[r.cats[0]].en : catById[r.cats[0]].zh) : (isEn ? 'Report' : '深度研报');
+            const idx = state.cmdItems.length;
+            state.cmdItems.push(() => openReportUrl(`./reports/${r.file}`));
+            html += `<button type="button" class="command-item ${idx === 0 ? 'is-selected' : ''}" data-cidx="${idx}">
+              <div class="command-item-left">
+                <span class="command-item-icon">${(en.ticker || r.entity || 'AN').slice(0, 2).toUpperCase()}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:0.86rem;font-weight:500;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isEn ? (r.enTitle || r.zhTitle) : r.zhTitle}</div>
+                  <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isEn ? (en.en || en.zh) : en.zh} · ${firstCat}${r.featured ? (isEn ? ' · Featured' : ' · 特别推荐') : ''}</div>
+                </div>
+              </div>
+              <span class="badge ${r.featured ? 'badge-orange' : 'badge-blue'}">${en.ticker || firstCat}</span>
             </button>`;
           });
         }
 
         const quickActions = [
-          { icon: '▤', title: isEn ? 'Company Breakdown Showcase' : '公司与产品拆解工作台', sub: isEn ? 'Jump to 4-pillar interactive workbench' : '跳转至 4 栏交互式研报工作台', tag: isEn ? 'Section' : '板块', run: () => document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' }) },
-          { icon: '❐', title: isEn ? 'Multi-Page Research Coverage' : '多页面公司研究覆盖库', sub: isEn ? 'Switch company views & archived decks' : '切换公司专题视角与研究文档', tag: isEn ? 'Section' : '板块', run: () => document.getElementById('coverage')?.scrollIntoView({ behavior: 'smooth' }) },
+          { icon: '📚', title: isEn ? 'Browse All 419 Uploaded Reports' : '浏览全部 419 份已上传研报库', sub: isEn ? '87 companies & famous investors with instant search' : '覆盖 87 家公司与知名投资人 · 支持即时搜索', tag: isEn ? 'Library' : '研报库', run: () => openReportUrl('./blocks.html') },
+          { icon: '📊', title: isEn ? 'Financial Analysis Collection (75)' : '财报分析深度研报全集（75 份）', sub: isEn ? 'Filter all uploaded financial & valuation breakdowns' : '直达全站已上传财报拆解与估值分析页面', tag: isEn ? 'Financials' : '财报分析', run: () => openReportUrl('./blocks.html?cat=fin') },
           { icon: '✓', title: isEn ? '5 Pre-Buy Fundamental Principles' : '买入前五项基本面核查原则', sub: isEn ? 'Interactive safety-margin checklist' : '实时勾选评估安全边际与击球区', tag: isEn ? 'Checklist' : '清单', run: () => document.getElementById('principles')?.scrollIntoView({ behavior: 'smooth' }) },
           { icon: '文', title: isEn ? 'Switch Language to Chinese (中文)' : '切换界面语言为英文 (English)', sub: isEn ? 'Toggle full site bilingual view' : '全站标题、研报卡片与页脚即时切换', tag: isEn ? '中文' : 'EN', run: () => { state.lang = isEn ? 'zh' : 'en'; safeSet('anan_lang', state.lang); applyLanguage(); renderLiveCode(); toast(state.lang === 'en' ? 'Switched to English' : '已切换为中文'); } }
         ].filter(act => cmdFilter === 'all' && (!s || (act.title + ' ' + act.sub).toLowerCase().includes(s)));
@@ -3493,7 +3520,7 @@
         }
 
         if (!html) {
-          html = `<div class="command-empty">${isEn ? 'No matching reports or commands found.' : '未找到匹配的研报或快捷指令，试试搜索 GOOGL / ONON / MO / AAPL'}</div>`;
+          html = `<div class="command-empty">${isEn ? 'No matching reports found. Try GOOGL, COST, NVDA, Buffett, or Munger.' : '未找到匹配的研报，试试搜索 GOOGL / COST / NVDA / 巴菲特 / 芒格'}</div>`;
         }
         cmdSelectedIdx = 0;
         document.getElementById('command-list').innerHTML = html;
@@ -3591,6 +3618,7 @@
         const dp = e.target.closest('[data-deck-page]'); if (dp) { state.deckPageIdx = Number(dp.dataset.deckPage); return renderStackedDeck(); }
         const pr = e.target.closest('[data-toggle-principle]'); if (pr) { const i = Number(pr.dataset.togglePrinciple); PRINCIPLES[i].checked = !PRINCIPLES[i].checked; return renderPrinciples(); }
         const ct = e.target.closest('[data-code-tab]'); if (ct) { state.codeTab = ct.dataset.codeTab; document.querySelectorAll('[data-code-tab]').forEach(b => b.classList.toggle('is-active', b === ct)); return renderLiveCode(); }
+        const ou = e.target.closest('[data-open-url]'); if (ou && ou.dataset.openUrl) { setMobileMenu(false); return openReportUrl(ou.dataset.openUrl); }
         const op = e.target.closest('[data-open]'); if (op) { setMobileMenu(false); return openArticle(op.dataset.open); }
         const cp = e.target.closest('[data-toast-copy]'); if (cp) return toast((state.lang === 'en' ? 'Copied link: ' : '已复制研报路径：') + cp.dataset.toastCopy);
         const ts = e.target.closest('[data-toast-soon]'); if (ts) return toast(state.lang === 'en' ? `Added ${ts.dataset.toastSoon} to release alerts` : `已记录：${ts.dataset.toastSoon} 研报发布后将第一时间通知`);

@@ -99,7 +99,7 @@
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>' +
               '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="企业文化与组织" data-sh-en="Culture &amp; Org">企业文化与组织</span><span class="sh-dd-desc" data-sh-zh="奥驰亚 5,900 人极简中台与 57 年股息复利" data-sh-en="Altria 5,900-staff lean hub &amp; 57-yr dividend">奥驰亚 5,900 人极简中台与 57 年股息复利</span></span>' +
             '</a>' +
-            '<a href="' + base + 'google-executives.html?company=apple" class="sh-dd-item">' +
+            '<a href="' + base + 'google-executives.html?company=jobs" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>' +
               '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="领袖与投资大师档案" data-sh-en="Founders &amp; Investors">领袖与投资大师档案</span><span class="sh-dd-desc" data-sh-zh="乔布斯、巴菲特、芒格、格雷厄姆、段永平、李录、林奇、马斯克" data-sh-en="Jobs, Buffett, Munger, Graham, Duan, Li Lu, Lynch &amp; Musk">乔布斯、巴菲特、芒格、格雷厄姆、段永平、李录、林奇、马斯克</span></span>' +
             '</a>' +
@@ -144,7 +144,7 @@
   function mountOverlays() {
     var rows = [
       [base + 'blocks.html', '研报库', 'Blocks', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/>'],
-      [base + 'google-executives.html?company=apple', '苹果 / 乔布斯', 'Apple / Steve Jobs', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
+      [base + 'google-executives.html?company=jobs', '史蒂夫·乔布斯', 'Steve Jobs', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
       [base + 'google-executives.html?company=google', '谷歌高管图谱', 'Google Executives', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],
       [base + 'google-executives.html?company=on', '昂跑产品拆解', 'On Holding', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
       [base + 'google-executives.html?company=altria', '奥驰亚企业文化', 'Altria Culture', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],

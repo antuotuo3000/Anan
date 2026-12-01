@@ -406,6 +406,9 @@
         };
       });
 
+      if (state.company === 'apple' && !COMPANIES.some(function (c) { return c.id === 'apple'; })) {
+        state.company = 'jobs';
+      }
       if (!COMPANIES.some(function (c) { return c.id === state.company; })) {
         state.company = 'google';
       }

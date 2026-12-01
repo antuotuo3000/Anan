@@ -166,11 +166,11 @@
       border: 1px solid var(--stroke-soft-200);
     }
 
-    /* AlignUI Pro Tile Cards */
+    /* AlignUI Pro Tile Cards (5 columns per row) */
     .tiles-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px 22px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px 16px;
     }
     .tile {
       display: flex;
@@ -183,7 +183,7 @@
     .tile-tray {
       width: 100%;
       aspect-ratio: 1.36 / 1;
-      border-radius: 22px;
+      border-radius: 18px;
       background: var(--bg-weak-100);
       padding: 10% 9%;
       display: flex;
@@ -191,10 +191,10 @@
     }
     .tile-window {
       flex: 1;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--bg-white-0);
       box-shadow: 0 1px 3px rgba(14, 18, 27, 0.08);
-      padding: 14px 16px;
+      padding: 10px 11px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -204,18 +204,38 @@
     }
     .tile-bar {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      top: 12px;
+      left: 11px;
+      right: 11px;
+      top: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .tile-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--bg-weak-100); }
-    .tile-lines { display: inline-flex; gap: 4px; }
-    .tile-lines b { width: 22px; height: 5px; border-radius: 3px; background: var(--bg-weak-100); }
+    .tile-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg-weak-100); }
+    .tile-lines { display: inline-flex; gap: 3px; }
+    .tile-lines b { width: 14px; height: 4px; border-radius: 3px; background: var(--bg-weak-100); }
     .tile-name {
-      font-size: 1.05rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-strong-950);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tile-sub {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-soft-400);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-label {
+      margin-top: 10px;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-strong-950);
       line-height: 1.35;
@@ -224,28 +244,15 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .tile-sub {
-      margin-top: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-soft-400);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tile-label {
-      margin-top: 14px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-strong-950);
-    }
     .tile-count {
       margin-top: 4px;
-      font-size: 0.8125rem;
+      font-size: 0.74rem;
       color: var(--text-soft-400);
       display: inline-flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .tile-new { color: var(--primary-base); font-weight: 500; }
     .tile:hover .tile-tray {
@@ -260,13 +267,13 @@
       color: var(--text-soft-400);
     }
 
-    @media (max-width: 900px) {
-      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+    @media (max-width: 960px) {
+      .tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
       .hero-inner { padding: 36px 16px 32px; }
       .group-inner { padding: 32px 16px 44px; }
     }
-    @media (max-width: 560px) {
-      .tiles-grid { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
     }
   
     /* Footer (1:1 Homepage Outlined Giant Wordmark Footer) */

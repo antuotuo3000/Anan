@@ -121,7 +121,7 @@
             '</a>' +
             '<a href="' + base + 'blocks.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="全部公司与研报库" data-sh-en="All Companies &amp; Reports">全部公司与研报库</span><span class="sh-dd-desc" data-sh-zh="按研究维度与公司/名人浏览全部 40 份已上传研报" data-sh-en="Browse all 40 uploaded reports by dimension &amp; entity">按研究维度与公司/名人浏览全部 40 份已上传研报</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="全部公司与研报库" data-sh-en="All Companies &amp; Reports">全部公司与研报库</span><span class="sh-dd-desc" data-sh-zh="按研究维度与公司/名人浏览全部已上传研报" data-sh-en="Browse all uploaded reports by dimension &amp; entity">按研究维度与公司/名人浏览全部已上传研报</span></span>' +
             '</a>' +
             '<a href="' + base + 'index.html#customizer-section" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>' +
@@ -511,7 +511,7 @@
         host.style.removeProperty('--sh-max-w');
         return;
       }
-      var shell = document.querySelector('.layout-shell, .shell#appShell');
+      var shell = document.querySelector('.layout-shell, .shell');
       if (!shell) return;
       var cs = window.getComputedStyle(shell);
       var padL = parseFloat(cs.paddingLeft) || 0;

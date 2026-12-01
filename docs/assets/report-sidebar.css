@@ -36,7 +36,7 @@ html[data-theme="dark"] {
 
 /* Unified Layout Shell (works for both Template A .layout-shell & Template B .shell) */
 .layout-shell,
-.shell#appShell {
+.shell {
   max-width: 1560px !important;
   width: 100% !important;
   margin: 0 auto !important;
@@ -49,9 +49,9 @@ html[data-theme="dark"] {
 }
 
 html[data-sidebar-collapsed="1"] .layout-shell,
-html[data-sidebar-collapsed="1"] .shell#appShell,
+html[data-sidebar-collapsed="1"] .shell,
 body.sidebar-collapsed .layout-shell,
-body.sidebar-collapsed .shell#appShell {
+body.sidebar-collapsed .shell {
   grid-template-columns: minmax(0, 1fr) !important;
 }
 
@@ -393,7 +393,7 @@ body.portal-detail-drawer #drawerBackdrop {
 
 @media (max-width: 1023px) {
   .layout-shell,
-  .shell#appShell {
+  .shell {
     grid-template-columns: minmax(0, 1fr) !important;
     padding: 12px 14px 56px !important;
   }

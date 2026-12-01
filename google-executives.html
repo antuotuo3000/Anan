@@ -99,12 +99,19 @@
       margin-bottom: 24px;
     }
     .company-pills {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
       gap: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
+    .company-pills::-webkit-scrollbar { display: none; }
     .company-pill {
+      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -118,6 +125,7 @@
       font-weight: 500;
       color: var(--text-sub-600);
       cursor: pointer;
+      white-space: nowrap;
       transition: all 140ms ease;
     }
     .company-pill:hover {

@@ -879,20 +879,23 @@
     }
     .cb-card:hover .cb-mini-wrap { transform: scale(1.035); }
 
-    /* AlignUI Tactile Miniature UI Illustrations inside .cb-thumb */
-    .cb-ui-surface {
-      background: #ffffff; border-radius: 12px;
-      border: 1px solid rgba(14, 18, 27, 0.05);
-      box-shadow: 0 10px 24px -10px rgba(14, 18, 27, 0.14), 0 2px 6px rgba(14, 18, 27, 0.04);
+    /* AlignUI Tactile Company Logo Plaques inside .cb-thumb */
+    .cb-logo-plaque {
+      background: #ffffff; border-radius: 22px;
+      border: 1px solid rgba(14, 18, 27, 0.055);
+      box-shadow: 0 12px 26px -10px rgba(14, 18, 27, 0.15), 0 2px 6px rgba(14, 18, 27, 0.04);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
-    [data-theme="dark"] .cb-ui-surface {
-      background: #24262c; border-color: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+    .cb-logo-plaque.is-sq { width: 88px; height: 88px; }
+    .cb-logo-plaque.is-wide { width: 146px; height: 78px; border-radius: 18px; padding: 0 14px; }
+    .cb-logo-plaque.is-circle { width: 86px; height: 86px; border-radius: 999px; }
+    [data-theme="dark"] .cb-logo-plaque {
+      background: #24262c; border-color: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6);
     }
-    .cb-sk { background: #eceef2; border-radius: 999px; }
-    [data-theme="dark"] .cb-sk { background: rgba(255, 255, 255, 0.1); }
-    .cb-sk-soft { background: #f4f5f7; border-radius: 6px; border: 1px solid #eceef2; }
-    [data-theme="dark"] .cb-sk-soft { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.08); }
+    .cb-logo-ink { fill: #14161a; color: #14161a; }
+    [data-theme="dark"] .cb-logo-ink { fill: #f5f6f8; color: #f5f6f8; }
 
     .cb-card-title {
       margin-top: 12px; font-size: 0.92rem; font-weight: 600;
@@ -3524,118 +3527,97 @@
       }
 
       function buildCompanyMiniGraphic(item) {
-        const t = item.ticker;
-        if (item.kind === 'auth') {
-          /* Card 1 (Google): Vertical floating Auth/Hub Card — 1:1 AlignUI top-left archetype */
+        if (item.id === 'google') {
+          /* Official 4-color Google G Logo */
           return `
-            <div class="cb-ui-surface" style="width:104px;padding:12px 10px 10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;">
-              <div style="width:24px;height:24px;border-radius:999px;background:#5c4ce6;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 10px rgba(92,76,230,0.32);">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
-              </div>
-              <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;">
-                <div class="cb-sk" style="width:46px;height:5px;"></div>
-                <div class="cb-sk" style="width:68px;height:4px;opacity:0.65;"></div>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin-top:1px;">
-                <div class="cb-sk-soft" style="height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#8e95a2;">G</div>
-                <div class="cb-sk-soft" style="height:14px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#8e95a2;">AI</div>
-                <div class="cb-sk-soft" style="height:14px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#8e95a2;">YT</div>
-              </div>
-              <div class="cb-sk-soft" style="width:100%;height:13px;"></div>
-              <div class="cb-sk-soft" style="width:100%;height:13px;"></div>
-              <div style="width:100%;height:17px;border-radius:999px;background:#6846ff;box-shadow:0 4px 10px rgba(104,70,255,0.3);margin-top:2px;"></div>
-            </div>`;
-        }
-        if (item.kind === 'check') {
-          /* Card 2 (Amazon): Elevated white squircle badge with bold green checkmark — 1:1 AlignUI card 2 */
-          return `
-            <div class="cb-ui-surface" style="width:70px;height:70px;border-radius:18px;display:flex;align-items:center;justify-content:center;">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>`;
-        }
-        if (item.kind === 'cmd') {
-          /* Card 3 (Berkshire): Command Menu search bar + orange caret + ⌘K + pointer — 1:1 AlignUI card 3 */
-          return `
-            <div style="width:146px;display:flex;flex-direction:column;gap:6px;position:relative;">
-              <div class="cb-ui-surface" style="height:28px;border-radius:9px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;">
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9aa0ab" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-                  <div class="cb-sk" style="width:44px;height:5px;"></div>
-                  <span style="width:2px;height:13px;border-radius:2px;background:#f2552c;"></span>
-                </div>
-                <span style="font-size:8px;font-family:var(--font-mono);font-weight:600;color:#8e95a2;background:var(--bg-weak-50);padding:2px 4px;border-radius:4px;">${t}</span>
-              </div>
-              <div class="cb-ui-surface" style="border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;gap:7px;">
-                <div class="cb-sk" style="width:92%;height:6px;"></div>
-                <div class="cb-sk" style="width:100%;height:6px;opacity:0.7;"></div>
-                <div class="cb-sk" style="width:76%;height:6px;opacity:0.55;"></div>
-              </div>
-              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;top:16px;right:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.16));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#8e95a2" stroke="#fff" stroke-width="1.5"/></svg>
-            </div>`;
-        }
-        if (item.kind === 'dropdown') {
-          /* Card 4 (SpaceX): Dropdown trigger + list + blue cursor pointer — 1:1 AlignUI card 4 */
-          return `
-            <div style="width:146px;display:flex;flex-direction:column;gap:6px;position:relative;">
-              <div class="cb-ui-surface" style="height:24px;border-radius:8px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;">
-                <div class="cb-sk" style="width:74px;height:5px;"></div>
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="#9aa0ab"><path d="M12 7l7 10H5z"/></svg>
-              </div>
-              <div class="cb-ui-surface" style="border-radius:10px;padding:7px 7px;display:flex;flex-direction:column;gap:5px;">
-                <div style="padding:3px 5px;"><div class="cb-sk" style="width:82%;height:5px;"></div></div>
-                <div style="padding:5px 6px;border-radius:6px;background:var(--bg-weak-50);display:flex;align-items:center;justify-content:space-between;">
-                  <div class="cb-sk" style="width:74%;height:5px;background:#cfd4dc;"></div>
-                  <svg width="7" height="7" viewBox="0 0 24 24" fill="#9aa0ab"><path d="M9 5l9 7-9 7z"/></svg>
-                </div>
-                <div style="padding:3px 5px;"><div class="cb-sk" style="width:68%;height:5px;opacity:0.65;"></div></div>
-              </div>
-              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;bottom:14px;right:20px;filter:drop-shadow(0 2px 4px rgba(51,92,255,0.35));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#335cff" stroke="#fff" stroke-width="1.5"/></svg>
-            </div>`;
-        }
-        if (item.kind === 'upload') {
-          /* Card 5 (Anthropic): File Upload / Constitutional Card with coral tag — 1:1 AlignUI card 5 */
-          return `
-            <div style="position:relative;width:142px;height:96px;display:flex;align-items:center;justify-content:center;">
-              <div class="cb-ui-surface" style="width:130px;height:82px;border-radius:13px;padding:9px;display:flex;align-items:center;justify-content:center;">
-                <div style="width:100%;height:100%;border-radius:9px;border:1.5px dashed var(--stroke-soft-200);display:flex;align-items:center;justify-content:center;">
-                  <div style="width:26px;height:26px;border-radius:999px;background:var(--bg-weak-50);display:flex;align-items:center;justify-content:center;color:#9aa0ab;">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V8"/><polyline points="8.5 11.5 12 8 15.5 11.5"/><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-.7A6 6 0 1 0 6 14.8"/></svg>
-                  </div>
-                </div>
-              </div>
-              <div style="position:absolute;right:8px;bottom:4px;background:#fff;border:1px solid rgba(14,18,27,0.06);border-radius:8px;padding:4px 5px;box-shadow:0 6px 14px rgba(14,18,27,0.12);display:flex;align-items:center;">
-                <span style="background:#f26b4e;color:#fff;font-size:7.5px;font-weight:700;padding:2px 5px;border-radius:4px;letter-spacing:0.03em;">${t}</span>
-              </div>
-              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;right:0px;bottom:-4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.16));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#9aa0ab" stroke="#fff" stroke-width="1.5"/></svg>
-            </div>`;
-        }
-        if (item.kind === 'modal') {
-          /* Card 6 (Coca-Cola): Modal Card with soft pill CTA + pointer — 1:1 AlignUI card 6 */
-          return `
-            <div style="position:relative;width:138px;">
-              <div class="cb-ui-surface" style="border-radius:14px;padding:13px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;">
-                <div style="width:20px;height:20px;border-radius:999px;background:#eceef2;"></div>
-                <div class="cb-sk" style="width:74px;height:5px;"></div>
-                <div class="cb-sk" style="width:94px;height:4px;opacity:0.65;"></div>
-                <div style="width:52px;height:15px;border-radius:999px;background:#6bd19b;margin-top:3px;"></div>
-              </div>
-              <svg width="15" height="15" viewBox="0 0 24 24" style="position:absolute;bottom:4px;right:32px;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.16));"><path d="M5 3l14 7-6.5 2L10 19z" fill="#b4bac4" stroke="#fff" stroke-width="1.5"/></svg>
-            </div>`;
-        }
-        if (item.kind === 'avatar') {
-          /* Card 7 (Disney): Crisp elevated Avatar portrait circle — 1:1 AlignUI card 7 */
-          return `
-            <div class="cb-ui-surface" style="width:86px;height:86px;border-radius:999px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;">
-              <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
-                <circle cx="40" cy="30" r="15" fill="#eceef2"/>
-                <path d="M14 74c2-15 13-24 26-24s24 9 26 24" fill="#eceef2"/>
+            <div class="cb-logo-plaque is-sq" aria-label="Google Logo">
+              <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
               </svg>
             </div>`;
         }
-        /* Card 8 (Buffett): Crisp elevated Radio / Circle-of-Competence bullseye — 1:1 AlignUI card 8 */
+        if (item.id === 'amzn') {
+          /* Amazon iconic 'a' + orange curved smile arrow */
+          return `
+            <div class="cb-logo-plaque is-sq" aria-label="Amazon Logo">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <text x="32" y="37" text-anchor="middle" class="cb-logo-ink" style="font-family:Inter,Arial,sans-serif;font-weight:800;font-size:36px;letter-spacing:-0.04em;">a</text>
+                <path d="M13 44.5C21.5 51 35.5 52.5 47.5 46.8" stroke="#FF9900" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M43.2 43.2L49.8 45.6L47.1 52.1" stroke="#FF9900" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>`;
+        }
+        if (item.id === 'brk') {
+          /* Berkshire Hathaway iconic navy serif crest */
+          return `
+            <div class="cb-logo-plaque is-wide" style="background:linear-gradient(155deg,#192f60 0%,#102047 100%);border-color:rgba(255,255,255,0.12);" aria-label="Berkshire Hathaway Logo">
+              <div style="text-align:center;color:#ffffff;line-height:1.15;">
+                <div style="font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:15px;letter-spacing:0.12em;">BERKSHIRE</div>
+                <div style="font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:11.5px;letter-spacing:0.22em;opacity:0.88;margin-top:3px;">HATHAWAY</div>
+                <div style="width:42px;height:1px;background:rgba(255,255,255,0.35);margin:5px auto 0;"></div>
+              </div>
+            </div>`;
+        }
+        if (item.id === 'spcx') {
+          /* SpaceX wordmark + signature sweeping orbital X arc */
+          return `
+            <div class="cb-logo-plaque is-wide" aria-label="SpaceX Logo">
+              <svg width="124" height="34" viewBox="0 0 180 46" fill="none">
+                <text x="8" y="33" class="cb-logo-ink" style="font-family:Inter,Arial,sans-serif;font-weight:700;font-size:21px;letter-spacing:0.2em;">SPACE</text>
+                <path d="M126 34L142 20" stroke="currentColor" class="cb-logo-ink" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M124 16L146 34" stroke="currentColor" class="cb-logo-ink" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M132 25C143 13 158 7 174 5" stroke="#005288" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+            </div>`;
+        }
+        if (item.id === 'ant') {
+          /* Anthropic iconic geometric slanted A\ emblem */
+          return `
+            <div class="cb-logo-plaque is-sq" style="background:#f5efe6;border-color:rgba(25,25,24,0.08);" aria-label="Anthropic Logo">
+              <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                <path d="M27.2 14H19.4L8.5 48H16.4L18.8 40.2H29.4L31.8 48H39.8L27.2 14ZM20.8 33.8L24.1 22.8L27.4 33.8H20.8Z" fill="#191918"/>
+                <path d="M36.5 14H44.4L55.5 48H47.6L36.5 14Z" fill="#D97757"/>
+              </svg>
+            </div>`;
+        }
+        if (item.id === 'ko') {
+          /* Coca-Cola iconic crimson red disc with white script & wave */
+          return `
+            <div class="cb-logo-plaque is-circle" style="background:linear-gradient(145deg,#f40009 0%,#c90007 100%);border-color:rgba(255,255,255,0.18);box-shadow:0 14px 28px -10px rgba(244,0,9,0.42);" aria-label="Coca-Cola Logo">
+              <svg width="74" height="50" viewBox="0 0 110 70" fill="none">
+                <text x="55" y="40" text-anchor="middle" fill="#ffffff" style="font-family:Georgia,'Brush Script MT',serif;font-style:italic;font-weight:700;font-size:21px;letter-spacing:-0.01em;">Coca-Cola</text>
+                <path d="M16 51C36 44 68 58 94 46" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+              </svg>
+            </div>`;
+        }
+        if (item.id === 'dis') {
+          /* Disney iconic midnight-blue badge with shooting-star arc & script */
+          return `
+            <div class="cb-logo-plaque is-sq" style="background:linear-gradient(145deg,#0f2a75 0%,#1d4ed8 100%);border-color:rgba(255,255,255,0.16);box-shadow:0 14px 28px -10px rgba(29,78,216,0.42);" aria-label="Disney Logo">
+              <svg width="72" height="58" viewBox="0 0 100 80" fill="none">
+                <path d="M12 46C22 14 78 10 88 38" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.92"/>
+                <circle cx="88" cy="38" r="2.2" fill="#fde047"/>
+                <text x="50" y="54" text-anchor="middle" fill="#ffffff" style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:24px;letter-spacing:0.01em;">Disney</text>
+              </svg>
+            </div>`;
+        }
+        /* Warren Buffett iconic editorial portrait emblem (glasses + silver hair + suit tie) */
         return `
-          <div class="cb-ui-surface" style="width:72px;height:72px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
-            <span style="width:26px;height:26px;border-radius:999px;background:#44b97c;box-shadow:0 4px 12px rgba(68,185,124,0.34);"></span>
+          <div class="cb-logo-plaque is-circle" style="background:linear-gradient(160deg,#182436 0%,#263854 100%);border:2px solid rgba(255,255,255,0.14);box-shadow:0 14px 28px -10px rgba(15,23,42,0.42);" aria-label="Warren Buffett Emblem">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M19 26c0-8 5.8-13 13-13s13 5 13 13c0 1.4-.2 2.8-.6 4-1.4-4-5.2-6.8-12.4-6.8S21 26 19.6 30c-.4-1.2-.6-2.6-.6-4z" fill="#e2e8f0"/>
+              <circle cx="32" cy="31" r="10.5" fill="#f1f5f9"/>
+              <rect x="23.5" y="28.2" width="7.2" height="5.2" rx="2.4" stroke="#1e293b" stroke-width="1.7" fill="#ffffff"/>
+              <rect x="33.3" y="28.2" width="7.2" height="5.2" rx="2.4" stroke="#1e293b" stroke-width="1.7" fill="#ffffff"/>
+              <line x1="30.7" y1="30.8" x2="33.3" y2="30.8" stroke="#1e293b" stroke-width="1.6"/>
+              <path d="M28.5 36.8c1.8 1.5 5.2 1.5 7 0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M16 56c1.5-8.5 7.5-13 16-13s14.5 4.5 16 13" fill="#0f172a"/>
+              <path d="M27.5 43.3L32 51l4.5-7.7" fill="#ffffff"/>
+              <path d="M32 45.2l-1.9 7.8h3.8L32 45.2z" fill="#e11d48"/>
+            </svg>
           </div>`;
       }
 

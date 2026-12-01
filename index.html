@@ -504,11 +504,13 @@
     }
     .avatar-stack { display: inline-flex; align-items: center; }
     .stack-dot {
-      width: 22px; height: 22px; border-radius: 50%; margin-left: -6px;
+      width: 26px; height: 26px; border-radius: 50%; margin-left: -7px;
       border: 2px solid var(--bg-white-0); color: #ffffff;
-      font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700;
+      overflow: hidden; box-shadow: 0 1px 3px rgba(14, 18, 27, 0.14);
       display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
+    .stack-dot svg { display: block; width: 100%; height: 100%; }
     .stack-dot:first-child { margin-left: 0; }
     .trust-divider { width: 1px; height: 14px; background: var(--stroke-soft-200); }
 
@@ -2048,10 +2050,48 @@
           <!-- Trust Avatar Stack Chip -->
           <div class="hero-trust-chip" style="cursor:pointer;" data-open="google-12-products">
             <span class="avatar-stack" aria-hidden="true">
-              <span class="stack-dot" style="background:#1fc16b;">GO</span>
-              <span class="stack-dot" style="background:#f2552c;">ON</span>
-              <span class="stack-dot" style="background:#335cff;">MO</span>
-              <span class="stack-dot" style="background:#171717;">AP</span>
+              <!-- Google Logo -->
+              <span class="stack-dot" style="background:#ffffff;" title="Google">
+                <svg viewBox="0 0 48 48" style="width:15px;height:15px;" fill="none">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+              </span>
+              <!-- Apple Logo -->
+              <span class="stack-dot" style="background:#171717;" title="Apple">
+                <svg viewBox="0 0 24 24" style="width:13px;height:13px;" fill="#ffffff">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                </svg>
+              </span>
+              <!-- Warren Buffett Portrait -->
+              <span class="stack-dot" style="background:linear-gradient(155deg,#1e3a5f,#0f172a);" title="Warren Buffett">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M19 25c0-8 5.8-13 13-13s13 5 13 13c0 1.5-.2 2.8-.6 4-1.4-4-5.2-6.8-12.4-6.8S21 25 19.6 29c-.4-1.2-.6-2.5-.6-4z" fill="#e2e8f0"/>
+                  <circle cx="32" cy="30" r="10.5" fill="#fde6d2"/>
+                  <rect x="23" y="27" width="7.4" height="5.4" rx="2.4" stroke="#1e293b" stroke-width="1.9" fill="#ffffff"/>
+                  <rect x="33.6" y="27" width="7.4" height="5.4" rx="2.4" stroke="#1e293b" stroke-width="1.9" fill="#ffffff"/>
+                  <line x1="30.4" y1="29.7" x2="33.6" y2="29.7" stroke="#1e293b" stroke-width="1.8"/>
+                  <path d="M28.5 36.2c1.8 1.5 5.2 1.5 7 0" stroke="#7c5a46" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M15 58c1.5-9.5 7.8-14.5 17-14.5s15.5 5 17 14.5" fill="#0f172a"/>
+                  <path d="M27.5 43.8L32 52l4.5-8.2" fill="#ffffff"/>
+                  <path d="M32 45.6l-2 8.4h4L32 45.6z" fill="#e11d48"/>
+                </svg>
+              </span>
+              <!-- Steve Jobs Portrait -->
+              <span class="stack-dot" style="background:linear-gradient(155deg,#3f3f46,#18181b);" title="Steve Jobs">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M20 26c0-7.5 5.2-13 12-13s12 5.5 12 13v2H20v-2z" fill="#52525b"/>
+                  <circle cx="32" cy="30" r="10.5" fill="#f7dcc6"/>
+                  <circle cx="27" cy="29.5" r="3.6" stroke="#27272a" stroke-width="1.7" fill="rgba(255,255,255,0.65)"/>
+                  <circle cx="37" cy="29.5" r="3.6" stroke="#27272a" stroke-width="1.7" fill="rgba(255,255,255,0.65)"/>
+                  <line x1="30.6" y1="29.5" x2="33.4" y2="29.5" stroke="#27272a" stroke-width="1.6"/>
+                  <path d="M24 34c1.2 4.5 4.5 6.8 8 6.8s6.8-2.3 8-6.8c-1.5 2.4-4.2 3.8-8 3.8s-6.5-1.4-8-3.8z" fill="#71717a" opacity="0.65"/>
+                  <path d="M15 58c1.6-9.5 7.6-14.5 17-14.5s15.4 5 17 14.5" fill="#18181b"/>
+                  <rect x="26.5" y="40.5" width="11" height="5.5" rx="2.5" fill="#18181b"/>
+                </svg>
+              </span>
             </span>
             <span class="trust-divider" aria-hidden="true"></span>
             <span data-i18n-html="heroTrust"><strong>王安安数据中心</strong> · 持续深研 20+ 核心高管与标杆企业</span>
@@ -3223,6 +3263,39 @@
           spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>`
         };
 
+        const renderShowcaseBadge = (code, size) => {
+          const sz = size || 38;
+          const wrap = (bg, inner, border) =>
+            `<span style="width:${sz}px;height:${sz}px;border-radius:50%;background:${bg};border:1px solid ${border || 'rgba(14,18,27,0.08)'};display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 3px 8px -3px rgba(14,18,27,0.16);">${inner}</span>`;
+          const googleSvg = `<svg width="${Math.round(sz*0.56)}" height="${Math.round(sz*0.56)}" viewBox="0 0 48 48" fill="none"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.01 24.01 0 0 0 0 21.56l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+          const appleSvg = `<svg width="${Math.round(sz*0.52)}" height="${Math.round(sz*0.52)}" viewBox="0 0 24 24" fill="#ffffff"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>`;
+          const buffettSvg = `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none"><path d="M19 25c0-8 5.8-13 13-13s13 5 13 13c0 1.5-.2 2.8-.6 4-1.4-4-5.2-6.8-12.4-6.8S21 25 19.6 29c-.4-1.2-.6-2.5-.6-4z" fill="#e2e8f0"/><circle cx="32" cy="30" r="10.5" fill="#fde6d2"/><rect x="23" y="27" width="7.4" height="5.4" rx="2.4" stroke="#1e293b" stroke-width="1.9" fill="#ffffff"/><rect x="33.6" y="27" width="7.4" height="5.4" rx="2.4" stroke="#1e293b" stroke-width="1.9" fill="#ffffff"/><line x1="30.4" y1="29.7" x2="33.6" y2="29.7" stroke="#1e293b" stroke-width="1.8"/><path d="M28.5 36.2c1.8 1.5 5.2 1.5 7 0" stroke="#7c5a46" stroke-width="1.6" stroke-linecap="round"/><path d="M15 58c1.5-9.5 7.8-14.5 17-14.5s15.5 5 17 14.5" fill="#0f172a"/><path d="M27.5 43.8L32 52l4.5-8.2" fill="#ffffff"/><path d="M32 45.6l-2 8.4h4L32 45.6z" fill="#e11d48"/></svg>`;
+          const jobsSvg = `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none"><path d="M20 26c0-7.5 5.2-13 12-13s12 5.5 12 13v2H20v-2z" fill="#52525b"/><circle cx="32" cy="30" r="10.5" fill="#f7dcc6"/><circle cx="27" cy="29.5" r="3.6" stroke="#27272a" stroke-width="1.7" fill="rgba(255,255,255,0.65)"/><circle cx="37" cy="29.5" r="3.6" stroke="#27272a" stroke-width="1.7" fill="rgba(255,255,255,0.65)"/><line x1="30.6" y1="29.5" x2="33.4" y2="29.5" stroke="#27272a" stroke-width="1.6"/><path d="M24 34c1.2 4.5 4.5 6.8 8 6.8s6.8-2.3 8-6.8c-1.5 2.4-4.2 3.8-8 3.8s-6.5-1.4-8-3.8z" fill="#71717a" opacity="0.65"/><path d="M15 58c1.6-9.5 7.6-14.5 17-14.5s15.4 5 17 14.5" fill="#18181b"/><rect x="26.5" y="40.5" width="11" height="5.5" rx="2.5" fill="#18181b"/></svg>`;
+          const muskSvg = `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none"><path d="M20 27c0-8.2 5.2-13.5 12-13.5S44 18.8 44 27c-2.2-4.8-6.8-6.5-12-6.5s-9.8 1.7-12 6.5z" fill="#27272a"/><circle cx="32" cy="31" r="10.2" fill="#f8dec9"/><circle cx="28" cy="30" r="1.3" fill="#1e293b"/><circle cx="36" cy="30" r="1.3" fill="#1e293b"/><path d="M28.8 36c2 1.2 4.4 1.2 6.4 0" stroke="#7c5a46" stroke-width="1.5" stroke-linecap="round"/><path d="M14 58c1.8-9.5 8-14.5 18-14.5s16.2 5 18 14.5" fill="#111827"/><path d="M26 44l6 8 6-8" fill="#1f2937"/></svg>`;
+          const shotwellSvg = `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none"><path d="M18 32c0-11 5.6-18 14-18s14 7 14 18c0 5-1.6 9-3.6 11.5H21.6C19.6 41 18 37 18 32z" fill="#eab308"/><circle cx="32" cy="30" r="9.8" fill="#fde6d2"/><circle cx="28.3" cy="29.5" r="1.2" fill="#1e293b"/><circle cx="35.7" cy="29.5" r="1.2" fill="#1e293b"/><path d="M28.8 35.5c2 1.4 4.4 1.4 6.4 0" stroke="#9a5b46" stroke-width="1.5" stroke-linecap="round"/><path d="M16 58c1.6-8.8 7.5-13.5 16-13.5s14.4 4.7 16 13.5" fill="#1e3a8a"/><path d="M28 44.5L32 51l4-6.5" fill="#ffffff"/></svg>`;
+          const map = {
+            GG: () => wrap('#ffffff', googleSvg),
+            SR: () => wrap('#ffffff', googleSvg),
+            YT: () => wrap('#ff0000', `<svg width="${Math.round(sz*0.5)}" height="${Math.round(sz*0.5)}" viewBox="0 0 24 24" fill="#ffffff"><path d="M9.5 7.5v9l7-4.5-7-4.5z"/></svg>`, 'rgba(255,0,0,0.2)'),
+            GC: () => wrap('#ffffff', `<svg width="${Math.round(sz*0.58)}" height="${Math.round(sz*0.58)}" viewBox="0 0 24 24" fill="none"><path d="M17.5 19H7a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.8 9a4 4 0 0 1-.3 10z" fill="#4285F4"/><path d="M12 5a6 6 0 0 1 5.8 4H12V5z" fill="#EA4335"/><path d="M7 19a4.5 4.5 0 0 1-.9-8.9L12 12v7H7z" fill="#34A853"/></svg>`),
+            GM: () => wrap('linear-gradient(135deg,#4f46e5,#9333ea)', `<svg width="${Math.round(sz*0.54)}" height="${Math.round(sz*0.54)}" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2c.5 5 5 9.5 10 10-5 .5-9.5 5-10 10-.5-5-5-9.5-10-10 5-.5 9.5-5 10-10z"/></svg>`, 'rgba(99,102,241,0.25)'),
+            EM: () => wrap('linear-gradient(155deg,#1e293b,#334155)', muskSvg, 'rgba(255,255,255,0.14)'),
+            GS: () => wrap('linear-gradient(155deg,#0284c7,#1d4ed8)', shotwellSvg, 'rgba(255,255,255,0.14)'),
+            BJ: () => wrap('#0f172a', `<svg width="${Math.round(sz*0.62)}" height="${Math.round(sz*0.62)}" viewBox="0 0 24 24" fill="none"><path d="M5 18L19 6" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><path d="M5 6L16 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>`, 'rgba(255,255,255,0.12)'),
+            WB: () => wrap('linear-gradient(155deg,#1e3a5f,#0f172a)', buffettSvg, 'rgba(255,255,255,0.14)'),
+            AP: () => wrap('#171717', appleSvg, 'rgba(255,255,255,0.12)'),
+            WW: () => wrap('#171717', appleSvg, 'rgba(255,255,255,0.12)'),
+            KO: () => wrap('#e61a27', `<svg width="${Math.round(sz*0.76)}" height="${Math.round(sz*0.5)}" viewBox="0 0 60 36"><text x="30" y="23" text-anchor="middle" fill="#fff" style="font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:15px;">Coke</text></svg>`, 'rgba(230,26,39,0.25)'),
+            JP: () => wrap('#162c5b', `<span style="font-family:Georgia,serif;font-weight:700;font-size:${Math.round(sz*0.34)}px;color:#fff;letter-spacing:0.04em;">BH</span>`, 'rgba(255,255,255,0.15)'),
+            AX: () => wrap('#016fd0', `<span style="font-family:Inter,sans-serif;font-weight:800;font-size:${Math.round(sz*0.26)}px;color:#fff;letter-spacing:0.03em;">AMEX</span>`, 'rgba(1,111,208,0.25)'),
+            SJ: () => wrap('linear-gradient(155deg,#3f3f46,#18181b)', jobsSvg, 'rgba(255,255,255,0.14)'),
+            '01': () => wrap('#171717', appleSvg, 'rgba(255,255,255,0.12)'),
+            '02': () => wrap('linear-gradient(155deg,#3f3f46,#18181b)', jobsSvg, 'rgba(255,255,255,0.14)'),
+            '03': () => wrap('linear-gradient(135deg,#f2552c,#ea580c)', `<svg width="${Math.round(sz*0.52)}" height="${Math.round(sz*0.52)}" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2l2.6 6.8L21 12l-6.4 3.2L12 22l-2.6-6.8L3 12l6.4-3.2L12 2z"/></svg>`, 'rgba(242,85,44,0.25)')
+          };
+          return (map[code] ? map[code]() : wrap('var(--bg-weak-50)', `<span style="font-size:11px;font-weight:700;color:var(--text-strong-950);">${code}</span>`));
+        };
+
         document.getElementById('browser-canvas-mount').innerHTML = `
           <div class="browser-canvas">
             <!-- Left Column (Mirrors Profile + Dark Mode Toggle + Nav Menu + Social Bar + Peek Card) -->
@@ -3230,7 +3303,7 @@
               <div class="ui-card">
                 <div class="ui-profile-head" style="cursor:pointer;" data-open-url="${d.reportUrl}">
                   <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                    <span class="ui-avatar" style="background:${d.profile.avBg};">${d.profile.av}</span>
+                    ${renderShowcaseBadge(d.profile.av, 38)}
                     <div style="min-width:0;">
                       <div style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-strong-950);">${d.profile.name}</div>
                       <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.profile.sub}</div>
@@ -3282,7 +3355,7 @@
               </div>
 
               <div class="ui-card ui-peek-card" data-open-url="${d.reportUrl}">
-                <div class="ui-peek-av" style="background:${d.peek.avBg};">${d.peek.av}</div>
+                <div style="display:flex;justify-content:center;margin-bottom:8px;">${renderShowcaseBadge(d.peek.av, 42)}</div>
                 <div style="font-size:0.84rem;font-weight:600;color:var(--text-strong-950);">${d.peek.name}</div>
                 <div class="paragraph-xs" style="margin-top:2px;">${d.peek.sub}</div>
               </div>
@@ -3336,7 +3409,7 @@
                   ${d.listCard.rows.map(r => `
                     <div class="ui-member-row" data-open-url="${d.reportUrl}">
                       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                        <span class="ui-member-av" style="background:${r.avBg};color:${r.avColor};">${r.av}</span>
+                        ${renderShowcaseBadge(r.av, 32)}
                         <div style="min-width:0;">
                           <div style="font-size:0.82rem;font-weight:600;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div>
                           <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.sub}</div>

@@ -193,6 +193,17 @@
     if (langZh) langZh.addEventListener('click', () => { safeSet('anan_lang', 'zh'); updateFooterWordmark('zh'); });
     if (langEn) langEn.addEventListener('click', () => { safeSet('anan_lang', 'en'); updateFooterWordmark('en'); });
 
+    // Support deep-linking directly to a specific executive or product via ?ip=<id>
+    try {
+      const targetIp = new URLSearchParams(window.location.search).get('ip');
+      if (targetIp) {
+        setTimeout(() => {
+          const btn = document.querySelector(`[data-ip="${targetIp}"], [data-exec="${targetIp}"], [data-id="${targetIp}"]`);
+          if (btn) btn.click();
+        }, 160);
+      }
+    } catch (e) {}
+
     window.addEventListener('message', function (ev) {
       const data = ev && ev.data;
       if (!data || data.type !== 'anan-sync') return;

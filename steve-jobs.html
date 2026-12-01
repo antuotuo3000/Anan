@@ -3450,7 +3450,7 @@
         <!-- SITE_RELATED_NAV_START -->
         <div class="co-side-nav" id="companySubfolderHub" data-co-key="ANAN_PORTAL">
           <div class="co-side-head">
-            <span class="co-side-title mono">ANAN · 01/05</span>
+            <span class="co-side-title mono">AAPL · 01/01</span>
             <a href="./index.html" class="co-side-home" data-i18n-zh="← 首页" data-i18n-en="← Home">← 首页</a>
           </div>
           <div class="co-side-actions">
@@ -3465,10 +3465,6 @@
           </div>
           <div class="co-side-list">
             <a class="co-hub-item active" data-co-item-cat="Leader" href="./steve-jobs.html" aria-current="page" title="史蒂夫·乔布斯 (1955–2011) 深度商业与产品战略研报"><span class="co-hub-ticker mono">01</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="史蒂夫·乔布斯 (1955–2011) 深度商业研究报告" data-i18n-en="Steve Jobs (1955–2011) Strategic Monograph">史蒂夫·乔布斯 (1955–2011) 深度商业研究报告</span><span class="co-hub-meta mono">AAPL · 当前阅读</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="Leader" href="./google-executives.html" title="Alphabet &amp; Google 20 大核心高管全景深度研报"><span class="co-hub-ticker mono">02</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Alphabet &amp; Google 20 大核心高管全景图谱" data-i18n-en="Google 20 Senior Executives Analysis">Alphabet &amp; Google 20 大核心高管全景图谱</span><span class="co-hub-meta mono">GOOGL · 高管图谱</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="Company" href="./reports/On_11_Blockbuster_Products.html" title="昂跑 On Holding 11 大核心爆款产品深度研报"><span class="co-hub-ticker mono">03</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="昂跑 On Holding 11 大爆款产品矩阵" data-i18n-en="On Holding 11 Blockbuster Products">昂跑 On Holding 11 大爆款产品矩阵</span><span class="co-hub-meta mono">ONON · 产品矩阵</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="Company" href="./reports/Altria_Corporate_Culture_Analysis.html" title="奥驰亚集团 Altria 企业文化与组织架构深度研报"><span class="co-hub-ticker mono">04</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="奥驰亚 Altria 企业文化与组织架构" data-i18n-en="Altria Corporate Culture &amp; Organization">奥驰亚 Altria 企业文化与组织架构</span><span class="co-hub-meta mono">MO · 企业文化</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="Portal" href="./blocks.html" title="AlignUI Pro Blocks 研报模块库"><span class="co-hub-ticker mono">05</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="王安安数据中心 · Pro Blocks 研报库" data-i18n-en="Anan Research · Pro Blocks Gallery">王安安数据中心 · Pro Blocks 研报库</span><span class="co-hub-meta mono">PRO · 16 模块</span></span></a>
           </div>
           <script>(function(){var h=document.getElementById("companySubfolderHub");if(!h)return;var sk="co_hub_cat_"+(h.getAttribute("data-co-key")||"");function applyCat(cat){var ps=h.querySelectorAll("[data-co-cat]");var okAny=false;for(var i=0;i<ps.length;i++){var ok=ps[i].getAttribute("data-co-cat")===cat;ps[i].classList.toggle("active",ok);if(ok)okAny=true;}if(!okAny&&ps.length){cat="ALL";ps[0].classList.add("active");}var its=h.querySelectorAll("[data-co-item-cat]");for(var j=0;j<its.length;j++){its[j].classList.toggle("co-hub-hidden",!(cat==="ALL"||its[j].getAttribute("data-co-item-cat")===cat));}try{if(sk)sessionStorage.setItem(sk,cat);}catch(e){}}h.addEventListener("click",function(e){var t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(!t||!t.closest)return;var b=t.closest("[data-co-cat]");if(b){e.preventDefault();applyCat(b.getAttribute("data-co-cat")||"ALL");}},true);})();</script>
         </div>
@@ -5264,5 +5260,10 @@ html[data-theme="dark"],html.dark,body.dark{--dd-logo:#3399FF}
 .lang-switch .lang-btn:not(.is-active):hover,#langSwitchGroup button:not(.active):hover{background:var(--bg-white-0);border-color:var(--stroke-sub-300)}
 </style>
 <style id="hideReadingTools">#muiSidebar .sidebar-actions{display:none!important}</style>
+<style id="sidebarAutoHeight">
+#muiSidebar .sidebar-card,#muiSidebar .mui-nav-list,#tocNavList,#muiSidebar .co-side-nav,#muiSidebar .co-side-list{max-height:none!important;height:auto!important;overflow:visible!important}
+@media(max-width:1023px){#muiSidebar{overflow-y:auto!important}}
+#companySubfolderHub .co-hub-pills,#companySubfolderHub .co-side-actions{display:none!important}
+</style>
 </body>
 </html>

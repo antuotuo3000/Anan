@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="blue" data-radius="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王安安数据中心 · Anan Research — AlignUI 价值投资博客</title>
+  <style>
+    /* ==========================================================================
+       AlignUI v1.2 Design System Tokens
+       ========================================================================== */
+    :root {
+      --gray-0: #ffffff;
+      --gray-50: #f7f7f7;
+      --gray-100: #f5f5f5;
+      --gray-200: #ebebeb;
+      --gray-300: #d1d1d1;
+      --gray-400: #a3a3a3;
+      --gray-500: #7b7b7b;
+      --gray-600: #5c5c5c;
+      --gray-700: #333333;
+      --gray-800: #292929;
+      --gray-900: #262626;
+      --gray-950: #171717;
+      --gray-alpha-24: rgba(163, 163, 163, 0.24);
+      --gray-alpha-16: rgba(163, 163, 163, 0.16);
+
+      --blue-50: #ebf1ff;
+      --blue-200: #c0d5ff;
+      --blue-400: #6895ff;
+      --blue-500: #335cff;
+      --blue-700: #2547d0;
+      --blue-800: #1f3bad;
+      --blue-950: #122368;
+      --blue-alpha-24: rgba(51, 92, 255, 0.24);
+      --blue-alpha-16: rgba(51, 92, 255, 0.14);
+
+      --orange-50: #fff3eb;
+      --orange-400: #ff8a5b;
+      --orange-500: #f2552c;
+      --orange-600: #df441b;
+      --orange-950: #71230a;
+      --orange-alpha-24: rgba(242, 85, 44, 0.24);
+      --orange-alpha-16: rgba(242, 85, 44, 0.14);
+
+      --green-50: #e0faec;
+      --green-400: #3ee089;
+      --green-500: #1fc16b;
+      --green-600: #1daf61;
+      --green-700: #178c4e;
+      --green-950: #0b4627;
+      --green-alpha-24: rgba(31, 193, 107, 0.24);
+      --green-alpha-16: rgba(31, 193, 107, 0.14);
+
+      --teal-50: #e4fbf8;
+      --teal-400: #3fdec9;
+      --teal-500: #22d3bb;
+      --teal-600: #1daf9c;
+      --teal-950: #0b463e;
+      --teal-alpha-24: rgba(34, 211, 187, 0.24);
+      --teal-alpha-16: rgba(34, 211, 187, 0.14);
+
+      --red-50: #ffebec;
+      --red-500: #fb3748;
+      --red-950: #681219;
+
+      /* Light Semantic Tokens */
+      --bg-white-0: var(--gray-0);
+      --bg-weak-25: #fafafa;
+      --bg-weak-50: var(--gray-50);
+      --bg-soft-200: var(--gray-200);
+      --bg-strong-950: var(--gray-950);
+
+      --text-strong-950: var(--gray-950);
+      --text-sub-600: var(--gray-600);
+      --text-soft-400: var(--gray-400);
+      --text-white-0: var(--gray-0);
+
+      --stroke-strong-950: var(--gray-950);
+      --stroke-sub-300: var(--gray-300);
+      --stroke-soft-200: var(--gray-200);
+
+      --primary-base: var(--blue-500);
+      --primary-darker: var(--blue-700);
+      --primary-alpha-24: var(--blue-alpha-24);
+      --primary-alpha-16: var(--blue-alpha-16);
+      --primary-lighter: var(--blue-50);
+      --primary-on-fill: #ffffff;
+
+      --accent-orange: #f2552c;
+      --success-dark: var(--green-950);
+      --success-base: var(--green-500);
+      --success-lighter: var(--green-50);
+      --information-dark: var(--blue-950);
+      --information-base: var(--blue-500);
+      --information-lighter: var(--blue-50);
+      --warning-dark: var(--orange-950);
+      --warning-base: var(--orange-500);
+      --warning-lighter: var(--orange-50);
+      --stable-dark: var(--teal-950);
+      --stable-base: var(--teal-500);
+      --stable-lighter: var(--teal-50);
+
+      --shadow-regular-xs: 0 1px 2px 0 rgba(10, 13, 20, 0.04);
+      --shadow-regular-sm: 0 2px 6px 0 rgba(14, 18, 27, 0.06);
+      --shadow-regular-md: 0 16px 32px -12px rgba(14, 18, 27, 0.12);
+      --shadow-regular-lg: 0 24px 48px -12px rgba(14, 18, 27, 0.18);
+      --shadow-floating-bar: 0 4px 18px -4px rgba(14, 18, 27, 0.07), 0 1px 2px 0 rgba(14, 18, 27, 0.04);
+      --shadow-fancy-primary:
+        0 1px 2px 0 rgba(14, 18, 27, 0.24),
+        0 0 0 1px var(--primary-base),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
+
+      --radius-xs: 6px;
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-full: 9999px;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1100px;
+    }
+
+    [data-theme="dark"] {
+      --bg-white-0: var(--gray-950);
+      --bg-weak-25: #1c1c1c;
+      --bg-weak-50: var(--gray-900);
+      --bg-soft-200: var(--gray-700);
+      --bg-strong-950: var(--gray-0);
+      --text-strong-950: var(--gray-0);
+      --text-sub-600: var(--gray-400);
+      --text-soft-400: var(--gray-500);
+      --text-white-0: var(--gray-950);
+      --stroke-strong-950: var(--gray-0);
+      --stroke-sub-300: var(--gray-600);
+      --stroke-soft-200: var(--gray-800);
+      --primary-lighter: var(--primary-alpha-16);
+      --success-dark: var(--green-400);
+      --success-lighter: var(--green-alpha-16);
+      --information-dark: var(--blue-400);
+      --information-lighter: var(--blue-alpha-16);
+      --warning-dark: var(--orange-400);
+      --warning-lighter: var(--orange-alpha-16);
+      --stable-dark: var(--teal-400);
+      --stable-lighter: var(--teal-alpha-16);
+      --shadow-regular-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.34);
+      --shadow-regular-sm: 0 2px 6px 0 rgba(0, 0, 0, 0.44);
+      --shadow-regular-md: 0 16px 32px -12px rgba(0, 0, 0, 0.56);
+      --shadow-floating-bar: 0 8px 24px -6px rgba(0, 0, 0, 0.52), 0 1px 2px rgba(0, 0, 0, 0.36);
+    }
+
+    /* Warm Paper Reading Skin (护眼暖纸肤色) */
+    [data-theme="paper"] {
+      --bg-white-0: #fbf8f1;
+      --bg-weak-25: #f6f1e6;
+      --bg-weak-50: #f1eadb;
+      --bg-soft-200: #e5dcc9;
+      --bg-strong-950: #231f1a;
+      --text-strong-950: #231f1a;
+      --text-sub-600: #5c5346;
+      --text-soft-400: #8f8472;
+      --text-white-0: #fbf8f1;
+      --stroke-strong-950: #231f1a;
+      --stroke-sub-300: #cfc4ae;
+      --stroke-soft-200: #e5dcc9;
+      --shadow-floating-bar: 0 4px 18px -4px rgba(58, 46, 24, 0.08), 0 1px 2px 0 rgba(58, 46, 24, 0.05);
+    }
+
+    /* Header Bilingual Pill & Skin Switcher */
+    .lang-switch {
+      display: inline-flex; align-items: center; padding: 3px; height: 34px;
+      border-radius: 999px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      gap: 2px;
+    }
+    .lang-btn {
+      height: 26px; padding: 0 9px; border: none; border-radius: 999px; background: transparent;
+      font-size: 0.75rem; font-weight: 500; color: var(--text-sub-600); cursor: pointer;
+      transition: all 140ms var(--ease-out);
+    }
+    .lang-btn:hover { color: var(--text-strong-950); }
+    .lang-btn.is-active {
+      background: var(--bg-white-0); color: var(--text-strong-950);
+      box-shadow: var(--shadow-regular-xs);
+    }
+
+    .skin-trigger-wrap { position: relative; }
+    .skin-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px;
+      border-radius: 999px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-xs); font-size: 0.75rem; font-weight: 500;
+      color: var(--text-sub-600); cursor: pointer; transition: all 140ms var(--ease-out);
+    }
+    .skin-btn:hover { background: var(--bg-weak-50); color: var(--text-strong-950); border-color: var(--stroke-sub-300); }
+    .skin-live-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--primary-base);
+      box-shadow: 0 0 0 2px var(--primary-lighter); flex-shrink: 0;
+    }
+    .skin-popover {
+      position: absolute; top: calc(100% + 10px); right: 0; width: 256px; padding: 14px;
+      border-radius: 16px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-md); opacity: 0; pointer-events: none;
+      transform: translateY(-4px); transition: all 150ms var(--ease-out); z-index: 95;
+    }
+    .skin-popover.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .skin-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .skin-mode-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+      border-radius: 9px; border: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
+      font-size: 0.72rem; font-weight: 500; color: var(--text-sub-600); cursor: pointer; transition: all 140ms;
+    }
+    .skin-mode-btn:hover { color: var(--text-strong-950); border-color: var(--stroke-sub-300); }
+    .skin-mode-btn.is-active { border-color: var(--primary-base); background: var(--primary-lighter); color: var(--text-strong-950); }
+    .skin-chip-preview { width: 22px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.14); }
+    .skin-swatch-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .skin-swatch-btn {
+      height: 30px; border-radius: 8px; border: 1.5px solid var(--stroke-soft-200); background: var(--bg-white-0);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 140ms;
+    }
+    .skin-swatch-btn.is-active { border-color: var(--primary-base); background: var(--primary-lighter); }
+
+    [data-accent="orange"] {
+      --primary-base: var(--orange-500);
+      --primary-darker: var(--orange-600);
+      --primary-alpha-24: var(--orange-alpha-24);
+      --primary-alpha-16: var(--orange-alpha-16);
+      --primary-lighter: var(--orange-50);
+    }
+    [data-theme="dark"][data-accent="orange"] { --primary-lighter: var(--orange-alpha-16); }
+
+    [data-accent="green"] {
+      --primary-base: var(--green-600);
+      --primary-darker: var(--green-700);
+      --primary-alpha-24: var(--green-alpha-24);
+      --primary-alpha-16: var(--green-alpha-16);
+      --primary-lighter: var(--green-50);
+    }
+    [data-theme="dark"][data-accent="green"] { --primary-base: var(--green-500); --primary-lighter: var(--green-alpha-16); }
+
+    [data-accent="teal"] {
+      --primary-base: var(--teal-600);
+      --primary-darker: var(--teal-500);
+      --primary-alpha-24: var(--teal-alpha-24);
+      --primary-alpha-16: var(--teal-alpha-16);
+      --primary-lighter: var(--teal-50);
+    }
+    [data-theme="dark"][data-accent="teal"] { --primary-base: var(--teal-500); --primary-lighter: var(--teal-alpha-16); }
+
+    [data-accent="neutral"] {
+      --primary-base: var(--gray-950);
+      --primary-darker: var(--gray-800);
+      --primary-alpha-24: var(--gray-alpha-24);
+      --primary-alpha-16: var(--gray-alpha-16);
+      --primary-lighter: var(--gray-100);
+      --primary-on-fill: #ffffff;
+    }
+    [data-theme="dark"][data-accent="neutral"] {
+      --primary-base: #ffffff; --primary-darker: #ebebeb; --primary-lighter: var(--gray-alpha-16); --primary-on-fill: #171717;
+    }
+
+    [data-radius="small"] { --radius-xs: 4px; --radius-sm: 6px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 10px; }
+    [data-radius="large"] { --radius-xs: 8px; --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 24px; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-white-0);
+      color: var(--text-strong-950);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; color: inherit; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-mono { font-family: var(--font-mono); }
+
+    /* Typography */
+    .title-h1 { font-size: clamp(2.1rem, 4.4vw, 3.25rem); line-height: 1.15; font-weight: 500; letter-spacing: -0.025em; }
+    .title-h2 { font-size: clamp(1.65rem, 3.1vw, 2.35rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+    .title-h4 { font-size: clamp(1.3rem, 2.1vw, 1.65rem); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+    .title-h5 { font-size: 1.15rem; line-height: 1.4; font-weight: 500; }
+    .title-h6 { font-size: 1rem; line-height: 1.45; font-weight: 500; }
+    .paragraph-lg { font-size: 1.025rem; line-height: 1.7; color: var(--text-sub-600); }
+    .paragraph-sm { font-size: 0.875rem; line-height: 1.6; color: var(--text-sub-600); }
+    .paragraph-xs { font-size: 0.75rem; line-height: 1.48; color: var(--text-sub-600); }
+
+    /* Core Controls */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 38px; padding: 0 15px; border-radius: var(--radius-md);
+      font-size: 0.875rem; font-weight: 500; border: none; cursor: pointer;
+      white-space: nowrap; transition: all 150ms var(--ease-out);
+    }
+    .btn:active { transform: translateY(0.5px); }
+    .btn-sm { height: 33px; padding: 0 12px; font-size: 0.8125rem; border-radius: var(--radius-sm); }
+    .btn-xs { height: 28px; padding: 0 10px; font-size: 0.75rem; border-radius: var(--radius-xs); }
+    .btn-icon { width: 34px; height: 34px; padding: 0; border-radius: var(--radius-sm); }
+
+    .btn-fancy-primary {
+      background-color: var(--primary-base);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 100%);
+      color: var(--primary-on-fill);
+      box-shadow: var(--shadow-fancy-primary);
+    }
+    .btn-fancy-primary:hover { background-color: var(--primary-darker); }
+
+    .btn-fancy-orange {
+      background-color: var(--accent-orange);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 100%);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(14,18,27,0.28), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .btn-fancy-orange:hover { background-color: #df441b; }
+
+    .btn-fancy-neutral {
+      background-color: var(--bg-strong-950);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 100%);
+      color: var(--text-white-0);
+      box-shadow: 0 1px 2px rgba(14,18,27,0.25), 0 0 0 1px var(--bg-strong-950);
+    }
+    .btn-fancy-neutral:hover { opacity: 0.92; }
+
+    .btn-stroke {
+      background-color: var(--bg-white-0); color: var(--text-sub-600);
+      border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-xs);
+    }
+    .btn-stroke:hover { background-color: var(--bg-weak-50); color: var(--text-strong-950); border-color: var(--stroke-sub-300); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 6px;
+      border-radius: 5px; font-size: 0.6875rem; font-weight: 600; white-space: nowrap; letter-spacing: 0.02em;
+    }
+    .badge-neutral { background: var(--bg-weak-50); color: var(--text-sub-600); border: 1px solid var(--stroke-soft-200); }
+    .badge-orange { background: var(--warning-lighter); color: var(--warning-dark); }
+    .badge-blue { background: var(--information-lighter); color: var(--information-dark); }
+    .badge-green { background: var(--success-lighter); color: var(--success-dark); }
+    .badge-teal { background: var(--stable-lighter); color: var(--stable-dark); }
+
+    .section-eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+      border-radius: var(--radius-sm); background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-xs);
+      font-size: 0.75rem; font-weight: 500; color: var(--text-sub-600); margin-bottom: 16px;
+    }
+
+    .kbd {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 1px 0 var(--stroke-soft-200); font-family: var(--font-mono);
+      font-size: 0.6875rem; color: var(--text-soft-400);
+    }
+
+    .input-wrapper {
+      display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+      border-radius: var(--radius-md); background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-xs);
+    }
+    .input-wrapper:focus-within { border-color: var(--stroke-strong-950); }
+    .input-field { flex: 1; min-width: 0; border: none; background: transparent; font-size: 0.875rem; outline: none; }
+    .input-field::placeholder { color: var(--text-soft-400); }
+
+    /* ==========================================================================
+       1. EXACT AlignUI Homepage Dark Announcement Bar + Floating Rounded Header
+       ========================================================================== */
+    .announcement-bar {
+      width: 100%; min-height: 38px; padding: 7px 16px;
+      background-color: #1c1c1e; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 0.8125rem; color: #d4d4d8;
+    }
+    .announcement-bar strong { color: #ffffff; font-weight: 500; }
+    .announcement-cta {
+      display: inline-flex; align-items: center; gap: 4px; font-weight: 500;
+      color: #ffffff; background: none; border: none; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.45);
+      transition: color 140ms, text-decoration-color 140ms;
+    }
+    .announcement-cta:hover { color: #ff8a5b; text-decoration-color: #ff8a5b; }
+    .announcement-cta-inline {
+      display: inline-flex; align-items: center; gap: 4px; font-weight: 500;
+      color: var(--text-strong-950); background: none; border: none; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--stroke-sub-300);
+    }
+    .announcement-cta-inline:hover { color: var(--primary-base); text-decoration-color: var(--primary-base); }
+
+    .site-header { position: sticky; top: 10px; z-index: 70; padding: 14px 16px 0; pointer-events: none; }
+    .header-inner {
+      pointer-events: auto; height: 58px; max-width: 1080px; margin: 0 auto;
+      padding: 0 12px 0 16px; border-radius: 16px;
+      background: color-mix(in srgb, var(--bg-white-0) 94%, transparent);
+      backdrop-filter: blur(14px); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-floating-bar);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .header-left { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px; background: var(--accent-orange);
+      color: #ffffff; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(242, 85, 44, 0.28);
+    }
+    .brand-name { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em; }
+    .brand-version {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; color: var(--text-sub-600);
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+    }
+
+    .main-nav { display: flex; align-items: center; gap: 4px; }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px;
+      border-radius: 9px; border: none; background: transparent;
+      font-size: 0.875rem; font-weight: 500; color: var(--text-sub-600); cursor: pointer;
+      transition: all 140ms var(--ease-out);
+    }
+    .nav-link:hover, .nav-item.is-open > .nav-link { background: var(--bg-weak-50); color: var(--text-strong-950); }
+    .nav-chevron { width: 14px; height: 14px; color: var(--text-soft-400); transition: transform 150ms; }
+    .nav-item:hover .nav-chevron, .nav-item.is-open .nav-chevron { transform: rotate(180deg); color: var(--text-strong-950); }
+
+    .nav-dropdown {
+      position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(-4px);
+      width: 326px; padding: 8px; border-radius: 16px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-md);
+      opacity: 0; pointer-events: none; transition: all 150ms var(--ease-out); z-index: 80;
+    }
+    .nav-dropdown::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+    .nav-item:hover .nav-dropdown, .nav-item.is-open .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .nav-dd-item {
+      width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 10px;
+      border: none; border-radius: 10px; background: transparent; text-align: left; cursor: pointer;
+    }
+    .nav-dd-item:hover { background: var(--bg-weak-50); }
+    .nav-dd-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-xs);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-dd-item:hover .nav-dd-icon { color: var(--primary-base); border-color: var(--stroke-sub-300); }
+    .nav-dd-title { font-size: 0.875rem; font-weight: 500; color: var(--text-strong-950); }
+    .nav-dd-desc { font-size: 0.75rem; color: var(--text-sub-600); line-height: 1.45; display: block; margin-top: 1px; }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .quick-search-trigger {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 36px; min-width: 184px; padding: 0 8px 0 13px; border-radius: 999px;
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      color: var(--text-soft-400); font-size: 0.8125rem; cursor: pointer; transition: all 140ms;
+    }
+    .quick-search-trigger:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); color: var(--text-sub-600); }
+
+    /* ==========================================================================
+       2. Architectural Hairline Frame & Exact AlignUI Dynamic Typewriter Hero
+       ========================================================================== */
+    .framed {
+      position: relative; width: 100%; max-width: var(--container-max); margin: 0 auto;
+      border-left: 1px solid var(--stroke-soft-200); border-right: 1px solid var(--stroke-soft-200);
+    }
+    .section-band { border-bottom: 1px solid var(--stroke-soft-200); }
+    .section-inner { padding: 56px 32px; }
+    .crosshair-top::before, .crosshair-top::after {
+      content: ''; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--bg-white-0); border: 1.5px solid var(--stroke-sub-300); pointer-events: none; z-index: 2;
+    }
+    .crosshair-top::before { left: -4px; }
+    .crosshair-top::after { right: -4px; }
+
+    /* Subtle AlignUI Vertical Margin Rulers */
+    .hero-ruler {
+      position: absolute; top: 24px; bottom: 24px; width: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.625rem; color: var(--stroke-sub-300);
+      user-select: none; pointer-events: none; opacity: 0.72;
+    }
+    .hero-ruler-left { left: -34px; }
+    .hero-ruler-right { right: -34px; }
+    .hero-ruler span { writing-mode: vertical-rl; transform: rotate(180deg); }
+    @media (max-width: 1200px) { .hero-ruler { display: none; } }
+
+    .hero-inner { padding: 56px 32px 54px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+    /* Trust Avatar Stack Chip (Exact AlignUI Hero) */
+    .hero-trust-chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 5px 14px 5px 7px; border-radius: 999px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-xs); margin-bottom: 24px;
+      font-size: 0.78rem; color: var(--text-sub-600);
+    }
+    .avatar-stack { display: inline-flex; align-items: center; }
+    .stack-dot {
+      width: 22px; height: 22px; border-radius: 50%; margin-left: -6px;
+      border: 2px solid var(--bg-white-0); color: #ffffff;
+      font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .stack-dot:first-child { margin-left: 0; }
+    .trust-divider { width: 1px; height: 14px; background: var(--stroke-soft-200); }
+
+    /* Oversized AlignUI 2-Line Dynamic Typewriter Headline (Zero Vertical Shift) */
+    .hero-display-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: clamp(1.9rem, 5.2vw, 4.35rem);
+      line-height: 1.18;
+      font-weight: 500;
+      letter-spacing: -0.032em;
+      color: var(--text-strong-950);
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+    .hero-type-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.24em;
+      line-height: 1.24em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hero-static-line {
+      display: block;
+      line-height: 1.18;
+    }
+    .hero-caret {
+      display: inline-block;
+      flex-shrink: 0;
+      width: 4px;
+      height: 0.92em;
+      margin-left: 5px;
+      border-radius: 2px;
+      background-color: var(--accent-orange);
+      animation: caretBlink 0.95s steps(1, end) infinite;
+    }
+    .hero-caret.is-typing { animation: none; opacity: 1; }
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-subtitle { max-width: 580px; margin-bottom: 22px; font-size: 0.96rem; line-height: 1.65; color: var(--text-sub-600); }
+
+    /* Twin Focus Markers (Mirrors "Built for React · Styled with TailwindCSS") */
+    .hero-markers {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px;
+      margin-bottom: 26px; font-size: 0.84rem; color: var(--text-sub-600);
+    }
+    .hero-marker-item { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-marker-item strong { color: var(--text-strong-950); font-weight: 600; }
+
+    /* Single Dark Capsule Primary CTA (Mirrors "Get Started - It's free >") */
+    .hero-cta-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 46px; padding: 0 22px; border-radius: 13px;
+      background: #1c1c1e; color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 8px 20px -6px rgba(14, 18, 27, 0.34), inset 0 1px 0 rgba(255,255,255,0.16);
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 140ms;
+    }
+    .hero-cta-dark:hover { background: #2c2c2e; transform: translateY(-1px); }
+    .hero-cta-muted { color: #a3a3a3; font-weight: 400; }
+    [data-theme="dark"] .hero-cta-dark { background: #ffffff; color: #171717; }
+    [data-theme="dark"] .hero-cta-muted { color: #5c5c5c; }
+
+    /* ==========================================================================
+       3. Company Breakdown Showcase (4-Tab + macOS Browser 3-Col + Floating Pill)
+       ========================================================================== */
+    .showcase-tabs-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--stroke-soft-200); border-bottom: 1px solid var(--stroke-soft-200);
+    }
+    .showcase-tab {
+      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 24px 16px 22px; background: var(--bg-white-0); border: none;
+      border-right: 1px solid var(--stroke-soft-200); cursor: pointer; transition: background 150ms;
+    }
+    .showcase-tab:last-child { border-right: none; }
+    .showcase-tab:hover { background: var(--bg-weak-25); }
+    .showcase-tab::before {
+      content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 2.5px; border-radius: 2px; background-color: var(--accent-orange);
+      transition: width 220ms var(--ease-out);
+    }
+    .showcase-tab.is-active::before { width: 42px; }
+    .showcase-tab-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--bg-weak-50);
+      border: 1px solid var(--stroke-soft-200); color: var(--text-sub-600);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 11px; transition: all 180ms;
+    }
+    .showcase-tab.is-active .showcase-tab-icon {
+      background: var(--accent-orange); border-color: var(--accent-orange); color: #ffffff;
+      box-shadow: 0 6px 14px -4px rgba(242, 85, 44, 0.35);
+    }
+    .showcase-tab-title-row { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .showcase-tab-title { font-size: 0.875rem; font-weight: 500; color: var(--text-strong-950); }
+    .showcase-tab-desc { font-size: 0.75rem; color: var(--text-sub-600); line-height: 1.45; max-width: 210px; }
+
+    .browser-stage { position: relative; padding: 32px 28px 54px; background: linear-gradient(180deg, var(--bg-weak-25) 0%, var(--bg-white-0) 100%); }
+    .browser-window {
+      position: relative; border-radius: 20px; background: var(--bg-weak-50);
+      border: 1px solid var(--stroke-soft-200); box-shadow: 0 2px 10px rgba(14, 18, 27, 0.03); overflow: hidden;
+    }
+    .browser-chrome {
+      height: 44px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--stroke-soft-200);
+      background: color-mix(in srgb, var(--bg-white-0) 72%, var(--bg-weak-50));
+    }
+    .traffic-lights { display: inline-flex; align-items: center; gap: 7px; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .tl-red { background: #ff5f57; } .tl-yellow { background: #febc2e; } .tl-green { background: #28c840; }
+    .browser-url { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-soft-400); font-family: var(--font-mono); }
+    .browser-chrome-icons { display: inline-flex; align-items: center; gap: 10px; color: var(--text-soft-400); }
+
+    .browser-canvas { display: grid; grid-template-columns: 0.92fr 1.18fr 1fr; gap: 16px; padding: 18px 18px 86px; align-items: start; animation: fadeIn 240ms var(--ease-out); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .bento-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .ui-card { background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-regular-xs); }
+    .ui-profile-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 13px; margin-bottom: 10px; border-bottom: 1px solid var(--stroke-soft-200); }
+    .ui-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-lighter); color: var(--primary-base); border: 1px solid var(--primary-alpha-24); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ui-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px; font-size: 0.8125rem; color: var(--text-sub-600); }
+    .ui-menu-row strong { color: var(--text-strong-950); font-family: var(--font-mono); font-size: 0.8rem; }
+    .ui-divider-dashed { border-top: 1px dashed var(--stroke-soft-200); margin: 10px 0; }
+    .ui-action-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); border-radius: 14px; }
+    .ui-action-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px; border-radius: 8px; border: none; background: transparent; cursor: pointer; color: var(--text-sub-600); font-size: 0.75rem; font-weight: 500; }
+    .ui-action-pill:hover { background: var(--bg-weak-50); color: var(--text-strong-950); }
+    .ui-file-badge { width: 34px; height: 38px; border-radius: 8px; background: var(--warning-lighter); color: var(--warning-dark); border: 1px solid var(--orange-alpha-24); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ui-progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-soft-200); overflow: hidden; margin: 10px 0 8px; }
+    .ui-progress-fill { height: 100%; border-radius: 999px; background: var(--success-base); }
+    .ui-mini-chip { padding: 4px 9px; border-radius: 7px; font-size: 0.75rem; font-weight: 500; background: var(--bg-weak-50); color: var(--text-sub-600); border: 1px solid var(--stroke-soft-200); }
+    .ui-mini-chip-accent { background: var(--warning-lighter); color: var(--warning-dark); border-color: transparent; }
+    .ui-member-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; padding: 5px; border-radius: 9px; transition: background 140ms; }
+    .ui-member-row:hover { background: var(--bg-weak-50); }
+    .ui-member-av { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ui-center-card { text-align: center; padding: 20px 18px; }
+    .ui-center-icon { width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); display: flex; align-items: center; justify-content: center; color: var(--text-sub-600); }
+    .ui-thesis-box { text-align: left; padding: 11px 12px; border-radius: 10px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.78rem; line-height: 1.58; color: var(--text-sub-600); margin: 12px 0; }
+    .ui-tag-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.72rem; color: var(--text-sub-600); font-weight: 500; }
+
+    .browser-fade-veil {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 138px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, color-mix(in srgb, var(--bg-white-0) 92%, transparent) 64%, var(--bg-white-0) 100%);
+      pointer-events: none; z-index: 4;
+    }
+
+    .floating-cta-pill {
+      position: relative; z-index: 6; max-width: 680px; margin: -52px auto 0;
+      padding: 12px 14px 12px 16px; border-radius: 18px; background-color: #1c1c1e; color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -12px rgba(14, 18, 27, 0.36), 0 4px 12px rgba(14, 18, 27, 0.18);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .floating-cta-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .floating-cta-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+    .floating-cta-title { font-size: 0.9rem; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .floating-cta-sub { font-size: 0.75rem; color: #a3a3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ==========================================================================
+       4. EXACT latest image.png: Multi-Page Stacked Coverage Deck
+          ("Ready-made multi-page user flows for apps" -> 多页面公司研究覆盖库)
+       ========================================================================== */
+    .coverage-header-center { text-align: center; max-width: 660px; margin: 0 auto 24px; }
+    .company-pills-wrap {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      max-width: 640px; margin: 0 auto 36px;
+    }
+    .company-pill-btn {
+      display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px 0 9px;
+      border-radius: 12px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-xs); font-size: 0.875rem; font-weight: 500;
+      color: var(--text-sub-600); cursor: pointer; transition: all 150ms var(--ease-out);
+    }
+    .company-pill-btn:hover { background: var(--bg-weak-50); color: var(--text-strong-950); border-color: var(--stroke-sub-300); }
+    .company-pill-btn.is-active {
+      background: var(--bg-weak-50); color: var(--text-strong-950);
+      border-color: var(--stroke-sub-300); box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .pill-app-icon {
+      width: 24px; height: 24px; border-radius: 7px; color: #ffffff;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* Stacked 3-Layer Multi-Page Browser Deck (Exact image.png) */
+    .stacked-deck-wrap { position: relative; max-width: 920px; margin: 0 auto; padding-bottom: 24px; }
+    .deck-layer-tab {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 44px; padding: 0 16px; border: 1px solid var(--stroke-soft-200);
+      border-bottom: none; border-radius: 14px 14px 0 0;
+      background: var(--bg-weak-50); cursor: pointer;
+      transition: background 150ms, transform 150ms;
+    }
+    .deck-layer-tab:hover { background: var(--bg-white-0); transform: translateY(-1px); }
+    .deck-layer-back-2 { width: 82%; margin: 0 auto; opacity: 0.78; }
+    .deck-layer-back-1 { width: 91%; margin: -2px auto 0; opacity: 0.92; background: var(--bg-weak-25); }
+    .deck-layer-title { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; min-width: 0; }
+    .deck-layer-name { font-weight: 500; color: var(--text-strong-950); white-space: nowrap; }
+    .deck-layer-desc { color: var(--text-soft-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .deck-front-window {
+      position: relative; width: 100%; border-radius: 18px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 12px 32px -12px rgba(14, 18, 27, 0.10); overflow: hidden;
+    }
+    .deck-front-bar {
+      height: 44px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
+    }
+    .deck-front-body {
+      display: grid; grid-template-columns: 196px 1fr 1.05fr; min-height: 360px;
+      animation: fadeIn 220ms var(--ease-out);
+    }
+    .deck-stepper-col {
+      padding: 20px 16px; border-right: 1px solid var(--stroke-soft-200);
+      background: var(--bg-white-0); display: flex; flex-direction: column; gap: 14px;
+    }
+    .deck-step {
+      position: relative; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+      transition: background 140ms;
+    }
+    .deck-step:hover { background: var(--bg-weak-50); }
+    .deck-step.is-current::after {
+      content: ''; position: absolute; right: -17px; top: 8px; bottom: 8px;
+      width: 2.5px; border-radius: 2px; background: var(--accent-orange);
+    }
+    .deck-step-meta { font-size: 0.6875rem; color: var(--text-soft-400); display: flex; align-items: center; gap: 5px; }
+    .deck-step.is-current .deck-step-meta { color: var(--accent-orange); font-weight: 500; }
+    .deck-step-label { font-size: 0.8125rem; font-weight: 500; color: var(--text-sub-600); margin-top: 2px; }
+    .deck-step.is-current .deck-step-label { color: var(--text-strong-950); }
+
+    .deck-preview-col {
+      padding: 22px 20px; background: var(--bg-weak-25);
+      border-right: 1px solid var(--stroke-soft-200);
+    }
+    .deck-preview-card {
+      margin-top: 14px; padding: 18px; border-radius: 14px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-xs);
+    }
+    .deck-detail-col { padding: 22px 24px; background: var(--bg-white-0); display: flex; flex-direction: column; gap: 14px; }
+    .deck-file-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
+    }
+    .deck-floating-btn-wrap { position: relative; z-index: 6; text-align: center; margin-top: -22px; }
+    .deck-explore-btn {
+      display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px;
+      border-radius: 12px; background: #1c1c1e; color: #ffffff; border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 12px 28px -8px rgba(14,18,27,0.34); font-size: 0.84rem; font-weight: 500; cursor: pointer;
+    }
+    .deck-explore-btn:hover { background: #2c2c2e; }
+
+    /* ==========================================================================
+       5. Interactive 5-Point Fundamental Checklist Workspace
+       ========================================================================== */
+    .checklist-split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: start; }
+    .interactive-principle-list { display: flex; flex-direction: column; gap: 10px; }
+    .principle-check-card {
+      display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px;
+      border-radius: var(--radius-lg); border: 1px solid var(--stroke-soft-200);
+      background: var(--bg-white-0); cursor: pointer; transition: all 150ms;
+    }
+    .principle-check-card:hover { border-color: var(--stroke-sub-300); background: var(--bg-weak-25); }
+    .principle-check-card.is-checked { border-color: var(--primary-alpha-24); background: var(--bg-weak-25); }
+    .principle-check-box {
+      width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--stroke-sub-300);
+      background: var(--bg-white-0); display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px; color: transparent; transition: all 140ms;
+    }
+    .principle-check-card.is-checked .principle-check-box {
+      background: var(--primary-base); border-color: var(--primary-base); color: var(--primary-on-fill);
+    }
+
+    .checklist-live-card {
+      border-radius: var(--radius-xl); border: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-25); padding: 24px; box-shadow: var(--shadow-regular-xs);
+    }
+    .score-ring-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px; border-radius: var(--radius-lg); background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200); margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       6. EXACT latest image_2.png: Bottom Section ("Customization & Flexibility")
+          Left Code Panel + Center Live Subscribe/Card Preview + Right Vertical Toolbar
+       ========================================================================== */
+    .custom-section-head { text-align: center; max-width: 620px; margin: 0 auto 36px; }
+    .custom-window {
+      max-width: 960px; margin: 0 auto; border-radius: 20px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 12px 36px -14px rgba(14, 18, 27, 0.10); overflow: hidden;
+    }
+    .custom-subbar {
+      height: 42px; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; border-bottom: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-50);
+    }
+    .code-file-tabs { display: flex; align-items: center; gap: 14px; overflow-x: auto; }
+    .code-file-tab {
+      display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono);
+      font-size: 0.75rem; color: var(--text-soft-400); background: none; border: none;
+      cursor: pointer; white-space: nowrap; padding: 4px 2px;
+    }
+    .code-file-tab.is-active { color: var(--text-strong-950); font-weight: 500; }
+    .code-file-tab.is-active .file-dot { color: var(--accent-orange); }
+
+    .custom-window-body { display: grid; grid-template-columns: 1fr 1fr 56px; min-height: 410px; }
+
+    /* Left Code Editor Pane */
+    .code-pane {
+      padding: 18px 16px; border-right: 1px solid var(--stroke-soft-200);
+      background: var(--bg-white-0); font-family: var(--font-mono); font-size: 0.78rem;
+      line-height: 1.82; overflow-x: auto;
+    }
+    .code-line { display: flex; gap: 16px; white-space: pre; }
+    .code-ln { width: 20px; text-align: right; color: var(--stroke-sub-300); user-select: none; flex-shrink: 0; }
+    .tok-sel { color: #16a34a; }
+    .tok-com { color: var(--text-soft-400); }
+    .tok-prop { color: var(--text-strong-950); }
+    .tok-val { color: var(--primary-base); }
+    .tok-fn { color: #7c3aed; }
+
+    /* Center Live Preview Form (Mirrors Reset Password Preview Card in image_2.png) */
+    .preview-pane {
+      padding: 36px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-right: 1px solid var(--stroke-soft-200); background: var(--bg-white-0);
+    }
+    .preview-form-box { width: 100%; max-width: 310px; text-align: center; }
+    .preview-lock-circle {
+      width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%;
+      background: radial-gradient(circle, var(--bg-weak-50) 40%, var(--bg-white-0) 100%);
+      border: 1px solid var(--stroke-soft-200); display: flex; align-items: center; justify-content: center;
+      color: var(--text-sub-600);
+    }
+
+    /* Right Vertical Customization Toolbar (Exact image_2.png Right Rail) */
+    .right-tool-rail {
+      padding: 14px 8px; background: var(--bg-weak-25);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .rail-group { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+    .rail-divider { width: 24px; height: 1px; background: var(--stroke-soft-200); }
+    .rail-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid transparent;
+      background: transparent; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-soft-400); transition: all 140ms;
+    }
+    .rail-btn:hover { background: var(--bg-weak-50); color: var(--text-strong-950); }
+    .rail-btn.is-active {
+      background: var(--bg-white-0); border-color: var(--primary-base);
+      color: var(--text-strong-950); box-shadow: var(--shadow-regular-xs);
+    }
+    .rail-color-dot { width: 14px; height: 14px; border-radius: 50%; }
+
+    /* Footer (1:1 AlignUI Outlined Giant Wordmark Footer) */
+    .footer-inner { padding: 28px 32px 0; display: flex; flex-direction: column; gap: 20px; }
+    .disclaimer { padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.75rem; line-height: 1.6; color: var(--text-sub-600); }
+    .footer-ruler-line {
+      position: relative; width: 100%; height: 1px; background: var(--stroke-soft-200);
+      margin: 8px 0 4px;
+    }
+    .footer-ruler-line::before, .footer-ruler-line::after {
+      content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 6px; height: 6px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300); border-radius: 1.5px;
+    }
+    .footer-ruler-line::before { left: 0; }
+    .footer-ruler-line::after { right: 0; }
+    .footer-copyright-center {
+      text-align: center; font-size: 0.8125rem; color: var(--text-soft-400);
+      letter-spacing: -0.006em; padding: 6px 0 4px;
+    }
+    .footer-wordmark-stage {
+      position: relative; width: 100%; overflow: hidden;
+      padding-top: 8px; user-select: none; pointer-events: none;
+    }
+    .footer-wordmark-svg {
+      display: block; width: 100%; height: auto;
+      max-height: 250px; margin: 0 auto -12px;
+    }
+    .footer-wordmark-text {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      fill: none;
+      stroke: color-mix(in srgb, var(--stroke-sub-300) 68%, transparent);
+      stroke-width: 1.45;
+      letter-spacing: 0.16em;
+    }
+    html[lang="en"] .footer-wordmark-text {
+      letter-spacing: 0.04em;
+    }
+    [data-theme="dark"] .footer-wordmark-text {
+      stroke: rgba(255, 255, 255, 0.12);
+    }
+    .footer-wordmark-fade {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 78%, transparent) 72%, var(--bg-white-0) 100%);
+      pointer-events: none;
+    }
+
+    /* Command Menu & Reader Overlays */
+    .overlay-backdrop { position: fixed; inset: 0; background: rgba(14,18,27,0.45); backdrop-filter: blur(4px); z-index: 120; display: flex; align-items: flex-start; justify-content: center; padding: 10vh 14px 20px; opacity: 0; pointer-events: none; transition: opacity 150ms; }
+    .overlay-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .command-dialog { width: 100%; max-width: 580px; border-radius: 18px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-lg); overflow: hidden; }
+    .command-input-bar { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border-bottom: 1px solid var(--stroke-soft-200); }
+    .command-input { flex: 1; border: none; background: transparent; font-size: 0.9375rem; outline: none; }
+    .command-list { max-height: 330px; overflow-y: auto; padding: 8px; }
+    .command-group { padding: 7px 10px 4px; font-size: 0.7rem; font-weight: 500; color: var(--text-soft-400); text-transform: uppercase; letter-spacing: 0.05em; }
+    .command-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border: none; border-radius: 9px; background: transparent; text-align: left; cursor: pointer; }
+    .command-item:hover { background: var(--bg-weak-50); }
+    .command-footer { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 14px; border-top: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25); font-size: 0.75rem; color: var(--text-soft-400); }
+
+    .reader-overlay { position: fixed; inset: 0; z-index: 100; background: var(--bg-white-0); display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 180ms var(--ease-out); }
+    .reader-overlay.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .reader-progress-track { height: 2px; background: var(--stroke-soft-200); width: 100%; }
+    .reader-progress-fill { height: 100%; width: 0%; background: var(--primary-base); }
+    .reader-topbar { height: 54px; padding: 0 20px; border-bottom: 1px solid var(--stroke-soft-200); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .reader-scroll { flex: 1; overflow-y: auto; }
+    .prose-layout { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 40px; align-items: start; }
+    .prose-header { padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--stroke-soft-200); }
+    .prose-content { font-size: 0.96rem; line-height: 1.85; color: var(--text-strong-950); }
+    .prose-content.is-large { font-size: 1.08rem; line-height: 1.92; }
+    .prose-content h2 { font-size: 1.26rem; font-weight: 500; margin: 28px 0 12px; }
+    .prose-content p { margin-bottom: 14px; color: var(--text-sub-600); }
+    .prose-content strong { color: var(--text-strong-950); font-weight: 500; }
+    .prose-content blockquote { margin: 18px 0; padding: 14px 18px; border-left: 3px solid var(--primary-base); border-radius: 0 10px 10px 0; background: var(--bg-weak-50); font-size: 0.92rem; }
+    .prose-content ul { margin: 0 0 16px 20px; color: var(--text-sub-600); }
+    .prose-content li { margin-bottom: 7px; }
+    .prose-table-wrap { margin: 18px 0; overflow-x: auto; border: 1px solid var(--stroke-soft-200); border-radius: 10px; }
+    .prose-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .prose-table th { background: var(--bg-weak-50); color: var(--text-sub-600); font-weight: 500; text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--stroke-soft-200); }
+    .prose-table td { padding: 9px 12px; border-bottom: 1px solid var(--stroke-soft-200); }
+    .prose-table tr:last-child td { border-bottom: none; }
+    .prose-toc { position: sticky; top: 24px; padding-left: 14px; border-left: 1px solid var(--stroke-soft-200); }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .toc-link { font-size: 0.8rem; color: var(--text-sub-600); display: block; line-height: 1.45; }
+    .toc-link:hover, .toc-link.is-active { color: var(--primary-base); font-weight: 500; }
+    .toast-container { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast { display: flex; align-items: center; gap: 9px; padding: 11px 14px; border-radius: 14px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-md); font-size: 0.84rem; }
+
+    @media (max-width: 960px) {
+      .browser-canvas { grid-template-columns: 1fr 1fr; }
+      .bento-col:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .showcase-tabs-row { grid-template-columns: repeat(2, 1fr); }
+      .showcase-tab:nth-child(2) { border-right: none; }
+      .showcase-tab:nth-child(1), .showcase-tab:nth-child(2) { border-bottom: 1px solid var(--stroke-soft-200); }
+      .deck-front-body { grid-template-columns: 1fr; }
+      .deck-stepper-col, .deck-preview-col { border-right: none; border-bottom: 1px solid var(--stroke-soft-200); }
+      .deck-step.is-current::after { display: none; }
+      .checklist-split, .prose-layout { grid-template-columns: 1fr; }
+      .prose-toc { display: none; }
+      .custom-window-body { grid-template-columns: 1fr; }
+      .custom-subbar { grid-template-columns: 1fr; }
+      .code-pane, .preview-pane { border-right: none; border-bottom: 1px solid var(--stroke-soft-200); }
+      .right-tool-rail { flex-direction: row; justify-content: center; flex-wrap: wrap; padding: 12px; }
+      .rail-group { flex-direction: row; width: auto; }
+      .rail-divider { width: 1px; height: 22px; }
+    }
+    @media (max-width: 720px) {
+      .framed { border-left: none; border-right: none; }
+      .crosshair-top::before, .crosshair-top::after, .main-nav, .quick-search-trigger { display: none; }
+      .browser-stage { padding: 20px 14px 36px; }
+      .browser-canvas { grid-template-columns: 1fr; padding: 14px 14px 80px; }
+      .bento-col:last-child { display: flex; flex-direction: column; }
+      .floating-cta-pill { flex-direction: column; align-items: stretch; margin-top: -42px; }
+      .section-inner, .hero-inner { padding: 36px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== 1. Exact AlignUI Announcement Bar ==================== -->
+  <div class="announcement-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <span data-i18n="annText">最新全景研报：Alphabet &amp; Google 20 大核心高管深度解构</span>
+    <span style="opacity:0.35;" aria-hidden="true">·</span>
+    <button type="button" class="announcement-cta" data-open="google-20-executives" data-i18n="annCta">立即阅读 →</button>
+  </div>
+
+  <!-- ==================== 2. Exact AlignUI Floating Rounded Navbar ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor" />
+              <rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72" />
+              <circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="brand-name">Anan</span>
+        </a>
+        <span class="brand-version">v2.6</span>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <div class="nav-item">
+          <button type="button" class="nav-link" data-dd-trigger>
+            <span data-i18n="navResearch">研究专栏</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <button type="button" class="nav-dd-item" data-jump-tab="company">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-green">ONON</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
+            </button>
+            <button type="button" class="nav-dd-item" data-jump-tab="executive">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
+            </button>
+            <button type="button" class="nav-dd-item" data-jump-tab="culture">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
+            </button>
+            <button type="button" class="nav-dd-item" data-jump-tab="framework">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-blue">AAPL</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#coverage" class="nav-link" data-i18n="navCoverage">研究覆盖</a>
+        <a href="#principles" class="nav-link" data-i18n="navPrinciples">核查原则</a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-link" data-dd-trigger>
+            <span data-i18n="navResources">更多档案</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="#showcase" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+              <span><span class="nav-dd-title" data-i18n="resWorkT">公司拆解工作台</span><span class="nav-dd-desc" data-i18n="resWorkD">浏览 4 大专题的交互式研报卡片</span></span>
+            </a>
+            <a href="#customizer-section" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              <span><span class="nav-dd-title" data-i18n="resSubT">订阅与外观定制</span><span class="nav-dd-desc" data-i18n="resSubD">订阅季度研究备忘录与主题切换</span></span>
+            </a>
+            <button type="button" class="nav-dd-item" data-open="framework-fcf-compounding">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span><span class="nav-dd-title" data-i18n="resValT">估值与复利模型</span><span class="nav-dd-desc" data-i18n="resValD">自由现金流与安全边际保守情景矩阵</span></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="quick-search-trigger" id="btn-open-search" style="min-width:152px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span data-i18n="quickSearch">Quick search...</span>
+          </span>
+          <span class="kbd">/</span>
+        </button>
+
+        <!-- Bilingual Switcher (中文 | EN) -->
+        <div class="lang-switch" role="group" aria-label="中英文切换">
+          <button type="button" class="lang-btn is-active" data-set-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+
+        <!-- Header Skin & Theme Switcher -->
+        <div class="skin-trigger-wrap">
+          <button type="button" class="skin-btn" id="btn-header-skin" aria-expanded="false" title="肤色与主题切换">
+            <span class="skin-live-dot" aria-hidden="true"></span>
+            <span id="header-skin-label" data-i18n="skinLabel">肤色</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div class="skin-popover" id="header-skin-popover" role="dialog" aria-label="肤色切换">
+            <div class="paragraph-xs" style="font-weight:500;margin-bottom:8px;" data-i18n="skinSurfaceTitle">页面肤色 (Skin)</div>
+            <div class="skin-mode-grid">
+              <button type="button" class="skin-mode-btn is-active" data-set-theme="light">
+                <span class="skin-chip-preview" style="background:#ffffff;"></span>
+                <span data-i18n="skinLight">纯白</span>
+              </button>
+              <button type="button" class="skin-mode-btn" data-set-theme="paper">
+                <span class="skin-chip-preview" style="background:#f6f1e6;"></span>
+                <span data-i18n="skinPaper">暖纸</span>
+              </button>
+              <button type="button" class="skin-mode-btn" data-set-theme="dark">
+                <span class="skin-chip-preview" style="background:#171717;"></span>
+                <span data-i18n="skinDark">暗夜</span>
+              </button>
+            </div>
+
+            <div class="paragraph-xs" style="font-weight:500;margin-bottom:8px;" data-i18n="skinAccentTitle">强调配色 (Accent)</div>
+            <div class="skin-swatch-row">
+              <button type="button" class="skin-swatch-btn is-active" data-set-accent="blue" title="Align Blue"><span class="rail-color-dot" style="background:#335cff;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-set-accent="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#f2552c;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-set-accent="green" title="Emerald Green"><span class="rail-color-dot" style="background:#1fc16b;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-set-accent="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#22d3bb;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-set-accent="neutral" title="Monochrome"><span class="rail-color-dot" style="background:#7b7b7b;"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero (1:1 AlignUI Dynamic Typewriter Hero) -->
+    <section class="section-band">
+      <div class="framed">
+        <div class="hero-ruler hero-ruler-left" aria-hidden="true">
+          <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span><span>350</span>
+        </div>
+        <div class="hero-ruler hero-ruler-right" aria-hidden="true">
+          <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span><span>350</span>
+        </div>
+
+        <div class="hero-inner">
+          <!-- Trust Avatar Stack Chip -->
+          <div class="hero-trust-chip">
+            <span class="avatar-stack" aria-hidden="true">
+              <span class="stack-dot" style="background:#1fc16b;">GO</span>
+              <span class="stack-dot" style="background:#f2552c;">ON</span>
+              <span class="stack-dot" style="background:#335cff;">MO</span>
+              <span class="stack-dot" style="background:#171717;">AP</span>
+            </span>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <span data-i18n-html="heroTrust"><strong>王安安数据中心</strong> · 持续深研 20+ 核心高管与标杆企业</span>
+          </div>
+
+          <!-- 2-Line Dynamic Typewriter Display Headline (Exact AlignUI Hero) -->
+          <h1 class="hero-display-title">
+            <span class="hero-type-line">
+              <span id="hero-type-text">价格与价值</span><span class="hero-caret" id="hero-caret" aria-hidden="true"></span>
+            </span>
+            <span class="hero-static-line" data-i18n="heroLine2">终将精准对齐</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubShort">
+            深度公司拆解、高管权力图谱、企业文化基因与自由现金流估值框架。
+          </p>
+
+          <!-- Twin Focus Markers (Mirrors "Built for React · Styled with TailwindCSS") -->
+          <div class="hero-markers">
+            <span class="hero-marker-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335cff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <span data-i18n-html="heroMarker1">专注 <strong>长期基本面</strong></span>
+            </span>
+            <span class="hero-marker-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n-html="heroMarker2">坚守 <strong>安全边际</strong></span>
+            </span>
+          </div>
+
+          <!-- Single Dark Capsule Primary CTA (Mirrors "Get Started - It's free >") -->
+          <a href="#showcase" class="hero-cta-dark">
+            <span data-i18n="heroCtaMain">开始阅读研报</span>
+            <span class="hero-cta-muted" data-i18n="heroCtaMuted">- 全部免费开源</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. Section 1: Company Breakdown Showcase (4-Tab + Browser) ==================== -->
+    <section class="section-band" id="showcase">
+      <div class="framed crosshair-top">
+        <div class="showcase-tabs-row" role="tablist">
+          <button type="button" class="showcase-tab" role="tab" data-tab="company">
+            <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-neutral">ONON</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddCompanyD">11 款爆款单品与 66.9% 毛利护城河</span>
+          </button>
+
+          <button type="button" class="showcase-tab is-active" role="tab" data-tab="executive">
+            <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddExecD">20 位核心高管权力版图与资本配置</span>
+          </button>
+
+          <button type="button" class="showcase-tab" role="tab" data-tab="culture">
+            <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddCultureD">5,900 人极简架构与 57 年股息复利</span>
+          </button>
+
+          <button type="button" class="showcase-tab" role="tab" data-tab="framework">
+            <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-orange">AAPL</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span>
+          </button>
+        </div>
+
+        <div class="browser-stage">
+          <div class="browser-window">
+            <div class="browser-chrome">
+              <span class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></span>
+              <span class="browser-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="browser-url-text">anan.research/googl/20-executives</span></span>
+              <span class="browser-chrome-icons"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </div>
+            <div id="browser-canvas-mount"></div>
+            <div class="browser-fade-veil"></div>
+          </div>
+
+          <div class="floating-cta-pill">
+            <div class="floating-cta-left">
+              <span class="floating-cta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+              <div style="min-width:0;">
+                <div class="floating-cta-title" id="pill-title">Alphabet &amp; Google 20 大核心高管全景研报</div>
+                <div class="floating-cta-sub" id="pill-sub">完整 6 大章节 · 20 位高管档案与单季 $513.6 亿 CapEx 沙盘</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-fancy-orange btn-sm" id="pill-cta-btn">
+              <span id="pill-cta-label">阅读研报 · GOOGL</span> ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EXACT image.png: Multi-Page Stacked Coverage Deck ==================== -->
+    <section class="section-band" id="coverage">
+      <div class="framed crosshair-top">
+        <div class="section-inner">
+          <div class="coverage-header-center">
+            <h2 class="title-h2" data-i18n-html="deckHeading">多页面公司与专题<br/>深度研究覆盖库</h2>
+          </div>
+
+          <div class="company-pills-wrap" id="deck-company-pills">
+            <button type="button" class="company-pill-btn is-active" data-deck-company="googl">
+              <span class="pill-app-icon" style="background:#1fc16b;">GO</span>
+              <span>Alphabet &amp; Google</span>
+              <span class="badge badge-green">NEW</span>
+            </button>
+            <button type="button" class="company-pill-btn" data-deck-company="onon">
+              <span class="pill-app-icon" style="background:#f2552c;">ON</span>
+              <span data-i18n="pillOn">On Holding 昂跑</span>
+            </button>
+            <button type="button" class="company-pill-btn" data-deck-company="mo">
+              <span class="pill-app-icon" style="background:#335cff;">MO</span>
+              <span data-i18n="pillMo">Altria 奥驰亚</span>
+            </button>
+            <button type="button" class="company-pill-btn" data-deck-company="aapl">
+              <span class="pill-app-icon" style="background:#171717;">AP</span>
+              <span data-i18n="pillAapl">Apple · 乔布斯专论</span>
+            </button>
+            <button type="button" class="company-pill-btn" data-deck-company="cost">
+              <span class="pill-app-icon" style="background:#fb3748;">CO</span>
+              <span data-i18n="pillCost">Costco 会员飞轮</span>
+              <span class="badge badge-neutral">SOON</span>
+            </button>
+          </div>
+
+          <div class="stacked-deck-wrap" id="stacked-deck-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. Interactive 5-Item Fundamental Checklist Workspace ==================== -->
+    <section class="section-band" id="principles">
+      <div class="framed crosshair-top">
+        <div class="section-inner">
+          <div style="text-align:center;max-width:620px;margin:0 auto 34px;">
+            <span class="section-eyebrow-pill" data-i18n="prinPill">✓ 买入前基本面纪律</span>
+            <h2 class="title-h2" style="margin-bottom:8px;" data-i18n="prinTitle">买入前的五项基本面核查原则</h2>
+            <p class="paragraph-sm" data-i18n="prinSub">勾选下方任意原则，右侧实时推演该标的的安全边际与长期复利成色。</p>
+          </div>
+
+          <div class="checklist-split">
+            <div class="interactive-principle-list" id="principles-list"></div>
+
+            <div class="checklist-live-card">
+              <div class="score-ring-row">
+                <div>
+                  <div class="paragraph-xs font-mono">INVESTMENT READINESS SCORE</div>
+                  <div class="title-h4 tabular-nums" id="checklist-score-text" style="margin-top:2px;">5 / 5 项全部通过</div>
+                </div>
+                <span class="badge badge-green" id="checklist-verdict-badge" style="height:26px;padding:0 10px;font-size:0.75rem;">进入击球区</span>
+              </div>
+
+              <div class="ui-progress-track" style="height:8px;margin-bottom:18px;">
+                <div class="ui-progress-fill" id="checklist-progress-bar" style="width:100%;"></div>
+              </div>
+
+              <div class="ui-card" style="margin-bottom:14px;">
+                <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;" data-i18n="formulaTitle">长期复利底层恒等式</div>
+                <div class="font-mono tabular-nums" style="font-size:0.82rem;padding:10px 12px;border-radius:8px;background:var(--bg-weak-50);border:1px solid var(--stroke-soft-200);">
+                  Total Return ≈ FCF Yield + (Reinvestment × ROIIC)
+                </div>
+              </div>
+
+              <div class="ui-card">
+                <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;" data-i18n="verdictHeading">当前核查结论</div>
+                <p class="paragraph-sm" id="checklist-summary-copy"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXACT image_2.png: Bottom Customization & Subscription Window ==================== -->
+    <section class="section-band" id="customizer-section">
+      <div class="framed crosshair-top">
+        <div class="section-inner">
+          <div class="custom-section-head">
+            <span class="section-eyebrow-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-i18n="custPill">Customization &amp; Stay Informed</span>
+            </span>
+            <h2 class="title-h2" style="margin-bottom:10px;" data-i18n-html="custTitle">按你的阅读偏好<br/>实时定制与订阅研报</h2>
+            <p class="paragraph-sm" data-i18n-html="custSub">点击右侧竖向工具条实时切换全站<strong>主题色</strong>、<strong>肤色模式</strong>与<strong>圆角比例</strong>，并订阅王安安季度价值投资备忘录。</p>
+          </div>
+
+          <div class="custom-window">
+            <div class="browser-chrome">
+              <span class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></span>
+              <span class="browser-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>anan.research</span>
+              <span class="browser-chrome-icons"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </div>
+
+            <div class="custom-subbar">
+              <div class="code-file-tabs">
+                <button type="button" class="code-file-tab" data-code-tab="subscribe"><span class="file-dot">❖</span> subscribe.tsx</button>
+                <button type="button" class="code-file-tab is-active" data-code-tab="globals"><span class="file-dot">❖</span> globals.css</button>
+                <button type="button" class="code-file-tab" data-code-tab="layout"><span class="file-dot">❖</span> layout.tsx</button>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-soft-400);padding-left:14px;border-left:1px solid var(--stroke-soft-200);">▷ preview</div>
+            </div>
+
+            <div class="custom-window-body">
+              <div class="code-pane" id="live-code-pane"></div>
+
+              <div class="preview-pane">
+                <div class="preview-form-box">
+                  <div class="preview-lock-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <div class="title-h5" style="margin-bottom:4px;" data-i18n="subTitle">订阅季度研究备忘录</div>
+                  <div class="paragraph-xs" style="margin-bottom:18px;" data-i18n="subDesc">输入邮箱，新研报发布时第一时间同步送达。</div>
+
+                  <form id="newsletter-form" novalidate style="text-align:left;">
+                    <label for="newsletter-email" style="display:block;font-size:0.78rem;font-weight:500;margin-bottom:6px;">
+                      <span data-i18n="emailLabel">电子邮箱地址</span> <span style="color:var(--primary-base);">*</span>
+                    </label>
+                    <div class="input-wrapper" style="margin-bottom:14px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                      <input type="email" id="newsletter-email" class="input-field" placeholder="hello@anan.research" required />
+                    </div>
+                    <button type="submit" class="btn btn-fancy-primary" style="width:100%;height:40px;" data-i18n="subBtn">免费订阅备忘录</button>
+                  </form>
+
+                  <div class="paragraph-xs" style="margin-top:16px;" data-i18n="subAlt">想直接交流或查看作者信息？</div>
+                  <button type="button" class="announcement-cta-inline" style="font-size:0.78rem;margin-top:3px;" id="btn-copy-email" data-i18n="copyEmailBtn">复制主理人联系邮箱</button>
+                </div>
+              </div>
+
+              <!-- Right Vertical AlignUI Theme/Color/Radius Rail -->
+              <div class="right-tool-rail" aria-label="外观定制工具条">
+                <div class="rail-group">
+                  <button type="button" class="rail-btn is-active" data-set-accent="blue" title="Align Blue"><span class="rail-color-dot" style="background:#335cff;"></span></button>
+                  <button type="button" class="rail-btn" data-set-accent="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#f2552c;"></span></button>
+                  <button type="button" class="rail-btn" data-set-accent="green" title="Emerald Green"><span class="rail-color-dot" style="background:#1fc16b;"></span></button>
+                  <button type="button" class="rail-btn" data-set-accent="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#22d3bb;"></span></button>
+                  <button type="button" class="rail-btn" data-set-accent="neutral" title="Monochrome Gray"><span class="rail-color-dot" style="background:#7b7b7b;"></span></button>
+                </div>
+
+                <div class="rail-divider"></div>
+
+                <div class="rail-group">
+                  <button type="button" class="rail-btn is-active" data-set-theme="light" title="纯白 Light">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/></svg>
+                  </button>
+                  <button type="button" class="rail-btn" data-set-theme="paper" title="暖纸护眼 Paper">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  </button>
+                  <button type="button" class="rail-btn" data-set-theme="dark" title="暗夜 Dark">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  </button>
+                </div>
+
+                <div class="rail-divider"></div>
+
+                <div class="rail-group">
+                  <button type="button" class="rail-btn" data-set-radius="large" title="柔和圆角 Large">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-dasharray="3 2"><rect x="4" y="4" width="16" height="16" rx="7"/></svg>
+                  </button>
+                  <button type="button" class="rail-btn is-active" data-set-radius="medium" title="标准圆角 Medium">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-dasharray="3 2"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+                  </button>
+                  <button type="button" class="rail-btn" data-set-radius="small" title="紧凑圆角 Small">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-dasharray="3 2"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="framed crosshair-top">
+      <div class="footer-inner">
+        <div class="disclaimer" data-i18n-html="disclaimer">
+          <strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。
+        </div>
+
+        <div class="footer-ruler-line" aria-hidden="true"></div>
+
+        <div class="footer-copyright-center" data-i18n="copyright">
+          © 2026 王安安数据中心 · Anan Research. All rights reserved.
+        </div>
+
+        <div class="footer-wordmark-stage" aria-hidden="true">
+          <svg class="footer-wordmark-svg" viewBox="0 0 1000 235" preserveAspectRatio="xMidYMax meet">
+            <text id="footer-wordmark-text" class="footer-wordmark-text" x="512" y="208" text-anchor="middle" font-size="224" data-i18n="footerWordmark">王安安</text>
+          </svg>
+          <div class="footer-wordmark-fade"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Menu -->
+  <div class="overlay-backdrop" id="command-backdrop">
+    <div class="command-dialog">
+      <div class="command-input-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="command-input" class="command-input" placeholder="搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="command-list" id="command-list"></div>
+      <div class="command-footer"><span data-i18n="cmdHint">点击或回车打开 · ESC 关闭</span><span>Anan Command Menu</span></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Reader -->
+  <div class="reader-overlay" id="reader-overlay">
+    <div class="reader-progress-track"><div class="reader-progress-fill" id="reader-progress-fill"></div></div>
+    <div class="reader-topbar">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <button type="button" class="btn btn-stroke btn-sm" id="btn-reader-close">← 返回博客</button>
+        <span class="badge badge-neutral font-mono" id="reader-ticker">GOOGL</span>
+        <span id="reader-title" style="font-size:0.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></span>
+      </div>
+      <div id="reader-actions"></div>
+    </div>
+    <div class="reader-scroll" id="reader-scroll"></div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    (function () {
+      const SHOWCASE = {
+        executive: {
+          url: 'anan.research/googl/20-executives', articleId: 'google-20-executives',
+          pillTitle: 'Alphabet & Google 20 大核心高管全景研报',
+          pillSub: '完整 6 大章节 · 20 位高管权力图谱与单季 $513.6 亿 CapEx 资本配置沙盘',
+          ctaLabel: '阅读研报 · GOOGL',
+          profile: { av: 'SP', name: 'Sundar Pichai', sub: 'Alphabet & Google CEO', tag: 'GOOGL', tagClass: 'badge-orange' },
+          metrics: [
+            { label: 'Q3 2026 合并营收', val: '$127.58B (+25%)' },
+            { label: '集团营业利润率', val: '31.8% ($40.58B)' },
+            { label: '组织架构特征', val: '无 COO · 20.4万人' },
+            { label: '新三年最高激励', val: '$692M (TSR挂钩)' }
+          ],
+          footVersion: 'v2.6 · SEC 10-Q & DEF 14A',
+          progressCard: { code: 'CAPEX', title: '2026-Q3-AI-CapEx-Sandbox.pdf', status: '已完成拆解', pct: 88, sub: '单季 $513.6 亿 CapEx 首次反超经营现金流', chip1: '自研 TPU 集群', chip2: '全栈 AI 转型' },
+          listCard: {
+            title: '核心权力中枢高管', sub: '直报 CEO 的 20 位关键业务掌门人',
+            rows: [
+              { av: 'AA', name: 'Anat Ashkenazi', sub: 'CFO · 资本配置与折旧纪律', role: '财务中枢', open: 'google-20-executives' },
+              { av: 'DH', name: 'Demis Hassabis', sub: 'Google DeepMind CEO · Gemini', role: '模型引擎', open: 'google-20-executives' },
+              { av: 'TK', name: 'Thomas Kurian', sub: 'Google Cloud CEO · 企业云变现', role: '云增长极', open: 'google-20-executives' },
+              { av: 'RP', name: 'Ruth Porat', sub: 'President & CIO · Other Bets', role: '资产组合', open: 'google-20-executives' }
+            ]
+          },
+          centerCard: { title: '核心研究结论', sub: '不设 COO 架构下的全栈 AI 执行力检验', thesis: '皮查伊通过扁平事业群直管与自研 TPU 算力底座，在单季 $513.6 亿资本开支爬坡期依然维持 31.8% 营业利润率。', btnLabel: '打开 20 大高管深度研报', secondary: '查看股东治理核查清单' },
+          tags: ['GOOGL', '高管全景', '无 COO', '全栈 AI', '资本配置', 'DEF 14A']
+        },
+        company: {
+          url: 'anan.research/onon/11-blockbuster-products', articleId: 'on-11-blockbuster-products',
+          pillTitle: '昂跑 On Holding (ONON) 11 大核心爆款产品研报',
+          pillSub: 'Cloud 6 常青宇宙 · 单品商业经济学如何托举 66.9% 集团毛利率',
+          ctaLabel: '阅读研报 · ONON',
+          profile: { av: 'ON', name: 'On Holding 昂跑', sub: 'NYSE: ONON · 瑞士运动品牌', tag: '66.9% GM', tagClass: 'badge-green' },
+          metrics: [
+            { label: '集团综合毛利率', val: '66.9% (行业领先)' },
+            { label: '主力零售价格带', val: '$160 – $180' },
+            { label: 'Cloud 6 前掌拓宽', val: '89.5 → 96.4mm' },
+            { label: 'RTINGS 稳定/耐磨', val: '9.0/10 · 0.5mm' }
+          ],
+          footVersion: 'v2.6 · 11 款主力单品拆解',
+          progressCard: { code: 'SKU', title: 'ONON-Gross-Margin-Bridge.pdf', status: '高全价率验证', pct: 92, sub: '66.9% 毛利率 · 严控渠道折扣与 DTC 占比跃升', chip1: '常青 SKU 矩阵', chip2: '提价锚点 $160+' },
+          listCard: {
+            title: '核心爆款产品矩阵', sub: '从常青通勤底座到顶级竞速科技树',
+            rows: [
+              { av: 'C6', name: 'Cloud 6 常青宇宙', sub: '免系带一脚蹬心智 · $160–$180', role: '现金奶牛', open: 'on-11-blockbuster-products' },
+              { av: 'CM', name: 'Cloudmonster', sub: '超厚缓震跑鞋破圈 · $170–$190', role: '增长引擎', open: 'on-11-blockbuster-products' },
+              { av: 'LS', name: 'LightSpray 竞速', sub: '自动化喷织科技壁垒 · $330', role: '技术光环', open: 'on-11-blockbuster-products' },
+              { av: 'TR', name: 'THE ROGER / Tilt', sub: '生活方式与网球全天候 · $160–$220', role: '场景扩张', open: 'on-11-blockbuster-products' }
+            ]
+          },
+          centerCard: { title: '单品商业经济学', sub: '把爆品沉淀为跨越十年的常青树', thesis: '昂跑通过 Cloud 6 宽楦人体工学升级、严苛批发准入与高全价销售纪律，将集团毛利率稳稳托举至 66.9%。', btnLabel: '打开 11 大爆款深度研报', secondary: '查看 6 项产品护城河核查' },
+          tags: ['ONON', 'Cloud 6', '66.9% 毛利', '高全价率', '品牌定价权', 'DTC']
+        },
+        culture: {
+          url: 'anan.research/mo/corporate-culture', articleId: 'altria-corporate-culture',
+          pillTitle: '奥驰亚 Altria (MO) 企业文化与组织架构研报',
+          pillSub: '5,900 人极简控股中台 · 人均创收 $341 万与连续 57 年 61 次加息奇迹',
+          ctaLabel: '阅读研报 · MO',
+          profile: { av: 'MO', name: 'Altria Group 奥驰亚', sub: 'NYSE: MO · 防御型现金牛', tag: '57Y DIV', tagClass: 'badge-orange' },
+          metrics: [
+            { label: '集团员工总数', val: '5,900 人 (极简)' },
+            { label: 'FY25 人均创收', val: '$3.41M / 人' },
+            { label: '调整后 OCI 率', val: '62.4%' },
+            { label: '连续股息增长', val: '57 年 · 61 次' }
+          ],
+          footVersion: 'v2.6 · FY2025 10-K & 2026 Q3',
+          progressCard: { code: 'DIV', title: 'Altria-57Y-Dividend-Track.pdf', status: '连续 57 年加息', pct: 96, sub: '年化股息 $4.44/股 · 62.4% 调整后 OCI 利润率', chip1: '控股+共享中台', chip2: '无烟双轨转型' },
+          listCard: {
+            title: '运营子公司与转型矩阵', sub: '母公司聚焦资本配置，子公司专业作战',
+            rows: [
+              { av: 'PM', name: 'Philip Morris USA', sub: 'Marlboro 强定价权现金牛底座', role: '核心利润', open: 'altria-corporate-culture' },
+              { av: 'HX', name: 'Helix (on! / PLUS)', sub: '口服尼古丁袋高增长无烟曲线', role: '转型主力', open: 'altria-corporate-culture' },
+              { av: 'NJ', name: 'NJOY / Ploom', sub: '电子烟与加热不燃烧合规布局', role: '期权矩阵', open: 'altria-corporate-culture' },
+              { av: 'US', name: 'USSTC 无烟烟草', sub: 'Copenhagen 高黏性品类护城河', role: '稳健现金', open: 'altria-corporate-culture' }
+            ]
+          },
+          centerCard: { title: '组织文化与资本纪律', sub: 'Moving Beyond Smoking 与极致人效平衡', thesis: '以仅 5,900 人架构创造 $1.18M 人均净利，将 FDA 严监管门槛转化为护城河，连续 57 年诚实返还股东现金。', btnLabel: '打开奥驰亚文化深度研报', secondary: '查看现金牛文化法则清单' },
+          tags: ['MO', '企业文化', '57 年加息', '人均 $3.41M', 'FDA 壁垒', '高股息']
+        },
+        framework: {
+          url: 'anan.research/aapl/steve-jobs-and-framework', articleId: 'steve-jobs-monograph',
+          pillTitle: '史蒂夫·乔布斯专论 & 价值投资核心框架',
+          pillSub: 'Apple 2×2 救亡四宫格、2.2% 极简研发杠杆与自由现金流安全边际方法论',
+          ctaLabel: '阅读专论 · AAPL',
+          profile: { av: 'SJ', name: 'Steve Jobs (1955–2011)', sub: 'Apple / Pixar / NeXT 商业复盘', tag: '115× 市值', tagClass: 'badge-blue' },
+          metrics: [
+            { label: '二次执掌市值跃升', val: '$3B → $350B' },
+            { label: 'FY11 营收 / 净利', val: '$108.2B / $25.9B' },
+            { label: '极简研发费率杠杆', val: '仅 2.2% 营收' },
+            { label: '零负债现金储备池', val: '$81.6B (FY11)' }
+          ],
+          footVersion: 'v2.6 · SEC 10-K (1997–2011)',
+          progressCard: { code: '10-K', title: 'Whole-Widget-Compounding.pdf', status: '全栈闭环验证', pct: 100, sub: '2×2 产品聚焦 + 单一损益表 + 专家治企操作系统', chip1: 'Pixar $7.4B', chip2: '450+ 核心专利' },
+          listCard: {
+            title: '关联专论与方法论长文', sub: '点击任意篇目直接进入深度阅读器',
+            rows: [
+              { av: 'SJ', name: '史蒂夫·乔布斯深度商业研报', sub: 'Whole Widget 全栈闭环与 2.2% 研发杠杆', role: '领袖专论', open: 'steve-jobs-monograph' },
+              { av: 'M1', name: '为什么优先看高管图谱与文化？', sub: '财报是后视镜，人与组织决定十年斜率', role: '研究框架', open: 'framework-people-culture-moat' },
+              { av: 'M2', name: '自由现金流与安全边际数学', sub: 'ROIC × 再投资率与保守情景矩阵', role: '估值模型', open: 'framework-fcf-compounding' }
+            ]
+          },
+          centerCard: { title: '“乔布斯法则”与减法艺术', sub: '决定不做什么，与决定做什么同样重要', thesis: '1997 年回归苹果砍掉 70% 产品线聚焦 2×2 四宫格，以 2.2% 极简研发费率撬动全球最高零售坪效。', btnLabel: '打开乔布斯商业专论', secondary: '阅读自由现金流估值框架' },
+          tags: ['AAPL', '乔布斯', 'Whole Widget', '2×2 聚焦', 'ROIC', '安全边际']
+        }
+      };
+
+      // Multi-Page Stacked Deck Data (Exact image.png)
+      const DECK_COMPANIES = {
+        googl: {
+          name: 'Alphabet & Google', ticker: 'NASDAQ: GOOGL', color: '#1fc16b', articleId: 'google-20-executives',
+          pages: [
+            {
+              title: '资本配置与 CapEx 沙盘', desc: '单季 $513.6 亿 CapEx 与 TPU 全栈自研算力经济模型',
+              stepIndex: 2,
+              previewTag: 'TICKER: NASDAQ: GOOGL', previewName: 'Alphabet 全栈 AI 资本周期', previewVal: '$127.58B', previewSub: 'Q3 2026 营收 (+25%) · 营业利润率 31.8%',
+              detailTitle: '核心资本配置证据链', detailSub: '区分扩张性 AI 算力 CapEx 与核心搜索现金奶牛',
+              files: [
+                { name: 'Google_20_Senior_Executives.html', meta: '874 KB · 主研报', tag: 'Primary' },
+                { name: 'Q3-2026-CapEx-vs-OCF-Model.xlsx', meta: '单季 $51.36B 拆解', tag: 'Valuation' },
+                { name: 'DEF-14A-Pichai-TSR-Package.pdf', meta: '$692M 三年激励', tag: 'Governance' }
+              ]
+            },
+            {
+              title: '20 位核心高管图谱', desc: '不设 COO 架构下直报 CEO 的 20 位业务掌门人档案',
+              stepIndex: 1,
+              previewTag: 'ORG: FLAT EXECUTIVE MATRIX', previewName: 'Sundar Pichai 权力中枢', previewVal: '20 位高管', previewSub: '直管 20.4 万员工 · 涵盖 DeepMind / Cloud / YouTube',
+              detailTitle: '核心高管梯队密度检验', detailSub: '从 Ashkenazi 到 Hassabis 的跨业务协同能力',
+              files: [
+                { name: 'Anat-Ashkenazi-CFO-Profile.md', meta: '前礼来 CFO · 成本纪律', tag: 'Primary' },
+                { name: 'Demis-Hassabis-DeepMind.md', meta: 'Gemini 全栈模型引擎', tag: 'AI Core' },
+                { name: 'Thomas-Kurian-Cloud-Scale.md', meta: '企业云利润率释放', tag: 'Cloud' }
+              ]
+            },
+            {
+              title: '全栈护城河五步核查', desc: '从搜索生态、云基础设施到股东治理的完整闭环评估',
+              stepIndex: 3,
+              previewTag: 'MOAT SCORE: 9.2 / 10', previewName: 'Alphabet 长期复利评估', previewVal: '31.8% OPM', previewSub: '搜索现金牛 + TPU 算力成本壁垒 + 回购对冲稀释',
+              detailTitle: '投资研究交付档案', detailSub: '已收录于王安安数据中心高管与公司深度库',
+              files: [
+                { name: '01-Organization-Without-COO.md', meta: '第一章 · 权力架构', tag: 'Primary' },
+                { name: '03-Hyperscaler-CEO-Benchmark.md', meta: '第三章 · 巨头横评', tag: 'Compare' },
+                { name: '06-Governance-Checklist.md', meta: '第六章 · 核查清单', tag: 'Checklist' }
+              ]
+            }
+          ]
+        },
+        onon: {
+          name: 'On Holding 昂跑', ticker: 'NYSE: ONON', color: '#f2552c', articleId: 'on-11-blockbuster-products',
+          pages: [
+            {
+              title: '单品毛利桥接模型', desc: '高全价率常青款如何托举 66.9% 行业顶尖毛利率',
+              stepIndex: 2,
+              previewTag: 'TICKER: NYSE: ONON', previewName: 'Cloud 6 常青产品宇宙', previewVal: '66.9% GM', previewSub: '主力价带 $160–$180 · 前掌拓宽 +6.9mm',
+              detailTitle: '11 大爆款产品拆解档案', detailSub: '全价率纪律、DTC 占比与 SKU 生命周期',
+              files: [
+                { name: 'On_11_Blockbuster_Products.html', meta: '583 KB · 主研报', tag: 'Primary' },
+                { name: 'Cloud-6-Biomechanics-Test.pdf', meta: 'RTINGS 9.0/10 稳定', tag: 'Lab Data' },
+                { name: 'LightSpray-Unit-Economics.xlsx', meta: '自动化喷织壁垒', tag: 'Margin' }
+              ]
+            },
+            {
+              title: '11 款爆款产品矩阵', desc: 'Cloud 6、Cloudmonster、LightSpray 与 THE ROGER 梯队',
+              stepIndex: 1,
+              previewTag: 'MATRIX: 11 HERO SKUS', previewName: '多场景梯队协同', previewVal: '$160–$330', previewSub: '通勤基本盘 + 缓震跑鞋 + 顶级竞速 + 生活方式',
+              detailTitle: '渠道健康度与定价权', detailSub: '严苛批发合作伙伴筛选，拒绝低价清库存',
+              files: [
+                { name: 'Cloudmonster-Running-Growth.md', meta: '专业跑者破圈主力', tag: 'Primary' },
+                { name: 'THE-ROGER-Lifestyle-Expansion.md', meta: '网球与日常穿搭', tag: 'Growth' }
+              ]
+            },
+            {
+              title: '品牌护城河 6 项核查', desc: '评估消费品是否具备跨越十年的复购心智',
+              stepIndex: 3,
+              previewTag: 'MOAT CHECK: 6 METRICS', previewName: '昂跑长期定价权检验', previewVal: '0.5mm 磨损', previewSub: '工程性能兑现溢价 · 品牌势能仍在扩张期',
+              detailTitle: '关键跟踪风险指标', detailSub: '持续追踪库存周转天数与全价销售比例',
+              files: [
+                { name: '04-Unit-Economics-66.9-GM.md', meta: '第四章 · 毛利拆解', tag: 'Primary' },
+                { name: '06-Six-Point-Moat-Checklist.md', meta: '第六章 · 量化核查', tag: 'Checklist' }
+              ]
+            }
+          ]
+        },
+        mo: {
+          name: 'Altria Group 奥驰亚', ticker: 'NYSE: MO', color: '#335cff', articleId: 'altria-corporate-culture',
+          pages: [
+            {
+              title: '57 年股息复利引擎', desc: '连续 57 年 61 次加息与 $4.44/股年化现金返还',
+              stepIndex: 2,
+              previewTag: 'TICKER: NYSE: MO', previewName: '防御型现金牛复利机器', previewVal: '62.4% OCI', previewSub: '5,900 人极简架构 · 人均创收 $3.41M',
+              detailTitle: '企业文化与资本纪律档案', detailSub: 'Moving Beyond Smoking 与极致人效',
+              files: [
+                { name: 'Altria_Corporate_Culture.html', meta: '287 KB · 主研报', tag: 'Primary' },
+                { name: '57Y-Dividend-Compounding.xlsx', meta: '61 次连续加息记录', tag: 'Dividend' },
+                { name: 'FDA-PMTA-Regulatory-Moat.pdf', meta: '合规制度护城河', tag: 'Moat' }
+              ]
+            },
+            {
+              title: '运营子公司与共享中台', desc: '母公司专司资本配置，子公司深耕垂直品类',
+              stepIndex: 1,
+              previewTag: 'HEADCOUNT: 5,900 STAFF', previewName: '人均净利 $1.18M 效率', previewVal: '$3.41M/人', previewSub: 'Philip Morris USA / USSTC / Helix / NJOY 协同',
+              detailTitle: '四大企业文化支柱', detailSub: '塑造未来 · 坚守正道 · 彼此关怀 · 并肩迎战',
+              files: [
+                { name: 'Helix-on-PLUS-Growth.md', meta: '口服尼古丁袋转型', tag: 'Primary' },
+                { name: 'Capital-Allocation-Review.md', meta: '历史并购教训与纪律', tag: 'Governance' }
+              ]
+            },
+            {
+              title: '现金牛转型核查流', desc: '在缩量与转型行业中识别高确定性股东回报',
+              stepIndex: 3,
+              previewTag: 'YIELD & DISCIPLINE', previewName: '奥驰亚文化法则清单', previewVal: '$4.44/股', previewSub: '提价覆盖销量下滑 + 无烟矩阵接力',
+              detailTitle: '核心观察变量', detailSub: '跟踪 on! 市占率与非法一次性电子烟执法力度',
+              files: [
+                { name: '04-Capital-Discipline.md', meta: '第四章 · 股息复利', tag: 'Primary' },
+                { name: '06-Culture-Checklist.md', meta: '第六章 · 核查清单', tag: 'Checklist' }
+              ]
+            }
+          ]
+        },
+        aapl: {
+          name: 'Apple · 乔布斯专论', ticker: 'NASDAQ: AAPL', color: '#171717', articleId: 'steve-jobs-monograph',
+          pages: [
+            {
+              title: '2×2 救亡四宫格战略', desc: '1997 年砍掉 70% 产品线后的极致减法商业复盘',
+              stepIndex: 2,
+              previewTag: 'SEC 10-K: 1997–2011', previewName: '史蒂夫·乔布斯全栈帝国', previewVal: '$3B→$350B', previewSub: 'FY11 营收 $108.2B · 净利 $25.9B · 2.2% 研发率',
+              detailTitle: '跨产业领袖研究档案', detailSub: 'Apple / Pixar / NeXT 商业逆转深度复盘',
+              files: [
+                { name: 'steve_jobs_1955_2011_15.html', meta: '257 KB · 主研报', tag: 'Primary' },
+                { name: 'Whole-Widget-R&D-Leverage.pdf', meta: '2.2% 研发率解析', tag: 'Moat' },
+                { name: 'Zero-Debt-Cash-Pool-81B.xlsx', meta: '$816亿现金复利', tag: 'Cash' }
+              ]
+            },
+            {
+              title: '2.2% 极简研发杠杆', desc: '单一损益表与职能型专家治企的组织奇迹',
+              stepIndex: 1,
+              previewTag: 'R&D / REV: 2.2%', previewName: '全球最高零售坪效', previewVal: '450+ 专利', previewSub: 'Pixar $7.4B 并购 · 软硬服一体化体验闭环',
+              detailTitle: '组织操作系统洞察', detailSub: '用战略克制换取惊人的单位投入产出比',
+              files: [
+                { name: 'Functional-Org-Chart.md', meta: '单一损益表组织学', tag: 'Primary' },
+                { name: 'Retail-Sales-Per-Sqft.md', meta: '零售坪效横向对比', tag: 'Compare' }
+              ]
+            },
+            {
+              title: '“乔布斯法则”评估清单', desc: '用于筛选当代伟大产品驱动型公司的量化标准',
+              stepIndex: 3,
+              previewTag: 'FRAMEWORK: JOBS LAW', previewName: '产品定义权筛选器', previewVal: '$81.6B 现金', previewSub: '是否掌控端到端体验 · 是否敢做减法',
+              detailTitle: '方法论延伸阅读', detailSub: '结合高管图谱与自由现金流模型交叉验证',
+              files: [
+                { name: '06-Jobs-Law-Checklist.md', meta: '第六章 · 评估清单', tag: 'Primary' },
+                { name: 'People-Culture-Framework.md', meta: '四维研究方法论', tag: 'Essay' }
+              ]
+            }
+          ]
+        },
+        cost: {
+          name: 'Costco 会员飞轮', ticker: 'NASDAQ: COST', color: '#fb3748', articleId: null,
+          pages: [
+            {
+              title: '会员续费飞轮模型', desc: '92.9% 北美续费率与极低商品加价率纪律（调研中）',
+              stepIndex: 1,
+              previewTag: 'STATUS: RESEARCHING', previewName: 'Costco 规模共享经济', previewVal: '92.9% 续费', previewSub: '精选 ~3,800 SKU · Kirkland 自有品牌护城河',
+              detailTitle: '正在整理的研究素材', detailSub: '预计下月发布完整公司与高管文化研报',
+              files: [
+                { name: 'Costco-Membership-Fee-Model.md', meta: '草稿阶段 · 整理中', tag: 'Draft' },
+                { name: 'Ron-Vachris-CEO-Transition.md', meta: '新任 CEO 履历梳理', tag: 'Exec' }
+              ]
+            },
+            {
+              title: '极简 SKU 与供应链', desc: '用极少品规换取全球最强采购议价权',
+              stepIndex: 2,
+              previewTag: 'SKU COUNT: ~3,800', previewName: '极致库存周转效率', previewVal: '14% 上限', previewSub: '严格恪守毛利加价上限，把规模红利返还会员',
+              detailTitle: '文化基因对照', detailSub: '高员工时薪与极低门店员工流失率的正循环',
+              files: [{ name: 'Employee-Retention-Culture.md', meta: '员工文化与服务质量', tag: 'Draft' }]
+            },
+            {
+              title: '估值与安全边际观察', desc: '好公司等待合理击球区的耐心追踪',
+              stepIndex: 3,
+              previewTag: 'WATCHLIST: PATIENCE', previewName: '等待市场先生报价', previewVal: '持续跟踪', previewSub: '卓越商业模式，但当前估值隐含较高预期',
+              detailTitle: '跟踪结论', detailSub: '纳入长期能力圈核心观察库，静待安全边际',
+              files: [{ name: 'Valuation-Sensitivity-Grid.md', meta: '安全边际测算表', tag: 'Draft' }]
+            }
+          ]
+        }
+      };
+
+      const REPORT_URLS = {
+        'google-20-executives': './reports/Google_20_Senior_Executives.single.html',
+        'on-11-blockbusters': './reports/On_11_Blockbuster_Products.html',
+        'altria-culture': './reports/Altria_Corporate_Culture_Analysis.html',
+        'steve-jobs-biographical': './reports/steve_jobs_1955_2011_15.html'
+      };
+
+      const ARTICLES = {
+        'google-20-executives': {
+          id: 'google-20-executives', ticker: 'NASDAQ: GOOGL', categoryLabel: '高管与领袖', badgeClass: 'badge-orange', date: '2026-11-24', readTime: '深度研报 · 20 位高管',
+          title: 'Alphabet & Google 20 大核心高管全景深度研报：AI 全栈统帅与不设 COO 的组织密码',
+          subtitle: '深度解构 Pichai、Ashkenazi、Porat、Kurian、Hassabis 等 20 位权力中枢人物，透视单季 $513.6 亿 CapEx 背后的资本配置经济学。',
+          toc: [{ id: 'g1', t: '一、不设 COO 的权力版图' }, { id: 'g2', t: '二、核心高管权力矩阵' }, { id: 'g3', t: '三、单季 $513.6 亿 CapEx 沙盘' }],
+          content: `<h2 id="g1">一、权力版图与组织架构</h2><p>自 2019 年兼任 Alphabet 与 Google 双料 CEO 以来，桑达尔·皮查伊始终未设立传统 COO，通过扁平化事业群直管 20.4 万员工与年化超 $5,100 亿营收帝国。</p><blockquote>2026 年皮查伊新三年最高激励包上限达 $692M，绝大多数归属与相对股东总回报（TSR）强绑定。</blockquote><h2 id="g2">二、核心权力中枢高管矩阵</h2><div class="prose-table-wrap"><table class="prose-table"><thead><tr><th>核心高管</th><th>分管版图</th><th>关键观察锚点</th></tr></thead><tbody><tr><td><strong>Sundar Pichai</strong></td><td>Alphabet &amp; Google CEO</td><td>全栈 AI 统筹与现金流再配置</td></tr><tr><td><strong>Anat Ashkenazi</strong></td><td>CFO（前礼来 CFO）</td><td>单季 $51.36B CapEx 纪律与折旧周期</td></tr><tr><td><strong>Demis Hassabis</strong></td><td>Google DeepMind CEO</td><td>Gemini 基础模型核心壁垒</td></tr><tr><td><strong>Thomas Kurian</strong></td><td>Google Cloud CEO</td><td>企业云 AI 变现与经营杠杆</td></tr></tbody></table></div><h2 id="g3">三、资本配置经济学</h2><p>区分 AI 算力基础设施前置建设期（Growth CapEx）与核心搜索自由现金流盈利能力，自研 TPU 集群赋予 Google 垂直整合的单位算力成本优势。</p>`
+        },
+        'on-11-blockbuster-products': {
+          id: 'on-11-blockbuster-products', ticker: 'NYSE: ONON', categoryLabel: '公司与产品', badgeClass: 'badge-green', date: '2026-11-16', readTime: '深度研报 · 11 款单品',
+          title: '昂跑 On Holding (ONON) 11 大核心爆款产品深度研报：高全价率常青款如何托举 66.9% 毛利率',
+          subtitle: '从 Cloud 6 常青宇宙到 LightSpray、Cloudmonster、THE ROGER，拆解瑞士运动品牌的单品商业经济学。',
+          toc: [{ id: 'o1', t: '一、Cloud 6 常青宇宙' }, { id: 'o2', t: '二、11 款爆款产品矩阵' }, { id: 'o3', t: '三、66.9% 毛利密码' }],
+          content: `<h2 id="o1">一、Cloud 6 宽楦升级与通勤力学底座</h2><p>前掌内宽从 89.5mm 拓宽至 <strong>96.4mm (+6.9mm)</strong>，拿下 RTINGS <strong>9.0/10 横向稳定</strong> 与 <strong>0.5mm 超耐磨大底</strong>，牢牢守住 $160–$180 提价带。</p><h2 id="o2">二、核心产品矩阵分工</h2><div class="prose-table-wrap"><table class="prose-table"><thead><tr><th>系列</th><th>定位</th><th>价带</th><th>商业角色</th></tr></thead><tbody><tr><td><strong>Cloud 6</strong></td><td>常青基本盘</td><td class="font-mono">$160–$180</td><td>高全价率现金奶牛</td></tr><tr><td><strong>Cloudmonster</strong></td><td>缓震跑鞋</td><td class="font-mono">$170–$190</td><td>专业破圈增长主力</td></tr><tr><td><strong>LightSpray</strong></td><td>竞速科技</td><td class="font-mono">$330</td><td>自动化制造与技术光环</td></tr></tbody></table></div><h2 id="o3">三、66.9% 毛利率护城河</h2><p>严控批发渠道、提升 DTC 直营比例与常青 SKU 跨季不打折，让昂跑跳出传统鞋服库存打折魔咒。</p>`
+        },
+        'altria-corporate-culture': {
+          id: 'altria-corporate-culture', ticker: 'NYSE: MO', categoryLabel: '企业文化', badgeClass: 'badge-orange', date: '2026-11-04', readTime: '深度研报 · 组织与文化',
+          title: '奥驰亚集团 Altria (MO) 企业文化与组织架构深度研报：5,900 人驾驭 57 年股息复利机器',
+          subtitle: '透视 Moving Beyond Smoking 双轨转型、专业运营子公司矩阵与人均 $341 万创收的极简高人效密码。',
+          toc: [{ id: 'm1', t: '一、5,900 人极简架构' }, { id: 'm2', t: '二、57 年 61 次加息奇迹' }],
+          content: `<h2 id="m1">一、运营子公司矩阵与共享中台</h2><p>全集团仅约 <strong>5,900 人</strong>，实现 FY25 人均创收 <strong>$3.41M</strong>、人均净利 <strong>$1.18M</strong> 与 <strong>62.4% 调整后 OCI 率</strong>。</p><h2 id="m2">二、资本纪律与股息复利</h2><blockquote>连续 57 年 61 次股息增长，年化股息 $4.44/股——极致定价权与诚实资本返还的教科书案例。</blockquote>`
+        },
+        'steve-jobs-monograph': {
+          id: 'steve-jobs-monograph', ticker: 'NASDAQ: AAPL', categoryLabel: '高管与领袖', badgeClass: 'badge-blue', date: '2026-10-21', readTime: '深度研报 · 领袖专论',
+          title: '史蒂夫·乔布斯 (1955–2011) 深度商业与产品战略研报：“Whole Widget”全栈闭环与 2.2% 研发杠杆',
+          subtitle: '基于 1997–2011 年 SEC 10-K 历史数据，复盘从 ~$30 亿濒危市值到 ~$3,500 亿数字帝国的 15 年商业逆转。',
+          toc: [{ id: 's1', t: '一、2×2 救亡四宫格' }, { id: 's2', t: '二、2.2% 极简研发杠杆' }],
+          content: `<h2 id="s1">一、2×2 救亡四宫格与减法艺术</h2><p>1997 年回归苹果后砍掉 70% 产品线，确立单一损益表与专家治企架构，市值从 ~$3B 跃升至 ~$350B。</p><h2 id="s2">二、“Whole Widget”与 2.2% 研发费率</h2><p>FY2011 实现 <strong>$108.2B 营收</strong>、<strong>$25.9B 净利</strong> 与 <strong>$81.6B 零负债现金池</strong>，研发费率仅占营收 2.2%。</p>`
+        },
+        'framework-people-culture-moat': {
+          id: 'framework-people-culture-moat', ticker: 'METHODOLOGY', categoryLabel: '投资框架', badgeClass: 'badge-teal', date: '2026-10-08', readTime: '10 分钟阅读',
+          title: '为什么把「高管图谱」与「企业文化」放在基本面研究的第一顺位？',
+          subtitle: '财务报表是后视镜，产品矩阵是当下引擎，而高管团队与组织文化决定了企业十年后的资本配置方向。',
+          toc: [{ id: 'f1', t: '一、财报是结果，人与组织才是原因' }],
+          content: `<h2 id="f1">一、财报是结果，人与组织才是原因</h2><p>买入一家准备持有十年的公司，本质上是在与它的核心高管团队和组织文化合伙。把财报冷数据与高管、文化活脉络对齐，才能在波动中拿住优质股权。</p>`
+        },
+        'framework-fcf-compounding': {
+          id: 'framework-fcf-compounding', ticker: 'VALUATION', categoryLabel: '投资框架', badgeClass: 'badge-teal', date: '2026-09-26', readTime: '12 分钟阅读',
+          title: '自由现金流、资本配置与安全边际：拆解跨周期复利机器的底层数学',
+          subtitle: '理解长期回报的三重来源：自由现金流收益率、留存利润再投资回报率，以及估值倍数的均值回归。',
+          toc: [{ id: 'v1', t: '一、长期复利底层恒等式' }],
+          content: `<h2 id="v1">一、长期复利底层恒等式</h2><blockquote>长期年化内生回报 ≈ 自由现金流派息/回购收益率 + (留存收益比例 × 增量资本回报率 ROIIC)</blockquote><p>宁要模糊的正确，不要精确的错误。只在保守底线情景下依然具备满意回报时击球。</p>`
+        }
+      };
+
+      const I18N = {
+        zh: {
+          annText: '最新全景研报：Alphabet & Google 20 大核心高管深度解构',
+          annCta: '立即阅读 →',
+          navResearch: '研究专栏',
+          navCoverage: '研究覆盖',
+          navPrinciples: '核查原则',
+          navResources: '更多档案',
+          ddCompanyT: '公司与产品拆解', ddCompanyD: '11 大爆款矩阵与 66.9% 毛利经济学',
+          ddExecT: '高管全景图谱', ddExecD: '20 大核心高管权力版图与资本配置',
+          ddCultureT: '企业文化与组织', ddCultureD: '5,900 人极简中台与 57 年股息复利',
+          ddFrameT: '领袖专论与框架', ddFrameD: '乔布斯全栈闭环与自由现金流估值',
+          resWorkT: '公司拆解工作台', resWorkD: '浏览 4 大专题的交互式研报卡片',
+          resSubT: '订阅与外观定制', resSubD: '订阅季度研究备忘录与主题切换',
+          resValT: '估值与复利模型', resValD: '自由现金流与安全边际保守情景矩阵',
+          quickSearch: '快速搜索...',
+          skinLabel: '肤色',
+          skinSurfaceTitle: '页面肤色 (Skin)',
+          skinAccentTitle: '强调配色 (Accent)',
+          skinLight: '纯白', skinPaper: '暖纸', skinDark: '暗夜',
+          heroTrust: '<strong>王安安数据中心</strong> · 持续深研 20+ 核心高管与标杆企业',
+          heroLine2: '终将精准对齐',
+          heroSubShort: '深度公司拆解、高管权力图谱、企业文化基因与自由现金流估值框架。',
+          heroMarker1: '专注 <strong>长期基本面</strong>',
+          heroMarker2: '坚守 <strong>安全边际</strong>',
+          heroCtaMain: '开始阅读研报',
+          heroCtaMuted: '- 全部免费开源',
+          deckHeading: '多页面公司与专题<br/>深度研究覆盖库',
+          pillOn: 'On Holding 昂跑', pillMo: 'Altria 奥驰亚', pillAapl: 'Apple · 乔布斯专论', pillCost: 'Costco 会员飞轮',
+          prinPill: '✓ 买入前基本面纪律', prinTitle: '买入前的五项基本面核查原则',
+          prinSub: '勾选下方任意原则，右侧实时推演该标的的安全边际与长期复利成色。',
+          formulaTitle: '长期复利底层恒等式', verdictHeading: '当前核查结论',
+          custPill: 'Customization & Stay Informed',
+          custTitle: '按你的阅读偏好<br/>实时定制与订阅研报',
+          custSub: '点击右侧竖向工具条或顶部肤色菜单，实时切换全站<strong>主题色</strong>、<strong>肤色模式</strong>与<strong>圆角比例</strong>，并订阅王安安季度价值投资备忘录。',
+          subTitle: '订阅季度研究备忘录', subDesc: '输入邮箱，新研报发布时第一时间同步送达。',
+          emailLabel: '电子邮箱地址', subBtn: '免费订阅备忘录',
+          subAlt: '想直接交流或查看作者信息？', copyEmailBtn: '复制主理人联系邮箱',
+          disclaimer: '<strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。',
+          copyright: '© 2026 王安安数据中心 · Anan Research. All rights reserved.',
+          footerWordmark: '王安安',
+          cmdHint: '点击或回车打开 · ESC 关闭',
+          cmdPlaceholder: '搜索研报、股票代码 (GOOGL / ONON / MO / AAPL)...'
+        },
+        en: {
+          annText: 'New Deep-Dive Monograph: Alphabet & Google 20 Senior Executives Breakdown',
+          annCta: 'Read now →',
+          navResearch: 'Research',
+          navCoverage: 'Coverage',
+          navPrinciples: 'Principles',
+          navResources: 'Archive',
+          ddCompanyT: 'Company & Products', ddCompanyD: '11 blockbuster SKUs & 66.9% gross margin moat',
+          ddExecT: 'Executive Profiles', ddExecD: '20 core Alphabet leaders & capital allocation',
+          ddCultureT: 'Corporate Culture', ddCultureD: '5,900-staff lean hub & 57-year dividend streak',
+          ddFrameT: 'Founders & Framework', ddFrameD: 'Steve Jobs whole-widget & FCF valuation',
+          resWorkT: 'Research Showcase', resWorkD: 'Interactive breakdown cards across 4 core pillars',
+          resSubT: 'Subscribe & Skins', resSubD: 'Quarterly investment memos & live theme skins',
+          resValT: 'FCF Valuation Model', resValD: 'Margin of safety & conservative return matrix',
+          quickSearch: 'Quick search...',
+          skinLabel: 'Skin',
+          skinSurfaceTitle: 'Surface Skin',
+          skinAccentTitle: 'Accent Palette',
+          skinLight: 'Light', skinPaper: 'Paper', skinDark: 'Dark',
+          heroTrust: '<strong>Anan Research</strong> · Deep dossiers on 20+ leaders & compounders',
+          heroLine2: 'perfectly aligned',
+          heroSubShort: 'Company breakdowns, executive power maps, corporate culture, and FCF valuation.',
+          heroMarker1: 'Built on <strong>Fundamentals</strong>',
+          heroMarker2: 'Guided by <strong>Margin of Safety</strong>',
+          heroCtaMain: 'Start Reading',
+          heroCtaMuted: "- It's free",
+          deckHeading: 'Multi-page company &<br/>thematic research flows',
+          pillOn: 'On Holding (ONON)', pillMo: 'Altria Group (MO)', pillAapl: 'Apple · Steve Jobs', pillCost: 'Costco Flywheel',
+          prinPill: '✓ Pre-Buy Fundamental Discipline', prinTitle: 'Five Principles Before Any Purchase',
+          prinSub: 'Toggle any criterion below to evaluate business quality and margin of safety in real time.',
+          formulaTitle: 'Long-Term Compounding Identity', verdictHeading: 'Live Checklist Verdict',
+          custPill: 'Customization & Stay Informed',
+          custTitle: 'Tailor your reading skin<br/>& subscribe to memos',
+          custSub: 'Switch <strong>surface skin</strong>, <strong>accent color</strong>, and <strong>corner radius</strong> live — and receive quarterly deep-dive value investing letters.',
+          subTitle: 'Quarterly Research Memos', subDesc: 'Get notified whenever a new company or executive monograph is published.',
+          emailLabel: 'Email Address', subBtn: 'Subscribe for Free',
+          subAlt: 'Prefer direct contact or archive access?', copyEmailBtn: 'Copy Author Email',
+          disclaimer: '<strong>Disclaimer:</strong> All company analyses, executive dossiers, corporate culture notes, and valuation discussions on this site are independent personal research notes for educational discussion only and do not constitute investment advice.',
+          copyright: '© 2026 Anan Research. All rights reserved.',
+          footerWordmark: 'Anan',
+          cmdHint: 'Click or Enter to open · ESC to close',
+          cmdPlaceholder: 'Search reports, tickers (GOOGL / ONON / MO / AAPL)...'
+        }
+      };
+
+      const HERO_PHRASES = {
+        zh: ['价格与价值', '公司与高管', '文化与护城河', '时间与复利'],
+        en: ['Price & Value', 'Moat & Leaders', 'Culture & Cash', 'Time & Compounding']
+      };
+
+      const PRINCIPLES = [
+        { num: '01', title: '能力圈第一性：能否用三句话讲清它如何赚钱？', enTitle: 'Circle of Competence: Can I explain how it makes money in three sentences?', body: '伟大生意的底层经济学必然清晰透明；看不懂的商业模式直接放进“太难”文件夹。', enBody: 'Great businesses have transparent unit economics. Anything opaque goes straight into the "too hard" pile.', checked: true },
+        { num: '02', title: '穿透管理层：高管图谱与激励契约是否与小股东对齐？', enTitle: 'Management Integrity: Are executive incentives aligned with owners?', body: '拆解 DEF 14A 真实考核指标与危机期逆向决策，优先选择懂资本配置的掌舵者。', enBody: 'Audit DEF 14A compensation metrics and crisis-era capital allocation decisions before trusting management.', checked: true },
+        { num: '03', title: '检验企业文化：组织能否在规模扩张后抵抗官僚熵增？', enTitle: 'Corporate Culture: Can the organization resist bureaucratic entropy?', body: '通过人均创收、研发杠杆与跨周期战略定力量化企业文化成色。', enBody: 'Measure culture quantitatively via revenue per employee, R&D leverage, and multi-cycle strategic focus.', checked: true },
+        { num: '04', title: '自由现金流为王：利润表必须得到现金流量表长期验证', enTitle: 'Free Cash Flow First: Earnings must convert into real owner cash', body: '区分维护性与扩张性 CapEx，确保每 1 美元留存利润创造超过 1 美元内在价值。', enBody: 'Separate maintenance from growth CapEx and verify incremental return on invested capital (ROIIC).', checked: true },
+        { num: '05', title: '安全边际纪律：只为保守情景付费，把上行留作保护垫', enTitle: 'Margin of Safety: Pay only for conservative baseline scenarios', body: '好公司不等于好价格，耐心等待市场先生过度悲观时出手。', enBody: 'A wonderful business is not a buy at any price. Wait patiently for Mr. Market to offer a wide cushion.', checked: true }
+      ];
+
+      function safeGet(key, fallback) {
+        try {
+          return window.localStorage.getItem(key) || fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Sandboxed iframe without storage access — fall back to in-memory state
+        }
+      }
+
+      const state = {
+        lang: safeGet('anan_lang', 'zh'),
+        activeTab: 'executive',
+        deckCompany: 'googl',
+        deckPageIdx: 0,
+        codeTab: 'globals',
+        theme: safeGet('anan_theme', 'light'),
+        accent: safeGet('anan_accent', 'blue'),
+        radius: safeGet('anan_radius', 'medium'),
+        largeFont: false,
+        readerId: null,
+        cmdOpen: false,
+        cmdItems: []
+      };
+
+      let heroTypeTimer = null;
+
+      function startTypewriter() {
+        if (heroTypeTimer) {
+          clearTimeout(heroTypeTimer);
+          heroTypeTimer = null;
+        }
+        const textEl = document.getElementById('hero-type-text');
+        const caretEl = document.getElementById('hero-caret');
+        if (!textEl) return;
+
+        const phrases = HERO_PHRASES[state.lang] || HERO_PHRASES.zh;
+        let phraseIdx = 0;
+        let charIdx = phrases[0].length;
+        let deleting = true;
+
+        textEl.textContent = phrases[0];
+        if (caretEl) caretEl.classList.remove('is-typing');
+
+        function tick() {
+          const current = phrases[phraseIdx];
+          if (deleting) {
+            if (caretEl) caretEl.classList.add('is-typing');
+            charIdx = Math.max(0, charIdx - 1);
+            textEl.textContent = current.slice(0, charIdx);
+            if (charIdx === 0) {
+              deleting = false;
+              phraseIdx = (phraseIdx + 1) % phrases.length;
+              if (caretEl) caretEl.classList.remove('is-typing');
+              heroTypeTimer = setTimeout(tick, 320);
+            } else {
+              heroTypeTimer = setTimeout(tick, 52);
+            }
+          } else {
+            if (caretEl) caretEl.classList.add('is-typing');
+            charIdx = Math.min(current.length, charIdx + 1);
+            textEl.textContent = current.slice(0, charIdx);
+            if (charIdx === current.length) {
+              deleting = true;
+              if (caretEl) caretEl.classList.remove('is-typing');
+              heroTypeTimer = setTimeout(tick, 2000);
+            } else {
+              heroTypeTimer = setTimeout(tick, 95);
+            }
+          }
+        }
+
+        heroTypeTimer = setTimeout(tick, 1800);
+      }
+
+      function toast(msg) {
+        const box = document.getElementById('toast-container');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span style="color:var(--success-base);font-weight:700;">✓</span><span>${msg}</span>`;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
+      }
+
+      function applyLanguage() {
+        const dict = I18N[state.lang] || I18N.zh;
+        document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const k = el.dataset.i18nHtml;
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        const wm = document.getElementById('footer-wordmark-text');
+        if (wm) {
+          wm.textContent = dict.footerWordmark || '王安安';
+          wm.setAttribute('x', state.lang === 'en' ? '504' : '512');
+          wm.setAttribute('font-size', state.lang === 'en' ? '236' : '224');
+        }
+        const cmdInp = document.getElementById('command-input');
+        if (cmdInp) cmdInp.placeholder = dict.cmdPlaceholder;
+        document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.setLang === state.lang));
+        updateSkinLabel();
+        renderPrinciples();
+        renderShowcase(state.activeTab);
+        renderStackedDeck();
+        startTypewriter();
+      }
+
+      function updateSkinLabel() {
+        const lbl = document.getElementById('header-skin-label');
+        if (!lbl) return;
+        const map = state.lang === 'en'
+          ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
+          : { light: '纯白', paper: '暖纸', dark: '暗夜' };
+        lbl.textContent = map[state.theme] || (state.lang === 'en' ? 'Skin' : '肤色');
+      }
+
+      function applyAppearance() {
+        document.documentElement.dataset.theme = state.theme;
+        document.documentElement.dataset.accent = state.accent;
+        document.documentElement.dataset.radius = state.radius;
+        safeSet('anan_theme', state.theme);
+        safeSet('anan_accent', state.accent);
+        safeSet('anan_radius', state.radius);
+        document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('is-active', b.dataset.setTheme === state.theme));
+        document.querySelectorAll('[data-set-accent]').forEach(b => b.classList.toggle('is-active', b.dataset.setAccent === state.accent));
+        document.querySelectorAll('[data-set-radius]').forEach(b => b.classList.toggle('is-active', b.dataset.setRadius === state.radius));
+        updateSkinLabel();
+        renderLiveCode();
+      }
+
+      function renderLiveCode() {
+        const accentMap = { blue: 'blue', orange: 'orange', green: 'green', teal: 'teal', neutral: 'gray' };
+        const radMap = { small: '6px', medium: '10px', large: '16px' };
+        const c = accentMap[state.accent] || 'blue';
+        let lines = [];
+        if (state.codeTab === 'globals') {
+          lines = [
+            `<span class="tok-sel">:root</span> {`,
+            `  <span class="tok-com">/* Anan Research · AlignUI Tokens */</span>`,
+            ``,
+            `  <span class="tok-prop">--primary-dark:</span> <span class="tok-fn">var</span>(<span class="tok-val">--${c}-800</span>);`,
+            `  <span class="tok-prop">--primary-darker:</span> <span class="tok-fn">var</span>(<span class="tok-val">--${c}-700</span>);`,
+            `  <span class="tok-prop">--primary-base:</span> <span class="tok-fn">var</span>(<span class="tok-val">--${c}-500</span>);`,
+            `  <span class="tok-prop">--primary-alpha-24:</span> <span class="tok-fn">var</span>(<span class="tok-val">--${c}-alpha-24</span>);`,
+            `  <span class="tok-prop">--primary-alpha-16:</span> <span class="tok-fn">var</span>(<span class="tok-val">--${c}-alpha-16</span>);`,
+            `  <span class="tok-prop">--radius-md:</span> <span class="tok-val">${radMap[state.radius]}</span>;`,
+            ``,
+            `  <span class="tok-com">/* Skin: ${state.theme} · Lang: ${state.lang} */</span>`,
+            `}`
+          ];
+        } else if (state.codeTab === 'subscribe') {
+          lines = [
+            `<span class="tok-fn">export default function</span> <span class="tok-sel">SubscribeMemo</span>() {`,
+            `  <span class="tok-com">// ${state.lang === 'en' ? 'Quarterly Value Investing Memo' : '季度价值投资备忘录订阅组件'}</span>`,
+            `  <span class="tok-fn">return</span> (`,
+            `    &lt;<span class="tok-sel">Card</span> skin=<span class="tok-val">"${state.theme}"</span> radius=<span class="tok-val">"${state.radius}"</span>&gt;`,
+            `      &lt;<span class="tok-sel">Input.Root</span> placeholder=<span class="tok-val">"hello@anan.research"</span> /&gt;`,
+            `      &lt;<span class="tok-sel">FancyButton</span> variant=<span class="tok-val">"${c}"</span>&gt;`,
+            `        ${state.lang === 'en' ? 'Subscribe for Free' : '免费订阅备忘录'}`,
+            `      &lt;/<span class="tok-sel">FancyButton</span>&gt;`,
+            `    &lt;/<span class="tok-sel">Card</span>&gt;`,
+            `  );`,
+            `}`
+          ];
+        } else {
+          lines = [
+            `<span class="tok-fn">export default function</span> <span class="tok-sel">RootLayout</span>({ children }) {`,
+            `  <span class="tok-fn">return</span> (`,
+            `    &lt;<span class="tok-sel">html</span>`,
+            `      lang=<span class="tok-val">"${state.lang === 'en' ? 'en' : 'zh-CN'}"</span>`,
+            `      data-theme=<span class="tok-val">"${state.theme}"</span>`,
+            `      data-accent=<span class="tok-val">"${state.accent}"</span>`,
+            `      data-radius=<span class="tok-val">"${state.radius}"</span>`,
+            `    &gt;`,
+            `      &lt;<span class="tok-sel">body</span>&gt;{children}&lt;/<span class="tok-sel">body</span>&gt;`,
+            `    &lt;/<span class="tok-sel">html</span>&gt;`,
+            `  );`,
+            `}`
+          ];
+        }
+        document.getElementById('live-code-pane').innerHTML = lines
+          .map((l, i) => `<div class="code-line"><span class="code-ln">${i + 1}</span><span>${l || ' '}</span></div>`)
+          .join('');
+      }
+
+      function renderShowcase(tabKey) {
+        state.activeTab = tabKey;
+        const d = SHOWCASE[tabKey];
+        if (!d) return;
+        const isEn = state.lang === 'en';
+        document.querySelectorAll('.showcase-tab').forEach(t => t.classList.toggle('is-active', t.dataset.tab === tabKey));
+        document.getElementById('browser-url-text').textContent = d.url;
+        document.getElementById('pill-title').textContent = d.pillTitle;
+        document.getElementById('pill-sub').textContent = d.pillSub;
+        document.getElementById('pill-cta-label').textContent = isEn ? `Read Report · ${d.profile.tag}` : d.ctaLabel;
+        document.getElementById('pill-cta-btn').onclick = () => openArticle(d.articleId);
+
+        document.getElementById('browser-canvas-mount').innerHTML = `
+          <div class="browser-canvas">
+            <div class="bento-col">
+              <div class="ui-card">
+                <div class="ui-profile-head">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span class="ui-avatar">${d.profile.av}</span>
+                    <div style="min-width:0;"><div style="font-size:0.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.profile.name}</div><div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.profile.sub}</div></div>
+                  </div>
+                  <span class="badge ${d.profile.tagClass}">${d.profile.tag}</span>
+                </div>
+                <div>${d.metrics.map(m => `<div class="ui-menu-row"><span>${m.label}</span><strong class="tabular-nums">${m.val}</strong></div>`).join('')}</div>
+                <div class="ui-divider-dashed"></div>
+                <div class="paragraph-xs font-mono" style="color:var(--text-soft-400);">${d.footVersion}</div>
+              </div>
+              <div class="ui-action-strip">
+                <button type="button" class="ui-action-pill" data-open="${d.articleId}">${isEn ? '♡ Save' : '♡ 收藏'}</button>
+                <button type="button" class="ui-action-pill" data-open="${d.articleId}">${isEn ? '▤ Index' : '▤ 章节'}</button>
+                <button type="button" class="ui-action-pill" data-toast-copy="${d.url}">${isEn ? '↗ Share' : '↗ 分享'}</button>
+              </div>
+            </div>
+            <div class="bento-col">
+              <div class="ui-card">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span class="ui-file-badge">${d.progressCard.code}</span>
+                    <div style="min-width:0;"><div style="font-size:0.84rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.progressCard.title}</div><div class="paragraph-xs">${d.progressCard.sub}</div></div>
+                  </div>
+                  <span style="display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:500;color:var(--success-dark);white-space:nowrap;"><span style="width:14px;height:14px;border-radius:50%;background:var(--success-base);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;">✓</span>${isEn ? 'Verified' : d.progressCard.status}</span>
+                </div>
+                <div class="ui-progress-track"><div class="ui-progress-fill" style="width:${d.progressCard.pct}%;"></div></div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"><span class="ui-mini-chip">${d.progressCard.chip1}</span><span class="ui-mini-chip ui-mini-chip-accent">${d.progressCard.chip2}</span></div>
+              </div>
+              <div class="ui-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                  <div><div style="font-size:0.875rem;font-weight:600;">${d.listCard.title}</div><div class="paragraph-xs">${d.listCard.sub}</div></div>
+                  <button type="button" class="btn btn-stroke btn-xs" data-open="${d.articleId}">${isEn ? 'All →' : '全部 →'}</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${d.listCard.rows.map(r => `<div class="ui-member-row" data-open="${r.open}"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="ui-member-av">${r.av}</span><div style="min-width:0;"><div style="font-size:0.825rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div><div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.sub}</div></div></div><span class="badge badge-neutral">${r.role}</span></div>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="bento-col">
+              <div class="ui-card ui-center-card">
+                <div class="ui-center-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                <div style="font-size:0.95rem;font-weight:600;margin-bottom:3px;">${d.centerCard.title}</div>
+                <div class="paragraph-xs">${d.centerCard.sub}</div>
+                <div class="ui-divider-dashed"></div>
+                <div class="ui-thesis-box">${d.centerCard.thesis}</div>
+                <button type="button" class="btn btn-fancy-neutral" style="width:100%;" data-open="${d.articleId}">${isEn ? 'Open Full Monograph' : d.centerCard.btnLabel}</button>
+                <div style="margin-top:10px;"><button type="button" class="announcement-cta-inline" style="font-size:0.75rem;" data-open="${d.articleId}">${d.centerCard.secondary}</button></div>
+              </div>
+              <div class="ui-card">
+                <div style="font-size:0.84rem;font-weight:600;margin-bottom:8px;">${isEn ? 'Research Anchor Tags' : '研究锚点标签'} <span class="paragraph-xs">(max.6)</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">${d.tags.map(t => `<span class="ui-tag-chip">${t}</span>`).join('')}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderStackedDeck() {
+        const comp = DECK_COMPANIES[state.deckCompany];
+        if (!comp) return;
+        const isEn = state.lang === 'en';
+        document.querySelectorAll('[data-deck-company]').forEach(b => b.classList.toggle('is-active', b.dataset.deckCompany === state.deckCompany));
+
+        const pages = comp.pages;
+        const activeIdx = state.deckPageIdx % pages.length;
+        const activePage = pages[activeIdx];
+        const backIndices = [0, 1, 2].filter(i => i !== activeIdx);
+        const back2 = pages[backIndices[0]];
+        const back1 = pages[backIndices[1]];
+
+        const steps = isEn
+          ? ['Business Model', 'Executive Matrix', 'Capital Allocation', 'Moat Benchmark', 'Margin of Safety']
+          : ['商业模式与定位', '高管与组织架构', '财务与资本配置', '护城河与竞争对比', '估值与安全边际'];
+
+        document.getElementById('stacked-deck-mount').innerHTML = `
+          <div class="deck-layer-tab deck-layer-back-2" data-deck-page="${backIndices[0]}" title="${back2.title}">
+            <div class="deck-layer-title">
+              <span class="badge badge-neutral font-mono">P${backIndices[0] + 1}</span>
+              <span class="deck-layer-name">${back2.title}</span>
+              <span class="deck-layer-desc">· ${back2.desc}</span>
+            </div>
+            <span class="paragraph-xs">${isEn ? 'Switch ↗' : '点击切换 ↗'}</span>
+          </div>
+
+          <div class="deck-layer-tab deck-layer-back-1" data-deck-page="${backIndices[1]}" title="${back1.title}">
+            <div class="deck-layer-title">
+              <span class="badge badge-neutral font-mono">P${backIndices[1] + 1}</span>
+              <span class="deck-layer-name">${back1.title}</span>
+              <span class="deck-layer-desc">· ${back1.desc}</span>
+            </div>
+            <span class="paragraph-xs">${isEn ? 'Switch ↗' : '点击切换 ↗'}</span>
+          </div>
+
+          <div class="deck-front-window">
+            <div class="deck-front-bar">
+              <div class="deck-layer-title">
+                <span class="pill-app-icon" style="width:20px;height:20px;font-size:0.6rem;background:${comp.color};">${comp.ticker.slice(0, 2)}</span>
+                <span class="deck-layer-name">${activePage.title}</span>
+                <span class="deck-layer-desc">· ${activePage.desc}</span>
+              </div>
+              <span class="font-mono paragraph-xs">${comp.ticker}</span>
+            </div>
+
+            <div class="deck-front-body">
+              <div class="deck-stepper-col">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span class="pill-app-icon" style="background:${comp.color};">${comp.name.slice(0, 2)}</span>
+                  <span style="font-size:0.82rem;font-weight:600;">${comp.name}</span>
+                </div>
+                ${steps.map((s, idx) => {
+                  const done = idx < activePage.stepIndex;
+                  const curr = idx === activePage.stepIndex;
+                  return `<div class="deck-step ${curr ? 'is-current' : ''}" data-deck-page="${idx % 3}">
+                    <div class="deck-step-meta">Step ${idx + 1}/5 ${done ? '<span style="color:var(--success-base);">●</span>' : ''}</div>
+                    <div class="deck-step-label">${s}</div>
+                  </div>`;
+                }).join('')}
+              </div>
+
+              <div class="deck-preview-col">
+                <div style="font-size:0.84rem;font-weight:600;">${isEn ? 'Preview' : '研究摘要预览'}</div>
+                <div class="paragraph-xs">${isEn ? 'Click stacked page headers above to switch research views.' : '点击上方露出的分页条可无缝切换不同研究视角。'}</div>
+
+                <div class="deck-preview-card">
+                  <div class="paragraph-xs font-mono" style="color:var(--text-soft-400);margin-bottom:14px;">${activePage.previewTag}</div>
+                  <div style="padding:20px 14px;border-radius:12px;background:var(--bg-weak-50);border:1px dashed var(--stroke-soft-200);text-align:center;margin-bottom:14px;">
+                    <div class="font-mono tabular-nums" style="font-size:1.65rem;font-weight:600;color:var(--text-strong-950);">${activePage.previewVal}</div>
+                    <div class="paragraph-xs" style="margin-top:4px;">${isEn ? 'Key Anchor Metric' : '核心锚点指标'}</div>
+                  </div>
+                  <div class="paragraph-xs" style="color:var(--text-soft-400);">${comp.ticker}</div>
+                  <div style="font-size:0.95rem;font-weight:600;margin:2px 0 4px;">${activePage.previewName}</div>
+                  <div class="paragraph-xs">${activePage.previewSub}</div>
+                </div>
+              </div>
+
+              <div class="deck-detail-col">
+                <div>
+                  <div style="font-size:0.95rem;font-weight:600;margin-bottom:3px;">${activePage.detailTitle}</div>
+                  <div class="paragraph-xs">${activePage.detailSub}</div>
+                </div>
+                <div style="padding:14px;border-radius:12px;border:1px dashed var(--stroke-sub-300);background:var(--bg-weak-25);text-align:center;">
+                  <div style="font-size:0.8rem;font-weight:500;margin-bottom:4px;">${comp.articleId ? (isEn ? 'Full Interactive Report Archived' : '完整交互研报已归档') : (isEn ? 'Research in Progress' : '资料持续调研归档中')}</div>
+                  <div class="paragraph-xs" style="margin-bottom:10px;">${isEn ? 'Open the monograph directly from below' : '点击下方按钮即可展开完整内容'}</div>
+                  ${comp.articleId ? `<button type="button" class="btn btn-stroke btn-xs" data-open="${comp.articleId}">${isEn ? 'Open Report' : '直接打开完整研报'}</button>` : `<span class="badge badge-neutral">${isEn ? 'Coming Soon' : '即将发布'}</span>`}
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${activePage.files.map(f => `
+                    <div class="deck-file-row">
+                      <div style="min-width:0;">
+                        <div class="font-mono" style="font-size:0.78rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
+                        <div class="paragraph-xs">${f.meta}</div>
+                      </div>
+                      <span class="badge badge-blue">${f.tag}</span>
+                    </div>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="browser-fade-veil" style="height:82px;"></div>
+          </div>
+
+          <div class="deck-floating-btn-wrap">
+            <button type="button" class="deck-explore-btn" ${comp.articleId ? `data-open="${comp.articleId}"` : `data-toast-soon="${comp.name}"`}>
+              <span>${comp.articleId ? (isEn ? 'Explore Report' : '阅读完整研报') : (isEn ? 'Notify Me' : '加入更新提醒')} · ${comp.name}</span>
+              <span>›</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderPrinciples() {
+        const isEn = state.lang === 'en';
+        const checkedCount = PRINCIPLES.filter(p => p.checked).length;
+        const pct = (checkedCount / PRINCIPLES.length) * 100;
+        document.getElementById('checklist-score-text').textContent = isEn
+          ? `${checkedCount} / ${PRINCIPLES.length} Criteria Passed`
+          : `${checkedCount} / ${PRINCIPLES.length} 项满足`;
+        document.getElementById('checklist-progress-bar').style.width = pct + '%';
+        const badge = document.getElementById('checklist-verdict-badge');
+        const copy = document.getElementById('checklist-summary-copy');
+        if (checkedCount === 5) {
+          badge.className = 'badge badge-green';
+          badge.textContent = isEn ? 'Fat Pitch Zone' : '进入击球区';
+          copy.textContent = isEn
+            ? 'All five fundamental pillars are satisfied: transparent moat, owner-aligned leadership, resilient culture, real FCF conversion, and a wide margin of safety.'
+            : '五项核心基本面原则全部满足：商业模式透明、管理层资本配置对齐、组织文化抗熵增、现金流真实且价格具备安全边际，可进入重点仓位评估。';
+        } else if (checkedCount >= 3) {
+          badge.className = 'badge badge-orange';
+          badge.textContent = isEn ? 'Watchlist Hold' : '继续观察等待';
+          copy.textContent = isEn
+            ? 'Promising fundamentals, but key moat or valuation criteria remain incomplete. Keep on the watchlist and wait for clearer evidence or a better price.'
+            : '具备一定基本面亮点，但仍有关键护城河或安全边际项未满足。建议放入跟踪观察池，等待更清晰证据或更优价格。';
+        } else {
+          badge.className = 'badge badge-neutral';
+          badge.textContent = isEn ? 'Too Hard Pile' : '放入“太难”文件夹';
+          copy.textContent = isEn
+            ? 'Fewer than half of the criteria are met. Follow Buffett & Munger discipline: skip forced swings and wait for the next high-conviction pitch.'
+            : '当前满足项不足半数。遵循巴菲特与芒格纪律：不做勉强挥棒，直接跳过等待下一个高确定性机会。';
+        }
+
+        document.getElementById('principles-list').innerHTML = PRINCIPLES.map((p, i) => `
+          <div class="principle-check-card ${p.checked ? 'is-checked' : ''}" data-toggle-principle="${i}">
+            <span class="principle-check-box">✓</span>
+            <div style="flex:1;">
+              <div style="font-size:0.9rem;font-weight:500;margin-bottom:3px;"><span class="font-mono" style="color:var(--primary-base);margin-right:6px;">${p.num}</span>${isEn ? p.enTitle : p.title}</div>
+              <div class="paragraph-xs">${isEn ? p.enBody : p.body}</div>
+            </div>
+          </div>`).join('');
+      }
+
+      function openArticle(id, mode = 'full') {
+        const a = ARTICLES[id];
+        if (!a) return;
+        state.readerId = id;
+        const isEn = state.lang === 'en';
+        const reportUrl = REPORT_URLS[id];
+        const useIframe = Boolean(reportUrl && mode === 'full');
+        document.getElementById('reader-ticker').textContent = a.ticker;
+        document.getElementById('reader-title').textContent = a.title;
+        document.getElementById('btn-reader-close').textContent = isEn ? '← Back' : '← 返回博客';
+        const actions = document.getElementById('reader-actions');
+        const scroll = document.getElementById('reader-scroll');
+        if (reportUrl) {
+          actions.innerHTML = `
+            <div style="display:inline-flex;gap:6px;align-items:center;">
+              <button type="button" class="btn ${useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-full">${isEn ? 'Full Report' : '完整原版研报'}</button>
+              <button type="button" class="btn ${!useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-brief">${isEn ? 'Brief' : '摘要导读'}</button>
+              <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-stroke btn-sm">${isEn ? 'New Tab ↗' : '新窗口 ↗'}</a>
+            </div>`;
+          document.getElementById('btn-mode-full').onclick = () => openArticle(id, 'full');
+          document.getElementById('btn-mode-brief').onclick = () => openArticle(id, 'brief');
+        } else {
+          actions.innerHTML = `<button type="button" class="btn btn-stroke btn-sm" id="btn-font">${state.largeFont ? (isEn ? 'Normal Text' : '标准字号') : (isEn ? 'Large Text' : '舒适大字')}</button>`;
+          document.getElementById('btn-font').onclick = () => {
+            state.largeFont = !state.largeFont;
+            document.getElementById('prose-body')?.classList.toggle('is-large', state.largeFont);
+            document.getElementById('btn-font').textContent = state.largeFont ? (isEn ? 'Normal Text' : '标准字号') : (isEn ? 'Large Text' : '舒适大字');
+          };
+        }
+        if (useIframe) {
+          scroll.innerHTML = `<iframe src="${reportUrl}" title="${a.title}" style="width:100%;height:calc(100vh - 56px);border:none;display:block;background:#fff;"></iframe>`;
+          document.getElementById('reader-progress-fill').style.width = '100%';
+        } else {
+          scroll.innerHTML = `
+            <div class="prose-layout">
+              <article>
+                <header class="prose-header">
+                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+                    <span class="badge ${a.badgeClass}">${a.categoryLabel}</span>
+                    <span class="badge badge-neutral font-mono">${a.ticker}</span>
+                    <span class="paragraph-xs font-mono">${a.date} · ${a.readTime}</span>
+                  </div>
+                  <h1 class="title-h2" style="margin-bottom:10px;">${a.title}</h1>
+                  <p class="paragraph-lg">${a.subtitle}</p>
+                </header>
+                <div class="prose-content ${state.largeFont ? 'is-large' : ''}" id="prose-body">${a.content}</div>
+              </article>
+              <aside class="prose-toc">
+                <div class="paragraph-xs font-mono">${isEn ? 'ON THIS PAGE' : '目录索引'}</div>
+                <ul class="toc-list">${(a.toc || []).map((t, i) => `<li><a href="#${t.id}" class="toc-link ${i === 0 ? 'is-active' : ''}" data-toc="${t.id}">${t.t}</a></li>`).join('')}</ul>
+              </aside>
+            </div>`;
+          scroll.querySelectorAll('[data-toc]').forEach(l => l.onclick = e => { e.preventDefault(); scroll.querySelector('#' + l.dataset.toc)?.scrollIntoView({ behavior: 'smooth' }); });
+          document.getElementById('reader-progress-fill').style.width = '0%';
+        }
+        scroll.scrollTop = 0;
+        document.getElementById('reader-overlay').classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReader() { document.getElementById('reader-overlay').classList.remove('is-open'); document.body.style.overflow = ''; state.readerId = null; }
+      function openCmd() { state.cmdOpen = true; document.getElementById('command-backdrop').classList.add('is-open'); const inp = document.getElementById('command-input'); inp.value = ''; renderCmd(''); setTimeout(() => inp.focus(), 30); }
+      function closeCmd() { state.cmdOpen = false; document.getElementById('command-backdrop').classList.remove('is-open'); }
+      function renderCmd(q) {
+        const s = q.trim().toLowerCase();
+        const arts = Object.values(ARTICLES).filter(a => !s || (a.title + ' ' + a.ticker + ' ' + a.categoryLabel).toLowerCase().includes(s));
+        state.cmdItems = [];
+        let html = `<div class="command-group">${state.lang === 'en' ? 'Research Monographs & Notes' : '深度研报与文章'}</div>`;
+        arts.forEach(a => {
+          const idx = state.cmdItems.length;
+          state.cmdItems.push(() => openArticle(a.id));
+          html += `<button type="button" class="command-item" data-cidx="${idx}"><div style="min-width:0;"><div style="font-size:0.85rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.title}</div><div class="paragraph-xs">${a.ticker} · ${a.categoryLabel}</div></div><span class="badge ${a.badgeClass}">${a.categoryLabel}</span></button>`;
+        });
+        document.getElementById('command-list').innerHTML = html;
+      }
+
+      document.addEventListener('click', e => {
+        const langBtn = e.target.closest('[data-set-lang]');
+        if (langBtn) {
+          state.lang = langBtn.dataset.setLang;
+          safeSet('anan_lang', state.lang);
+          applyLanguage();
+          renderLiveCode();
+          toast(state.lang === 'en' ? 'Switched to English' : '已切换为中文');
+          return;
+        }
+        const skinBtn = e.target.closest('#btn-header-skin');
+        if (skinBtn) {
+          const pop = document.getElementById('header-skin-popover');
+          const open = !pop.classList.contains('is-open');
+          pop.classList.toggle('is-open', open);
+          skinBtn.setAttribute('aria-expanded', String(open));
+          return;
+        }
+        const dd = e.target.closest('[data-dd-trigger]');
+        if (dd) {
+          const item = dd.closest('.nav-item'); const was = item.classList.contains('is-open');
+          document.querySelectorAll('.nav-item.is-open').forEach(el => el.classList.remove('is-open'));
+          if (!was) item.classList.add('is-open'); return;
+        }
+        const jt = e.target.closest('[data-jump-tab]');
+        if (jt) { document.querySelectorAll('.nav-item.is-open').forEach(el => el.classList.remove('is-open')); renderShowcase(jt.dataset.jumpTab); document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' }); return; }
+        const tb = e.target.closest('[data-tab]'); if (tb) return renderShowcase(tb.dataset.tab);
+        const dc = e.target.closest('[data-deck-company]'); if (dc) { state.deckCompany = dc.dataset.deckCompany; state.deckPageIdx = 0; return renderStackedDeck(); }
+        const dp = e.target.closest('[data-deck-page]'); if (dp) { state.deckPageIdx = Number(dp.dataset.deckPage); return renderStackedDeck(); }
+        const pr = e.target.closest('[data-toggle-principle]'); if (pr) { const i = Number(pr.dataset.togglePrinciple); PRINCIPLES[i].checked = !PRINCIPLES[i].checked; return renderPrinciples(); }
+        const ct = e.target.closest('[data-code-tab]'); if (ct) { state.codeTab = ct.dataset.codeTab; document.querySelectorAll('[data-code-tab]').forEach(b => b.classList.toggle('is-active', b === ct)); return renderLiveCode(); }
+        const op = e.target.closest('[data-open]'); if (op) return openArticle(op.dataset.open);
+        const cp = e.target.closest('[data-toast-copy]'); if (cp) return toast((state.lang === 'en' ? 'Copied link: ' : '已复制研报路径：') + cp.dataset.toastCopy);
+        const ts = e.target.closest('[data-toast-soon]'); if (ts) return toast(state.lang === 'en' ? `Added ${ts.dataset.toastSoon} to release alerts` : `已记录：${ts.dataset.toastSoon} 研报发布后将第一时间通知`);
+        const ci = e.target.closest('[data-cidx]'); if (ci) { const fn = state.cmdItems[Number(ci.dataset.cidx)]; closeCmd(); if (fn) fn(); return; }
+        if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item.is-open').forEach(el => el.classList.remove('is-open'));
+        if (!e.target.closest('.skin-trigger-wrap')) {
+          document.getElementById('header-skin-popover')?.classList.remove('is-open');
+          document.getElementById('btn-header-skin')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); });
+      document.querySelectorAll('[data-set-accent]').forEach(b => b.onclick = () => { state.accent = b.dataset.setAccent; applyAppearance(); });
+      document.querySelectorAll('[data-set-radius]').forEach(b => b.onclick = () => { state.radius = b.dataset.setRadius; applyAppearance(); });
+      document.getElementById('btn-open-search').onclick = openCmd;
+      document.getElementById('command-backdrop').onclick = e => { if (e.target.id === 'command-backdrop') closeCmd(); };
+      document.getElementById('command-input').oninput = e => renderCmd(e.target.value);
+      document.getElementById('btn-reader-close').onclick = closeReader;
+      document.getElementById('btn-copy-email').onclick = () => toast(state.lang === 'en' ? 'Contact email: antuotuo2000@gmail.com' : '主理人邮箱：antuotuo2000@gmail.com');
+      document.getElementById('newsletter-form').onsubmit = e => {
+        e.preventDefault();
+        const v = document.getElementById('newsletter-email').value.trim();
+        if (!v || !v.includes('@')) return toast(state.lang === 'en' ? 'Please enter a valid email address' : '请输入有效的电子邮箱地址');
+        document.getElementById('newsletter-email').value = '';
+        toast(state.lang === 'en' ? 'Subscribed! Quarterly value investing memos will arrive in your inbox.' : '订阅成功！下一份季度价值投资备忘录将发送至您的邮箱');
+      };
+      document.getElementById('reader-scroll').addEventListener('scroll', e => {
+        const el = e.target, max = el.scrollHeight - el.clientHeight;
+        document.getElementById('reader-progress-fill').style.width = (max > 0 ? Math.min(100, (el.scrollTop / max) * 100) : 0) + '%';
+      }, { passive: true });
+      document.addEventListener('keydown', e => {
+        const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); state.cmdOpen ? closeCmd() : openCmd(); }
+        else if (e.key === '/' && !inInput && !state.cmdOpen && !state.readerId) { e.preventDefault(); openCmd(); }
+        else if (e.key === 'Escape') {
+          if (state.cmdOpen) closeCmd();
+          else if (state.readerId) closeReader();
+          else document.getElementById('header-skin-popover')?.classList.remove('is-open');
+        }
+      });
+
+      applyAppearance();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>

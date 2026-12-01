@@ -1727,7 +1727,7 @@
           </span>
           <span class="brand-name">王安安</span>
         </a>
-        <span class="brand-version">v2.6</span>
+        
       </div>
 
       <nav class="main-nav" aria-label="主导航">
@@ -1739,24 +1739,24 @@
           <div class="nav-dropdown">
             <button type="button" class="nav-dd-item" data-jump-tab="company">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-green">ONON</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
             </button>
             <button type="button" class="nav-dd-item" data-jump-tab="executive">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
             </button>
             <button type="button" class="nav-dd-item" data-jump-tab="culture">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
             </button>
             <button type="button" class="nav-dd-item" data-jump-tab="framework">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-blue">AAPL</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
             </button>
           </div>
         </div>
 
-        <a href="./blocks.html" class="nav-link" style="gap:6px;"><span data-i18n="navBlocks">研报库</span><span class="badge badge-orange">PRO</span></a>
+        <a href="./blocks.html" class="nav-link" style="gap:6px;"><span data-i18n="navBlocks">研报库</span></a>
         <a href="#coverage" class="nav-link" data-i18n="navCoverage">研究覆盖</a>
         <a href="#principles" class="nav-link" data-i18n="navPrinciples">核查原则</a>
 
@@ -3817,5 +3817,23 @@ function sc(){if(h)h.classList.toggle('am-scrolled',window.scrollY>8)}
 window.addEventListener('scroll',sc,{passive:true});sc();
 })();
 </script>
+<style id="ddHoverStyle">
+/* AlignUI Pro 式下拉:无标签、悬停灰底、右侧箭头 */
+.nav-dropdown{width:340px;padding:8px;border-radius:20px;box-shadow:0 16px 40px -12px rgba(14,18,27,.22),0 2px 6px rgba(14,18,27,.06)}
+.nav-dd-item{position:relative;align-items:center!important;gap:14px;padding:12px 40px 12px 12px!important;border-radius:14px!important;transition:background-color .18s,transform .18s}
+.nav-dd-item>span:last-child{flex:1;min-width:0;display:block}
+.nav-dd-item>span:last-child>span:first-child{display:block}
+.nav-dd-item::after{content:"";position:absolute;right:14px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--text-soft-400);opacity:.8;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .18s,opacity .18s}
+.nav-dd-item:hover,.nav-dd-item:focus-visible{background:var(--bg-weak-50)!important;outline:none}
+.nav-dd-item:hover::after{transform:translateX(3px);opacity:1}
+.nav-dd-icon{width:40px!important;height:40px!important;border-radius:12px!important}
+.nav-dd-item:hover .nav-dd-icon{color:var(--primary-base);transform:scale(1.04)}
+.nav-dd-icon{transition:transform .2s,color .2s,border-color .2s}
+.nav-dd-title{display:block;font-size:.9375rem!important}
+.nav-dd-desc{margin-top:2px!important}
+.site-header .badge,.site-header .brand-version{display:none!important}
+</style>
 </body>
 </html>

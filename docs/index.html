@@ -2946,13 +2946,16 @@
         }
       }
 
+      const initParams = (() => { try { return new URLSearchParams(window.location.search || ''); } catch (e) { return null; } })();
+      const initLangParam = initParams && initParams.get('lang');
+      const initThemeParam = initParams && initParams.get('theme');
       const state = {
-        lang: safeGet('anan_lang', 'zh'),
+        lang: (initLangParam === 'zh' || initLangParam === 'en') ? initLangParam : safeGet('anan_lang', 'zh'),
         activeTab: 'company',
         deckCompany: 'biz',
         deckPageIdx: 0,
         codeTab: 'globals',
-        theme: safeGet('anan_theme', 'light'),
+        theme: ['light', 'paper', 'dark'].includes(initThemeParam) ? initThemeParam : safeGet('anan_theme', 'light'),
         accent: safeGet('anan_accent', 'blue'),
         radius: safeGet('anan_radius', 'medium'),
         largeFont: false,
@@ -3024,6 +3027,11 @@
       function applyLanguage() {
         const dict = I18N[state.lang] || I18N.zh;
         document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+        document.documentElement.dataset.lang = state.lang;
+        safeSet('anan_lang', state.lang);
+        document.querySelectorAll('.brand-name').forEach(el => {
+          el.textContent = state.lang === 'en' ? 'Anan' : '王安安';
+        });
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.dataset.i18n;
           if (dict[k] !== undefined) el.textContent = dict[k];
@@ -3050,18 +3058,19 @@
       }
 
       function syncReportIframe() {
-        const frame = document.getElementById('report-live-iframe');
-        if (frame && frame.contentWindow) {
-          try {
-            frame.contentWindow.postMessage({
-              type: 'anan-sync',
-              theme: state.theme,
-              accent: state.accent,
-              radius: state.radius,
-              lang: state.lang
-            }, '*');
-          } catch (e) {}
-        }
+        const payload = {
+          type: 'anan-sync',
+          theme: state.theme,
+          accent: state.accent,
+          radius: state.radius,
+          lang: state.lang
+        };
+        ['report-live-iframe', 'deck-live-iframe', 'dms-live-iframe'].forEach(id => {
+          const frame = document.getElementById(id);
+          if (frame && frame.contentWindow) {
+            try { frame.contentWindow.postMessage(payload, '*'); } catch (e) {}
+          }
+        });
         const rSkin = document.getElementById('btn-reader-skin');
         if (rSkin) {
           const map = state.lang === 'en'
@@ -3077,6 +3086,19 @@
           if (d && d.type === 'anan-report-theme' && ['light', 'paper', 'dark'].includes(d.theme)) {
             state.theme = d.theme;
             applyAppearance();
+          }
+        });
+        window.addEventListener('storage', ev => {
+          if (!ev) return;
+          if (ev.key === 'anan_theme' && ['light', 'paper', 'dark'].includes(ev.newValue) && ev.newValue !== state.theme) {
+            state.theme = ev.newValue;
+            applyAppearance();
+            renderStackedDeck();
+            renderPrinciples();
+          }
+          if (ev.key === 'anan_lang' && (ev.newValue === 'zh' || ev.newValue === 'en') && ev.newValue !== state.lang) {
+            state.lang = ev.newValue;
+            applyLanguage();
           }
         });
       }

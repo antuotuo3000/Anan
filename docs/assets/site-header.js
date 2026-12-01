@@ -12,15 +12,36 @@
   var base = inReports ? '../' : './';
   var isReport = host.getAttribute('data-page-type') === 'report' || host.classList.contains('mui-appbar');
 
+  function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
+  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  var isPreview = /[?&]preview=1\b/.test(window.location.search || '');
   if (isReport) {
     document.documentElement.classList.add('sh-is-report');
   }
-  if (/[?&]preview=1\b/.test(window.location.search || '')) {
+  if (isPreview) {
     document.documentElement.classList.add('sh-preview-mode');
   }
 
-  function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
-  function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  var urlParams = (function () {
+    try { return new URLSearchParams(window.location.search || ''); } catch (e) { return null; }
+  })();
+  var qTheme = urlParams ? urlParams.get('theme') : null;
+  var qLang = urlParams ? urlParams.get('lang') : null;
+  var desiredTheme = (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper')
+    ? qTheme
+    : safeGet('anan_theme', '');
+  var desiredLang = (qLang === 'en' || qLang === 'zh')
+    ? qLang
+    : safeGet('anan_lang', '');
+
+  if (desiredTheme === 'dark' || desiredTheme === 'light' || desiredTheme === 'paper') {
+    document.documentElement.setAttribute('data-theme', desiredTheme);
+  }
+  if (desiredLang === 'en' || desiredLang === 'zh') {
+    document.documentElement.setAttribute('lang', desiredLang === 'en' ? 'en' : 'zh-CN');
+    document.documentElement.setAttribute('data-lang', desiredLang);
+  }
 
   function isEn() {
     var dl = (document.documentElement.getAttribute('data-lang') || '').toLowerCase();
@@ -169,6 +190,7 @@
         '</a>' +
         '<div class="sh-fs-top-right">' +
           '<button type="button" class="sh-lang-btn" id="sh-fs-lang-toggle">EN</button>' +
+          '<button type="button" class="sh-theme-btn" id="sh-fs-theme-toggle" aria-label="切换白天/夜晚模式" title="切换白天 / 夜晚模式">' + MOON_SVG + '</button>' +
           '<button type="button" class="sh-fs-close" id="sh-menu-close" aria-label="关闭导航菜单">' +
             '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
           '</button>' +
@@ -325,70 +347,106 @@
       if (fsLBtn) fsLBtn.textContent = label;
 
       var tBtn = document.getElementById('sh-theme-toggle');
-      if (tBtn) tBtn.innerHTML = isDark() ? SUN_SVG : MOON_SVG;
+      var fsTBtn = document.getElementById('sh-fs-theme-toggle');
+      var themeIcon = isDark() ? SUN_SVG : MOON_SVG;
+      if (tBtn) tBtn.innerHTML = themeIcon;
+      if (fsTBtn) fsTBtn.innerHTML = themeIcon;
     }
 
-    function toggleLang() {
-      var en = isEn();
+    var userInteracted = false;
+    var suppressLangClick = false;
+
+    function applyLangState(next, persist) {
+      if (next !== 'en' && next !== 'zh') return;
       var legacyZh = document.getElementById('langZh');
       var legacyEn = document.getElementById('langEn');
       var zhB = document.getElementById('langZhBtn');
       var enB = document.getElementById('langEnBtn');
-      if (legacyZh && legacyEn) {
-        (en ? legacyZh : legacyEn).click();
-        document.documentElement.setAttribute('lang', en ? 'zh-CN' : 'en');
-        document.documentElement.setAttribute('data-lang', en ? 'zh' : 'en');
-      } else if (zhB && enB) {
-        (en ? zhB : enB).click();
-      } else {
-        var next = en ? 'zh' : 'en';
-        safeSet('anan_lang', next);
+      suppressLangClick = true;
+      try {
+        if (legacyZh && legacyEn) {
+          (next === 'en' ? legacyEn : legacyZh).click();
+        } else if (zhB && enB) {
+          (next === 'en' ? enB : zhB).click();
+        }
+      } finally {
+        suppressLangClick = false;
+      }
+      document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+      document.documentElement.setAttribute('data-lang', next);
+      if (persist !== false && !isPreview) safeSet('anan_lang', next);
+      window.dispatchEvent(new CustomEvent('anan:langchange', { detail: { lang: next } }));
+      setTimeout(function () {
         document.documentElement.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
         document.documentElement.setAttribute('data-lang', next);
-        window.dispatchEvent(new CustomEvent('anan:langchange', { detail: { lang: next } }));
-      }
-      setTimeout(syncUI, 20);
+        syncUI();
+        renderSeriesCollection();
+        syncUnifiedFooter();
+      }, 20);
     }
 
-    // Bridge clicking #langZhBtn / #langEnBtn on Template B (Li Lu) pages that only bind #langZh / #langEn
+    function toggleLang() {
+      userInteracted = true;
+      applyLangState(isEn() ? 'zh' : 'en', true);
+    }
+
+    // Persist and unify clicking #langZhBtn / #langEnBtn on ALL report pages (Template A & Template B)
     var rZh = document.getElementById('langZhBtn');
     var rEn = document.getElementById('langEnBtn');
-    if (rZh && document.getElementById('langZh')) {
+    if (rZh) {
       rZh.addEventListener('click', function () {
-        document.getElementById('langZh').click();
+        if (suppressLangClick) return;
+        userInteracted = true;
+        var leg = document.getElementById('langZh');
+        if (leg) leg.click();
         document.documentElement.setAttribute('lang', 'zh-CN');
         document.documentElement.setAttribute('data-lang', 'zh');
-        setTimeout(syncUI, 20);
+        if (!isPreview) safeSet('anan_lang', 'zh');
+        window.dispatchEvent(new CustomEvent('anan:langchange', { detail: { lang: 'zh' } }));
+        setTimeout(function () { syncUI(); renderSeriesCollection(); syncUnifiedFooter(); }, 20);
       });
     }
-    if (rEn && document.getElementById('langEn')) {
+    if (rEn) {
       rEn.addEventListener('click', function () {
-        document.getElementById('langEn').click();
+        if (suppressLangClick) return;
+        userInteracted = true;
+        var leg = document.getElementById('langEn');
+        if (leg) leg.click();
         document.documentElement.setAttribute('lang', 'en');
         document.documentElement.setAttribute('data-lang', 'en');
-        setTimeout(syncUI, 20);
+        if (!isPreview) safeSet('anan_lang', 'en');
+        window.dispatchEvent(new CustomEvent('anan:langchange', { detail: { lang: 'en' } }));
+        setTimeout(function () { syncUI(); renderSeriesCollection(); syncUnifiedFooter(); }, 20);
       });
     }
 
-    function toggleTheme() {
-      var next = isDark() ? 'light' : 'dark';
+    function applyThemeState(next, persist) {
+      if (next !== 'dark' && next !== 'light' && next !== 'paper') return;
       var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('sideLightBtn');
       var darkB = document.getElementById('sideThemeDarkBtn') || document.getElementById('sideDarkBtn');
       var singleB = document.getElementById('btnTheme') || document.getElementById('themeToggle') || document.getElementById('themeToggleBtn') || document.getElementById('appbarThemeBtn');
-      if (lightB && darkB) {
-        (next === 'dark' ? darkB : lightB).click();
-      } else if (singleB) {
-        singleB.click();
+      if (next === 'dark' || next === 'light') {
+        if (lightB && darkB) {
+          (next === 'dark' ? darkB : lightB).click();
+        } else if (singleB && (isDark() !== (next === 'dark'))) {
+          singleB.click();
+        }
       }
-      // Fallback if page didn't flip data-theme
+      document.documentElement.setAttribute('data-theme', next);
+      if (persist !== false && !isPreview) safeSet('anan_theme', next);
       setTimeout(function () {
         if ((document.documentElement.getAttribute('data-theme') || 'light') !== next) {
           document.documentElement.setAttribute('data-theme', next);
         }
-        safeSet('anan_theme', next);
         window.dispatchEvent(new CustomEvent('anan:themechange', { detail: { theme: next } }));
         syncUI();
+        syncUnifiedFooter();
       }, 20);
+    }
+
+    function toggleTheme() {
+      userInteracted = true;
+      applyThemeState(isDark() ? 'light' : 'dark', true);
     }
 
     // Unified Sidebar Toggle: handles Template B natively + desktop collapse fallback for templates that only toggle mobile .open
@@ -443,6 +501,8 @@
 
     var tBtn = document.getElementById('sh-theme-toggle');
     if (tBtn) tBtn.addEventListener('click', toggleTheme);
+    var fsTBtn = document.getElementById('sh-fs-theme-toggle');
+    if (fsTBtn) fsTBtn.addEventListener('click', toggleTheme);
 
     var openSearch = document.getElementById('sh-open-search');
     if (openSearch) openSearch.addEventListener('click', function () { setSearch(true); });
@@ -728,11 +788,56 @@
       attributeFilter: ['lang', 'data-lang', 'data-theme', 'data-sidebar-collapsed']
     });
 
+    function syncInitialPreferences(phase) {
+      if (userInteracted) return;
+      var curTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (desiredTheme === 'dark' || desiredTheme === 'light' || desiredTheme === 'paper') {
+        if (curTheme !== desiredTheme || (isReport && desiredTheme === 'dark')) {
+          applyThemeState(desiredTheme, false);
+        }
+      }
+      var curLang = isEn() ? 'en' : 'zh';
+      var enB = document.getElementById('langEnBtn');
+      var zhB = document.getElementById('langZhBtn');
+      if (desiredLang === 'en' || desiredLang === 'zh') {
+        var btnMismatch = isReport && (
+          (desiredLang === 'en' && enB && !enB.classList.contains('active')) ||
+          (desiredLang === 'zh' && zhB && !zhB.classList.contains('active'))
+        );
+        if (curLang !== desiredLang || btnMismatch || (isReport && desiredLang === 'en')) {
+          applyLangState(desiredLang, false);
+        }
+      }
+    }
+
+    window.addEventListener('storage', function (ev) {
+      if (!ev || isPreview) return;
+      if (ev.key === 'anan_theme' && (ev.newValue === 'dark' || ev.newValue === 'light' || ev.newValue === 'paper')) {
+        applyThemeState(ev.newValue, false);
+      }
+      if (ev.key === 'anan_lang' && (ev.newValue === 'en' || ev.newValue === 'zh')) {
+        applyLangState(ev.newValue, false);
+      }
+    });
+
+    window.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (!d || d.type !== 'anan-sync') return;
+      if (d.theme === 'dark' || d.theme === 'light' || d.theme === 'paper') applyThemeState(d.theme, false);
+      if (d.lang === 'en' || d.lang === 'zh') applyLangState(d.lang, false);
+    });
+
     mountUnifiedFooter();
     renderSeriesCollection();
     syncReportWidth();
     syncUI();
     syncUnifiedFooter();
+    setTimeout(function () { syncInitialPreferences('tick0'); }, 0);
+    setTimeout(function () { syncInitialPreferences('tick120'); }, 120);
+    window.addEventListener('load', function () {
+      syncInitialPreferences('load');
+      setTimeout(function () { syncInitialPreferences('postload'); }, 80);
+    }, { once: true });
   }
 
   if (document.readyState === 'loading') {

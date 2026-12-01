@@ -392,6 +392,7 @@
     .filter-chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--stroke-soft-200);background:var(--bg-weak-50);font-size:.8125rem;color:var(--text-strong-950);cursor:pointer}
     @media(max-width:900px){.tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.group-inner{padding:36px 16px 40px}}
 </style>
+  <link rel="stylesheet" href="./assets/site-header.css" />
 </head>
 <body>
   <div class="announcement-bar">
@@ -597,7 +598,7 @@
           title: isEn ? en.en : en.zh,
           sub: en.sub,
           count: countText(rs.length, rs.filter(r => r.isNew).length, isEn),
-          href: buildHref(rs[0].href)
+          href: `./google-executives.html?company=${en.id}&theme=${encodeURIComponent(state.theme)}&lang=${encodeURIComponent(state.lang)}`
         })).join('');
 
         const totalReports = REPORTS.length;
@@ -646,7 +647,7 @@
         const skinMap = state.lang === 'en'
           ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
           : { light: '纯白', paper: '暖纸', dark: '暗夜' };
-        document.getElementById('skin-lbl').textContent = skinMap[state.theme] || '纯白';
+        const skEl = document.getElementById('skin-lbl'); if (skEl) skEl.textContent = skinMap[state.theme] || '纯白';
 
         const wm = document.getElementById('footer-wm-text');
         if (wm) {
@@ -662,7 +663,9 @@
 
       document.addEventListener('click', e => {
         const l = e.target.closest('[data-set-lang]');
-        if (l) { state.lang = l.dataset.setLang; applyAll(); return; }
+        if (l) { state.lang = l.dataset.setLang; window.addEventListener('anan:langchange', e => { state.lang = (e.detail && e.detail.lang) || 'zh'; applyAll(); });
+      window.addEventListener('anan:themechange', e => { state.theme = (e.detail && e.detail.theme) || 'light'; applyAll(); });
+      applyAll(); return; }
         const f = e.target.closest('[data-cat]');
         if (f) {
           state.cat = state.cat === f.dataset.cat ? 'all' : f.dataset.cat;
@@ -672,7 +675,7 @@
         }
       });
 
-      document.getElementById('btn-cycle-skin').onclick = () => {
+      const cycEl = document.getElementById('btn-cycle-skin'); if (cycEl) cycEl.onclick = () => {
         const order = ['light', 'paper', 'dark'];
         state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
         applyAll();
@@ -685,5 +688,6 @@
 (function(){function s(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;document.querySelectorAll('.brand-name').forEach(function(e){e.textContent=en?'Anan':'王安安';});}
 s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
 </script>
+  <script defer src="./assets/site-header.js"></script>
 </body>
 </html>

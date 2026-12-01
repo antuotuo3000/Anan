@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Anan Research · AlignUI Live Theme / Accent / Radius / Language Bridge
-   Runs inside all 4 deep-dive reports to stay 100% synced with the main blog
-   (URL params, postMessage, and sandbox-safe localStorage).
+   Anan Research · AlignUI Pro Blocks Report Bridge
+   Injects AlignUI Pro side pixel rulers, standalone Home / Blocks navigation,
+   live bidirectional Light / Paper / Dark + 5 Accents + 3 Radii + Lang sync,
+   and monumental outlined 王安安 / Anan footer across all 4 reports.
    ========================================================================== */
 (function () {
   const VALID_THEMES = ['light', 'paper', 'dark'];
@@ -9,19 +10,11 @@
   const VALID_RADII = ['small', 'medium', 'large'];
 
   function safeGet(key, fallback) {
-    try {
-      return window.localStorage.getItem(key) || fallback;
-    } catch (e) {
-      return fallback;
-    }
+    try { return window.localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
   }
 
   function safeSet(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch (e) {
-      // Sandboxed iframe — ignore storage error cleanly
-    }
+    try { window.localStorage.setItem(key, value); } catch (e) {}
   }
 
   function readQueryParams() {
@@ -51,6 +44,17 @@
     btn.setAttribute('data-skin-active', theme);
   }
 
+  function updateFooterWordmark(lang) {
+    const t = document.getElementById('anan-report-wm-text');
+    if (t) t.textContent = lang === 'en' ? 'Anan' : '王安安';
+    const copy = document.getElementById('anan-report-copy');
+    if (copy) {
+      copy.textContent = lang === 'en'
+        ? '© 2026 Anan Research · AlignUI Pro Monographs. All rights reserved.'
+        : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
+    }
+  }
+
   function applyAlignState(next, options) {
     const opts = options || {};
     const html = document.documentElement;
@@ -58,7 +62,6 @@
     if (next.theme && VALID_THEMES.includes(next.theme)) {
       html.setAttribute('data-theme', next.theme);
       safeSet('anan_theme', next.theme);
-      // Keep legacy report theme storage aligned (dark vs light)
       safeSet('mui_portal_theme_v4', next.theme === 'dark' ? 'dark' : 'light');
       updateThemeButtonLabel(next.theme);
     }
@@ -74,7 +77,9 @@
     }
 
     if (next.lang === 'zh' || next.lang === 'en') {
+      html.lang = next.lang === 'en' ? 'en' : 'zh-CN';
       safeSet('anan_lang', next.lang);
+      updateFooterWordmark(next.lang);
       const targetBtn = document.getElementById(next.lang === 'en' ? 'langEnBtn' : 'langZhBtn');
       if (targetBtn && !targetBtn.classList.contains('active')) {
         try { targetBtn.click(); } catch (e) {}
@@ -82,61 +87,98 @@
     }
 
     if (!opts.skipRedraw) {
-      // Notify any report charts listening to resize / theme updates
       try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }
+  }
+
+  function injectProChrome(isFramed, initialLang) {
+    // 1. Subtle AlignUI Pro Vertical Pixel Rulers on Wide Screens
+    if (!isFramed && !document.querySelector('.anan-pro-ruler')) {
+      const ticks = ['0', '50', '100', '150', '200', '250', '300', '350', '400', '450', '500']
+        .map(v => `<span>${v}</span>`).join('');
+      const leftR = document.createElement('div');
+      leftR.className = 'anan-pro-ruler anan-pro-ruler-left';
+      leftR.setAttribute('aria-hidden', 'true');
+      leftR.innerHTML = ticks;
+      const rightR = document.createElement('div');
+      rightR.className = 'anan-pro-ruler anan-pro-ruler-right';
+      rightR.setAttribute('aria-hidden', 'true');
+      rightR.innerHTML = ticks;
+      document.body.appendChild(leftR);
+      document.body.appendChild(rightR);
+    }
+
+    // 2. Standalone AlignUI Pro Quick Nav Pills (Home + Blocks Hub)
+    if (!isFramed) {
+      const appbarLeft = document.querySelector('.appbar-left');
+      if (appbarLeft && !document.getElementById('anan-pro-nav-group')) {
+        const grp = document.createElement('div');
+        grp.id = 'anan-pro-nav-group';
+        grp.className = 'anan-pro-nav-group';
+        grp.innerHTML = `
+          <a class="anan-pro-nav-pill" href="../index.html">← ${initialLang === 'en' ? 'Home' : '首页'}</a>
+          <a class="anan-pro-nav-pill hide-xs" href="../blocks.html"><span>${initialLang === 'en' ? 'Blocks' : '研报库'}</span><span class="anan-pro-badge">PRO</span></a>
+        `;
+        appbarLeft.insertBefore(grp, appbarLeft.firstChild);
+      }
+    }
+
+    // 3. Standalone AlignUI Pro Outlined Wordmark Footer
+    if (!isFramed && !document.getElementById('anan-report-footer')) {
+      const ft = document.createElement('footer');
+      ft.id = 'anan-report-footer';
+      ft.className = 'anan-report-footer';
+      ft.innerHTML = `
+        <div class="anan-report-footer-nav">
+          <a class="anan-pro-nav-pill" href="../index.html">首页 Home</a>
+          <a class="anan-pro-nav-pill" href="../blocks.html">研报总览 Blocks <span class="anan-pro-badge">PRO</span></a>
+          <a class="anan-pro-nav-pill" href="./Google_20_Senior_Executives.single.html">GOOGL 20大高管</a>
+          <a class="anan-pro-nav-pill" href="./On_11_Blockbuster_Products.html">ONON 11大爆款</a>
+          <a class="anan-pro-nav-pill" href="./Altria_Corporate_Culture_Analysis.html">MO 企业文化</a>
+          <a class="anan-pro-nav-pill" href="./steve_jobs_1955_2011_15.html">AAPL 乔布斯专论</a>
+        </div>
+        <div class="anan-report-footer-copy" id="anan-report-copy"></div>
+        <div class="anan-report-wordmark" aria-hidden="true">
+          <svg viewBox="0 0 800 175" preserveAspectRatio="xMidYMax meet">
+            <text id="anan-report-wm-text" x="410" y="152" text-anchor="middle" font-size="162">王安安</text>
+          </svg>
+          <div class="anan-report-wordmark-fade"></div>
+        </div>
+      `;
+      document.body.appendChild(ft);
+      updateFooterWordmark(initialLang);
     }
   }
 
   function init() {
     const q = readQueryParams();
     let isFramed = q.embed;
-    try {
-      if (window.self !== window.top) isFramed = true;
-    } catch (e) {
-      isFramed = true;
-    }
-    if (isFramed) {
-      document.documentElement.classList.add('is-embedded');
-    }
+    try { if (window.self !== window.top) isFramed = true; } catch (e) { isFramed = true; }
+    if (isFramed) document.documentElement.classList.add('is-embedded');
 
     const initialTheme = VALID_THEMES.includes(q.theme) ? q.theme : safeGet('anan_theme', 'light');
     const initialAccent = VALID_ACCENTS.includes(q.accent) ? q.accent : safeGet('anan_accent', 'blue');
     const initialRadius = VALID_RADII.includes(q.radius) ? q.radius : safeGet('anan_radius', 'medium');
     const initialLang = (q.lang === 'zh' || q.lang === 'en') ? q.lang : safeGet('anan_lang', 'zh');
 
-    // Apply immediately and once more after DOM scripts initialize so legacy report init doesn't override
+    injectProChrome(isFramed, initialLang);
+
     applyAlignState({ theme: initialTheme, accent: initialAccent, radius: initialRadius, lang: initialLang }, { skipRedraw: true });
     setTimeout(() => {
       applyAlignState({ theme: initialTheme, accent: initialAccent, radius: initialRadius, lang: initialLang });
     }, 60);
 
-    // Fix legacy relative breadcrumb links (../../index.html -> ../index.html)
-    document.querySelectorAll('a[href="../../index.html"]').forEach(a => {
-      a.setAttribute('href', '../index.html');
+    document.querySelectorAll('a[href$="index.html"]').forEach(a => {
+      if (a.getAttribute('href').includes('../')) a.setAttribute('href', '../index.html');
     });
 
-    // When opened standalone in a new tab, add a crisp AlignUI "← 返回博客" pill
-    if (!isFramed) {
-      const appbarLeft = document.querySelector('.appbar-left');
-      if (appbarLeft && !document.getElementById('anan-standalone-back')) {
-        const back = document.createElement('a');
-        back.id = 'anan-standalone-back';
-        back.className = 'anan-home-back-btn';
-        back.href = '../index.html';
-        back.textContent = initialLang === 'en' ? '← Anan Blog' : '← 返回博客';
-        appbarLeft.insertBefore(back, appbarLeft.firstChild);
-      }
-    }
-
-    // Upgrade report theme button to cycle all 3 AlignUI skins (Light -> Paper -> Dark)
     const themeBtn = document.getElementById('appbarThemeBtn');
     if (themeBtn) {
       themeBtn.addEventListener('click', function (ev) {
         ev.preventDefault();
         ev.stopImmediatePropagation();
         const curr = document.documentElement.getAttribute('data-theme') || 'light';
-        const nextIdx = (VALID_THEMES.indexOf(curr) + 1) % VALID_THEMES.length;
-        const nextTheme = VALID_THEMES[nextIdx];
+        const nextTheme = VALID_THEMES[(VALID_THEMES.indexOf(curr) + 1) % VALID_THEMES.length];
         applyAlignState({ theme: nextTheme });
         try {
           if (window.parent && window.parent !== window) {
@@ -146,7 +188,11 @@
       }, true);
     }
 
-    // Listen to live sync messages from the main Anan Research blog
+    const langZh = document.getElementById('langZhBtn');
+    const langEn = document.getElementById('langEnBtn');
+    if (langZh) langZh.addEventListener('click', () => { safeSet('anan_lang', 'zh'); updateFooterWordmark('zh'); });
+    if (langEn) langEn.addEventListener('click', () => { safeSet('anan_lang', 'en'); updateFooterWordmark('en'); });
+
     window.addEventListener('message', function (ev) {
       const data = ev && ev.data;
       if (!data || data.type !== 'anan-sync') return;

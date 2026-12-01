@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="blue" data-radius="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>研报与研究模块库 · Anan Research Pro Blocks</title>
+  <style>
+    :root {
+      --bg-white-0: #ffffff;
+      --bg-weak-25: #fafafa;
+      --bg-weak-50: #f7f7f7;
+      --bg-weak-100: #f0f0f0;
+      --stroke-soft-200: #ebebeb;
+      --stroke-sub-300: #d1d1d1;
+      --stroke-strong-950: #171717;
+      --text-strong-950: #171717;
+      --text-sub-600: #5c5c5c;
+      --text-soft-400: #8c8c8c;
+      --primary-base: #335cff;
+      --primary-soft: rgba(51, 92, 255, 0.09);
+      --accent-orange: #f2552c;
+      --accent-orange-soft: rgba(242, 85, 44, 0.10);
+      --success-base: #1fc16b;
+      --success-dark: #15803d;
+      --success-soft: rgba(31, 193, 107, 0.11);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --shadow-xs: 0 1px 2px rgba(10, 13, 20, 0.04);
+      --shadow-bar: 0 4px 20px -2px rgba(14, 18, 27, 0.06), 0 1px 3px rgba(14, 18, 27, 0.04);
+      --shadow-md: 0 16px 36px -12px rgba(14, 18, 27, 0.14);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="paper"] {
+      --bg-white-0: #fbf8f1;
+      --bg-weak-25: #f6f1e6;
+      --bg-weak-50: #efe9dc;
+      --bg-weak-100: #e5dccb;
+      --stroke-soft-200: #e5dccb;
+      --stroke-sub-300: #cfc3ae;
+      --stroke-strong-950: #1f1b16;
+      --text-strong-950: #1f1b16;
+      --text-sub-600: #574e42;
+      --text-soft-400: #827766;
+    }
+
+    html[data-theme="dark"] {
+      --bg-white-0: #121212;
+      --bg-weak-25: #171717;
+      --bg-weak-50: #1c1c1e;
+      --bg-weak-100: #262628;
+      --stroke-soft-200: #2a2a2d;
+      --stroke-sub-300: #3a3a3e;
+      --stroke-strong-950: #ffffff;
+      --text-strong-950: #ffffff;
+      --text-sub-600: #a3a3a3;
+      --text-soft-400: #7b7b7b;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-bar: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-accent="orange"] { --primary-base: #f2552c; --primary-soft: rgba(242, 85, 44, 0.10); }
+    html[data-accent="green"] { --primary-base: #1fc16b; --primary-soft: rgba(31, 193, 107, 0.11); }
+    html[data-accent="teal"] { --primary-base: #0ea5a0; --primary-soft: rgba(34, 211, 187, 0.13); }
+    html[data-accent="neutral"] { --primary-base: #171717; --primary-soft: rgba(23, 23, 23, 0.08); }
+    html[data-theme="dark"][data-accent="neutral"] { --primary-base: #ffffff; --primary-soft: rgba(255, 255, 255, 0.12); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font-sans);
+      background: var(--bg-white-0);
+      color: var(--text-strong-950);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    /* Top Dark Announcement Bar (Matches AlignUI Pro) */
+    .announcement-bar {
+      width: 100%; min-height: 38px; padding: 7px 16px;
+      background: #1c1c1e; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 0.8125rem; color: #d4d4d8;
+    }
+    .announcement-cta {
+      color: #ffffff; font-weight: 500; text-decoration: underline;
+      text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.45);
+    }
+    .announcement-cta:hover { color: #ff8a5b; }
+
+    /* Floating Rounded AlignUI Pro Navbar */
+    .site-header { position: sticky; top: 10px; z-index: 70; padding: 14px 16px 0; pointer-events: none; }
+    .header-inner {
+      pointer-events: auto; height: 58px; max-width: 1080px; margin: 0 auto;
+      padding: 0 12px 0 16px; border-radius: 16px;
+      background: color-mix(in srgb, var(--bg-white-0) 94%, transparent);
+      backdrop-filter: blur(14px); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-bar);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .header-left { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px; background: var(--accent-orange);
+      color: #ffffff; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(242, 85, 44, 0.28);
+    }
+    .brand-name { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.02em; }
+    .pro-pill {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 6px;
+      background: var(--accent-orange-soft); color: var(--accent-orange);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em;
+    }
+    .main-nav { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      display: inline-flex; align-items: center; height: 34px; padding: 0 11px;
+      border-radius: 9px; font-size: 0.875rem; font-weight: 500;
+      color: var(--text-sub-600); transition: all 140ms;
+    }
+    .nav-link:hover, .nav-link.is-active { background: var(--bg-weak-50); color: var(--text-strong-950); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .lang-switch {
+      display: inline-flex; padding: 2px; border-radius: 999px;
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+    }
+    .lang-btn {
+      height: 28px; padding: 0 9px; border-radius: 999px; border: none;
+      background: transparent; font-size: 0.75rem; font-weight: 500;
+      color: var(--text-sub-600); cursor: pointer;
+    }
+    .lang-btn.is-active { background: var(--bg-white-0); color: var(--text-strong-950); box-shadow: var(--shadow-xs); }
+    .skin-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px;
+      border-radius: 999px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      font-size: 0.78rem; font-weight: 500; color: var(--text-strong-950); cursor: pointer;
+    }
+    .skin-btn:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); }
+    .skin-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary-base); }
+
+    /* Architectural Hairline Frame + Side Pixel Rulers (1:1 pro.alignui.com/blocks) */
+    .section-band { border-bottom: 1px solid var(--stroke-soft-200); }
+    .framed {
+      position: relative; width: 100%; max-width: 1120px; margin: 0 auto;
+      border-left: 1px solid var(--stroke-soft-200); border-right: 1px solid var(--stroke-soft-200);
+    }
+    .crosshair-top::before, .crosshair-top::after {
+      content: ''; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--bg-white-0); border: 1.5px solid var(--stroke-sub-300); pointer-events: none; z-index: 2;
+    }
+    .crosshair-top::before { left: -4px; }
+    .crosshair-top::after { right: -4px; }
+    .side-ruler {
+      position: absolute; top: 24px; bottom: 24px; width: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.62rem; color: var(--stroke-sub-300);
+      user-select: none; pointer-events: none; opacity: 0.72;
+    }
+    .side-ruler span { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .side-ruler-left { left: -34px; }
+    .side-ruler-right { right: -34px; }
+    @media (max-width: 1200px) { .side-ruler { display: none; } }
+
+    /* Pro Blocks Hero Band */
+    .hero-inner {
+      padding: 56px 32px 48px; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 20px;
+      background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-xs); font-size: 0.8rem; font-weight: 500; color: var(--text-sub-600);
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 5vw, 3.6rem); line-height: 1.12;
+      font-weight: 500; letter-spacing: -0.032em; color: var(--text-strong-950);
+      margin-bottom: 14px; max-width: 780px;
+    }
+    .hero-sub {
+      font-size: 0.98rem; line-height: 1.65; color: var(--text-sub-600);
+      max-width: 580px; margin-bottom: 26px;
+    }
+
+    /* Filter & Instant Search Bar */
+    .filter-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; max-width: 820px;
+    }
+    .filter-pills { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px;
+      border-radius: 999px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      font-size: 0.8125rem; font-weight: 500; color: var(--text-sub-600);
+      cursor: pointer; transition: all 140ms;
+    }
+    .filter-pill:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); color: var(--text-strong-950); }
+    .filter-pill.is-active {
+      background: var(--text-strong-950); border-color: var(--text-strong-950);
+      color: var(--bg-white-0);
+    }
+    .filter-count {
+      font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.72;
+    }
+    .block-search-box {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+      border-radius: 999px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-xs); min-width: 210px;
+    }
+    .block-search-box:focus-within { border-color: var(--stroke-strong-950); }
+    .block-search-input {
+      border: none; background: transparent; outline: none; font-size: 16px;
+      color: var(--text-strong-950); width: 100%;
+    }
+    .block-search-input::placeholder { color: var(--text-soft-400); font-size: 0.8125rem; }
+
+    /* Grouped 3-Column AlignUI Pro Blocks Gallery */
+    .group-inner { padding: 48px 32px 54px; }
+    .group-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 24px;
+    }
+    .group-title {
+      font-size: 1.35rem; font-weight: 500; letter-spacing: -0.022em;
+      color: var(--text-strong-950); margin-bottom: 4px;
+    }
+    .group-desc { font-size: 0.875rem; color: var(--text-sub-600); }
+    .group-meta {
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-soft-400);
+      padding: 4px 10px; border-radius: 999px; background: var(--bg-weak-50);
+      border: 1px solid var(--stroke-soft-200);
+    }
+
+    .blocks-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    }
+    .blocks-grid.grid-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Individual AlignUI Pro Block Card (Soft Tray Thumbnail + Crisp Bottom Meta) */
+    .block-card {
+      display: flex; flex-direction: column;
+      border-radius: 18px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-xs); overflow: hidden;
+      transition: transform 200ms var(--ease), border-color 180ms, box-shadow 200ms;
+    }
+    .block-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--stroke-sub-300);
+      box-shadow: var(--shadow-md);
+    }
+    .block-thumb-tray {
+      position: relative; height: 178px; padding: 16px;
+      background: var(--bg-weak-50); border-bottom: 1px solid var(--stroke-soft-200);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .block-thumb-tray::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(var(--stroke-sub-300) 0.75px, transparent 0.75px);
+      background-size: 14px 14px; opacity: 0.35; pointer-events: none;
+    }
+    .mini-ui {
+      position: relative; z-index: 1; width: 100%; height: 100%;
+      border-radius: 12px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 6px 18px -6px rgba(14, 18, 27, 0.08);
+      padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 240ms var(--ease);
+    }
+    .block-card:hover .mini-ui { transform: scale(1.02); }
+    .mini-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mini-dots { display: inline-flex; gap: 4px; }
+    .mini-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--stroke-soft-200); }
+    .mini-tag {
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
+      padding: 2px 6px; border-radius: 5px;
+      background: var(--bg-weak-50); color: var(--text-sub-600);
+      border: 1px solid var(--stroke-soft-200);
+    }
+    .mini-kpi-big {
+      font-family: var(--font-mono); font-size: 1.28rem; font-weight: 700;
+      letter-spacing: -0.03em; color: var(--text-strong-950); font-variant-numeric: tabular-nums;
+    }
+    .mini-sub { font-size: 0.7rem; color: var(--text-soft-400); margin-top: 2px; }
+    .mini-bars { display: flex; align-items: flex-end; gap: 5px; height: 34px; margin-top: 6px; }
+    .mini-bar {
+      flex: 1; border-radius: 4px 4px 2px 2px; background: var(--bg-weak-100);
+    }
+    .mini-bar.is-hi { background: var(--primary-base); }
+    .mini-bar.is-or { background: var(--accent-orange); }
+    .mini-bar.is-gr { background: var(--success-base); }
+    .mini-rows { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+    .mini-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 7px; border-radius: 6px; background: var(--bg-weak-25);
+      border: 1px solid var(--stroke-soft-200); font-size: 0.66rem; color: var(--text-sub-600);
+    }
+    .mini-row strong { font-family: var(--font-mono); color: var(--text-strong-950); font-weight: 600; }
+
+    .block-card-body {
+      padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1;
+    }
+    .block-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .block-card-title { font-size: 0.9375rem; font-weight: 600; color: var(--text-strong-950); letter-spacing: -0.015em; }
+    .block-card-arrow { color: var(--text-soft-400); transition: transform 160ms, color 160ms; }
+    .block-card:hover .block-card-arrow { color: var(--text-strong-950); transform: translate(2px, -2px); }
+    .block-card-desc { font-size: 0.78rem; line-height: 1.5; color: var(--text-sub-600); flex: 1; }
+    .block-card-foot {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    .blk-badge {
+      display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
+      background: var(--bg-weak-50); color: var(--text-sub-600); border: 1px solid var(--stroke-soft-200);
+    }
+    .blk-badge-new {
+      background: var(--accent-orange-soft); color: var(--accent-orange);
+      border-color: rgba(242, 85, 44, 0.22);
+    }
+    .blk-badge-green {
+      background: var(--success-soft); color: var(--success-dark);
+      border-color: rgba(31, 193, 107, 0.24);
+    }
+
+    /* Footer with Outlined Monumental Wordmark */
+    .footer-inner { padding: 30px 32px 0; display: flex; flex-direction: column; gap: 18px; }
+    .footer-ruler-line { position: relative; width: 100%; height: 1px; background: var(--stroke-soft-200); }
+    .footer-ruler-line::before, .footer-ruler-line::after {
+      content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 6px; height: 6px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300); border-radius: 1.5px;
+    }
+    .footer-ruler-line::before { left: 0; }
+    .footer-ruler-line::after { right: 0; }
+    .footer-copy { text-align: center; font-size: 0.8125rem; color: var(--text-soft-400); }
+    .footer-wm-stage { position: relative; overflow: hidden; user-select: none; pointer-events: none; }
+    .footer-wm-svg { display: block; width: 100%; max-height: 210px; margin: 0 auto -10px; }
+    .footer-wm-text {
+      font-family: var(--font-sans); font-weight: 700; fill: none;
+      stroke: color-mix(in srgb, var(--stroke-sub-300) 68%, transparent);
+      stroke-width: 1.45; letter-spacing: 0.16em;
+    }
+    html[lang="en"] .footer-wm-text { letter-spacing: 0.04em; }
+    .footer-wm-fade {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+      background: linear-gradient(to bottom, transparent 0%, var(--bg-white-0) 100%);
+    }
+
+    @media (max-width: 960px) {
+      .blocks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-nav { display: none; }
+      .group-inner { padding: 36px 20px 42px; }
+    }
+    @media (max-width: 680px) {
+      .framed { border-left: none; border-right: none; }
+      .crosshair-top::before, .crosshair-top::after { display: none; }
+      .announcement-bar { display: none; }
+      .site-header { top: 0; padding: 0; background: var(--bg-white-0); border-bottom: 1px solid var(--stroke-soft-200); }
+      .header-inner { border: none; border-radius: 0; box-shadow: none; padding: 0 14px; height: 54px; }
+      .hero-inner { padding: 30px 16px 32px; align-items: flex-start; text-align: left; }
+      .filter-toolbar, .filter-pills { justify-content: flex-start; }
+      .block-search-box { width: 100%; }
+      .group-inner { padding: 28px 16px 34px; }
+      .blocks-grid, .blocks-grid.grid-2col { grid-template-columns: 1fr; gap: 14px; }
+      .footer-inner { padding: 22px 16px 0; }
+      .footer-wm-svg { max-height: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <span data-i18n="annText">全站 4 份深度研报已完成 AlignUI Pro 模块化重排与三肤色适配</span>
+    <a class="announcement-cta" href="./reports/Google_20_Senior_Executives.single.html" data-i18n="annCta">立即浏览 →</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor" />
+              <rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72" />
+              <circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="brand-name">Anan</span>
+        </a>
+        <span class="pro-pill">PRO</span>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="./index.html" class="nav-link" data-i18n="navHome">首页</a>
+        <a href="./blocks.html" class="nav-link is-active" data-i18n="navBlocks">研报模块库</a>
+        <a href="./index.html#coverage" class="nav-link" data-i18n="navCoverage">研究覆盖</a>
+        <a href="./index.html#principles" class="nav-link" data-i18n="navPrinciples">核查原则</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./index.html" class="skin-btn" data-i18n="backHome">← 返回首页</a>
+        <div class="lang-switch" role="group" aria-label="中英文切换">
+          <button type="button" class="lang-btn is-active" data-set-lang="zh">中</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+        <button type="button" class="skin-btn" id="btn-cycle-skin" title="切换肤色">
+          <span class="skin-dot"></span>
+          <span id="skin-lbl">纯白</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Band -->
+    <section class="section-band">
+      <div class="framed">
+        <div class="side-ruler side-ruler-left" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span><span>350</span></div>
+        <div class="side-ruler side-ruler-right" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span><span>350</span></div>
+        <div class="hero-inner">
+          <span class="eyebrow-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span data-i18n="eyebrow">Research Monographs &amp; Blocks</span>
+            <span class="pro-pill">PRO</span>
+          </span>
+          <h1 class="hero-title" data-i18n-html="heroTitle">深度商业研究模块<br/>全景研报与核心框架库</h1>
+          <p class="hero-sub" data-i18n="heroSub">按 AlignUI Pro Blocks 模块化体系重构全部公司拆解、高管权力图谱、企业文化基因与估值沙盘，点击任意卡片直达对应深度研报章节。</p>
+
+          <div class="filter-toolbar">
+            <div class="filter-pills" id="filter-pills">
+              <button type="button" class="filter-pill is-active" data-cat="all"><span data-i18n="fAll">全部模块</span><span class="filter-count">16</span></button>
+              <button type="button" class="filter-pill" data-cat="monograph"><span data-i18n="fMono">核心全景研报</span><span class="filter-count">4</span></button>
+              <button type="button" class="filter-pill" data-cat="executive"><span data-i18n="fExec">高管与组织</span><span class="filter-count">6</span></button>
+              <button type="button" class="filter-pill" data-cat="product"><span data-i18n="fProd">产品与文化</span><span class="filter-count">6</span></button>
+            </div>
+            <div class="block-search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="block-search" class="block-search-input" placeholder="筛选 GOOGL / ONON / MO / AAPL..." autocomplete="off" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Grouped Blocks Container -->
+    <div id="blocks-groups-mount"></div>
+  </main>
+
+  <footer>
+    <div class="framed crosshair-top">
+      <div class="footer-inner">
+        <div class="footer-ruler-line" aria-hidden="true"></div>
+        <div class="footer-copy" id="footer-copy">© 2026 王安安数据中心 · Anan Research Pro Blocks. All rights reserved.</div>
+        <div class="footer-wm-stage" aria-hidden="true">
+          <svg class="footer-wm-svg" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax meet">
+            <text id="footer-wm-text" class="footer-wm-text" x="512" y="196" text-anchor="middle" font-size="214">王安安</text>
+          </svg>
+          <div class="footer-wm-fade"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
+      function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+      const state = {
+        lang: safeGet('anan_lang', 'zh'),
+        theme: safeGet('anan_theme', 'light'),
+        accent: safeGet('anan_accent', 'blue'),
+        radius: safeGet('anan_radius', 'medium'),
+        cat: 'all',
+        q: ''
+      };
+
+      const I18N = {
+        zh: {
+          annText: '全站 4 份深度研报已完成 AlignUI Pro 模块化重排与三肤色适配',
+          annCta: '立即浏览 →',
+          navHome: '首页', navBlocks: '研报模块库', navCoverage: '研究覆盖', navPrinciples: '核查原则',
+          backHome: '← 返回首页',
+          eyebrow: 'Research Monographs & Blocks',
+          heroTitle: '深度商业研究模块<br/>全景研报与核心框架库',
+          heroSub: '按 AlignUI Pro Blocks 模块化体系重构全部公司拆解、高管权力图谱、企业文化基因与估值沙盘，点击任意卡片直达对应深度研报章节。',
+          fAll: '全部模块', fMono: '核心全景研报', fExec: '高管与组织', fProd: '产品与文化',
+          searchPh: '筛选 GOOGL / ONON / MO / AAPL...'
+        },
+        en: {
+          annText: 'All 4 deep-dive monographs redesigned with AlignUI Pro Blocks & 3 reading skins',
+          annCta: 'Explore →',
+          navHome: 'Home', navBlocks: 'Blocks', navCoverage: 'Coverage', navPrinciples: 'Principles',
+          backHome: '← Home',
+          eyebrow: 'Research Monographs & Blocks',
+          heroTitle: 'Elevate your investing<br/>with deep research blocks',
+          heroSub: 'Every company teardown, executive power map, corporate culture study, and FCF valuation model reorganized in AlignUI Pro Blocks.',
+          fAll: 'All Blocks', fMono: 'Core Monographs', fExec: 'Executives & Org', fProd: 'Products & Culture',
+          searchPh: 'Filter GOOGL / ONON / MO / AAPL...'
+        }
+      };
+
+      const GROUPS = [
+        {
+          id: 'monograph',
+          gridClass: 'grid-2col',
+          zhTitle: '核心全景深度研报总集',
+          enTitle: 'Core Deep-Dive Monographs',
+          zhDesc: '4 份完整交互式单文件研报，保留全部原始数据、图表与高管/单品切换中枢，全面适配 AlignUI Pro 视觉体系。',
+          enDesc: '4 complete interactive monographs with full original datasets, charts, and executive/product switchers in AlignUI Pro.',
+          cards: [
+            {
+              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html',
+              zhTitle: 'Alphabet & Google 20 大核心高管全景', enTitle: 'Alphabet & Google 20 Senior Executives',
+              zhDesc: '皮查伊无 COO 架构、单季 $513.6B CapEx 沙盘与 20 位事业群掌门人权力版图。',
+              enDesc: 'No-COO org structure, $51.36B quarterly CapEx sandbox, and 20 core executive dossiers.',
+              badge1: '20 Executives', badge2: '+NEW', badge2Class: 'blk-badge-new',
+              thumb: 'bars', kpi: '$127.58B', kpiSub: 'Q3 2026 Revenue (+25%)', tag: 'GOOGL · 6 Chapters'
+            },
+            {
+              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html',
+              zhTitle: '昂跑 On Holding 11 大核心爆款矩阵', enTitle: 'On Holding 11 Blockbuster Products',
+              zhDesc: '从 Cloud 6 常青底座到 LightSpray 机器人鞋面，拆解 66.9% 集团毛利率护城河。',
+              enDesc: 'From Cloud 6 evergreen core to LightSpray robotics—unpacking the 66.9% gross margin moat.',
+              badge1: '11 SKUs', badge2: '66.9% GM', badge2Class: 'blk-badge-green',
+              thumb: 'rows', kpi: '66.9%', kpiSub: 'Group Gross Margin', tag: 'ONON · 11 SKUs',
+              rows: [['Cloud 6 Evergreen', '$160–180'], ['Cloudmonster', 'Growth Engine'], ['LightSpray™', '3-Min Robot']]
+            },
+            {
+              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html',
+              zhTitle: '奥驰亚 Altria 企业文化与组织架构', enTitle: 'Altria Corporate Culture & Organization',
+              zhDesc: '5,900 人极简共享中台创造 $341 万超高人均创收，穿越 57 年 61 次股息增长。',
+              enDesc: '5,900-staff lean hub driving $3.41M revenue/employee and a 57-year dividend streak.',
+              badge1: '57-Yr Dividend', badge2: '$3.41M/Emp', badge2Class: 'blk-badge-green',
+              thumb: 'bars-green', kpi: '57 Yrs', kpiSub: '61 Consecutive Dividend Hikes', tag: 'NYSE: MO'
+            },
+            {
+              ticker: 'AAPL', href: './reports/steve_jobs_1955_2011_15.html',
+              zhTitle: '史蒂夫·乔布斯 商业与产品战略专论', enTitle: 'Steve Jobs (1955–2011) Strategic Monograph',
+              zhDesc: '2×2 救亡四宫格、“Whole Widget”软硬一体闭环、2.2% 研发杠杆与 $816 亿现金池。',
+              enDesc: '2×2 product grid, Whole Widget integration, 2.2% R&D leverage, and $81.6B net cash.',
+              badge1: '1955–2011', badge2: '2.2% R&D', badge2Class: 'blk-badge-new',
+              thumb: 'rows', kpi: '$81.6B', kpiSub: 'Zero-Debt Cash Reserve', tag: 'AAPL · Whole Widget',
+              rows: [['Product Focus', '2×2 Grid'], ['R&D / Revenue', '2.2% Leverage'], ['Retail / Sq.Ft', '#1 Global']]
+            }
+          ]
+        },
+        {
+          id: 'executive',
+          gridClass: '',
+          zhTitle: '高管权力图谱与治理模块',
+          enTitle: 'Executive & Governance Blocks',
+          zhDesc: '直达 Alphabet 高管架构、资本开支沙盘、AI 模型统帅与乔布斯产品哲学的核心拆解章节。',
+          enDesc: 'Jump straight into executive power maps, AI CapEx economics, and founder leadership frameworks.',
+          cards: [
+            {
+              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-01',
+              zhTitle: '无 COO 扁平帝国架构', enTitle: 'No-COO Flat Empire Org',
+              zhDesc: '皮查伊直管 20.4 万员工的事业群汇报矩阵与决策速度权衡。', enDesc: 'Direct-report structure governing 204k employees across Search, Cloud & DeepMind.',
+              badge1: 'Org Chart', badge2: 'GOOGL', thumb: 'rows', kpi: '204K', kpiSub: 'Flat Direct-Report Hub', tag: 'SEC-01',
+              rows: [['Search & Ads', 'Direct'], ['DeepMind AI', 'Direct']]
+            },
+            {
+              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-04',
+              zhTitle: '单季 $513.6B AI CapEx 沙盘', enTitle: '$51.36B AI CapEx Sandbox',
+              zhDesc: '资本开支首次反超经营现金流，自研 TPU 集群的折旧与 ROIC 推演。', enDesc: 'Quarterly AI infrastructure spend surpassing OCF—TPU depreciation & ROIC analysis.',
+              badge1: 'CapEx Model', badge2: '+NEW', badge2Class: 'blk-badge-new', thumb: 'bars', kpi: '$51.36B', kpiSub: 'Single-Quarter AI CapEx', tag: 'SEC-04'
+            },
+            {
+              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-02',
+              zhTitle: '四大领导力与激励契约', enTitle: 'Leadership & $692M TSR Plan',
+              zhDesc: '拆解 DEF 14A 真实三年最高 $6.92 亿 TSR 挂钩激励包与股东对齐度。', enDesc: 'Auditing DEF 14A 3-year TSR-linked compensation alignment with long-term owners.',
+              badge1: 'DEF 14A', badge2: 'GOOGL', thumb: 'rows', kpi: '$692M', kpiSub: '3-Year TSR Max Package', tag: 'SEC-02',
+              rows: [['TSR Weight', 'Performance'], ['Op Margin', '31.8%']]
+            },
+            {
+              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-06',
+              zhTitle: 'CEO 股东治理核查清单', enTitle: 'Executive Governance Checklist',
+              zhDesc: '交互式评估超大规模科技统帅的执行纪律、护城河与反垄断韧性。', enDesc: 'Interactive scorecard auditing execution discipline and capital allocation quality.',
+              badge1: 'Checklist', badge2: 'Interactive', badge2Class: 'blk-badge-green', thumb: 'rows', kpi: '6 Checks', kpiSub: 'Interactive Audit Deck', tag: 'SEC-06',
+              rows: [['✓ AI Full-Stack', 'Passed'], ['✓ Cloud Margin', 'Passed']]
+            },
+            {
+              ticker: 'AAPL', href: './reports/steve_jobs_1955_2011_15.html#sec-01',
+              zhTitle: '2×2 救亡四宫格战略', enTitle: 'The 2×2 Turnaround Grid',
+              zhDesc: '砍掉 70% 冗余产品线，用消费/专业 × 桌面/便携四款单品起死回生。', enDesc: 'Cutting 70% of SKUs down to a ruthless 4-quadrant consumer/pro product matrix.',
+              badge1: 'Strategy', badge2: 'AAPL', thumb: 'rows', kpi: '4 SKUs', kpiSub: 'Consumer × Pro Focus', tag: 'JOBS-01',
+              rows: [['Consumer', 'iMac · iBook'], ['Pro', 'PowerMac · PB']]
+            },
+            {
+              ticker: 'AAPL', href: './reports/steve_jobs_1955_2011_15.html#sec-02',
+              zhTitle: 'Whole Widget 全栈闭环', enTitle: 'Whole Widget Integration',
+              zhDesc: '硬件、OS、芯片与零售端到端控制如何以 2.2% 研发费率碾压行业。', enDesc: 'End-to-end hardware, software, silicon, and retail leverage at 2.2% R&D/Sales.',
+              badge1: 'Moat', badge2: 'AAPL', thumb: 'bars-green', kpi: '2.2%', kpiSub: 'R&D / Revenue Efficiency', tag: 'JOBS-02'
+            }
+          ]
+        },
+        {
+          id: 'product',
+          gridClass: '',
+          zhTitle: '产品经济学与企业文化模块',
+          enTitle: 'Product Economics & Culture Blocks',
+          zhDesc: '拆解昂跑单品毛利飞轮与奥驰亚极简组织文化、现金奶牛定价权的底层商业逻辑。',
+          enDesc: 'Deconstructing On Holding SKU margin mechanics and Altria lean cash-cow organizational discipline.',
+          cards: [
+            {
+              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html#sec-01',
+              zhTitle: 'Cloud 6 四层通勤力学架构', enTitle: 'Cloud 6 4-Layer Mechanics',
+              zhDesc: '前掌拓宽 89.5→96.4mm，免系带一脚蹬心智如何稳固品牌现金奶牛。', enDesc: 'Forefoot widening (89.5→96.4mm) expanding slip-on commuting into an evergreen franchise.',
+              badge1: 'SKU Anatomy', badge2: 'ONON', thumb: 'rows', kpi: '96.4mm', kpiSub: 'Ergonomic Forefoot Upgrade', tag: 'ON-01',
+              rows: [['RTINGS Stability', '9.0 / 10'], ['Outsole Wear', '0.5mm']]
+            },
+            {
+              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html#sec-04',
+              zhTitle: '66.9% 毛利率瀑布拆解', enTitle: '66.9% Gross Margin Bridge',
+              zhDesc: '高全价率常青款 + DTC 直营跃升，解释昂跑远超传统运动巨头的盈利能力。', enDesc: 'Full-price evergreen SKUs and DTC mix powering industry-leading 66.9% gross margins.',
+              badge1: 'Unit Economics', badge2: '66.9% GM', badge2Class: 'blk-badge-green', thumb: 'bars', kpi: '66.9%', kpiSub: 'Industry-Leading GM', tag: 'ON-04'
+            },
+            {
+              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html#sec-03',
+              zhTitle: '全球高端跑鞋实测横评', enTitle: 'Global Footwear Benchmark',
+              zhDesc: '对比 Hoka / Nike / Brooks 实测缓震、重量、耐磨与零售价格带锚点。', enDesc: 'Head-to-head lab comparison across cushioning, durability, and $160–$190 pricing power.',
+              badge1: 'Benchmark', badge2: 'ONON', thumb: 'rows', kpi: '$160–190', kpiSub: 'Premium Price Anchor', tag: 'ON-03',
+              rows: [['Cloud 6', '$160'], ['Cloudmonster', '$170']]
+            },
+            {
+              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html#sec-01',
+              zhTitle: '5,900 人极简共享中台', enTitle: '5,900-Staff Lean Shared Hub',
+              zhDesc: '用极少人头撬动 $200B+ 零售终端生态，人均创收高达 $341 万美元。', enDesc: 'Ultra-lean headquarters orchestrating $3.41M revenue per employee with low entropy.',
+              badge1: 'Org Culture', badge2: 'MO', thumb: 'rows', kpi: '$3.41M', kpiSub: 'Revenue Per Employee', tag: 'MO-01',
+              rows: [['Headcount', '5,900'], ['Op Margin', '60%+ Core']]
+            },
+            {
+              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html#sec-04',
+              zhTitle: '57 年 61 次股息复利引擎', enTitle: '57-Year Dividend Compounder',
+              zhDesc: '超低维护资本开支 + 80% 派息率纪律，穿越通胀与行业周期的股息王。', enDesc: 'Minimal maintenance CapEx and disciplined 80% payout fueling 61 consecutive hikes.',
+              badge1: 'Capital Alloc', badge2: '57 Yrs', badge2Class: 'blk-badge-green', thumb: 'bars-green', kpi: '61 Hikes', kpiSub: 'Dividend King Track Record', tag: 'MO-04'
+            },
+            {
+              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html#sec-06',
+              zhTitle: '现金牛与转型核查清单', enTitle: 'Cash-Cow Transition Checklist',
+              zhDesc: '6 项量化指标检验传统高息巨头在无烟化双轨转型中的护城河成色。', enDesc: '6-point quantitative audit of pricing power and smoke-free transition discipline.',
+              badge1: 'Checklist', badge2: 'Interactive', badge2Class: 'blk-badge-new', thumb: 'rows', kpi: '6 Rules', kpiSub: 'Altria Culture Scorecard', tag: 'MO-06',
+              rows: [['✓ Pricing Power', 'Marlboro'], ['✓ FCF Payout', 'Disciplined']]
+            }
+          ]
+        }
+      ];
+
+      function renderMiniThumb(c) {
+        if (c.thumb === 'bars' || c.thumb === 'bars-green') {
+          const cls = c.thumb === 'bars-green' ? 'is-gr' : 'is-hi';
+          return `
+            <div class="mini-ui">
+              <div class="mini-top"><span class="mini-dots"><span></span><span></span><span></span></span><span class="mini-tag">${c.tag}</span></div>
+              <div>
+                <div class="mini-kpi-big">${c.kpi}</div>
+                <div class="mini-sub">${c.kpiSub}</div>
+                <div class="mini-bars">
+                  <span class="mini-bar" style="height:38%;"></span>
+                  <span class="mini-bar" style="height:52%;"></span>
+                  <span class="mini-bar" style="height:46%;"></span>
+                  <span class="mini-bar ${cls}" style="height:76%;"></span>
+                  <span class="mini-bar ${cls}" style="height:100%;"></span>
+                </div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="mini-ui">
+            <div class="mini-top"><span class="mini-dots"><span></span><span></span><span></span></span><span class="mini-tag">${c.tag}</span></div>
+            <div>
+              <div class="mini-kpi-big">${c.kpi}</div>
+              <div class="mini-sub">${c.kpiSub}</div>
+              <div class="mini-rows">
+                ${(c.rows || []).map(r => `<div class="mini-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function buildHref(baseHref) {
+        const [pathPart, hashPart] = baseHref.split('#');
+        const qs = `?theme=${encodeURIComponent(state.theme)}&accent=${encodeURIComponent(state.accent)}&radius=${encodeURIComponent(state.radius)}&lang=${encodeURIComponent(state.lang)}`;
+        return pathPart + qs + (hashPart ? '#' + hashPart : '');
+      }
+
+      function renderBlocks() {
+        const isEn = state.lang === 'en';
+        const q = state.q.trim().toLowerCase();
+        const mount = document.getElementById('blocks-groups-mount');
+        let html = '';
+
+        GROUPS.forEach(g => {
+          if (state.cat !== 'all' && state.cat !== g.id) return;
+          const cards = g.cards.filter(c => {
+            if (!q) return true;
+            return (c.ticker + ' ' + c.zhTitle + ' ' + c.enTitle + ' ' + c.zhDesc + ' ' + c.enDesc + ' ' + c.badge1).toLowerCase().includes(q);
+          });
+          if (!cards.length) return;
+
+          html += `
+            <section class="section-band">
+              <div class="framed crosshair-top">
+                <div class="group-inner">
+                  <div class="group-head">
+                    <div>
+                      <h2 class="group-title">${isEn ? g.enTitle : g.zhTitle}</h2>
+                      <p class="group-desc">${isEn ? g.enDesc : g.zhDesc}</p>
+                    </div>
+                    <span class="group-meta">${cards.length} ${isEn ? 'Blocks' : '个研究模块'}</span>
+                  </div>
+                  <div class="blocks-grid ${g.gridClass}">
+                    ${cards.map(c => `
+                      <a class="block-card" href="${buildHref(c.href)}">
+                        <div class="block-thumb-tray">${renderMiniThumb(c)}</div>
+                        <div class="block-card-body">
+                          <div class="block-card-top">
+                            <span class="block-card-title">${isEn ? c.enTitle : c.zhTitle}</span>
+                            <span class="block-card-arrow">↗</span>
+                          </div>
+                          <p class="block-card-desc">${isEn ? c.enDesc : c.zhDesc}</p>
+                          <div class="block-card-foot">
+                            <span class="blk-badge">${c.badge1}</span>
+                            <span class="blk-badge ${c.badge2Class || ''}">${c.badge2}</span>
+                          </div>
+                        </div>
+                      </a>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </section>`;
+        });
+
+        if (!html) {
+          html = `<section class="section-band"><div class="framed"><div class="group-inner" style="text-align:center;color:var(--text-soft-400);">${isEn ? 'No matching research blocks found.' : '未找到匹配的研究模块，试试搜索 GOOGL / ONON / MO / AAPL'}</div></div></section>`;
+        }
+        mount.innerHTML = html;
+      }
+
+      function applyAll() {
+        const dict = I18N[state.lang] || I18N.zh;
+        document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+        document.documentElement.dataset.theme = state.theme;
+        document.documentElement.dataset.accent = state.accent;
+        document.documentElement.dataset.radius = state.radius;
+        safeSet('anan_lang', state.lang);
+        safeSet('anan_theme', state.theme);
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const k = el.dataset.i18nHtml;
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        document.getElementById('block-search').placeholder = dict.searchPh;
+        document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.setLang === state.lang));
+
+        const skinMap = state.lang === 'en'
+          ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
+          : { light: '纯白', paper: '暖纸', dark: '暗夜' };
+        document.getElementById('skin-lbl').textContent = skinMap[state.theme] || '纯白';
+
+        const wm = document.getElementById('footer-wm-text');
+        if (wm) {
+          wm.textContent = state.lang === 'en' ? 'Anan' : '王安安';
+          wm.setAttribute('x', state.lang === 'en' ? '504' : '512');
+        }
+        document.getElementById('footer-copy').textContent = state.lang === 'en'
+          ? '© 2026 Anan Research Pro Blocks. All rights reserved.'
+          : '© 2026 王安安数据中心 · Anan Research Pro Blocks. All rights reserved.';
+
+        renderBlocks();
+      }
+
+      document.addEventListener('click', e => {
+        const l = e.target.closest('[data-set-lang]');
+        if (l) { state.lang = l.dataset.setLang; applyAll(); return; }
+        const f = e.target.closest('[data-cat]');
+        if (f) {
+          state.cat = f.dataset.cat;
+          document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('is-active', b === f));
+          renderBlocks();
+          return;
+        }
+      });
+
+      document.getElementById('btn-cycle-skin').onclick = () => {
+        const order = ['light', 'paper', 'dark'];
+        state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+        applyAll();
+      };
+      document.getElementById('block-search').oninput = e => {
+        state.q = e.target.value;
+        renderBlocks();
+      };
+
+      applyAll();
+    })();
+  </script>
+</body>
+</html>

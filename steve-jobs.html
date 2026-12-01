@@ -2982,7 +2982,46 @@
   </script>
 <!-- PORTAL_MUI_OPT_CSS_END -->
   <style id="ananHomeHeaderOverrides">
-    /* Exact Homepage Floating Pill Header + Pixel-Parallel Alignment with Sidebar & Main Content */
+    /* Exact Verbatim index.html Floating Menu — ONLY Logo Color (.brand-mark) Changed to MUI Blue */
+    :root,
+    html[data-theme="light"] {
+      --hm-bg-0: #ffffff;
+      --hm-bg-weak: #f7f7f7;
+      --hm-stroke-soft: #ebebeb;
+      --hm-stroke-sub: #d1d1d1;
+      --hm-text-strong: #171717;
+      --hm-text-sub: #5c5c5c;
+      --hm-text-soft: #8c8c8c;
+      --hm-blue: #335cff;
+      --hm-logo-bg: #0073E6;
+      --hm-logo-shadow: rgba(0, 115, 230, 0.28);
+      --hm-badge-orange-bg: #fff1eb; --hm-badge-orange-fg: #c2410c;
+      --hm-badge-green-bg: #e0faec;  --hm-badge-green-fg: #128046;
+      --hm-badge-blue-bg: #ebf1ff;   --hm-badge-blue-fg: #1f3bad;
+    }
+    html[data-theme="dark"] {
+      --hm-bg-0: #171717;
+      --hm-bg-weak: #262626;
+      --hm-stroke-soft: #2e2e2e;
+      --hm-stroke-sub: #404040;
+      --hm-text-strong: #ffffff;
+      --hm-text-sub: #a3a3a3;
+      --hm-text-soft: #7b7b7b;
+      --hm-blue: #6895ff;
+      --hm-logo-bg: #3399FF;
+      --hm-logo-shadow: rgba(51, 153, 255, 0.32);
+      --hm-badge-orange-bg: rgba(250, 115, 25, 0.16); --hm-badge-orange-fg: #ff9c59;
+      --hm-badge-green-bg: rgba(31, 193, 107, 0.16);  --hm-badge-green-fg: #4ade80;
+      --hm-badge-blue-bg: rgba(51, 153, 255, 0.16);   --hm-badge-blue-fg: #66b2ff;
+    }
+    html[data-theme="light"][data-surface="paper"] {
+      --hm-bg-0: #fdfaf3;
+      --hm-bg-weak: #efe8da;
+      --hm-stroke-soft: #e2d8c7;
+      --hm-stroke-sub: #d2c6b2;
+    }
+
+    /* 1. Exact Homepage Floating Header + Parallel Width with Sidebar & Main Content */
     header.mui-appbar.anan-home-header {
       position: sticky !important;
       top: 10px !important;
@@ -3003,29 +3042,113 @@
       margin: 0 auto !important;
       padding: 0 12px 0 16px !important;
       border-radius: 16px !important;
-      background: var(--hdr-surface) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
-      border: 1px solid var(--hdr-border) !important;
-      box-shadow: var(--hdr-shadow) !important;
+      background: color-mix(in srgb, var(--hm-bg-0) 94%, transparent) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+      box-shadow: 0 10px 28px -12px rgba(14, 18, 27, 0.10), 0 1px 3px rgba(14, 18, 27, 0.04) !important;
     }
-    /* Match Homepage Pill Controls (override #portalDetailChrome legacy radii & widths) */
-    header.mui-appbar.anan-home-header #langSwitchGroup {
-      border-radius: 999px !important;
-      background: var(--hdr-weak) !important;
-      border: 1px solid var(--hdr-border) !important;
-      padding: 3px !important;
-      height: 34px !important;
+
+    /* 2. ONLY Logo Color Changed to MUI Blue; Everything Else Verbatim index.html */
+    .anan-home-header .brand-mark,
+    .anan-fs-menu .brand-mark {
+      background: var(--hm-logo-bg) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 6px var(--hm-logo-shadow) !important;
     }
-    header.mui-appbar.anan-home-header #langSwitchGroup button {
-      border-radius: 999px !important;
-      height: 26px !important;
-      padding: 0 9px !important;
+    .anan-home-header .brand-name,
+    .anan-fs-menu .brand-name {
+      color: var(--hm-text-strong) !important;
+      font-weight: 600 !important;
     }
-    header.mui-appbar.anan-home-header #langSwitchGroup button.active {
-      background: var(--hdr-surface-solid) !important;
-      color: var(--hdr-accent) !important;
+    .anan-home-header .brand-version,
+    .anan-fs-menu .brand-version {
+      background: var(--hm-bg-weak) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+      color: var(--hm-text-sub) !important;
+      font-weight: 500 !important;
     }
+
+    /* Hide sidebar toggle on desktop so header-left is 1:1 verbatim index.html; show on <=1023px drawer mode */
+    header.mui-appbar.anan-home-header #sidebarToggleBtn {
+      display: none !important;
+    }
+    @media (max-width: 1023px) {
+      header.mui-appbar.anan-home-header #sidebarToggleBtn {
+        display: inline-flex !important;
+        border-radius: 9px !important;
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px !important;
+        background: var(--hm-bg-0) !important;
+        border: 1px solid var(--hm-stroke-soft) !important;
+        color: var(--hm-text-sub) !important;
+      }
+    }
+
+    /* Exact index.html Nav Links & Dropdowns */
+    .anan-home-header .nav-link,
+    .anan-home-header .nav-link.is-active {
+      background: transparent !important;
+      color: var(--hm-text-sub) !important;
+      font-weight: 500 !important;
+    }
+    .anan-home-header .nav-link:hover,
+    .anan-home-header .nav-item.is-open > .nav-link {
+      background: var(--hm-bg-weak) !important;
+      color: var(--hm-text-strong) !important;
+    }
+    .anan-home-header .nav-chevron { color: var(--hm-text-soft) !important; }
+    .anan-home-header .nav-item:hover .nav-chevron,
+    .anan-home-header .nav-item.is-open .nav-chevron { color: var(--hm-text-strong) !important; }
+
+    .anan-home-header .nav-dropdown {
+      background: var(--hm-bg-0) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+    }
+    .anan-home-header .nav-dd-item,
+    .anan-home-header .nav-dd-item.is-current {
+      background: transparent !important;
+    }
+    .anan-home-header .nav-dd-item:hover {
+      background: var(--hm-bg-weak) !important;
+    }
+    .anan-home-header .nav-dd-icon {
+      background: var(--hm-bg-0) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+      color: var(--hm-text-sub) !important;
+    }
+    .anan-home-header .nav-dd-item:hover .nav-dd-icon {
+      color: var(--hm-blue) !important;
+      border-color: var(--hm-stroke-sub) !important;
+    }
+    .anan-home-header .nav-dd-title,
+    .anan-home-header .nav-dd-item:hover .nav-dd-title {
+      color: var(--hm-text-strong) !important;
+      font-weight: 500 !important;
+    }
+    .anan-home-header .nav-dd-desc { color: var(--hm-text-sub) !important; }
+
+    /* Exact index.html Badges (PRO/GOOGL/MO orange, ONON green, AAPL blue) */
+    .anan-home-header .hdr-badge,
+    .anan-fs-menu .hdr-badge {
+      border: none !important;
+      font-weight: 600 !important;
+      background: var(--hm-badge-orange-bg) !important;
+      color: var(--hm-badge-orange-fg) !important;
+    }
+    .anan-home-header .hdr-badge-green,
+    .anan-fs-menu .hdr-badge-green {
+      background: var(--hm-badge-green-bg) !important;
+      color: var(--hm-badge-green-fg) !important;
+    }
+    .anan-home-header .hdr-badge-blue,
+    .anan-fs-menu .hdr-badge-blue {
+      background: var(--hm-badge-blue-bg) !important;
+      color: var(--hm-badge-blue-fg) !important;
+    }
+
+    /* Exact index.html Search, Lang Switch & Skin Popover */
     header.mui-appbar.anan-home-header .quick-search-wrap {
       width: auto !important;
       position: relative !important;
@@ -3034,39 +3157,69 @@
     }
     header.mui-appbar.anan-home-header .quick-search-input {
       width: 176px !important;
-      height: 34px !important;
+      height: 36px !important;
       border-radius: 999px !important;
-      background: var(--hdr-weak) !important;
-      border: 1px solid var(--hdr-border) !important;
-      padding: 0 40px 0 30px !important;
+      background: var(--hm-bg-weak) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+      color: var(--hm-text-strong) !important;
+      padding: 0 38px 0 32px !important;
     }
     header.mui-appbar.anan-home-header .quick-search-input:focus {
-      width: 224px !important;
-      background: var(--hdr-surface-solid) !important;
-      border-color: var(--hdr-accent) !important;
-      box-shadow: 0 0 0 3px var(--hdr-accent-bg) !important;
+      width: 216px !important;
+      background: var(--hm-bg-0) !important;
+      border-color: var(--hm-stroke-sub) !important;
+      box-shadow: none !important;
     }
-    header.mui-appbar.anan-home-header #sidebarToggleBtn {
-      border-radius: 9px !important;
-      width: 32px !important;
-      height: 32px !important;
-      flex: 0 0 32px !important;
-      background: var(--hdr-weak) !important;
-      border: 1px solid var(--hdr-border) !important;
-      color: var(--hdr-text-sub) !important;
+    header.mui-appbar.anan-home-header #langSwitchGroup {
+      border-radius: 999px !important;
+      background: var(--hm-bg-weak) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+      padding: 3px !important;
+      height: 34px !important;
     }
-    header.mui-appbar.anan-home-header #sidebarToggleBtn:hover {
-      background: var(--hdr-accent-bg) !important;
-      border-color: var(--hdr-accent-border) !important;
-      color: var(--hdr-accent) !important;
+    header.mui-appbar.anan-home-header #langSwitchGroup button {
+      border-radius: 999px !important;
+      height: 26px !important;
+      padding: 0 9px !important;
+      font-weight: 500 !important;
+      color: var(--hm-text-sub) !important;
     }
-    /* Keep .layout-shell always parallel with floating header */
+    header.mui-appbar.anan-home-header #langSwitchGroup button.active {
+      background: var(--hm-bg-0) !important;
+      color: var(--hm-text-strong) !important;
+      box-shadow: 0 1px 2px rgba(10, 13, 20, 0.06) !important;
+    }
+    .anan-home-header .skin-btn {
+      background: var(--hm-bg-0) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+      color: var(--hm-text-sub) !important;
+    }
+    .anan-home-header .skin-btn:hover {
+      background: var(--hm-bg-weak) !important;
+      color: var(--hm-text-strong) !important;
+      border-color: var(--hm-stroke-sub) !important;
+    }
+    .anan-home-header .skin-live-dot {
+      background: var(--hm-blue) !important;
+      box-shadow: 0 0 0 2px var(--hm-badge-blue-bg) !important;
+    }
+    .anan-home-header .skin-popover {
+      background: var(--hm-bg-0) !important;
+      border: 1px solid var(--hm-stroke-soft) !important;
+    }
+    .anan-home-header .skin-mode-btn.is-active,
+    .anan-fs-menu .skin-mode-btn.is-active {
+      border-color: var(--hm-blue) !important;
+      background: var(--hm-badge-blue-bg) !important;
+      color: var(--hm-blue) !important;
+    }
+
+    /* Parallel alignment with .layout-shell */
     body.sidebar-collapsed .layout-shell {
       max-width: var(--portal-detail-width, 1560px) !important;
     }
-    .layout-shell {
-      padding-top: 20px !important;
-    }
+    .layout-shell { padding-top: 20px !important; }
+
     @media (max-width: 1080px) {
       header.mui-appbar.anan-home-header .quick-search-wrap { display: none !important; }
     }
@@ -3079,8 +3232,6 @@
         height: 54px !important;
         border-radius: 14px !important;
         padding: 0 10px 0 12px !important;
-        border: 1px solid var(--hdr-border) !important;
-        box-shadow: var(--hdr-shadow) !important;
       }
     }
   </style>
@@ -3134,7 +3285,7 @@
             </a>
             <a href="./steve-jobs.html" class="nav-dd-item is-current">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-hdr-zh="领袖专论与框架" data-hdr-en="Founders &amp; Framework">领袖专论与框架</span><span class="hdr-badge">AAPL</span></span><span class="nav-dd-desc" data-hdr-zh="乔布斯全栈闭环与自由现金流估值" data-hdr-en="Steve Jobs whole-widget &amp; FCF">乔布斯全栈闭环与自由现金流估值</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-hdr-zh="领袖专论与框架" data-hdr-en="Founders &amp; Framework">领袖专论与框架</span><span class="hdr-badge hdr-badge-blue">AAPL</span></span><span class="nav-dd-desc" data-hdr-zh="乔布斯全栈闭环与自由现金流估值" data-hdr-en="Steve Jobs whole-widget &amp; FCF">乔布斯全栈闭环与自由现金流估值</span></span>
             </a>
           </div>
         </div>
@@ -3255,7 +3406,7 @@
       <a href="./google-executives.html" class="fs-link"><span>Google 20 大高管图谱</span><span class="hdr-badge">GOOGL</span></a>
       <a href="./reports/On_11_Blockbuster_Products.html" class="fs-link"><span>昂跑 On Holding 11 款爆品</span><span class="hdr-badge hdr-badge-green">ONON</span></a>
       <a href="./reports/Altria_Corporate_Culture_Analysis.html" class="fs-link"><span>奥驰亚 Altria 企业文化</span><span class="hdr-badge">MO</span></a>
-      <a href="./steve-jobs.html" class="fs-link is-active"><span>史蒂夫·乔布斯商业专论</span><span class="hdr-badge">AAPL</span></a>
+      <a href="./steve-jobs.html" class="fs-link is-active"><span>史蒂夫·乔布斯商业专论</span><span class="hdr-badge hdr-badge-blue">AAPL</span></a>
     </div>
     <div class="fs-footer">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">

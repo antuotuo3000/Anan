@@ -257,23 +257,125 @@
       border: 1px solid var(--stroke-soft-200);
     }
 
-    /* 1:1 AlignUI Figma Inline Icon-Tab Filter Bar */
-    .cat-filter-band .group-inner { padding: 30px 32px 32px; }
-    .cat-filter-band .group-head { margin-bottom: 18px; }
+    /* 1:1 AlignUI Figma Architectural Header + Inline Icon-Tab Filter Bar */
+    .cat-filter-band {
+      position: relative;
+      background: var(--bg-white-0);
+      overflow-x: clip;
+    }
+    .cat-filter-band .framed {
+      position: relative;
+    }
+    .cat-filter-band .group-inner {
+      position: relative;
+      padding: 46px 44px 40px;
+    }
+    /* Full-bleed horizontal architectural guide line passing through the eyebrow pill */
+    .cat-guide-rail {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .cat-guide-rail::before {
+      content: '';
+      position: absolute;
+      left: -50vw;
+      right: -50vw;
+      top: 50%;
+      height: 1px;
+      background: var(--stroke-soft-200);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cat-guide-node {
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      margin-top: -3.5px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300);
+      border-radius: 1.5px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    /* Left vertical frame intersection node */
+    .cat-guide-node.is-edge-left { left: -47.5px; }
+    .cat-guide-node.is-edge-right { right: -47.5px; }
+    .cat-pill-cluster {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-white-0);
+      padding-left: 0;
+      padding-right: 4px;
+    }
+    .cat-pill-node {
+      width: 7px;
+      height: 7px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300);
+      border-radius: 1.5px;
+      flex-shrink: 0;
+    }
+    .cat-pill-node.is-left {
+      position: absolute;
+      left: -24px;
+      top: 50%;
+      margin-top: -3.5px;
+    }
+    .cat-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 2px 6px rgba(14, 18, 27, 0.045), 0 1px 2px rgba(14, 18, 27, 0.03);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-sub-600);
+      letter-spacing: -0.01em;
+    }
+    .cat-eyebrow-pill svg {
+      color: var(--text-soft-400);
+      flex-shrink: 0;
+      transform: rotate(35deg);
+    }
+    .cat-display-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .cat-display-title {
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      color: var(--text-strong-950);
+      margin: 0;
+    }
     .align-cat-tabs {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 10px;
+      gap: 6px 12px;
     }
     .align-cat-tab {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 40px;
+      height: 38px;
       padding: 0 14px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
+      border-radius: 10px;
+      border: none;
       background: transparent;
       color: var(--text-sub-600);
       font-family: inherit;
@@ -281,12 +383,16 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       cursor: pointer;
-      transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
       white-space: nowrap;
+      outline: none;
     }
     .align-cat-tab:hover {
       color: var(--text-strong-950);
-      background: var(--bg-weak-50);
+      background: rgba(14, 18, 27, 0.032);
+    }
+    .align-cat-tab:focus-visible {
+      box-shadow: 0 0 0 2px var(--primary-base);
     }
     .align-cat-ico {
       display: inline-flex;
@@ -301,36 +407,30 @@
     .align-cat-tab:hover .align-cat-ico {
       color: var(--tab-accent, var(--primary-base));
     }
-    .align-cat-cnt {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-soft-400);
-      opacity: 0.8;
-    }
+    /* Exact image.png active state: soft light gray fill, crisp colored icon, dark text, NO blue border */
     .align-cat-tab.is-active {
-      background: var(--bg-white-0);
-      border-color: #2563eb;
+      background: var(--bg-weak-50);
       color: var(--text-strong-950);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(14, 18, 27, 0.05), 0 0 0 3px rgba(37, 99, 235, 0.08);
+      font-weight: 500;
     }
     .align-cat-tab.is-active .align-cat-ico {
-      color: var(--tab-accent, #335cff);
+      color: var(--tab-accent, #7d52f4);
     }
-    .align-cat-tab.is-active .align-cat-cnt {
-      color: var(--text-sub-600);
-      opacity: 1;
+    [data-theme="dark"] .align-cat-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
     }
     [data-theme="dark"] .align-cat-tab.is-active {
-      background: var(--bg-weak-50);
-      border-color: var(--primary-base);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(104, 149, 255, 0.16);
+      background: var(--bg-weak-100);
+      color: var(--text-strong-950);
     }
     @media (max-width: 720px) {
-      .cat-filter-band .group-inner { padding: 24px 18px 26px; }
+      .cat-filter-band .group-inner { padding: 30px 18px 28px; }
+      .cat-guide-node.is-edge-left { left: -21.5px; }
+      .cat-guide-node.is-edge-right { right: -21.5px; }
+      .cat-pill-cluster { gap: 12px; }
+      .cat-display-row { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
       .align-cat-tabs { gap: 6px; }
-      .align-cat-tab { height: 36px; padding: 0 11px; font-size: 0.8125rem; gap: 6px; border-radius: 10px; }
+      .align-cat-tab { height: 36px; padding: 0 11px; font-size: 0.8125rem; gap: 6px; border-radius: 9px; }
       .align-cat-ico { width: 15px; height: 15px; }
     }
 
@@ -803,13 +903,24 @@
           <button type="button" id="btn-clear-all-filters">${isEn ? 'Reset search & filters' : '清空搜索与筛选'}</button>
         </div>`;
 
+        const pinSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+
         mount.innerHTML = `
           <section class="section-band cat-filter-band">
             <div class="framed"><div class="group-inner">
-              <div class="group-head"><div>
-                <h2 class="group-title">${isEn ? 'Core Deep-Dive Collection' : '核心全景深度研报总集'}</h2>
-                <p class="group-desc">${isEn ? 'Uploaded deep-dive reports organised by research dimension.' : '已收录的深度研报，按研究维度即时筛选。'}</p>
-              </div><span class="group-meta">${countText(totalReports, totalNew, isEn).replace(/<[^>]+>/g, ' ')}</span></div>
+              <div class="cat-guide-rail">
+                <span class="cat-guide-node is-edge-left" aria-hidden="true"></span>
+                <span class="cat-pill-cluster">
+                  <span class="cat-pill-node is-left" aria-hidden="true"></span>
+                  <span class="cat-eyebrow-pill">${pinSvg}<span>${isEn ? 'Dimension-specific' : '研究维度分类'}</span></span>
+                  <span class="cat-pill-node" aria-hidden="true"></span>
+                </span>
+                <span class="cat-guide-node is-edge-right" aria-hidden="true"></span>
+              </div>
+              <div class="cat-display-row">
+                <h2 class="cat-display-title">${isEn ? 'Core deep-dive reports<br>filtered by dimension.' : '核心全景深度研报总集<br>按研究维度即时筛选。'}</h2>
+                <span class="group-meta">${countText(totalReports, totalNew, isEn).replace(/<[^>]+>/g, ' ')}</span>
+              </div>
               <div class="align-cat-tabs" role="tablist" aria-label="${isEn ? 'Filter by dimension' : '按研究维度筛选'}">${catTabsHtml}</div>
             </div></div>
           </section>

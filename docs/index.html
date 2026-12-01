@@ -3775,5 +3775,47 @@
 (function(){function s(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;document.querySelectorAll('.brand-name').forEach(function(e){e.textContent=en?'Anan':'王安安';});}
 s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
 </script>
+<style id="alignMotion">
+/* AlignUI Pro 式动效层 */
+@keyframes amUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes amPop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes amFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes amShine{to{background-position:200% 0}}
+.am-ready .hero-inner>*{opacity:0;animation:amUp .7s cubic-bezier(.22,1,.36,1) forwards}
+.am-ready .hero-inner>*:nth-child(1){animation-delay:.05s}.am-ready .hero-inner>*:nth-child(2){animation-delay:.15s}
+.am-ready .hero-inner>*:nth-child(3){animation-delay:.25s}.am-ready .hero-inner>*:nth-child(4){animation-delay:.35s}
+.am-ready .hero-inner>*:nth-child(n+5){animation-delay:.45s}
+.am-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--am-d,0s)}
+.am-reveal.am-in{opacity:1;transform:none}
+.ui-card,.fs-sub-card,.deck-preview-card,.checklist-live-card,.nav-dd-item,.cmd-chip{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .2s,background-color .2s}
+.ui-card:hover,.fs-sub-card:hover,.deck-preview-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(14,18,27,.18)}
+.cmd-chip:hover{transform:translateY(-2px)}
+button:active:not(:disabled){transform:scale(.97)}
+.hero-trust-chip .stack-dot{transition:transform .25s}
+.hero-trust-chip:hover .stack-dot{transform:translateY(-3px)}
+.hero-trust-chip:hover .stack-dot:nth-child(2){transition-delay:.04s}.hero-trust-chip:hover .stack-dot:nth-child(3){transition-delay:.08s}
+.site-header .header-inner{transition:box-shadow .3s,background-color .3s}
+.site-header.am-scrolled .header-inner{box-shadow:0 8px 24px -10px rgba(14,18,27,.22)}
+.nav-dd-menu,.skin-popover,.quick-search-pop{transform-origin:top center}
+.nav-link,.nav-item>a{position:relative}
+.brand-mark{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.08)}
+.hero-ruler span{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.am-ready .hero-inner>*{opacity:1;animation:none}.am-reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
+</style>
+<script id="alignMotionJs">
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('am-ready');
+var sel='.section-band .framed>*:not(.hero-ruler):not(.hero-inner),.ui-card,.fs-sub-card,.msi-check-item,footer .footer-wm-text';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero-inner')});
+if(!rm&&'IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('am-in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+ els.forEach(function(e,i){e.classList.add('am-reveal');e.style.setProperty('--am-d',((i%4)*60)+'ms');io.observe(e)});
+}
+var h=document.querySelector('.site-header');
+function sc(){if(h)h.classList.toggle('am-scrolled',window.scrollY>8)}
+window.addEventListener('scroll',sc,{passive:true});sc();
+})();
+</script>
 </body>
 </html>

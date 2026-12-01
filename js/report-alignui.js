@@ -123,8 +123,9 @@
       }
     }
 
-    // 3. Standalone AlignUI Pro Outlined Wordmark Footer (skip when unified #anan-site-footer is present)
-    if (!isFramed && !document.getElementById('anan-report-footer') && !document.getElementById('anan-site-footer') && !document.getElementById('site-header')) {
+    // 3. Standalone AlignUI Pro Outlined Wordmark Footer (never duplicate when site-header.js manages #anan-site-footer)
+    const hasUnifiedHeader = !!(document.getElementById('anan-site-footer') || document.getElementById('anan-site-header') || document.querySelector('script[src*="site-header.js"]'));
+    if (!isFramed && !hasUnifiedHeader && !document.getElementById('anan-report-footer')) {
       const ft = document.createElement('footer');
       ft.id = 'anan-report-footer';
       ft.className = 'anan-report-footer';

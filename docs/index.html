@@ -3771,5 +3771,9 @@
       applyLanguage();
     })();
   </script>
+<script id="brandNameI18n">
+(function(){function s(){var en=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0;document.querySelectorAll('.brand-name').forEach(function(e){e.textContent=en?'Anan':'王安安';});}
+s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
 </body>
 </html>

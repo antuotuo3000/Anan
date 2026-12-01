@@ -3863,5 +3863,25 @@ window.addEventListener('scroll',sc,{passive:true});sc();
 .lang-switch .lang-btn:not(.is-active),#langSwitchGroup button:not(.active):not([aria-pressed="true"]){display:inline-flex!important;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--stroke-soft-200);background:var(--bg-weak-50);color:var(--text-strong-950);font-weight:600;font-size:.8125rem;cursor:pointer;transition:background .15s,border-color .15s}
 .lang-switch .lang-btn:not(.is-active):hover,#langSwitchGroup button:not(.active):hover{background:var(--bg-white-0);border-color:var(--stroke-sub-300)}
 </style>
+<style id="searchMobileStyle">
+.command-item .badge,.command-item .command-item-tag{display:none!important}
+.command-input-bar>svg{stroke:var(--accent-orange,#f2552c)!important}
+@media (max-width:720px){
+.overlay-backdrop,.command-dialog,.command-input-bar{background:var(--bg-weak-50)}
+.command-input-bar{height:60px;padding:0 0 0 16px;gap:12px;border-bottom:1px solid var(--stroke-sub-300)}
+.command-input::placeholder{color:var(--text-soft-400)}
+.cmd-cancel-btn{align-self:stretch;padding:0 16px!important;border-left:1px solid var(--stroke-soft-200)!important;font-size:.75rem!important;letter-spacing:.08em;text-transform:uppercase;color:var(--text-sub-600)!important}
+.cmd-chips-bar{background:transparent;border-bottom:1px solid var(--stroke-soft-200)}
+.command-list{padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))!important}
+.command-group{padding:20px 16px 8px;font-size:.6875rem;letter-spacing:.08em;color:var(--text-soft-400);border-top:1px solid var(--stroke-soft-200)}
+.command-group:first-child{border-top:none;padding-top:16px}
+.command-item{position:relative;padding:12px 40px 12px 16px;border-radius:0;gap:12px}
+.command-item::after{content:"";position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--text-soft-400);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.command-item-icon{width:24px;height:24px;border:none;background:transparent;box-shadow:none;border-radius:0;font-size:.95rem}
+.command-item:hover,.command-item.is-selected{background:color-mix(in srgb,var(--text-strong-950) 5%,transparent)}
+}
+</style>
 </body>
 </html>

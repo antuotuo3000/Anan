@@ -3008,6 +3008,39 @@
         renderShowcase(state.activeTab);
         renderStackedDeck();
         startTypewriter();
+        syncReportIframe();
+      }
+
+      function syncReportIframe() {
+        const frame = document.getElementById('report-live-iframe');
+        if (frame && frame.contentWindow) {
+          try {
+            frame.contentWindow.postMessage({
+              type: 'anan-sync',
+              theme: state.theme,
+              accent: state.accent,
+              radius: state.radius,
+              lang: state.lang
+            }, '*');
+          } catch (e) {}
+        }
+        const rSkin = document.getElementById('btn-reader-skin');
+        if (rSkin) {
+          const map = state.lang === 'en'
+            ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
+            : { light: '纯白', paper: '暖纸', dark: '暗夜' };
+          rSkin.textContent = map[state.theme] || 'Skin';
+        }
+      }
+
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('message', ev => {
+          const d = ev && ev.data;
+          if (d && d.type === 'anan-report-theme' && ['light', 'paper', 'dark'].includes(d.theme)) {
+            state.theme = d.theme;
+            applyAppearance();
+          }
+        });
       }
 
       function updateSkinLabel() {
@@ -3031,6 +3064,7 @@
         document.querySelectorAll('[data-set-radius]').forEach(b => b.classList.toggle('is-active', b.dataset.setRadius === state.radius));
         updateSkinLabel();
         renderLiveCode();
+        syncReportIframe();
       }
 
       function renderLiveCode() {
@@ -3398,15 +3432,31 @@
         document.getElementById('btn-reader-close').textContent = isEn ? '← Back' : '← 返回博客';
         const actions = document.getElementById('reader-actions');
         const scroll = document.getElementById('reader-scroll');
+        const qs = `theme=${encodeURIComponent(state.theme)}&accent=${encodeURIComponent(state.accent)}&radius=${encodeURIComponent(state.radius)}&lang=${encodeURIComponent(state.lang)}`;
+        const skinLabelMap = isEn
+          ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
+          : { light: '纯白', paper: '暖纸', dark: '暗夜' };
         if (reportUrl) {
+          const embedSrc = `${reportUrl}?embed=1&${qs}`;
+          const tabSrc = `${reportUrl}?${qs}`;
           actions.innerHTML = `
             <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-stroke btn-sm" id="btn-reader-skin" title="切换阅读肤色">${skinLabelMap[state.theme] || '纯白'}</button>
               <button type="button" class="btn ${useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-full">${isEn ? 'Full Report' : '完整原版研报'}</button>
               <button type="button" class="btn ${!useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-brief">${isEn ? 'Brief' : '摘要导读'}</button>
-              <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-stroke btn-sm">${isEn ? 'New Tab ↗' : '新窗口 ↗'}</a>
+              <a href="${tabSrc}" target="_blank" rel="noopener noreferrer" class="btn btn-stroke btn-sm">${isEn ? 'New Tab ↗' : '新窗口 ↗'}</a>
             </div>`;
+          document.getElementById('btn-reader-skin').onclick = () => {
+            const order = ['light', 'paper', 'dark'];
+            state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+            applyAppearance();
+          };
           document.getElementById('btn-mode-full').onclick = () => openArticle(id, 'full');
           document.getElementById('btn-mode-brief').onclick = () => openArticle(id, 'brief');
+          if (useIframe) {
+            scroll.innerHTML = `<iframe id="report-live-iframe" src="${embedSrc}" title="${a.title}" style="width:100%;height:calc(100dvh - 56px);border:none;display:block;background:var(--bg-white-0);"></iframe>`;
+            document.getElementById('reader-progress-fill').style.width = '100%';
+          }
         } else {
           actions.innerHTML = `<button type="button" class="btn btn-stroke btn-sm" id="btn-font">${state.largeFont ? (isEn ? 'Normal Text' : '标准字号') : (isEn ? 'Large Text' : '舒适大字')}</button>`;
           document.getElementById('btn-font').onclick = () => {
@@ -3415,10 +3465,7 @@
             document.getElementById('btn-font').textContent = state.largeFont ? (isEn ? 'Normal Text' : '标准字号') : (isEn ? 'Large Text' : '舒适大字');
           };
         }
-        if (useIframe) {
-          scroll.innerHTML = `<iframe src="${reportUrl}" title="${a.title}" style="width:100%;height:calc(100vh - 56px);border:none;display:block;background:#fff;"></iframe>`;
-          document.getElementById('reader-progress-fill').style.width = '100%';
-        } else {
+        if (!useIframe) {
           scroll.innerHTML = `
             <div class="prose-layout">
               <article>

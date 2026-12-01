@@ -1,7 +1,6 @@
 /* ==========================================================================
    王安安数据中心 · 全站统一头部菜单脚本 (同步挂载，零闪烁、零事件丢失)
-   在 <header id="anan-site-header" class="anan-sh" data-page-type="portal|report"></header>
-   后紧跟 <script src="...assets/site-header.js"></script> 即可。
+   用法：在页面顶部放置 #anan-site-header 容器并同步引入本脚本即可。
    ========================================================================== */
 (function () {
   var host = document.getElementById('anan-site-header');
@@ -35,27 +34,21 @@
   var CHEV_SVG = '<svg class="sh-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>';
   var ARROW_NE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
   var SEARCH_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-  var MENU_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
-  var SIDEBAR_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>';
+  var MENU_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
 
   var curFile = path.split('/').pop() || 'index.html';
   var activeBlocks = (curFile === 'blocks.html' || curFile === 'google-executives.html') ? ' is-active' : '';
 
+  // 详情页左侧 PC 端菜单按钮：三横图标 (☰)
   var sidebarBtnHtml = isReport
-    ? '<button type="button" id="sidebarToggleBtn" class="mui-icon-btn" aria-label="切换目录侧边栏" title="展开/收起章节目录">' + SIDEBAR_SVG + '</button>'
+    ? '<button type="button" id="sidebarToggleBtn" class="mui-icon-btn" aria-label="切换目录侧边栏" title="展开/收起章节目录">' + MENU_SVG + '</button>'
     : '';
 
-  var searchHtml = isReport
-    ? '<div class="quick-search-wrap">' +
-        '<span class="sh-search-ico">' + SEARCH_SVG + '</span>' +
-        '<input type="search" id="quickJumpInput" class="quick-search-input" placeholder="检索章节…" aria-label="快速跳转" autocomplete="off" />' +
-        '<span class="sh-kbd sh-search-kbd">⌘K</span>' +
-        '<div id="quickJumpPopover" class="quick-jump-popover"></div>' +
-      '</div>'
-    : '<button type="button" class="sh-search-pill" id="sh-open-search">' +
-        '<span style="display:inline-flex;align-items:center;gap:6px;">' + SEARCH_SVG + '<span data-sh-zh="快速搜索..." data-sh-en="Quick search...">快速搜索...</span></span>' +
-        '<span class="sh-kbd">/</span>' +
-      '</button>';
+  // 所有页面搜索栏统一与主页保持一致（快速搜索... /）
+  var searchHtml = '<button type="button" class="sh-search-pill" id="sh-open-search">' +
+      '<span style="display:inline-flex;align-items:center;gap:6px;">' + SEARCH_SVG + '<span data-sh-zh="快速搜索..." data-sh-en="Quick search...">快速搜索...</span></span>' +
+      '<span class="sh-kbd">/</span>' +
+    '</button>';
 
   var langHtml = isReport
     ? '<div id="langSwitchGroup" class="mui-lang-switch" role="group" aria-label="语言切换">' +
@@ -64,9 +57,10 @@
       '</div>'
     : '<button type="button" class="sh-lang-btn" id="sh-lang-toggle" aria-label="中英文切换">EN</button>';
 
-  // Hidden compatibility hooks for MUI report scripts so executive/product switching never throws
+  // 详情页原有脚本兼容钩子（隐藏，确保切换高管/产品/主题/语言零报错）
   var compatStubs = isReport
     ? '<div style="display:none;" aria-hidden="true">' +
+        '<input type="search" id="quickJumpInput" autocomplete="off" /><div id="quickJumpPopover"></div>' +
         '<button type="button" id="appbarThemeBtn"><span id="appbarThemeIcon"></span><span id="appbarThemeLabel"></span></button>' +
         '<button type="button" id="appbarDensityBtn"></button>' +
         '<span id="appbarMonogram"></span><span id="appbarCrumbCurrent"></span>' +
@@ -144,7 +138,6 @@
     '</div>' +
     compatStubs;
 
-  // Mount fullscreen mobile menu + command search modal once DOM is ready
   function mountOverlays() {
     var rows = [
       [base + 'google-executives.html?company=on', '公司与产品拆解', 'Company &amp; Products', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
@@ -192,7 +185,7 @@
       '</div>';
     document.body.appendChild(fsMenu);
 
-    // Quick search modal
+    // 统一快捷搜索弹窗（与主页一致，详情页同时支持检索本页章节 + 全站研报）
     var SEARCH_ITEMS = [
       { zh: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告', en: 'Steve Jobs (1955–2011) Strategic Monograph', sub: 'Apple · steve_jobs_1955_2011_15.html', kw: 'apple aapl jobs 苹果 乔布斯', href: base + 'reports/steve_jobs_1955_2011_15.html' },
       { zh: 'Alphabet & Google 20 大核心高管全景研报', en: 'Alphabet & Google 20 Senior Executives', sub: 'Google · Google_20_Senior_Executives.single.html', kw: 'google googl alphabet 谷歌 高管', href: base + 'reports/Google_20_Senior_Executives.single.html' },
@@ -207,28 +200,56 @@
       '<div class="sh-cmd-dialog">' +
         '<div class="sh-cmd-bar">' +
           SEARCH_SVG +
-          '<input type="search" id="sh-cmd-input" class="sh-cmd-input" placeholder="搜索研报、公司…" autocomplete="off" />' +
+          '<input type="search" id="sh-cmd-input" class="sh-cmd-input" placeholder="搜索研报、股票代码…" autocomplete="off" />' +
           '<button type="button" class="sh-cmd-close" id="sh-cmd-close">取消</button>' +
         '</div>' +
         '<div class="sh-cmd-list" id="sh-cmd-list"></div>' +
       '</div>';
     document.body.appendChild(cmdBack);
 
+    function collectPageChapters() {
+      if (!isReport) return [];
+      var out = [];
+      document.querySelectorAll('#tocNavList a[href^="#"]').forEach(function (a) {
+        var text = (a.textContent || '').replace(/\s+/g, ' ').trim();
+        var href = a.getAttribute('href');
+        if (text && href) out.push({ text: text, href: href });
+      });
+      return out;
+    }
+
     function renderSearch(q) {
       var en = isEn();
       var term = (q || '').trim().toLowerCase();
+      var listEl = document.getElementById('sh-cmd-list');
+      if (!listEl) return;
+
+      var html = '';
+      var chapters = collectPageChapters().filter(function (c) {
+        return !term || c.text.toLowerCase().indexOf(term) !== -1;
+      });
+      if (chapters.length) {
+        html += '<div class="sh-cmd-group">' + (en ? 'Current Report Chapters' : '本报告章节目录') + '</div>';
+        html += chapters.map(function (c) {
+          return '<a class="sh-cmd-item" data-sh-anchor="1" href="' + c.href + '"><span>' + c.text + '</span>' + ARROW_NE + '</a>';
+        }).join('');
+      }
+
       var hits = SEARCH_ITEMS.filter(function (it) {
         if (!term) return true;
         return (it.zh + ' ' + it.en + ' ' + it.kw + ' ' + it.sub).toLowerCase().indexOf(term) !== -1;
       });
-      var listEl = document.getElementById('sh-cmd-list');
-      if (!listEl) return;
-      listEl.innerHTML = '<div class="sh-cmd-group">' + (en ? 'Uploaded Reports' : '已上传研报与导航') + '</div>' +
-        (hits.length
-          ? hits.map(function (it) {
-              return '<a class="sh-cmd-item" href="' + it.href + '"><span>' + (en ? it.en : it.zh) + '<small>' + it.sub + '</small></span>' + ARROW_NE + '</a>';
-            }).join('')
-          : '<div style="padding:18px;text-align:center;color:var(--sh-text-soft);font-size:.85rem;">' + (en ? 'No matching reports.' : '未找到匹配研报') + '</div>');
+      if (hits.length) {
+        html += '<div class="sh-cmd-group">' + (en ? 'Uploaded Reports' : '已上传研报与导航') + '</div>';
+        html += hits.map(function (it) {
+          return '<a class="sh-cmd-item" href="' + it.href + '"><span>' + (en ? it.en : it.zh) + '<small>' + it.sub + '</small></span>' + ARROW_NE + '</a>';
+        }).join('');
+      }
+
+      if (!html) {
+        html = '<div style="padding:18px;text-align:center;color:var(--sh-text-soft);font-size:.85rem;">' + (en ? 'No matching reports.' : '未找到匹配研报或章节') + '</div>';
+      }
+      listEl.innerHTML = html;
     }
 
     function setSearch(open) {
@@ -237,7 +258,7 @@
       if (open) {
         var inp = document.getElementById('sh-cmd-input');
         if (inp) {
-          inp.placeholder = isEn() ? 'Search reports, companies…' : '搜索研报、公司…';
+          inp.placeholder = isEn() ? 'Search reports, tickers…' : '搜索研报、股票代码…';
           inp.value = '';
           renderSearch('');
           setTimeout(function () { inp.focus(); }, 40);
@@ -320,7 +341,10 @@
     if (mobSearch) mobSearch.addEventListener('click', function () { setSearch(true); });
     var closeSearch = document.getElementById('sh-cmd-close');
     if (closeSearch) closeSearch.addEventListener('click', function () { setSearch(false); });
-    cmdBack.addEventListener('click', function (e) { if (e.target === cmdBack) setSearch(false); });
+    cmdBack.addEventListener('click', function (e) {
+      if (e.target === cmdBack) { setSearch(false); return; }
+      if (e.target.closest('[data-sh-anchor]')) setSearch(false);
+    });
     var cmdInp = document.getElementById('sh-cmd-input');
     if (cmdInp) cmdInp.addEventListener('input', function (e) { renderSearch(e.target.value); });
 
@@ -331,7 +355,8 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { setMenu(false); setSearch(false); }
-      if (e.key === '/' && !isReport && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+      if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
+          !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
         e.preventDefault();
         setSearch(true);
       }

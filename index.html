@@ -944,32 +944,254 @@
     .toast-container { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
     .toast { display: flex; align-items: center; gap: 9px; padding: 11px 14px; border-radius: 14px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-md); font-size: 0.84rem; }
 
+    /* Mobile & iPad Portrait Floating Drawer + Header Icon Buttons */
+    html, body { overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+    .mobile-icon-btn {
+      display: none;
+      align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 999px;
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      color: var(--text-sub-600); cursor: pointer; flex-shrink: 0;
+      transition: all 140ms var(--ease-out);
+    }
+    .mobile-icon-btn:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); color: var(--text-strong-950); }
+    .mobile-icon-btn.is-open { background: var(--text-strong-950); border-color: var(--text-strong-950); color: var(--bg-white-0); }
+    .mobile-icon-btn .icon-close { display: none; }
+    .mobile-icon-btn.is-open .icon-open { display: none; }
+    .mobile-icon-btn.is-open .icon-close { display: block; }
+
+    .mobile-nav-drawer {
+      pointer-events: none;
+      max-width: 1080px; margin: 10px auto 0;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--bg-white-0) 97%, transparent);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--stroke-soft-200);
+      box-shadow: var(--shadow-regular-lg);
+      padding: 14px;
+      opacity: 0; transform: translateY(-8px) scale(0.985);
+      transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+      display: none;
+    }
+    .mobile-nav-drawer.is-open {
+      display: block; pointer-events: auto;
+      opacity: 1; transform: translateY(0) scale(1);
+    }
+    .mobile-drawer-section-label {
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+      color: var(--text-soft-400); text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 2px 6px 8px;
+    }
+    .mobile-drawer-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mobile-drawer-card {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px;
+      border-radius: 12px; border: 1px solid var(--stroke-soft-200);
+      background: var(--bg-weak-25); text-align: left; cursor: pointer;
+      transition: all 140ms;
+    }
+    .mobile-drawer-card:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); }
+    .mobile-drawer-links {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding-top: 10px; border-top: 1px solid var(--stroke-soft-200);
+    }
+    .mobile-drawer-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 13px; border-radius: 10px;
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      font-size: 0.8125rem; font-weight: 500; color: var(--text-strong-950);
+      cursor: pointer; transition: all 140ms;
+    }
+    .mobile-drawer-pill:hover { background: var(--bg-white-0); border-color: var(--stroke-sub-300); }
+
+    /* ==================== Tier 1: iPad Landscape & Compact Desktop (<= 1120px) ==================== */
+    @media (max-width: 1120px) {
+      .header-inner { gap: 10px; padding: 0 10px 0 13px; }
+      .nav-link { padding: 0 9px; font-size: 0.8125rem; }
+      .quick-search-trigger { min-width: 118px !important; gap: 8px; padding: 0 8px 0 11px; }
+      .section-inner { padding: 48px 24px; }
+      .browser-stage { padding: 26px 20px 56px; }
+      .deck-front-body { grid-template-columns: 176px 1fr 1fr; }
+    }
+
+    /* ==================== Tier 2: iPad Portrait & Tablet (<= 960px) ==================== */
     @media (max-width: 960px) {
-      .browser-canvas { grid-template-columns: 1fr 1fr; }
-      .bento-col:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .main-nav, .quick-search-trigger { display: none; }
+      .mobile-icon-btn { display: inline-flex; }
+      .site-header { padding: 10px 14px 0; }
+      .header-inner { height: 54px; border-radius: 15px; }
+
+      .hero-inner { padding: 44px 24px 44px; }
+      .hero-display-title { font-size: clamp(2rem, 5.8vw, 3.4rem); }
+
+      /* 2x2 Breakdown Tabs & 2-Column Bento Workspace on iPad */
       .showcase-tabs-row { grid-template-columns: repeat(2, 1fr); }
-      .showcase-tab:nth-child(2) { border-right: none; }
+      .showcase-tab { padding: 20px 16px 18px; }
+      .showcase-tab:nth-child(2n) { border-right: none; }
       .showcase-tab:nth-child(1), .showcase-tab:nth-child(2) { border-bottom: 1px solid var(--stroke-soft-200); }
-      .deck-front-body { grid-template-columns: 1fr; }
-      .deck-stepper-col, .deck-preview-col { border-right: none; border-bottom: 1px solid var(--stroke-soft-200); }
+      .browser-canvas { grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px 18px 96px; }
+      .bento-col:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .floating-cta-pill { max-width: 94%; }
+
+      /* iPad Stacked Coverage Deck: Horizontal Stepper on Top + 2-Col Preview & Files */
+      .deck-front-body { grid-template-columns: 1fr 1fr; min-height: auto; }
+      .deck-stepper-col {
+        grid-column: 1 / -1;
+        flex-direction: row; align-items: center; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        gap: 8px; padding: 12px 14px;
+        border-right: none; border-bottom: 1px solid var(--stroke-soft-200);
+      }
+      .deck-stepper-col::-webkit-scrollbar { display: none; }
+      .deck-stepper-col > div:first-child { display: none !important; }
+      .deck-step {
+        flex: 0 0 auto; padding: 7px 11px;
+        border: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
+      }
+      .deck-step.is-current {
+        background: var(--bg-white-0); border-color: var(--accent-orange);
+        box-shadow: var(--shadow-regular-xs);
+      }
       .deck-step.is-current::after { display: none; }
-      .checklist-split, .prose-layout { grid-template-columns: 1fr; }
-      .prose-toc { display: none; }
-      .custom-window-body { grid-template-columns: 1fr; }
-      .custom-subbar { grid-template-columns: 1fr; }
-      .code-pane, .preview-pane { border-right: none; border-bottom: 1px solid var(--stroke-soft-200); }
-      .right-tool-rail { flex-direction: row; justify-content: center; flex-wrap: wrap; padding: 12px; }
+      .deck-preview-col { padding: 18px 16px; }
+      .deck-detail-col { padding: 18px 16px; }
+
+      /* iPad Customizer: Code | Preview Side-by-Side + Bottom Horizontal Toolbar */
+      .custom-window-body { grid-template-columns: 1fr 1fr; min-height: 360px; }
+      .preview-pane { border-right: none; padding: 26px 20px; }
+      .right-tool-rail {
+        grid-column: 1 / -1;
+        flex-direction: row; justify-content: center; flex-wrap: wrap;
+        padding: 12px 16px; gap: 14px;
+        border-top: 1px solid var(--stroke-soft-200);
+      }
       .rail-group { flex-direction: row; width: auto; }
       .rail-divider { width: 1px; height: 22px; }
+
+      .prose-layout { grid-template-columns: 1fr; padding: 28px 20px 56px; }
+      .prose-toc { display: none; }
+      .footer-wordmark-svg { max-height: 185px; }
     }
+
+    /* ==================== Tier 2.5: Compact Tablet Split Collapse (<= 820px) ==================== */
+    @media (max-width: 820px) {
+      .checklist-split { grid-template-columns: 1fr; gap: 20px; }
+      .custom-subbar { grid-template-columns: 1fr; }
+      .custom-preview-label { display: none; }
+      .custom-window-body { grid-template-columns: 1fr; }
+      .preview-pane { order: -1; border-bottom: 1px solid var(--stroke-soft-200); padding: 28px 20px; }
+      .right-tool-rail { order: 0; border-top: none; border-bottom: 1px solid var(--stroke-soft-200); }
+      .code-pane { order: 1; border-right: none; max-height: 280px; }
+    }
+
+    /* ==================== Tier 3: Mobile (<= 720px) ==================== */
     @media (max-width: 720px) {
       .framed { border-left: none; border-right: none; }
-      .crosshair-top::before, .crosshair-top::after, .main-nav, .quick-search-trigger { display: none; }
-      .browser-stage { padding: 20px 14px 36px; }
-      .browser-canvas { grid-template-columns: 1fr; padding: 14px 14px 80px; }
+      .crosshair-top::before, .crosshair-top::after { display: none; }
+
+      .announcement-bar {
+        flex-wrap: wrap; text-align: center;
+        padding: 7px 12px; gap: 4px 8px; font-size: 0.75rem; line-height: 1.4;
+      }
+      .announcement-sep { display: none; }
+
+      .site-header { top: 8px; padding: 8px 10px 0; }
+      .header-inner { height: 50px; border-radius: 14px; padding: 0 8px 0 11px; gap: 6px; }
+      .header-actions { gap: 5px; }
+      .mobile-drawer-grid { grid-template-columns: 1fr; }
+      .skin-popover { right: -4px; width: min(244px, calc(100vw - 24px)); }
+
+      .section-inner { padding: 36px 16px; }
+      .hero-inner { padding: 34px 16px 38px; }
+      .hero-trust-chip {
+        max-width: 100%; padding: 5px 12px 5px 6px; gap: 8px;
+        font-size: 0.74rem; line-height: 1.4; margin-bottom: 20px;
+      }
+      .stack-dot { width: 20px; height: 20px; font-size: 0.54rem; }
+      .hero-display-title {
+        font-size: clamp(1.75rem, 8.2vw, 2.5rem);
+        margin-bottom: 16px;
+      }
+      html[lang="en"] .hero-display-title {
+        font-size: clamp(1.48rem, 6.7vw, 2.3rem);
+      }
+      .hero-subtitle { font-size: 0.875rem; line-height: 1.6; margin-bottom: 18px; }
+      .hero-markers { gap: 10px 14px; font-size: 0.78rem; margin-bottom: 22px; }
+      .hero-cta-dark { width: min(100%, 300px); height: 46px; font-size: 0.875rem; }
+
+      .title-h2 { font-size: clamp(1.42rem, 6vw, 1.85rem); }
+
+      /* Mobile 2x2 Showcase Tabs & Single-Col Browser Stage */
+      .showcase-tab { padding: 15px 10px 14px; gap: 5px; }
+      .showcase-tab-icon { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
+      .showcase-tab-title { font-size: 0.8125rem; }
+      .showcase-tab-desc {
+        font-size: 0.7rem; line-height: 1.4;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .browser-stage { padding: 18px 12px 34px; }
+      .browser-window { border-radius: 14px; }
+      .browser-chrome { padding: 0 12px; gap: 8px; }
+      .browser-url { max-width: 68%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .browser-chrome-icons { display: none; }
+      .browser-canvas { grid-template-columns: 1fr; padding: 14px 12px 86px; }
       .bento-col:last-child { display: flex; flex-direction: column; }
-      .floating-cta-pill { flex-direction: column; align-items: stretch; margin-top: -42px; }
-      .section-inner, .hero-inner { padding: 36px 16px; }
+      .browser-fade-veil { height: 112px; }
+      .floating-cta-pill {
+        max-width: 100%; flex-direction: column; align-items: stretch;
+        gap: 12px; margin-top: -36px; padding: 13px; border-radius: 15px;
+      }
+      .floating-cta-pill .btn { width: 100%; height: 40px; }
+
+      /* Mobile Swipeable Company Pills & Stacked Coverage Deck */
+      .company-pills-wrap {
+        flex-wrap: nowrap; justify-content: flex-start;
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        padding: 2px 2px 8px; margin: 0 0 22px; gap: 8px;
+      }
+      .company-pills-wrap::-webkit-scrollbar { display: none; }
+      .company-pill-btn { flex: 0 0 auto; height: 38px; padding: 0 12px 0 8px; font-size: 0.8125rem; }
+
+      .deck-layer-back-2 { width: 90%; }
+      .deck-layer-back-1 { width: 95%; }
+      .deck-layer-tab { height: 40px; padding: 0 12px; }
+      .deck-layer-desc { display: none; }
+      .deck-front-window { border-radius: 15px; }
+      .deck-front-bar { padding: 0 12px; }
+      .deck-front-body { grid-template-columns: 1fr; }
+      .deck-preview-col { border-right: none; border-bottom: 1px solid var(--stroke-soft-200); padding: 16px 14px; }
+      .deck-detail-col { padding: 16px 14px; }
+      .deck-explore-btn { max-width: calc(100% - 20px); height: 40px; padding: 0 16px; font-size: 0.8125rem; }
+
+      /* Mobile Principles & Customizer */
+      .principle-check-card { padding: 13px 13px; gap: 10px; }
+      .checklist-live-card { padding: 16px; }
+      .score-ring-row { flex-wrap: wrap; gap: 10px; padding: 13px; }
+      .custom-window { border-radius: 16px; }
+      .preview-pane { padding: 24px 16px; }
+      .code-pane { padding: 14px 12px; font-size: 0.72rem; }
+      .right-tool-rail { padding: 10px 10px; gap: 10px; }
+
+      /* Mobile Footer & Reader Overlay */
+      .footer-inner { padding: 24px 16px 0; gap: 14px; }
+      .footer-wordmark-svg { max-height: 120px; margin-bottom: -6px; }
+      .reader-topbar { height: auto; min-height: 52px; padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+      .overlay-backdrop { padding: 6vh 10px 16px; }
+      .command-dialog { border-radius: 15px; }
+      .toast-container { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    /* ==================== Tier 4: Small Phone Refinement (<= 460px) ==================== */
+    @media (max-width: 460px) {
+      .brand-version { display: none; }
+      #header-skin-label { display: none; }
+      .skin-btn { padding: 0 8px; gap: 5px; }
+      .lang-btn { padding: 0 7px; }
+      .showcase-tab-title-row .badge { display: none; }
+      #reader-ticker { display: none; }
+      .footer-wordmark-svg { max-height: 98px; }
     }
   </style>
 </head>
@@ -978,7 +1200,7 @@
   <div class="announcement-bar">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
     <span data-i18n="annText">最新全景研报：Alphabet &amp; Google 20 大核心高管深度解构</span>
-    <span style="opacity:0.35;" aria-hidden="true">·</span>
+    <span class="announcement-sep" style="opacity:0.35;" aria-hidden="true">·</span>
     <button type="button" class="announcement-cta" data-open="google-20-executives" data-i18n="annCta">立即阅读 →</button>
   </div>
 
@@ -1100,6 +1322,44 @@
             </div>
           </div>
         </div>
+
+        <!-- Mobile & iPad Portrait Quick Search + Hamburger Menu -->
+        <button type="button" class="mobile-icon-btn" id="btn-mobile-search" aria-label="搜索研报" title="搜索研报">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" class="mobile-icon-btn" id="btn-mobile-menu" aria-label="打开导航菜单" aria-expanded="false">
+          <svg class="icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- AlignUI Floating Mobile / iPad Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+      <div class="mobile-drawer-section-label" data-i18n="navResearch">研究专栏</div>
+      <div class="mobile-drawer-grid">
+        <button type="button" class="mobile-drawer-card" data-jump-tab="company">
+          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-green">ONON</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
+        </button>
+        <button type="button" class="mobile-drawer-card" data-jump-tab="executive">
+          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
+        </button>
+        <button type="button" class="mobile-drawer-card" data-jump-tab="culture">
+          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
+        </button>
+        <button type="button" class="mobile-drawer-card" data-jump-tab="framework">
+          <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
+          <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-blue">AAPL</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
+        </button>
+      </div>
+      <div class="mobile-drawer-links">
+        <a href="#coverage" class="mobile-drawer-pill" data-close-drawer data-i18n="navCoverage">研究覆盖</a>
+        <a href="#principles" class="mobile-drawer-pill" data-close-drawer data-i18n="navPrinciples">核查原则</a>
+        <a href="#customizer-section" class="mobile-drawer-pill" data-close-drawer data-i18n="resSubT">订阅与外观定制</a>
+        <button type="button" class="mobile-drawer-pill" data-open="framework-fcf-compounding" data-close-drawer data-i18n="resValT">估值与复利模型</button>
       </div>
     </div>
   </header>
@@ -1325,7 +1585,7 @@
                 <button type="button" class="code-file-tab is-active" data-code-tab="globals"><span class="file-dot">❖</span> globals.css</button>
                 <button type="button" class="code-file-tab" data-code-tab="layout"><span class="file-dot">❖</span> layout.tsx</button>
               </div>
-              <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-soft-400);padding-left:14px;border-left:1px solid var(--stroke-soft-200);">▷ preview</div>
+              <div class="custom-preview-label" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-soft-400);padding-left:14px;border-left:1px solid var(--stroke-soft-200);">▷ preview</div>
             </div>
 
             <div class="custom-window-body">
@@ -2329,7 +2589,7 @@
         const scroll = document.getElementById('reader-scroll');
         if (reportUrl) {
           actions.innerHTML = `
-            <div style="display:inline-flex;gap:6px;align-items:center;">
+            <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn ${useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-full">${isEn ? 'Full Report' : '完整原版研报'}</button>
               <button type="button" class="btn ${!useIframe ? 'btn-fancy-neutral' : 'btn-stroke'} btn-sm" id="btn-mode-brief">${isEn ? 'Brief' : '摘要导读'}</button>
               <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-stroke btn-sm">${isEn ? 'New Tab ↗' : '新窗口 ↗'}</a>
@@ -2391,6 +2651,17 @@
         document.getElementById('command-list').innerHTML = html;
       }
 
+      function setMobileMenu(open) {
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const btn = document.getElementById('btn-mobile-menu');
+        if (!drawer || !btn) return;
+        const next = typeof open === 'boolean' ? open : !drawer.classList.contains('is-open');
+        drawer.classList.toggle('is-open', next);
+        drawer.setAttribute('aria-hidden', String(!next));
+        btn.classList.toggle('is-open', next);
+        btn.setAttribute('aria-expanded', String(next));
+      }
+
       document.addEventListener('click', e => {
         const langBtn = e.target.closest('[data-set-lang]');
         if (langBtn) {
@@ -2401,8 +2672,22 @@
           toast(state.lang === 'en' ? 'Switched to English' : '已切换为中文');
           return;
         }
+        const mobMenuBtn = e.target.closest('#btn-mobile-menu');
+        if (mobMenuBtn) {
+          document.getElementById('header-skin-popover')?.classList.remove('is-open');
+          document.getElementById('btn-header-skin')?.setAttribute('aria-expanded', 'false');
+          setMobileMenu();
+          return;
+        }
+        const mobSearchBtn = e.target.closest('#btn-mobile-search');
+        if (mobSearchBtn) {
+          setMobileMenu(false);
+          openCmd();
+          return;
+        }
         const skinBtn = e.target.closest('#btn-header-skin');
         if (skinBtn) {
+          setMobileMenu(false);
           const pop = document.getElementById('header-skin-popover');
           const open = !pop.classList.contains('is-open');
           pop.classList.toggle('is-open', open);
@@ -2416,13 +2701,20 @@
           if (!was) item.classList.add('is-open'); return;
         }
         const jt = e.target.closest('[data-jump-tab]');
-        if (jt) { document.querySelectorAll('.nav-item.is-open').forEach(el => el.classList.remove('is-open')); renderShowcase(jt.dataset.jumpTab); document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' }); return; }
+        if (jt) {
+          setMobileMenu(false);
+          document.querySelectorAll('.nav-item.is-open').forEach(el => el.classList.remove('is-open'));
+          renderShowcase(jt.dataset.jumpTab);
+          document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        if (e.target.closest('[data-close-drawer]')) setMobileMenu(false);
         const tb = e.target.closest('[data-tab]'); if (tb) return renderShowcase(tb.dataset.tab);
         const dc = e.target.closest('[data-deck-company]'); if (dc) { state.deckCompany = dc.dataset.deckCompany; state.deckPageIdx = 0; return renderStackedDeck(); }
         const dp = e.target.closest('[data-deck-page]'); if (dp) { state.deckPageIdx = Number(dp.dataset.deckPage); return renderStackedDeck(); }
         const pr = e.target.closest('[data-toggle-principle]'); if (pr) { const i = Number(pr.dataset.togglePrinciple); PRINCIPLES[i].checked = !PRINCIPLES[i].checked; return renderPrinciples(); }
         const ct = e.target.closest('[data-code-tab]'); if (ct) { state.codeTab = ct.dataset.codeTab; document.querySelectorAll('[data-code-tab]').forEach(b => b.classList.toggle('is-active', b === ct)); return renderLiveCode(); }
-        const op = e.target.closest('[data-open]'); if (op) return openArticle(op.dataset.open);
+        const op = e.target.closest('[data-open]'); if (op) { setMobileMenu(false); return openArticle(op.dataset.open); }
         const cp = e.target.closest('[data-toast-copy]'); if (cp) return toast((state.lang === 'en' ? 'Copied link: ' : '已复制研报路径：') + cp.dataset.toastCopy);
         const ts = e.target.closest('[data-toast-soon]'); if (ts) return toast(state.lang === 'en' ? `Added ${ts.dataset.toastSoon} to release alerts` : `已记录：${ts.dataset.toastSoon} 研报发布后将第一时间通知`);
         const ci = e.target.closest('[data-cidx]'); if (ci) { const fn = state.cmdItems[Number(ci.dataset.cidx)]; closeCmd(); if (fn) fn(); return; }
@@ -2431,6 +2723,7 @@
           document.getElementById('header-skin-popover')?.classList.remove('is-open');
           document.getElementById('btn-header-skin')?.setAttribute('aria-expanded', 'false');
         }
+        if (!e.target.closest('.site-header')) setMobileMenu(false);
       });
 
       document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); });
@@ -2459,7 +2752,10 @@
         else if (e.key === 'Escape') {
           if (state.cmdOpen) closeCmd();
           else if (state.readerId) closeReader();
-          else document.getElementById('header-skin-popover')?.classList.remove('is-open');
+          else {
+            setMobileMenu(false);
+            document.getElementById('header-skin-popover')?.classList.remove('is-open');
+          }
         }
       });
 

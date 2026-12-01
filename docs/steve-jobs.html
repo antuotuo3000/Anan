@@ -1,0 +1,3252 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-accent="orange">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>史蒂夫·乔布斯 (1955–2011) 战略与商业分析看板 · 王安安数据中心</title>
+  <meta name="description" content="以 AlignUI Catalyst 仪表盘架构深度复盘史蒂夫·乔布斯（1955–2011）：2×2 聚焦减法、Whole Widget 全栈闭环、FY1997–FY2011 SEC 10-K 财务逆转、Pixar 资本奇迹与六项乔布斯法则自测。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       AlignUI Marketing & Sales Template (Catalyst) Design System
+       1:1 SaaS Dashboard Architecture × Anan Research Ecosystem
+       Supports: Light / Warm Paper / Dark skins + 5 accents + Bilingual
+       ===================================================================== */
+    :root {
+      /* Surfaces */
+      --bg-canvas: #f8f9fb;
+      --bg-sidebar: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-weak: #f5f7fa;
+      --bg-sub: #f2f4f7;
+      --bg-hover: #f3f4f6;
+      --bg-topbar: rgba(255, 255, 255, 0.92);
+
+      /* Borders */
+      --stroke-soft: #ebebeb;
+      --stroke-sub: #e1e4ea;
+      --stroke-strong: #171717;
+
+      /* Text */
+      --text-strong: #171717;
+      --text-sub: #5c5c5c;
+      --text-soft: #8c8c8c;
+      --text-disabled: #b5b5b5;
+
+      /* Brand & Semantic (Catalyst Orange default) */
+      --accent: #fa7319;
+      --accent-hover: #e5630d;
+      --accent-soft: rgba(250, 115, 25, 0.10);
+      --accent-border: rgba(250, 115, 25, 0.24);
+      --accent-text: #c24e04;
+
+      --blue: #335cff;
+      --blue-soft: rgba(51, 92, 255, 0.10);
+      --green: #1fc16b;
+      --green-soft: rgba(31, 193, 107, 0.12);
+      --green-text: #128046;
+      --red: #fb3748;
+      --red-soft: rgba(251, 55, 72, 0.10);
+      --red-text: #c81e2e;
+      --amber: #f6b51e;
+      --amber-soft: rgba(246, 181, 30, 0.14);
+      --amber-text: #a16207;
+      --purple: #7d52f4;
+      --purple-soft: rgba(125, 82, 244, 0.10);
+
+      /* Geometry & Elevation */
+      --sidebar-w: 258px;
+      --topbar-h: 68px;
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(10, 13, 20, 0.04);
+      --shadow-sm: 0 2px 6px rgba(10, 13, 20, 0.05), 0 1px 2px rgba(10, 13, 20, 0.03);
+      --shadow-md: 0 10px 28px -6px rgba(10, 13, 20, 0.10);
+
+      --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Warm Paper Skin */
+    [data-theme="paper"] {
+      --bg-canvas: #f4efe6;
+      --bg-sidebar: #faf6ef;
+      --bg-surface: #fdfbf7;
+      --bg-weak: #f2ece1;
+      --bg-sub: #ebe4d7;
+      --bg-hover: #efe9dd;
+      --bg-topbar: rgba(250, 246, 239, 0.94);
+      --stroke-soft: #e5ddd0;
+      --stroke-sub: #d8cebe;
+      --stroke-strong: #231f1b;
+      --text-strong: #231f1b;
+      --text-sub: #5c5348;
+      --text-soft: #857a6c;
+    }
+
+    /* Dark Skin */
+    [data-theme="dark"] {
+      --bg-canvas: #0e1014;
+      --bg-sidebar: #14171d;
+      --bg-surface: #171b22;
+      --bg-weak: #1e232c;
+      --bg-sub: #252b36;
+      --bg-hover: #212732;
+      --bg-topbar: rgba(20, 23, 29, 0.92);
+      --stroke-soft: #262c37;
+      --stroke-sub: #313846;
+      --stroke-strong: #f5f5f5;
+      --text-strong: #f5f7fa;
+      --text-sub: #a6b0c0;
+      --text-soft: #758094;
+      --accent-soft: rgba(250, 115, 25, 0.16);
+      --accent-text: #ff9c59;
+      --green-text: #4ade80;
+      --red-text: #fb7185;
+      --amber-text: #fbbf24;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.40);
+    }
+
+    /* 5 Accents inherited from Anan ecosystem */
+    [data-accent="blue"]   { --accent: #335cff; --accent-hover: #2547d0; --accent-soft: rgba(51,92,255,0.10); --accent-border: rgba(51,92,255,0.24); --accent-text: #2547d0; }
+    [data-accent="green"]  { --accent: #1fc16b; --accent-hover: #17a359; --accent-soft: rgba(31,193,107,0.10); --accent-border: rgba(31,193,107,0.26); --accent-text: #128046; }
+    [data-accent="purple"] { --accent: #7d52f4; --accent-hover: #693ee0; --accent-soft: rgba(125,82,244,0.10); --accent-border: rgba(125,82,244,0.26); --accent-text: #6237d8; }
+    [data-accent="neutral"]{ --accent: #171717; --accent-hover: #333333; --accent-soft: rgba(23,23,23,0.08);  --accent-border: rgba(23,23,23,0.20);  --accent-text: #171717; }
+    [data-theme="dark"][data-accent="blue"]   { --accent-text: #7fa2ff; }
+    [data-theme="dark"][data-accent="green"]  { --accent-text: #4ade80; }
+    [data-theme="dark"][data-accent="purple"] { --accent-text: #b79cff; }
+    [data-theme="dark"][data-accent="neutral"]{ --accent: #e5e7eb; --accent-hover: #ffffff; --accent-text: #f3f4f6; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-strong);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    .mono, .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       App Shell: Persistent Catalyst Left Sidebar + Main Workspace
+       ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--stroke-soft);
+      display: flex;
+      flex-direction: column;
+      z-index: 60;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-brand {
+      height: var(--topbar-h);
+      padding: 0 16px;
+      border-bottom: 1px solid var(--stroke-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, #ff9349 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px var(--accent-soft), inset 0 1px 0 rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+    [data-accent="blue"] .brand-logo { background: linear-gradient(135deg, #335cff 0%, #6382ff 100%); }
+    [data-accent="green"] .brand-logo { background: linear-gradient(135deg, #1fc16b 0%, #44da89 100%); }
+    [data-accent="purple"] .brand-logo { background: linear-gradient(135deg, #7d52f4 0%, #a584ff 100%); }
+    [data-accent="neutral"] .brand-logo { background: linear-gradient(135deg, #171717 0%, #404040 100%); }
+
+    .brand-meta { min-width: 0; }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-strong);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-switcher {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .nav-group-label {
+      padding: 0 10px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-strong);
+    }
+    .nav-item.active {
+      background: var(--bg-weak);
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 7px;
+      bottom: 7px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+    }
+    .nav-item.active svg { color: var(--accent); }
+    .nav-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+    }
+    .nav-ext {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    /* Sidebar Promo / Archive Card (Catalyst Style) */
+    .sidebar-card {
+      margin: 0 12px 12px;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+    }
+    .sidebar-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .sidebar-card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+    .sidebar-card-desc {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      margin: 0 0 10px;
+    }
+    .sidebar-card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .sidebar-card-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    /* Sidebar Profile Footer */
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--stroke-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #171717 0%, #3d4350 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .profile-info { min-width: 0; flex: 1; }
+    .profile-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-strong);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .profile-mail {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 13, 20, 0.42);
+      backdrop-filter: blur(2px);
+      z-index: 55;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    /* =====================================================================
+       Main Area & Sticky Catalyst Top Header
+       ===================================================================== */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--topbar-h);
+      background: var(--bg-topbar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--stroke-soft);
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hamburger-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sj-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #171717 0%, #3a3f4a 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--stroke-soft);
+      flex-shrink: 0;
+    }
+    .topbar-title-group { min-width: 0; }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .topbar-sub {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin: 1px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 196px;
+      height: 36px;
+      padding: 0 12px 0 32px;
+      border-radius: 9px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, width 0.18s ease;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      width: 230px;
+    }
+
+    .btn-stroke {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-xs);
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .btn-stroke:hover { background: var(--bg-hover); border-color: var(--stroke-sub); }
+
+    .btn-primary {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(10, 13, 20, 0.08);
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    [data-theme="dark"][data-accent="neutral"] .btn-primary { color: #111; }
+
+    .btn-xs {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+    .btn-xs:hover { color: var(--text-strong); border-color: var(--accent); }
+
+    /* =====================================================================
+       Dashboard Canvas & Bento Cards (AlignUI Catalyst Signature)
+       ===================================================================== */
+    .dashboard {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Filter / Thesis Sub-bar */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .seg-tab:hover { color: var(--text-strong); }
+    .seg-tab.active {
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .accent-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-surface);
+    }
+    .accent-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      padding: 0;
+      transition: transform 0.14s ease;
+    }
+    .accent-dot:hover { transform: scale(1.15); }
+    .accent-dot.active { box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3.5px var(--text-strong); }
+
+    /* Executive Thesis Banner */
+    .thesis-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .thesis-body { flex: 1; min-width: 260px; }
+    .thesis-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .thesis-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .thesis-text strong { color: var(--text-strong); font-weight: 600; }
+    .cite {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin: 0 2px;
+      transition: opacity 0.14s;
+    }
+    .cite:hover { opacity: 0.78; text-decoration: underline; }
+    .thesis-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 220px;
+    }
+    .thesis-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      font-size: 12px;
+    }
+    .thesis-chip span { color: var(--text-sub); }
+    .thesis-chip strong { color: var(--text-strong); font-family: var(--font-mono); font-size: 12px; }
+
+    /* Bento Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .col-7 { grid-column: span 7; min-width: 0; }
+    .col-5 { grid-column: span 5; min-width: 0; }
+    .col-6 { grid-column: span 6; min-width: 0; }
+    .col-12 { grid-column: span 12; min-width: 0; }
+
+    /* Widget Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-weak);
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-strong);
+      letter-spacing: -0.015em;
+    }
+    .card-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* Catalyst KPI Metrics */
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kpi-big {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-green { background: var(--green-soft); color: var(--green-text); }
+    .pill-orange { background: var(--accent-soft); color: var(--accent-text); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-red { background: var(--red-soft); color: var(--red-text); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber-text); }
+    .pill-neutral { background: var(--bg-weak); color: var(--text-sub); border: 1px solid var(--stroke-soft); }
+
+    .kpi-divider { height: 1px; background: var(--stroke-soft); margin: 0; border: none; }
+    .kpi-rows { display: flex; flex-direction: column; gap: 8px; }
+    .kpi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .kpi-row-lbl { color: var(--text-sub); display: flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .kpi-row-val { font-weight: 600; color: var(--text-strong); font-family: var(--font-mono); font-size: 12px; }
+
+    /* Stacked Proportion Bar (Catalyst Signature) */
+    .prop-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+      background: var(--bg-weak);
+    }
+    .prop-seg { height: 100%; border-radius: 3px; transition: width 0.3s ease; }
+
+    /* Mini Era Buttons inside KPI Card */
+    .mini-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg-weak);
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--stroke-soft);
+    }
+    .mini-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+    }
+    .mini-pill.active {
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* =====================================================================
+       Interactive SVG Charts
+       ===================================================================== */
+    .chart-shell {
+      position: relative;
+      width: 100%;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      border-radius: 12px;
+      padding: 14px 14px 10px;
+    }
+    .chart-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-bar-hit { cursor: pointer; transition: opacity 0.14s ease; }
+    .chart-bar-hit:hover { opacity: 0.85; }
+    .chart-callout {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .stat-strip-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-mini {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+    }
+    .stat-mini-lbl { font-size: 11px; color: var(--text-soft); margin-bottom: 3px; }
+    .stat-mini-val { font-size: 15px; font-weight: 700; color: var(--text-strong); font-family: var(--font-mono); }
+    .stat-mini-sub { font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+    /* =====================================================================
+       Interactive Compounding Simulator
+       ===================================================================== */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .preset-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-weak);
+      color: var(--text-sub);
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-strong);
+    }
+    .preset-t { font-size: 11.5px; font-weight: 600; display: block; color: var(--text-strong); }
+    .preset-s { font-size: 11px; font-family: var(--font-mono); color: var(--accent-text); }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sim-field { display: flex; flex-direction: column; gap: 4px; }
+    .sim-label { font-size: 11.5px; font-weight: 500; color: var(--text-sub); }
+    .sim-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      color: var(--text-strong);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .sim-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .sim-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+    .sim-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .sim-output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sim-out {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+    }
+    .sim-out.highlight {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .sim-out-lbl { font-size: 11px; color: var(--text-sub); }
+    .sim-out-val { font-size: 19px; font-weight: 700; color: var(--text-strong); font-family: var(--font-mono); margin-top: 2px; }
+    .sim-out.highlight .sim-out-val { color: var(--accent-text); }
+
+    /* =====================================================================
+       2x2 Grid & Catalyst "My Products" List
+       ===================================================================== */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 74px 1fr 1fr;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      align-items: stretch;
+    }
+    .g22-head {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .g22-row-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+    }
+    .g22-cell {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--stroke-soft);
+    }
+    .g22-cell strong { display: block; font-size: 13px; color: var(--text-strong); }
+    .g22-cell span { font-size: 11.5px; color: var(--text-soft); }
+
+    .product-list { display: flex; flex-direction: column; gap: 8px; }
+    .product-item {
+      border: 1px solid var(--stroke-soft);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      transition: border-color 0.14s ease;
+    }
+    .product-item:hover { border-color: var(--stroke-sub); }
+    .product-item.open { border-color: var(--accent-border); }
+    .product-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      color: inherit;
+    }
+    .product-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .product-meta { flex: 1; min-width: 0; }
+    .product-name { font-size: 13.5px; font-weight: 600; color: var(--text-strong); }
+    .product-desc { font-size: 12px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-right { text-align: right; flex-shrink: 0; }
+    .product-rev { font-size: 13.5px; font-weight: 700; font-family: var(--font-mono); color: var(--text-strong); }
+    .product-share { font-size: 11px; color: var(--green-text); font-weight: 600; }
+    .product-body {
+      display: none;
+      padding: 0 14px 13px 64px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.65;
+    }
+    .product-item.open .product-body { display: block; }
+    .product-mech {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-weak);
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* =====================================================================
+       Moat Pillars & 5-Axis Founder Radar / Bars
+       ===================================================================== */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pillar-btn {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-weak);
+      transition: all 0.15s ease;
+    }
+    .pillar-btn:hover { border-color: var(--accent); }
+    .pillar-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .pillar-num { font-size: 11px; font-weight: 700; font-family: var(--font-mono); color: var(--accent-text); }
+    .pillar-metric { font-size: 11px; font-weight: 600; color: var(--text-sub); font-family: var(--font-mono); }
+    .pillar-name { font-size: 12.5px; font-weight: 600; color: var(--text-strong); line-height: 1.35; }
+    .pillar-note-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+    .pillar-note-box strong { color: var(--text-strong); }
+
+    .radar-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .series-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .series-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke-sub);
+      background: var(--bg-surface);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-sub);
+      transition: all 0.14s ease;
+    }
+    .series-pill.active {
+      border-color: var(--text-strong);
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+    .series-pill:not(.active) { opacity: 0.45; }
+
+    .axis-bars { display: flex; flex-direction: column; gap: 10px; }
+    .axis-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .axis-row-lbl { font-weight: 500; color: var(--text-strong); }
+    .axis-row-scores { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-sub); display: flex; gap: 8px; }
+    .axis-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-weak);
+      position: relative;
+      overflow: hidden;
+    }
+    .axis-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       Retail Sales/ft² & Genius vs Critical Balance
+       ===================================================================== */
+    .retail-list { display: flex; flex-direction: column; gap: 12px; }
+    .retail-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .retail-name { font-size: 13px; font-weight: 600; color: var(--text-strong); }
+    .retail-sub { font-size: 11.5px; color: var(--text-soft); }
+    .retail-val { font-size: 13.5px; font-weight: 700; font-family: var(--font-mono); color: var(--text-strong); }
+    .retail-track { height: 10px; border-radius: 999px; background: var(--bg-weak); overflow: hidden; }
+    .retail-fill { height: 100%; border-radius: 999px; }
+
+    .balance-list { display: flex; flex-direction: column; gap: 8px; }
+    .balance-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .balance-item strong { color: var(--text-strong); display: block; margin-bottom: 2px; }
+
+    /* =====================================================================
+       Catalyst "Recent Activities" Feed (Three Acts & 4 Lessons)
+       ===================================================================== */
+    .feed-list { display: flex; flex-direction: column; gap: 10px; }
+    .feed-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-surface);
+      transition: border-color 0.14s ease;
+    }
+    .feed-item:hover { border-color: var(--stroke-sub); }
+    .feed-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .feed-body { flex: 1; min-width: 0; }
+    .feed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .feed-title { font-size: 13.5px; font-weight: 600; color: var(--text-strong); }
+    .feed-desc { margin: 0; font-size: 12.5px; color: var(--text-sub); line-height: 1.6; }
+
+    /* =====================================================================
+       Catalyst Peer Benchmark Data Table
+       ===================================================================== */
+    .table-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--stroke-soft);
+      border-radius: 12px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 13px;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--bg-weak);
+      border-bottom: 1px solid var(--stroke-soft);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--stroke-soft);
+      vertical-align: top;
+      color: var(--text-sub);
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr.benchmark-row { background: var(--accent-soft); }
+    .data-table tr:hover td { background: var(--bg-hover); }
+    .data-table tr.benchmark-row:hover td { background: var(--accent-soft); }
+
+    .founder-cell { display: flex; align-items: center; gap: 10px; }
+    .founder-av {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .founder-name { font-weight: 600; color: var(--text-strong); white-space: nowrap; }
+    .founder-co { font-size: 11.5px; color: var(--text-soft); }
+
+    /* =====================================================================
+       Interactive 6-Point Steve Jobs Checklist & 12 Primary Sources
+       ===================================================================== */
+    .check-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-weak);
+      border: 1px solid var(--stroke-soft);
+    }
+    .check-bar-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      overflow: hidden;
+    }
+    .check-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.24s ease;
+    }
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .check-item:hover { border-color: var(--accent-border); }
+    .check-item.checked { background: var(--bg-weak); border-color: var(--accent-border); }
+    .check-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid var(--stroke-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      transition: all 0.14s ease;
+    }
+    .check-item.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .check-title { font-size: 13px; font-weight: 600; color: var(--text-strong); margin-bottom: 2px; }
+    .check-desc { font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+
+    .source-list { display: flex; flex-direction: column; gap: 6px; }
+    .source-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-weak);
+      font-size: 12px;
+      color: var(--text-sub);
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .source-link:hover { border-color: var(--accent); color: var(--text-strong); }
+    .source-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-right: 6px;
+    }
+
+    .footer-note {
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke-soft);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* =====================================================================
+       Responsive: Tablet (<= 1120px) & Mobile (<= 720px)
+       ===================================================================== */
+    @media (max-width: 1120px) {
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .hamburger-btn { display: inline-flex; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-7, .col-5, .col-6 { grid-column: span 12; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { padding: 10px 14px; }
+      .dashboard { padding: 14px 14px 44px; gap: 14px; }
+      .topbar-sub, .search-box, .accent-dots, .sj-avatar { display: none; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .stat-strip-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preset-row { grid-template-columns: 1fr; }
+      .sim-controls { grid-template-columns: 1fr; }
+      .pillar-grid { grid-template-columns: 1fr; }
+      .radar-layout { grid-template-columns: 1fr; }
+      .product-body { padding-left: 14px; }
+      .card { padding: 16px; }
+      /* Prevent iOS Safari auto-zoom on inputs */
+      input, select, .search-input, .sim-input { font-size: 16px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== LEFT CATALYST SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="#sec-overview">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <div class="brand-title">Catalyst · Anan</div>
+            <div class="brand-sub" data-i18n="brandSub">Steve Jobs · 1955–2011</div>
+          </div>
+        </a>
+        <a class="brand-switcher" href="./blocks.html" title="Pro Blocks">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+        </a>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div>
+          <div class="nav-group-label" data-i18n="navMain">MAIN</div>
+          <nav class="nav-list" id="sidebarNav">
+            <a class="nav-item active" href="#sec-overview" data-sec="sec-overview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+              <span data-i18n="navOverview">总览看板</span>
+            </a>
+            <a class="nav-item" href="#sec-financials" data-sec="sec-financials">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span data-i18n="navFinancials">营收与复利沙盘</span>
+            </a>
+            <a class="nav-item" href="#sec-products" data-sec="sec-products">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+              <span data-i18n="navProducts">2×2 与产品矩阵</span>
+            </a>
+            <a class="nav-item" href="#sec-moat" data-sec="sec-moat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="navMoat">护城河与能力雷达</span>
+            </a>
+            <a class="nav-item" href="#sec-timeline" data-sec="sec-timeline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span data-i18n="navTimeline">坪效与三幕演进</span>
+            </a>
+            <a class="nav-item" href="#sec-peers" data-sec="sec-peers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-i18n="navPeers">五位科技宗师对标</span>
+              <span class="nav-badge">5</span>
+            </a>
+            <a class="nav-item" href="#sec-checklist" data-sec="sec-checklist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span data-i18n="navChecklist">乔布斯法则自测</span>
+              <span class="nav-badge" id="navCheckBadge">3/6</span>
+            </a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="nav-group-label" data-i18n="navOthers">OTHERS · 项目导航</div>
+          <nav class="nav-list">
+            <a class="nav-item" href="./index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span data-i18n="navHome">王安安数据中心</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-item" href="./blocks.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              <span data-i18n="navBlocks">Pro Blocks 研报库</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-item" href="./google-executives.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span data-i18n="navGoogle">Google 20 高管</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-item" href="./reports/steve_jobs_1955_2011_15.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <span data-i18n="navOriginal">6 章原版深度研报</span>
+              <span class="nav-ext">↗</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-top">
+          <span class="sidebar-card-title">SEC EDGAR 1997–2011</span>
+          <span class="pill pill-green" style="font-size:10.5px;">12 Refs</span>
+        </div>
+        <p class="sidebar-card-desc" data-i18n="sidebarCardDesc">全部财务数据严格核验自 Apple 10-K、Disney/Pixar Exhibit 99.1 与 USPTO 专利档案。</p>
+        <a class="sidebar-card-btn" href="#sec-sources" data-i18n="sidebarCardBtn">查看 12 份监管档案 ↗</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-avatar">安</div>
+        <div class="profile-info">
+          <div class="profile-name">王安安 · Anan</div>
+          <div class="profile-mail">Value Investing Research</div>
+        </div>
+        <button class="btn-xs" id="sidebarSkinBtn" type="button" title="Switch Reading Skin">☀</button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Sticky Catalyst Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger-btn" id="openDrawerBtn" type="button" aria-label="Open Navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16"/><path d="M4 12h12"/><path d="M4 17h16"/></svg>
+          </button>
+          <div class="sj-avatar">SJ</div>
+          <div class="topbar-title-group">
+            <h1 class="topbar-title">
+              <span data-i18n="pageTitle">史蒂夫·乔布斯 (1955–2011) 战略复盘看板</span>
+              <span class="pill pill-orange">AAPL · PIXAR · NeXT</span>
+            </h1>
+            <p class="topbar-sub" data-i18n="pageSub">2×2 极简战略减法 × Whole Widget 全栈闭环 × SEC 10-K (1997–2011) 实证研究</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="search-input" id="globalSearch" type="search" placeholder="筛选宗师 / 指标..." autocomplete="off" />
+          </div>
+          <button class="btn-stroke" id="langToggleBtn" type="button">中 / EN</button>
+          <button class="btn-stroke" id="skinToggleBtn" type="button">纯白</button>
+          <a class="btn-primary" href="#simCard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span data-i18n="ctaSim">复利沙盘</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Dashboard Main Content -->
+      <main class="dashboard">
+        <!-- Catalyst Sub-Filter & Accent Strip -->
+        <div class="filter-strip" id="sec-overview">
+          <div class="seg-tabs" id="eraFilterTabs" role="tablist">
+            <button class="seg-tab active" data-era="all" type="button" data-i18n="eraAll">1997–2011 全周期</button>
+            <button class="seg-tab" data-era="fy97" type="button" data-i18n="era97">1997 绝地救亡</button>
+            <button class="seg-tab" data-era="fy07" type="button" data-i18n="era07">2007 iPhone 元年</button>
+            <button class="seg-tab" data-era="fy11" type="button" data-i18n="era11">2011 登顶全球 #1</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="accent-dots" aria-label="Accent Color">
+              <button class="accent-dot active" data-accent-pick="orange" style="background:#fa7319;" title="Catalyst Orange"></button>
+              <button class="accent-dot" data-accent-pick="blue" style="background:#335cff;" title="Align Blue"></button>
+              <button class="accent-dot" data-accent-pick="green" style="background:#1fc16b;" title="Emerald"></button>
+              <button class="accent-dot" data-accent-pick="purple" style="background:#7d52f4;" title="Violet"></button>
+              <button class="accent-dot" data-accent-pick="neutral" style="background:#171717;" title="Monochrome"></button>
+            </div>
+            <a class="btn-stroke" href="./reports/steve_jobs_1955_2011_15.html" style="height:30px;font-size:12px;" data-i18n="openOriginal">打开 6 章原版 ↗</a>
+          </div>
+        </div>
+
+        <!-- Executive Thesis Banner (Updates subtly with Era Filter) -->
+        <section class="thesis-banner" aria-label="Executive Thesis">
+          <div class="thesis-body">
+            <div class="thesis-kicker" id="thesisKicker">CORE THESIS · 现代消费科技第一架构师</div>
+            <p class="thesis-text" id="thesisText"></p>
+          </div>
+          <div class="thesis-chips">
+            <div class="thesis-chip"><span data-i18n="chipRev">14 年营收扩张</span><strong>15.3× ($7.08B → $108.25B)</strong></div>
+            <div class="thesis-chip"><span data-i18n="chipRd">FY11 研发杠杆</span><strong>2.2% ($2.43B) → 40.5% GM</strong></div>
+            <div class="thesis-chip"><span data-i18n="chipLegacy">2026 生态延续</span><strong>~$4.7T–$4.8T 市值基业</strong></div>
+          </div>
+        </section>
+
+        <!-- ==================== ROW 1: 3-COL CATALYST KPI CARDS ==================== -->
+        <section class="grid-3" aria-label="Core KPI Metrics">
+          <!-- KPI 1: Market Cap & Revenue Turnaround -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="kpi1Title">市值跃迁与营收反转</h2>
+                  <p class="card-sub" data-i18n="kpi1Sub">Apple 1997–2011 二次回归</p>
+                </div>
+              </div>
+              <div class="mini-pills" id="kpi1EraPills">
+                <button class="mini-pill" data-k1="FY97" type="button">97</button>
+                <button class="mini-pill" data-k1="FY07" type="button">07</button>
+                <button class="mini-pill" data-k1="FY10" type="button">10</button>
+                <button class="mini-pill active" data-k1="FY11" type="button">11</button>
+              </div>
+            </div>
+
+            <div class="kpi-value-row">
+              <span class="kpi-big" id="kpi1Val">~$350B</span>
+              <span class="pill pill-green" id="kpi1Delta">+100× vs 1997</span>
+            </div>
+
+            <!-- Mini SVG Sparkline -->
+            <svg id="kpi1Spark" viewBox="0 0 260 44" style="width:100%;height:44px;overflow:visible;" aria-hidden="true"></svg>
+
+            <hr class="kpi-divider" />
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--accent);"></span><span id="kpi1Row1Lbl">年度净营收 Net Sales</span></span>
+                <span class="kpi-row-val" id="kpi1Row1Val">$108.25B</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--green);"></span><span id="kpi1Row2Lbl">年度净利润 Net Income</span></span>
+                <span class="kpi-row-val" id="kpi1Row2Val">$25.92B</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--blue);"></span><span data-i18n="kpi1Stock">拆股调整股价 (97→11)</span></span>
+                <span class="kpi-row-val">$0.13 → $13.44</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 2: Cash Fortress & 2.2% R&D Leverage -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="kpi2Title">零负债现金池与研发杠杆</h2>
+                  <p class="card-sub" data-i18n="kpi2Sub">FY2011 SEC Form 10-K</p>
+                </div>
+              </div>
+              <span class="pill pill-green" data-i18n="zeroDebt">零长期债务</span>
+            </div>
+
+            <div class="kpi-value-row">
+              <span class="kpi-big">$81.57B</span>
+              <span class="pill pill-orange">5.3× vs FY07</span>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-soft);margin-bottom:6px;">
+                <span data-i18n="marginMix">FY11 盈利质量与研发费率结构</span>
+                <span class="mono">40.5% / 31.2% / 2.2%</span>
+              </div>
+              <div class="prop-bar" aria-label="Gross Margin, Operating Margin, R&D Ratio">
+                <div class="prop-seg" style="width:54%;background:var(--accent);" title="Gross Margin 40.5%"></div>
+                <div class="prop-seg" style="width:41%;background:var(--green);" title="Operating Margin 31.2%"></div>
+                <div class="prop-seg" style="width:5%;background:var(--blue);" title="R&D 2.2%"></div>
+              </div>
+            </div>
+
+            <hr class="kpi-divider" />
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--accent);"></span><span data-i18n="kpi2Gm">FY2011 毛利率 Gross Margin</span></span>
+                <span class="kpi-row-val">40.5% ($43.8B)</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--green);"></span><span data-i18n="kpi2Opm">FY2011 营业利润率 Operating</span></span>
+                <span class="kpi-row-val">31.2% ($33.8B)</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--blue);"></span><span data-i18n="kpi2Rd">研发费用占营收比 R&D / Sales</span></span>
+                <span class="kpi-row-val">2.2% ($2.43B)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 3: Pixar Capital Legend & Patent / Retail Supremacy -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="kpi3Title">跨界资本与设计零售霸权</h2>
+                  <p class="card-sub" data-i18n="kpi3Sub">Pixar · USPTO · Apple Store</p>
+                </div>
+              </div>
+              <span class="pill pill-blue">740× Exit</span>
+            </div>
+
+            <div class="kpi-value-row">
+              <span class="kpi-big">$7.40B</span>
+              <span class="pill pill-amber">450+ Patents</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="stat-mini">
+                <div class="stat-mini-lbl" data-i18n="kpi3StoreLbl">Apple Store 坪效</div>
+                <div class="stat-mini-val">$4,032/ft²</div>
+                <div class="stat-mini-sub" style="color:var(--green-text);" data-i18n="kpi3StoreSub">全美零售 #1</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-lbl" data-i18n="kpi3DisLbl">迪士尼个人持股</div>
+                <div class="stat-mini-val">138M 股</div>
+                <div class="stat-mini-sub" style="color:var(--accent-text);">~$4.60B Trust</div>
+              </div>
+            </div>
+
+            <hr class="kpi-divider" />
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--purple);"></span><span data-i18n="kpi3Pixar">Pixar 收购 → IPO → 迪士尼并购</span></span>
+                <span class="kpi-row-val">$10M → $1.5B → $7.4B</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--accent);"></span><span data-i18n="kpi3Patents">署名美国专利 (生前 + 追授)</span></span>
+                <span class="kpi-row-val">346 + 141</span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-row-lbl"><span class="dot" style="background:var(--green);"></span><span data-i18n="kpi3Stores">FY11 全球直营店 (平均单店)</span></span>
+                <span class="kpi-row-val">357 · $43.3M/yr</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== ROW 2: REVENUE CHARTS (7fr) + COMPOUNDING SIMULATOR (5fr) ==================== -->
+        <section class="grid-12" id="sec-financials">
+          <!-- Left: Interactive Financial Charts -->
+          <article class="card col-7">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" id="mainChartTitle">FY2010 vs FY2011 六大产品线净营收拆解 ($B)</h2>
+                  <p class="card-sub" id="mainChartSub">iPhone (+87%) 与 iPad (+311%) 爆发式接棒，主动完成对 iPod (-10%) 的自我蚕食</p>
+                </div>
+              </div>
+              <div class="seg-tabs" id="chartViewTabs">
+                <button class="seg-tab active" data-view="segments" type="button" data-i18n="viewSeg">FY11 产品线</button>
+                <button class="seg-tab" data-view="turnaround" type="button" data-i18n="viewTurn">97–11 逆转</button>
+                <button class="seg-tab" data-view="cash" type="button" data-i18n="viewCash">07–11 现金/净利</button>
+              </div>
+            </div>
+
+            <div class="chart-shell">
+              <div class="chart-meta">
+                <div class="chart-legend" id="mainChartLegend"></div>
+                <span class="mono" id="mainChartBadge" style="font-weight:600;color:var(--accent-text);">FY11 Total: $108.25B</span>
+              </div>
+              <svg class="chart-svg" id="mainChartSvg" viewBox="0 0 680 275" role="img" aria-label="Apple Financial Performance Chart"></svg>
+              <div class="chart-callout" id="mainChartCallout"></div>
+            </div>
+
+            <div class="stat-strip-4">
+              <div class="stat-mini">
+                <div class="stat-mini-lbl">iPhone (FY11)</div>
+                <div class="stat-mini-val">$47.06B</div>
+                <div class="stat-mini-sub" style="color:var(--green-text);">+87% YoY · 72M</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-lbl">iPad (FY11)</div>
+                <div class="stat-mini-val">$20.36B</div>
+                <div class="stat-mini-sub" style="color:var(--green-text);">+311% YoY · 18.8%</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-lbl">Mac (FY11)</div>
+                <div class="stat-mini-val">$21.78B</div>
+                <div class="stat-mini-sub" style="color:var(--green-text);">+25% YoY · 20.1%</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-lbl" data-i18n="statNiCagr">07–11 净利 CAGR</div>
+                <div class="stat-mini-val">+65.0%</div>
+                <div class="stat-mini-sub" style="color:var(--accent-text);">$3.50B → $25.92B</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right: Interactive Compounding Value Simulator -->
+          <article class="card col-5" id="simCard">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="simTitle">乔布斯创新周期价值复利沙盘</h2>
+                  <p class="card-sub" data-i18n="simSub">历史真实周期预设 vs 自定义参数推演</p>
+                </div>
+              </div>
+              <span class="pill pill-orange" id="simMoicBadge">103.6×</span>
+            </div>
+
+            <div class="preset-row" id="simPresets">
+              <button class="preset-btn active" data-preset="p1" type="button">
+                <span class="preset-t" data-i18n="pre1T">① 苹果回归</span>
+                <span class="preset-s">14Y · 39.3%</span>
+              </button>
+              <button class="preset-btn" data-preset="p2" type="button">
+                <span class="preset-t" data-i18n="pre2T">② 皮克斯资本</span>
+                <span class="preset-s">20Y · 24.2%</span>
+              </button>
+              <button class="preset-btn" data-preset="p3" type="button">
+                <span class="preset-t" data-i18n="pre3T">③ 97–26 延续</span>
+                <span class="preset-s">29Y · 31.0%</span>
+              </button>
+            </div>
+
+            <div class="sim-controls">
+              <label class="sim-field">
+                <span class="sim-label" data-i18n="simPrincipal">初始本金 ($)</span>
+                <input class="sim-input" id="simPrincipal" type="number" min="100" max="10000000" step="1000" value="10000" />
+              </label>
+              <label class="sim-field">
+                <span class="sim-label" data-i18n="simYears">持有年限 (Y)</span>
+                <input class="sim-input" id="simYears" type="number" min="1" max="50" step="1" value="14" />
+              </label>
+              <label class="sim-field">
+                <span class="sim-label" data-i18n="simCagr">年化 CAGR (%)</span>
+                <input class="sim-input" id="simCagr" type="number" min="1" max="100" step="0.1" value="39.3" />
+              </label>
+            </div>
+
+            <label class="sim-toggle">
+              <span data-i18n="simDivLbl">叠加生态成熟期股息再投 (+0.8%/年)</span>
+              <input id="simDivCheck" type="checkbox" />
+            </label>
+
+            <div class="sim-output-grid">
+              <div class="sim-out highlight">
+                <div class="sim-out-lbl" data-i18n="simEndLbl">期末预计总市值</div>
+                <div class="sim-out-val" id="simEndVal">$1,035,895</div>
+              </div>
+              <div class="sim-out">
+                <div class="sim-out-lbl" data-i18n="simGainLbl">累计净资本利得</div>
+                <div class="sim-out-val" id="simGainVal">$1,025,895</div>
+              </div>
+            </div>
+
+            <div class="chart-shell" style="padding:10px 12px 8px;">
+              <div class="chart-meta" style="margin-bottom:4px;">
+                <span id="simMidText" style="font-size:11.5px;">第 7 年中期节点: <strong class="mono">$101,810</strong></span>
+                <span id="simRateText" class="mono" style="font-size:11.5px;color:var(--accent-text);">39.30% / yr</span>
+              </div>
+              <svg class="chart-svg" id="simChartSvg" viewBox="0 0 440 120" role="img" aria-label="Compounding Value Curve"></svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== ROW 3: 2x2 & MY PRODUCTS (6fr) + MOATS & 5-AXIS RADAR (6fr) ==================== -->
+        <section class="grid-12" id="sec-products">
+          <!-- Left: 2x2 Rescue Grid & Catalyst "My Products" Matrix -->
+          <article class="card col-6">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="prodTitle">2×2 救亡四宫格与传奇产品矩阵</h2>
+                  <p class="card-sub" data-i18n="prodSub">1997 砍掉 70% SKU (350+ → 4) · 点击产品行展开微观执行机制</p>
+                </div>
+              </div>
+              <span class="pill pill-orange" data-i18n="mobileShare">移动终端 69.2%</span>
+            </div>
+
+            <!-- 2x2 Rescue Grid -->
+            <div class="grid-2x2" aria-label="1997 2x2 Product Grid">
+              <div class="g22-head">1997 2×2</div>
+              <div class="g22-head" data-i18n="g22Consumer">消费级 Consumer</div>
+              <div class="g22-head" data-i18n="g22Pro">专业级 Pro</div>
+
+              <div class="g22-row-lbl" data-i18n="g22Desktop">台式 Desktop</div>
+              <div class="g22-cell"><strong>iMac</strong><span data-i18n="g22Imac">$1,299 一体化果冻机</span></div>
+              <div class="g22-cell"><strong>Power Mac G3/G4</strong><span data-i18n="g22Pmac">创意专业工作站</span></div>
+
+              <div class="g22-row-lbl" data-i18n="g22Portable">便携 Portable</div>
+              <div class="g22-cell"><strong>iBook</strong><span data-i18n="g22Ibook">无线 Wi-Fi 普及先锋</span></div>
+              <div class="g22-cell"><strong>PowerBook</strong><span data-i18n="g22Pbook">钛合金移动生产力</span></div>
+            </div>
+
+            <!-- Catalyst "My Products" Interactive List -->
+            <div class="product-list" id="productList"></div>
+          </article>
+
+          <!-- Right: 4 Economic Moats & 5-Axis Founder Radar -->
+          <article class="card col-6" id="sec-moat">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 18 20 6 20 2 8.5"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="moatTitle">四重核心护城河与五维能力画像</h2>
+                  <p class="card-sub" data-i18n="moatSub">点击支柱卡片联动高亮对应能力维度，开关宗师对比曲线</p>
+                </div>
+              </div>
+              <span class="pill pill-green" data-i18n="wideMoat">极宽护城河 Wide Moat</span>
+            </div>
+
+            <div class="pillar-grid" id="pillarGrid"></div>
+            <div class="pillar-note-box" id="pillarNoteBox"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:13px;color:var(--text-strong);" data-i18n="radarHead">五维商业能力标杆对比 (10分制)</strong>
+              <div class="series-toggles" id="radarToggles">
+                <button class="series-pill active" data-series="jobs" type="button"><span class="dot" style="background:var(--accent);"></span>Jobs</button>
+                <button class="series-pill active" data-series="gates" type="button"><span class="dot" style="background:var(--green);"></span>Gates</button>
+                <button class="series-pill active" data-series="bezos" type="button"><span class="dot" style="background:var(--blue);"></span>Bezos</button>
+              </div>
+            </div>
+
+            <div class="radar-layout">
+              <svg id="radarSvg" viewBox="0 0 230 220" style="width:100%;max-width:230px;margin:0 auto;display:block;" role="img" aria-label="5-Axis Founder Radar Chart"></svg>
+              <div class="axis-bars" id="axisBars"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== ROW 4: RETAIL SALES/FT2 + BALANCE (5fr) & THREE-ACT FEED (7fr) ==================== -->
+        <section class="grid-12" id="sec-timeline">
+          <!-- Left: Retail Sales/ft² & Enduring Genius vs Critical Lens -->
+          <article class="card col-5">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="retailTitle">Apple Store 坪效统治力 ($/ft²)</h2>
+                  <p class="card-sub" data-i18n="retailSub">超越奢侈珠宝巨头 Tiffany 逾 50% (Fortune / Macworld)</p>
+                </div>
+              </div>
+              <span class="pill pill-orange">$4,032/ft²</span>
+            </div>
+
+            <div class="retail-list" id="retailList"></div>
+
+            <hr class="kpi-divider" />
+
+            <div class="card-head">
+              <strong style="font-size:13.5px;" data-i18n="balanceTitle">商业遗产定评 vs 管理反思</strong>
+              <div class="seg-tabs" id="balanceTabs">
+                <button class="seg-tab active" data-bal="genius" type="button" data-i18n="balGenius">正向遗产 (3)</button>
+                <button class="seg-tab" data-bal="critical" type="button" data-i18n="balCritical">客观局限 (3)</button>
+              </div>
+            </div>
+            <div class="balance-list" id="balanceList"></div>
+          </article>
+
+          <!-- Right: Catalyst "Recent Activities" Tabbed Feed (3 Acts, 4 Lessons, 3 Laws) -->
+          <article class="card col-7">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="feedTitle">三幕人生演进与四大战役复盘</h2>
+                  <p class="card-sub" data-i18n="feedSub">1985–1997 十二年“荒野流放”才是其商业心智质变的熔炉</p>
+                </div>
+              </div>
+              <div class="seg-tabs" id="feedTabs">
+                <button class="seg-tab active" data-feed="acts" type="button" data-i18n="feedActs">三幕人生</button>
+                <button class="seg-tab" data-feed="lessons" type="button" data-i18n="feedLessons">四大教训</button>
+                <button class="seg-tab" data-feed="laws" type="button" data-i18n="feedLaws">三条铁律</button>
+                <button class="seg-tab" data-feed="all" type="button" data-i18n="feedAll">全部</button>
+              </div>
+            </div>
+
+            <div class="feed-list" id="feedList"></div>
+          </article>
+        </section>
+
+        <!-- ==================== ROW 5: FULL-WIDTH CATALYST PEER BENCHMARK TABLE ==================== -->
+        <section class="card" id="sec-peers">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h2 class="card-title" data-i18n="peerTitle">传奇科技领袖五维横向对标表</h2>
+                <p class="card-sub" data-i18n="peerSub">乔布斯 vs 盖茨 vs 贝索斯 vs 黄仁勋 vs 马斯克：五种商业范式实证拆解</p>
+              </div>
+            </div>
+            <span class="pill pill-neutral" id="peerCountBadge">5 / 5</span>
+          </div>
+
+          <div class="table-tools">
+            <div class="seg-tabs" id="peerCatTabs">
+              <button class="seg-tab active" data-cat="all" type="button" data-i18n="catAll">全部宗师 (5)</button>
+              <button class="seg-tab" data-cat="core" type="button" data-i18n="catCore">研究基准</button>
+              <button class="seg-tab" data-cat="platform" type="button" data-i18n="catPlat">软件与云生态派</button>
+              <button class="seg-tab" data-cat="hardtech" type="button" data-i18n="catHard">硬科技与全栈派</button>
+            </div>
+            <div class="search-box" style="display:flex;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="search-input" id="peerSearch" type="search" placeholder="搜索创始人 / 企业 / 范式..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thFounder">创始人与缔造企业</th>
+                  <th data-i18n="thMoat">核心商业护城河范式</th>
+                  <th data-i18n="thOrg">组织与战略方法论</th>
+                  <th data-i18n="thCap">标志性市值/财富里程碑</th>
+                  <th data-i18n="thMargin">利润率特征</th>
+                  <th data-i18n="thVerdict">与乔布斯商业模式异同评估</th>
+                </tr>
+              </thead>
+              <tbody id="peerTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== ROW 6: INTERACTIVE 6-POINT CHECKLIST (7fr) + 12 PRIMARY SOURCES (5fr) ==================== -->
+        <section class="grid-12" id="sec-checklist">
+          <!-- Left: Interactive Steve Jobs Law Checklist -->
+          <article class="card col-7">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="checkTitle">“乔布斯法则” 6 项企业与产品护城河自测</h2>
+                  <p class="card-sub" data-i18n="checkSub">勾选状态自动保存在本地，用于筛选具备长期定价权的伟大科技公司</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-xs" id="checkAllBtn" type="button" data-i18n="checkAll">全部勾选</button>
+                <button class="btn-xs" id="checkResetBtn" type="button" data-i18n="checkReset">重置</button>
+              </div>
+            </div>
+
+            <div class="check-progress-wrap">
+              <span class="mono" id="checkScoreText" style="font-size:13px;font-weight:700;color:var(--text-strong);">3 / 6 (50%)</span>
+              <div class="check-bar-track"><div class="check-bar-fill" id="checkBarFill" style="width:50%;"></div></div>
+              <span class="pill pill-orange" id="checkVerdictPill">观察名单</span>
+            </div>
+
+            <div class="check-list" id="checkList"></div>
+          </article>
+
+          <!-- Right: 12 Verified Primary Filings & Archive Sources -->
+          <article class="card col-5" id="sec-sources">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <div class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <div>
+                  <h2 class="card-title" data-i18n="srcTitle">12 份 SEC EDGAR 与权威历史档案</h2>
+                  <p class="card-sub" data-i18n="srcSub">所有指标均可点击溯源，仅供商业史与战略研究参考</p>
+                </div>
+              </div>
+              <span class="pill pill-green">Verified</span>
+            </div>
+
+            <div class="source-list" id="sourceList"></div>
+          </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-note">
+          <span data-i18n="footerLeft">王安安数据中心 · Anan Value Investing Research · AlignUI Catalyst 仪表盘视觉体系</span>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="./index.html" data-i18n="footHome">门户首页</a>
+            <a href="./blocks.html">Pro Blocks</a>
+            <a href="./google-executives.html">Google 20 Leaders</a>
+            <a href="./reports/steve_jobs_1955_2011_15.html" data-i18n="footOrig">6 章原版报告</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Safe LocalStorage Helpers ---------- */
+      function safeGet(k, fb) {
+        try {
+          var v = window.localStorage.getItem(k);
+          return v !== null && v !== '' ? v : fb;
+        } catch (e) {
+          return fb;
+        }
+      }
+      function safeSet(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      /* ---------- Verified Data (100% from steve_jobs_1955_2011_15.html) ---------- */
+      var ERA_THESIS = {
+        all: {
+          zhKicker: 'CORE THESIS · 1997–2011 全周期复盘 · 现代消费科技第一架构师',
+          enKicker: 'CORE THESIS · 1997–2011 FULL CYCLE · ARCHITECT OF MODERN CONSUMER TECH',
+          zh: '商业史上极少有创始人能在同一生中缔造两家重塑人类文化与技术范式的旗舰企业。1997 年 7 月，当史蒂夫·乔布斯重返距离破产清算仅剩 90 天现金流、年度净亏损高达 <strong>$10.45亿</strong> 的苹果时，他以冷酷的 <strong>2×2 四象限减法</strong> 砍掉逾 70% 冗余产品线，并在随后 14 年间连续推出 <strong>iMac、iPod、iTunes Store、iPhone、App Store 与 iPad</strong>。至 2011 年谢幕之年，苹果年营收跃升 <strong>15.3 倍至 $1,082.49亿</strong>、净利润达 <strong>$259.22亿</strong> <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">SEC 10-K ↗</a>，并于 2011 年 8 月登顶 <strong>全球市值第一（~$3,500亿）</strong>；同时 <strong>皮克斯（Pixar）</strong> 以 <strong>$74亿全股票交易</strong> 并入华特迪士尼。',
+          en: 'Few founders in business history built two paradigm-shifting companies in one lifetime. Returning in July 1997 to an Apple just 90 days from insolvency with a <strong>$1.045B net loss</strong>, Steve Jobs applied a ruthless <strong>2×2 product-grid purge</strong>—axing over 70% of SKUs—and launched <strong>iMac, iPod, iTunes Store, iPhone, App Store, and iPad</strong>. By FY2011, Apple’s revenue expanded <strong>15.3× to $108.25B</strong> with <strong>$25.92B net income</strong> <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">SEC 10-K ↗</a>, topping ExxonMobil at <strong>~$350B market cap</strong>; meanwhile <strong>Pixar</strong> merged into Disney in a <strong>$7.4B all-stock deal</strong>.'
+        },
+        fy97: {
+          zhKicker: '1997 绝地救亡 · 距离破产清算仅剩 90 天现金流',
+          enKicker: '1997 TURNAROUND · 90 DAYS FROM INSOLVENCY',
+          zh: '1997 财年苹果营收跌至 <strong>$7.08B</strong>、净亏损 <strong>-$1.045B</strong>、市值仅约 <strong>$30亿</strong>（拆股调整股价 ~$0.13）。乔布斯回归首季即叫停 Newton、Pippin 游戏机、打印机与克隆授权，将 350+ 混乱 SKU 压至 <strong>2×2 仅 4 款核心电脑</strong>，并以 $4.29亿收购 NeXT 奠定 OS X 内核，FY1998 即实现扭亏为盈。',
+          en: 'In FY1997 Apple’s sales fell to <strong>$7.08B</strong> with a <strong>-$1.045B net loss</strong> and ~$3B market cap (~$0.13 split-adjusted). In his first quarter back, Jobs axed Newton, Pippin, printers, and Mac clones—shrinking 350+ SKUs into a <strong>2×2 grid of 4 computers</strong> and returning Apple to profit in FY1998.'
+        },
+        fy07: {
+          zhKicker: '2007 iPhone 元年 · 去掉“Computer”更名为 Apple Inc.',
+          enKicker: '2007 IPHONE INFLECTION · DROPPING "COMPUTER" TO BECOME APPLE INC.',
+          zh: '2007 年成为苹果命运分水岭：公司正式去掉 “Computer” 更名为 <strong>Apple Inc.</strong>，初代 iPhone 以电容式 Multi-Touch 颠覆物理键盘。即便 2005 年 iPod 已占全美 76% 份额，乔布斯仍坚决推进<strong>自我蚕食</strong>；自 FY2007 起短短 4 年，苹果净利润从 <strong>$3.50B 狂飙 7.4 倍至 $25.92B</strong>（CAGR +65.0%）。',
+          en: '2007 marked the decisive inflection: dropping "Computer" to become <strong>Apple Inc.</strong> and launching the capacitive Multi-Touch iPhone. Even with iPod holding 76% U.S. share, Jobs embraced <strong>self-cannibalization</strong>; over the next 4 fiscal years, net income jumped <strong>7.4× from $3.50B to $25.92B</strong> (+65.0% CAGR).'
+        },
+        fy11: {
+          zhKicker: '2011 登顶全球市值第一 · 零负债 $815.7亿现金堡垒',
+          enKicker: '2011 #1 GLOBAL MARKET CAP · $81.57B ZERO-DEBT FORTRESS',
+          zh: 'FY2011 苹果实现 <strong>$108.25B</strong> 营收、<strong>40.5%</strong> 毛利率、<strong>31.2%</strong> 营业利润率与 <strong>$25.92B</strong> 净利润，而研发费用仅占营收 <strong>2.2% ($2.43B)</strong>；账面现金及有价证券高达 <strong>$81.57B 且零长债</strong>，357 家 Apple Store 单店年均营收达 $4,330万，为库克时代迈向 ~$4.8T 市值奠定铁三角飞轮。',
+          en: 'In FY2011 Apple delivered <strong>$108.25B</strong> revenue, <strong>40.5%</strong> gross margin, <strong>31.2%</strong> operating margin, and <strong>$25.92B</strong> net income on just <strong>2.2% ($2.43B) R&D</strong>; cash hit <strong>$81.57B with zero debt</strong>, and 357 Apple Stores averaged $43.3M/store—laying the flywheel for Apple’s ~$4.8T era.'
+        }
+      };
+
+      var KPI1_ERAS = {
+        FY97: { cap: '~$3.0B', delta: '90d Cash Left', deltaClass: 'pill-red', rev: '$7.08B', ni: '-$1.05B', idx: 0 },
+        FY07: { cap: '~$130B', delta: 'iPhone Launch', deltaClass: 'pill-blue', rev: '$24.58B', ni: '$3.50B', idx: 1 },
+        FY10: { cap: '~$260B', delta: 'iPad Debut', deltaClass: 'pill-amber', rev: '$65.23B', ni: '$14.01B', idx: 4 },
+        FY11: { cap: '~$350B', delta: '+100× vs 1997', deltaClass: 'pill-green', rev: '$108.25B', ni: '$25.92B', idx: 5 }
+      };
+
+      var SEGMENTS_DATA = [
+        { zh: 'iPhone', en: 'iPhone', fy10: 25.18, fy11: 47.06 },
+        { zh: 'Mac', en: 'Mac', fy10: 17.48, fy11: 21.78 },
+        { zh: 'iPad', en: 'iPad', fy10: 4.96, fy11: 20.36 },
+        { zh: 'iPod', en: 'iPod', fy10: 8.27, fy11: 7.45 },
+        { zh: 'iTunes/应用', en: 'iTunes/Apps', fy10: 4.95, fy11: 6.31 },
+        { zh: '软件及外设', en: 'Other', fy10: 4.39, fy11: 5.28 }
+      ];
+
+      var TURNAROUND_DATA = [
+        { yr: 'FY97', rev: 7.08, ni: -1.05 },
+        { yr: 'FY07', rev: 24.58, ni: 3.50 },
+        { yr: 'FY08', rev: 37.49, ni: 6.12 },
+        { yr: 'FY09', rev: 42.91, ni: 8.24 },
+        { yr: 'FY10', rev: 65.23, ni: 14.01 },
+        { yr: 'FY11', rev: 108.25, ni: 25.92 }
+      ];
+
+      var CASH_DATA = [
+        { yr: 'FY2007', cash: 15.39, ni: 3.50 },
+        { yr: 'FY2008', cash: 24.49, ni: 6.12 },
+        { yr: 'FY2009', cash: 33.99, ni: 8.24 },
+        { yr: 'FY2010', cash: 51.01, ni: 14.01 },
+        { yr: 'FY2011', cash: 81.57, ni: 25.92 }
+      ];
+
+      var PRESETS = {
+        p1: { principal: 10000, years: 14, priceCagr: 39.3, div: false },
+        p2: { principal: 10000, years: 20, priceCagr: 24.2, div: false },
+        p3: { principal: 1000,  years: 29, priceCagr: 31.0, div: false }
+      };
+
+      var PRODUCTS = [
+        {
+          icon: '📱', bg: 'rgba(250,115,25,0.12)', color: '#c24e04',
+          zhName: '1. 移动多点触控革命（iPhone + iPad + iPod）', enName: '1. Multi-Touch Mobile Revolution (iPhone + iPad + iPod)',
+          zhSub: '占 FY11 营收 69.2% · 主动自我蚕食典范', enSub: '69.2% of FY11 Sales · Bold Self-Cannibalization',
+          rev: '$74.87B', share: '+87% / +311%',
+          zhBody: '2007 年初代 iPhone 以电容式 Multi-Touch 淘汰物理键盘，FY2011 销量达 7,200 万台、营收 $470.57亿（+87%）；2010 年发布的 iPad 第二财年营收狂飙 +311% 至 $203.58亿（占总营收 18.8%），连同 iPod（$74.53亿，主动承接 76% 市场份额转型）构成移动帝国铁三角 <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">Apple FY11 10-K ↗</a>。',
+          enBody: 'In 2007, iPhone’s capacitive Multi-Touch obsoleted physical keyboards, reaching 72M units and $47.06B (+87% YoY) in FY11; 2010’s iPad surged +311% to $20.36B in its second fiscal year (18.8% of revenue), alongside iPod ($7.45B) <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">Apple FY11 10-K ↗</a>.',
+          zhMech: '微观机制：拒绝盲从焦点小组，坚持用“硬件 + 多点触控直觉”创造尚未被用户言说的需求，宁可自己吞噬 iPod 利润也绝不留给竞品。',
+          enMech: 'Execution: Rejected focus groups, using hardware + Multi-Touch intuition to unlock unarticulated demand and cannibalize iPod before rivals could.'
+        },
+        {
+          icon: '💻', bg: 'rgba(51,92,255,0.12)', color: '#2547d0',
+          zhName: '2. 个人计算基石与系统内核（Mac + NeXTSTEP / OS X）', enName: '2. Personal Computing & Core OS (Mac + NeXTSTEP / OS X)',
+          zhSub: '占 FY11 营收 20.1% · $429M 收购 NeXT 奠定统一底座', enSub: '20.1% of FY11 Sales · $429M NeXT Foundation',
+          rev: '$21.78B', share: '+25% YoY',
+          zhBody: '1985 年离开苹果后创办 NeXT 打造 UNIX 面向对象系统 NeXTSTEP（蒂姆·伯纳斯-李在此发明万维网首个浏览器）。1997 年苹果以 $4.29亿现金 + 150万股收购 NeXT <a class="cite" href="https://computerhistory.org/blog/next-steve-jobs-dot-com-ipo-that-never-happened/" target="_blank" rel="noopener noreferrer">CHM ↗</a>，直接演化为 Mac OS X 与 iOS 的统一内核。',
+          enBody: 'After leaving Apple in 1985, Jobs built UNIX-based NeXTSTEP (where Tim Berners-Lee created the first web browser). Apple’s 1997 acquisition of NeXT ($429M cash + 1.5M shares) <a class="cite" href="https://computerhistory.org/blog/next-steve-jobs-dot-com-ipo-that-never-happened/" target="_blank" rel="noopener noreferrer">CHM ↗</a> formed the unified foundation of OS X and iOS.',
+          zhMech: '微观机制：不仅买回 UNIX 面向对象内核，更将乔布斯本人与 Avie Tevanian 等架构宗师迎回苹果，彻底终结老旧 System 7/Mac OS 8 的崩溃噩梦。',
+          enMech: 'Execution: Brought back both the UNIX object-oriented kernel and master architects like Avie Tevanian, ending the System 7/Mac OS 8 stability crisis.'
+        },
+        {
+          icon: '🏬', bg: 'rgba(31,193,107,0.12)', color: '#128046',
+          zhName: '3. 数字分发与实体零售神殿（App Store + Apple Store）', enName: '3. Digital & Experiential Retail (App Store + Apple Store)',
+          zhSub: '357 家直营店单店年均 $43.3M · 坪效 $4,032/ft²', enSub: '357 Stores Avg $43.3M/yr · $4,032/ft²',
+          rev: '$6.31B+', share: '357 Stores',
+          zhBody: '线上端，2003 年 iTunes Store 以 $0.99 单曲重塑音乐产业，2008 年 App Store 确立三七分成应用经济（FY11 营收 $63.14亿）；线下端，顶住华尔街看衰力推 Apple Store，至 FY2011 全球 357 家直营店平均单店营收达 $4,330万 <a class="cite" href="https://www.macworld.com/article/211968/applestoresinancials.html" target="_blank" rel="noopener noreferrer">Macworld ↗</a>。',
+          enBody: 'Online, 2003’s iTunes Store ($0.99 tracks) and 2008’s App Store (70/30 split) reached $6.31B in FY11; offline, Jobs championed Apple Store against Wall Street skepticism—scaling to 357 stores averaging $43.3M/store <a class="cite" href="https://www.macworld.com/article/211968/applestoresinancials.html" target="_blank" rel="noopener noreferrer">Macworld ↗</a>.',
+          zhMech: '微观机制：聘请 Ron Johnson 并亲自把关第五大道玻璃立方体与 Genius Bar 设计，将线下门店打造成全美坪效第一的品牌体验神殿。',
+          enMech: 'Execution: Recruited Ron Johnson and obsessed over the Fifth Ave glass cube & Genius Bar, turning retail stores into America’s #1 sales/ft² brand temples.'
+        },
+        {
+          icon: '🎬', bg: 'rgba(125,82,244,0.12)', color: '#6237d8',
+          zhName: '4. 皮克斯动画工作室与华特迪士尼（Pixar & Disney）', enName: '4. Pixar Animation & Walt Disney Merger',
+          zhSub: '$1,000万收购 → 1995 $15亿 IPO → 2006 $74亿并购', enSub: '$10M Buyout → $1.5B IPO → $7.4B Disney Exit',
+          rev: '$7.40B', share: '740× Value',
+          zhBody: '1986 年出资 $1,000万买下卢卡斯图形部并个人垫资约 $5,000万苦撑近十年。1995 年《玩具总动员》上映一周后 Pixar 登陆纳斯达克（估值 $15亿）；2006 年迪士尼以 $74亿全股票收购 Pixar <a class="cite" href="https://www.sec.gov/Archives/edgar/data/1001039/000119312506010897/dex991.htm" target="_blank" rel="noopener noreferrer">SEC Ex 99.1 ↗</a>，乔布斯成为迪士尼最大个人股东（1.38亿股）。',
+          enBody: 'In 1986, Jobs bought Lucasfilm’s graphics unit for $10M and personally funded ~$50M for nearly a decade. A week after Toy Story’s 1995 debut, Pixar IPO’d at $1.5B; in 2006 Disney acquired Pixar for $7.4B <a class="cite" href="https://www.sec.gov/Archives/edgar/data/1001039/000119312506010897/dex991.htm" target="_blank" rel="noopener noreferrer">SEC Ex 99.1 ↗</a>, making Jobs Disney’s largest individual shareholder (138M shares).',
+          zhMech: '微观机制：在九年硬件亏损期顶住压力，学会真正放权信任 Ed Catmull 与 John Lasseter 创意团队，完成从任性天才到耐心战略投资家的蜕变。',
+          enMech: 'Execution: Backed Pixar through 9 lean years while learning to empower Ed Catmull & John Lasseter—maturing from impetuous founder into patient strategist.'
+        }
+      ];
+
+      var PILLARS = [
+        {
+          num: '01', axis: 0,
+          zhMetric: 'Whole Widget 闭环', enMetric: 'Whole Widget',
+          zhName: '软硬芯云垂直整合', enName: 'Silicon + OS + Hardware Stack',
+          zhNote: '<strong>01 · Whole Widget 垂直闭环：</strong>自研 A4 起芯片（2008 收购 P.A. Semi）、NeXTSTEP/iOS 系统与硬件设计联合调优，使苹果在消费电子杀价战中稳守 40.5% 毛利率与 31.2% 营业利润率 <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">Apple FY11 10-K ↗</a>。',
+          enNote: '<strong>01 · Whole Widget Integration:</strong> Co-designing in-house A-series silicon (2008 P.A. Semi deal), NeXTSTEP/iOS software, and hardware sustained a 40.5% gross margin and 31.2% operating margin in FY11 <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">Apple FY11 10-K ↗</a>.'
+        },
+        {
+          num: '02', axis: 1,
+          zhMetric: '2.2% 研发费率', enMetric: '2.2% R&D Ratio',
+          zhName: '对 100 个好点子说“不”', enName: 'Saying No to 100 Good Ideas',
+          zhNote: '<strong>02 · 2.2% 极致研发杠杆：</strong>按职能型组织而非事业部割据，FY2011 研发费用仅 $24.3亿（占营收 2.2%），却以极精锐团队撬动 $1,082.5亿营收与远超同业的爆品命中率 <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312512444068/d411355d10k.htm" target="_blank" rel="noopener noreferrer">SEC FY12 10-K ↗</a>。',
+          enNote: '<strong>02 · 2.2% R&D Leverage:</strong> Rejecting divisional silos in favor of a functional org allowed just $2.43B in FY11 R&D (2.2% of sales) to power $108.25B in revenue <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312512444068/d411355d10k.htm" target="_blank" rel="noopener noreferrer">SEC FY12 10-K ↗</a>.'
+        },
+        {
+          num: '03', axis: 3,
+          zhMetric: '200+ 设计专利', enMetric: '200+ Design Patents',
+          zhName: '禅宗审美与定价霸权', enName: 'Zen Craft & Pricing Power',
+          zhNote: '<strong>03 · 禅宗工业设计霸权：</strong>生前署名 346 项美国专利（逝后追授 141 项），与 Jony Ive 联名逾 200 项设计专利，将冷冰冰的消费硬件升维为具有文化图腾属性的情感奢侈品 <a class="cite" href="https://en.wikipedia.org/wiki/Steve_Jobs" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>。',
+          enNote: '<strong>03 · Zen Industrial Design:</strong> Named on 346 U.S. patents in life (+141 posthumously) and >200 joint design patents with Jony Ive, turning electronics into cultural icons <a class="cite" href="https://en.wikipedia.org/wiki/Steve_Jobs" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>.'
+        },
+        {
+          num: '04', axis: 2,
+          zhMetric: '$81.57B 零债现金', enMetric: '$81.57B Net Cash',
+          zhName: '生态锁定与供应链预付', enName: 'Lock-In & Supply Prepayments',
+          zhNote: '<strong>04 · 现金堡垒与转换成本：</strong>iTunes 媒体库、App Store 与 iCloud 牢牢锁定用户留存；手握 $815.7亿零负债现金向全球供应链提前锁死数年独家先进产能 <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">SEC 10-K ↗</a>。',
+          enNote: '<strong>04 · Cash Fortress & Lock-In:</strong> $81.57B in debt-free cash locked up global component capacity while iTunes, App Store, and iCloud elevated switching costs <a class="cite" href="https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm" target="_blank" rel="noopener noreferrer">SEC 10-K ↗</a>.'
+        }
+      ];
+
+      var RADAR_AXES = {
+        zh: ['产品美学与体验', '战略极简减法', '双边生态锁定', '跨产业颠覆力', '云与物流纵深'],
+        en: ['UX & Design', '2×2 Focus', 'Platform Lock-In', 'Multi-Industry', 'Cloud & Logistics']
+      };
+      var RADAR_SERIES = [
+        { key: 'jobs',  labelZh: '乔布斯', labelEn: 'Jobs',  color: 'var(--accent)', hex: '#fa7319', vals: [9.9, 9.8, 9.4, 9.7, 8.2] },
+        { key: 'gates', labelZh: '盖茨',   labelEn: 'Gates', color: 'var(--green)',  hex: '#1fc16b', vals: [6.8, 7.2, 9.8, 7.6, 8.5] },
+        { key: 'bezos', labelZh: '贝索斯', labelEn: 'Bezos', color: 'var(--blue)',   hex: '#335cff', vals: [7.8, 6.4, 9.5, 9.2, 9.9] }
+      ];
+
+      var RETAIL_BENCHMARKS = [
+        { zh: 'Apple Store 直营店', en: 'Apple Store (Jobs Retail)', zhSub: '全美零售坪效 #1 · Genius Bar + 玻璃立方体', enSub: '#1 U.S. Retail · Genius Bar + Flagship Cubes', val: 4032, color: 'var(--accent)' },
+        { zh: 'Tiffany & Co. 蒂芙尼', en: 'Tiffany & Co.', zhSub: '传统高客单奢侈珠宝标杆', enSub: 'Traditional Luxury Jewelry Leader', val: 2666, color: 'var(--green)' },
+        { zh: 'Best Buy 百思买', en: 'Best Buy', zhSub: '多品牌消费电子大卖场龙头', enSub: 'Consumer Electronics Big-Box Leader', val: 930, color: 'var(--blue)' },
+        { zh: 'Walmart 沃尔玛', en: 'Walmart', zhSub: '海量高频天天低价巨头', enSub: 'Mass-Market Everyday Low Price Giant', val: 400, color: 'var(--amber)' },
+        { zh: 'Saks Fifth Avenue', en: 'Saks Fifth Avenue', zhSub: '传统高端奢侈百货', enSub: 'Upscale Department Store', val: 362, color: 'var(--purple)' }
+      ];
+
+      var BALANCE_DATA = {
+        genius: [
+          { zhT: '1. 商业史最伟大的绝地反击样本', enT: '1. Greatest Turnaround in Business History', zhD: '未依赖大规模举债或财务工程，纯粹依靠产品定义力将濒死企业打造为全球市值第一巨头。', enD: 'Achieved without leverage or financial engineering—purely via product definition turning a near-bankrupt firm into #1 globally.' },
+          { zhT: '2. 先于用户洞察未被言说的需求', enT: '2. Anticipating Unarticulated User Needs', zhD: '不用焦点小组替未来投票，而是把图形界面（Mac）、口袋千首音乐（iPod）与指尖互联网（iPhone）变为大众直觉工具。', enD: 'Skipped focus groups to turn GUI (Mac), 1,000 songs in a pocket (iPod), and mobile internet (iPhone) into intuitive mass tools.' },
+          { zhT: '3. 搭建超越生命周期的继任体系', enT: '3. Institutionalizing Succession Beyond Himself', zhD: '2008 年创办 Apple University 沉淀决策案例，并选定蒂姆·库克接班打破“人亡政息”魔咒。', enD: 'Founded Apple University in 2008 to codify decision DNA and chose Tim Cook as successor, breaking the founder-exit curse.' }
+        ],
+        critical: [
+          { zhT: '1. “现实扭曲力场”的组织磨损', enT: '1. Organizational Wear of the Reality Distortion Field', zhD: '二元化的“天才/蠢货”严苛评判虽激发出极限潜能，但也造成极高员工高压与 1985 年前组织剧烈动荡。', enD: 'Binary "genius/bozo" intensity pushed limits but created severe burnout and pre-1985 organizational turmoil.' },
+          { zhT: '2. 围墙花园（Walled Garden）的反垄断双刃剑', enT: '2. Antitrust Double-Edge of the Walled Garden', zhD: '严密闭环确保体验一致，但也使 App Store 抽成在十年后成为欧美反垄断核心靶心。', enD: 'Tight end-to-end control guaranteed polish, yet made App Store fees a prime U.S. & EU antitrust target a decade later.' },
+          { zhT: '3. 云服务与社交基因相对薄弱', enT: '3. Relative Weakness in Cloud & Social', zhD: '相较硬件交互封神，任内推出的 MobileMe 与音乐社交 Ping 均告折戟。', enD: 'Compared with hardware-UI mastery, cloud and social bets like MobileMe and iTunes Ping stumbled.' }
+        ]
+      };
+
+      var FEED_ITEMS = [
+        {
+          type: 'acts', badge: 'ACT I', bg: 'rgba(51,92,255,0.12)', color: '#2547d0', tag: '1976–1985',
+          zhT: '第一幕 · 拓荒与折戟 —— Apple II 崛起与 Mac 阵痛', enT: 'Act I · Pioneering & Exile (1976–1985)',
+          zhD: '21 岁与沃兹尼亚克在车库创立苹果，凭 Apple II 引爆个人电脑商业化；1984 年发布划时代图形界面 Macintosh，但因硬件性能受限、定价高昂及与 CEO 约翰·斯卡利爆发路线冲突，于 30 岁被剥夺管理权遗憾出走。',
+          enD: 'Co-founded Apple at 21 with Wozniak, sparking the PC boom via Apple II; launched the landmark GUI Macintosh in 1984, but pricing/spec limits and clashes with CEO John Sculley led to his ouster at 30.'
+        },
+        {
+          type: 'acts', badge: 'ACT II', bg: 'rgba(125,82,244,0.12)', color: '#6237d8', tag: '1985–1997',
+          zhT: '第二幕 · 荒野淬炼 —— NeXT 炼内功 · Pixar 封神', enT: 'Act II · Wilderness Crucible — NeXT & Pixar (1985–1997)',
+          zhD: 'NeXT 高价硬件遭遇冷遇，逼迫乔布斯转向软件架构深耕（OpenStep / WebObjects）；同时在 Pixar 学会放权赋能艾德·卡特姆与约翰·拉塞特，苦熬十年迎来《玩具总动员》与 1995 年 $15亿估值 IPO，完成从任性创业者到战略投资家的蜕变。',
+          enD: 'NeXT’s pricey hardware struggled, pivoting Jobs toward deep OS software (OpenStep); at Pixar he learned to empower Ed Catmull & John Lasseter, enduring a decade before Toy Story’s 1995 $1.5B IPO.'
+        },
+        {
+          type: 'acts', badge: 'ACT III', bg: 'rgba(250,115,25,0.12)', color: '#c24e04', tag: '1997–2011+',
+          zhT: '第三幕 · 登峰与永续 —— 王者归来与万亿基业', enT: 'Act III · Peak & Compounding Legacy (1997–2011+)',
+          zhD: '重掌苹果后将顶级审美、供应链铁腕（延揽库克将库存周期压缩至数天）与平台战略融会贯通，14 年连推 iMac、iPod、iPhone、iPad 四代现象级产品，使苹果从 $30亿濒危股成长为今日 ~$4.7万亿–$4.8万亿商业巨擘。',
+          enD: 'Returning to Apple, he fused elite design, ruthless supply-chain discipline (recruiting Tim Cook), and platform strategy—shipping iMac, iPod, iPhone, and iPad to turn a $3B rescue into today’s ~$4.8T giant.'
+        },
+        {
+          type: 'lessons', badge: 'L-01', bg: 'rgba(246,181,30,0.16)', color: '#a16207', tag: '价格甜点纪律',
+          zhT: '教训 01 · Apple Lisa / NeXT Cube：脱离大众购买力的过度完美主义', enT: 'Lesson 01 · Lisa / NeXT Cube: Price-Point Discipline',
+          zhD: '早年 Lisa 与 NeXT 工作站虽技术惊艳却因高昂售价销量惨淡；回归后乔布斯让 iMac ($1,299) 与初代 iPad ($499 起) 精准卡位主流甜点价位，直接击碎竞品生存空间。',
+          enD: 'Early Lisa and NeXT workstations failed due to lofty prices; after returning, Jobs priced iMac ($1,299) and iPad ($499) right at mass sweet spots, crushing rivals.'
+        },
+        {
+          type: 'lessons', badge: 'L-02', bg: 'rgba(31,193,107,0.12)', color: '#128046', tag: '跨平台破圈',
+          zhT: '教训 02 · iTunes for Windows：孤岛封闭与跨平台引流的辩证统一', enT: 'Lesson 02 · iTunes for Windows: Pragmatic Cross-Platform Growth',
+          zhD: '2003 年乔布斯放下洁癖向数亿 Windows 用户开放 iTunes（自嘲“给地狱里的人递一杯冰水”），彻底引爆 iPod 销量并带来光环效应反哺 Mac 与 iPhone。',
+          enD: 'In 2003 Jobs set aside purism to launch iTunes on Windows ("a glass of ice water to somebody in hell"), igniting iPod scale and creating the halo effect for Mac & iPhone.'
+        },
+        {
+          type: 'lessons', badge: 'L-03', bg: 'rgba(51,92,255,0.12)', color: '#2547d0', tag: '迅速修正执念',
+          zhT: '教训 03 · 2007 Web App → 2008 App Store：拥抱原生生态', enT: 'Lesson 03 · 2007 Web App → 2008 App Store Pivot',
+          zhD: '2007 年初代 iPhone 曾拒绝开放原生第三方 App；但在高管与开发者力谏下仅隔数月便推出 iOS SDK 与 App Store，开启数万亿美元移动互联网时代。',
+          enD: 'Initially rejecting native third-party apps on the 2007 iPhone, Jobs pivoted within months to launch the iOS SDK and App Store—igniting the multi-trillion-dollar mobile economy.'
+        },
+        {
+          type: 'lessons', badge: 'L-04', bg: 'rgba(250,115,25,0.12)', color: '#c24e04', tag: 'Jobs × Cook 双核',
+          zhT: '教训 04 · 创客浪漫主义必须配对世界级运营家', enT: 'Lesson 04 · Pairing Product Vision with Operational Mastery',
+          zhD: '早年 Mac 工厂曾因自动化执念积压亏损；1998 年挖来蒂姆·库克重塑全球外包制造与零库存周转，形成“极致产品远见 + 极致精密运营”的黄金双核。',
+          enD: 'After early factory over-automation losses, Jobs hired Tim Cook in 1998 to rebuild global outsourcing and near-zero inventory—forming a gold-standard vision + ops duo.'
+        },
+        {
+          type: 'laws', badge: 'LAW 1', bg: 'rgba(250,115,25,0.12)', color: '#c24e04', tag: 'Focus',
+          zhT: '法则一 · 聚焦是对百件事说“不”', enT: 'Law 1 · Focus Means Saying No to 100 Good Ideas',
+          zhD: '把 A 级人才死磕在 1–3 款定义品类的旗舰上，用 2×2 减法消除一切 SKU 冗余与资源稀释。',
+          enD: 'Concentrate A-players on 1–3 category-defining flagships using ruthless 2×2 subtraction.'
+        },
+        {
+          type: 'laws', badge: 'LAW 2', bg: 'rgba(31,193,107,0.12)', color: '#128046', tag: 'Flywheel',
+          zhT: '法则二 · 寻找“硬件入口 + 系统粘性 + 服务税”闭环', enT: 'Law 2 · Seek Hardware Entry + OS Stickiness + Service Toll',
+          zhD: '只有软硬一体叠加生态转换成本的标的，才能穿越硬件同质化周期、长期维持超额毛利率与自由现金流。',
+          enD: 'Only closed-loop hardware + OS + recurring services sustain outsized gross margins and FCF through hardware cycles.'
+        },
+        {
+          type: 'laws', badge: 'LAW 3', bg: 'rgba(51,92,255,0.12)', color: '#2547d0', tag: 'Leadership',
+          zhT: '法则三 · 利润是极致产品的副产品', enT: 'Law 3 · Profit Is the Byproduct of Great Products',
+          zhD: '始终由懂产品的灵魂人物掌握终审权，而非由短期财务或营销官僚主导，是科技股长牛的头号领先指标。',
+          enD: 'Keeping final veto power in the hands of product-obsessed leaders—not financial bureaucrats—is the #1 leading indicator for tech compounders.'
+        }
+      ];
+
+      var PEER_ROWS = [
+        { category: 'core', benchmark: true, av: 'SJ', avBg: '#fa7319',
+          zh: { company: '研究基准：史蒂夫·乔布斯', leader: 'Apple / Pixar / NeXT', positioning: '软硬芯云垂直闭环 + 人文设计溢价', culture: '职能型组织 + 2×2 极简聚焦', headcount: '2011登顶 ~$350B (今~$4.8T)', margins: '毛利 40.5% / 营业 31.2%', verdict: '消费科技终极标杆：唯一横跨个人电脑、数字动画电影、音乐、手机、平板与实体零售六大产业均登顶的创始人。' },
+          en: { company: 'Benchmark: Steve Jobs', leader: 'Apple / Pixar / NeXT', positioning: 'Whole-Widget Vertical Integration + Design Premium', culture: 'Functional Org + 2×2 Extreme Focus', headcount: '2011 #1 ~$350B (Now ~$4.8T)', margins: '40.5% Gross / 31.2% Operating', verdict: 'Consumer-tech archetype: the only founder to transform PCs, digital animation, music, smartphones, tablets, and retail.' },
+          sourceLabel: 'Gulf News', sourceUrl: 'https://gulfnews.com/business/markets/how-steve-jobs-and-tim-cook-turned-apple-into-a-48-trillion-giant-1.500664931'
+        },
+        { category: 'platform', benchmark: false, av: 'BG', avBg: '#335cff',
+          zh: { company: '比尔·盖茨 (Bill Gates)', leader: 'Microsoft (Windows / Office)', positioning: '水平操作系统授权 + B2B 企业软件标准', culture: 'OEM 广度绑定 + 开发者生态', headcount: '1999首破 $500B (今~$3.8T)', margins: '巅峰净利率 ~40.0%', verdict: '一生竞合镜像：1980–90年代盖茨凭水平授权击败封闭 Mac（1997注资$1.5亿和解），但移动时代乔布斯凭软硬一体反超。' },
+          en: { company: 'Bill Gates', leader: 'Microsoft (Windows / Office)', positioning: 'Horizontal OS Licensing + B2B Enterprise Standard', culture: 'Broad OEM Bundling + Developer Ecosystem', headcount: '1999 >$500B (Now ~$3.8T)', margins: 'Peak Net Margin ~40.0%', verdict: 'Lifelong mirror rival: Gates won the 1980s–90s PC OS war via horizontal licensing, while Jobs’s integrated iPhone led mobile.' },
+          sourceLabel: 'LA Times', sourceUrl: 'https://www.latimes.com/archives/la-xpm-1999-jul-17-fi-56769-story.html'
+        },
+        { category: 'platform', benchmark: false, av: 'JB', avBg: '#f6b51e',
+          zh: { company: '杰夫·贝索斯 (Jeff Bezos)', leader: 'Amazon / AWS / Blue Origin', positioning: '无限选品规模飞轮 + AWS 云基础设施', culture: 'Day 1 机制 + 六页纸备忘录', headcount: '2021卸任市值 $1.7T–$1.9T', margins: '零售 1–2% / AWS 25–30%', verdict: '做加法 vs 做减法：乔布斯靠极少高毛利精品取胜，贝索斯靠海量 SKU 让利与底层云设施实现 225,233% 股价涨幅。' },
+          en: { company: 'Jeff Bezos', leader: 'Amazon / AWS / Blue Origin', positioning: 'Infinite-Selection Flywheel + AWS Cloud', culture: 'Day 1 Mentality + 6-Page Narratives', headcount: '2021 Exit Cap $1.7T–$1.9T', margins: 'Retail 1–2% / AWS 25–30%', verdict: 'Addition vs. Subtraction: Jobs won via ultra-curated high-margin hits; Bezos compounded 225,233% via scale and AWS.' },
+          sourceLabel: 'Fortune', sourceUrl: 'https://fortune.com/2021/02/02/jeff-bezos-steps-down-amazon-stock-net-worth-andy-jassy/'
+        },
+        { category: 'hardtech', benchmark: false, av: 'JH', avBg: '#1fc16b',
+          zh: { company: '黄仁勋 (Jensen Huang)', leader: 'NVIDIA (GPU + CUDA AI 全栈)', positioning: '芯片 + 网络 + CUDA 软件栈端到端协同', culture: '扁平直管数十高管 + 零帝国化', headcount: 'AI算力时代全球市值领跑', margins: '毛利 71–75% / 营业 ~65.2%', verdict: 'AI 时代的“全栈门徒”：与乔布斯一样拒绝事业部制、坚持职能扁平架构与软硬全栈垂直整合，复刻垄断级毛利。' },
+          en: { company: 'Jensen Huang', leader: 'NVIDIA (GPU + CUDA Full Stack)', positioning: 'Silicon + Networking + CUDA Software Co-Design', culture: 'Flat Direct-Report Structure + Zero Silos', headcount: 'AI Compute Market Cap Leader', margins: '71–75% Gross / ~65.2% Op', verdict: 'AI-era full-stack disciple: mirrors Jobs’s functional org and hardware-software vertical integration in AI compute.' },
+          sourceLabel: 'Business Quant', sourceUrl: 'https://businessquant.com/metrics/nvda/gross-margin'
+        },
+        { category: 'hardtech', benchmark: false, av: 'EM', avBg: '#7d52f4',
+          zh: { company: '埃隆·马斯克 (Elon Musk)', leader: 'Tesla / SpaceX / xAI', positioning: '第一性原理极限工程制造与产线垂直化', culture: '五步工程法 + 极限时间线驱动', headcount: '2026福布斯个人身家 ~$839B', margins: '重资产制造波动周期', verdict: '重工业版现实扭曲力场：共享极致直觉与高压执行力，但乔布斯采用轻资产外包制造，马斯克亲自深入重资产工厂。' },
+          en: { company: 'Elon Musk', leader: 'Tesla / SpaceX / xAI', positioning: 'First-Principles Engineering + Factory Verticalization', culture: '5-Step Algorithm + Extreme Timelines', headcount: '2026 Forbes Net Worth ~$839B', margins: 'Capex-Heavy Mfg Cycles', verdict: 'Industrial reality-distortion field: shares intense drive, though Jobs outsourced assembly while Musk owns the factories.' },
+          sourceLabel: 'Forbes 2026', sourceUrl: 'https://www.forbes.com/billionaires/'
+        }
+      ];
+
+      var CHECKLIST_ITEMS = [
+        { tagZh: '极简战略锚', tagEn: '2×2 Focus', titleZh: '1. 2×2 四宫格清晰度测试：30秒能否向朋友讲清买哪款？', titleEn: '1. 2×2 Grid Clarity Test: Can you explain which model to buy in 30 seconds?', descZh: '检验企业产品线是否存在定位重叠、型号繁杂内耗；优秀的矩阵每个象限只保留一款无可争议的拳头产品。', descEn: 'Tests whether the product lineup avoids overlapping SKU bloat—keeping one indisputable flagship per quadrant.' },
+        { tagZh: '垂直整合壁垒', tagEn: 'Whole-Widget', titleZh: '2. “Whole Widget”端到端掌控力：核心体验是否受制于人？', titleEn: '2. End-to-End Integration Test: Does the firm control its core UX stack?', descZh: '核查企业是否掌握关键底层技术（芯片/内核/算法）与前端交互的联合调优权，而非沦为公版方案组装商。', descEn: 'Checks ownership of key silicon, OS kernel, and UI co-optimization rather than relying on generic commodity stacks.' },
+        { tagZh: '反创新者窘境', tagEn: 'Self-Disruption', titleZh: '3. 主动自我蚕食勇气：是否敢于亲手颠覆存量现金牛？', titleEn: '3. Self-Cannibalization Courage: Will leadership disrupt its own cash cow?', descZh: '观察管理层是否因保护旧业务利润而对新技术畏首畏尾，抑或像 iPhone 取代 iPod 般果断拥抱下一代计算范式。', descEn: 'Verifies whether management protects legacy margins or boldly launches the next paradigm like iPhone replacing iPod.' },
+        { tagZh: '组织杠杆指标', tagEn: '2.2% R&D', titleZh: '4. A 级人才密度与研发转化效率（警惕盲目堆砌研发费）', titleEn: '4. A-Player Density & R&D Efficiency Test (avoiding unfocused bloat)', descZh: '对标苹果 FY11 仅 2.2% 研发费率创造 $1,082.5亿营收，检验研发支出是否真正转化为爆款单品与高毛利回报。', descEn: 'Benchmarks R&D conversion against Apple’s FY11 2.2% R&D ratio generating $108.25B in revenue.' },
+        { tagZh: '品牌溢价检验', tagEn: 'Pricing Power', titleZh: '5. 科技与人文交叉点的品牌定价权（毛利率跑赢同行）', titleEn: '5. Tech × Humanities Pricing Power Test (Gross margin outperformance)', descZh: '检验用户在无需补贴折扣的前提下是否愿为工业设计、开箱体验与情感共鸣支付显著高于竞品的溢价。', descEn: 'Checks whether customers willingly pay a durable premium for industrial design and unboxing craft without discounts.' },
+        { tagZh: '执行与韧性锚', tagEn: 'DRI & Cash', titleZh: '6. DRI 直接责任人机制与零有息负债现金安全垫', titleEn: '6. DRI Accountability & Zero-Debt Cash Fortress Test', descZh: '每项关键任务是否有明确唯一责任人（DRI），资产负债表是否留有抵御技术代际突变的充沛净现金储备。', descEn: 'Confirms every mission-critical deliverable has a single Directly Responsible Individual (DRI) and ample net cash.' }
+      ];
+
+      var PRIMARY_SOURCES = [
+        { id: '01', label: 'Apple Inc. FY2011 Form 10-K (SEC EDGAR)', url: 'https://www.sec.gov/Archives/edgar/data/320193/000119312511282113/d220209d10k.htm' },
+        { id: '02', label: 'Apple Inc. FY1997 Form 10-K Historical Financials', url: 'https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320193/05f33405-0995-465d-9e1d-9fb882bb5124.xls' },
+        { id: '03', label: 'Apple Inc. FY2012 Form 10-K (R&D & Segment Data)', url: 'https://www.sec.gov/Archives/edgar/data/320193/000119312512444068/d411355d10k.htm' },
+        { id: '04', label: 'Walt Disney Company to Acquire Pixar ($7.4B)', url: 'https://thewaltdisneycompany.com/press-releases/disney-to-acquire-pixar/' },
+        { id: '05', label: 'Disney / Pixar Merger SEC Exhibit 99.1', url: 'https://www.sec.gov/Archives/edgar/data/1001039/000119312506010897/dex991.htm' },
+        { id: '06', label: 'CBS News: Steve Jobs $4.6B Disney Shares Trust', url: 'https://www.cbsnews.com/sanfrancisco/news/steve-jobs-4-6b-in-disney-shares-go-to-trust/' },
+        { id: '07', label: 'GeekWire: Apple Tops ExxonMobil #1 Market Cap (Aug 2011)', url: 'https://www.geekwire.com/2011/steve-jobs-apple-tops-exxon-mobil-claim-valuable-company-title/' },
+        { id: '08', label: 'Gulf News: How Jobs & Cook Built a $4.8T Giant', url: 'https://gulfnews.com/business/markets/how-steve-jobs-and-tim-cook-turned-apple-into-a-48-trillion-giant-1.500664931' },
+        { id: '09', label: 'Macworld: Apple Store Sales Per Square Foot ($4,032/ft²)', url: 'https://www.macworld.com/article/211968/applestoresinancials.html' },
+        { id: '10', label: 'Computer History Museum: NeXT Acquisition & NeXTSTEP', url: 'https://computerhistory.org/blog/next-steve-jobs-dot-com-ipo-that-never-happened/' },
+        { id: '11', label: 'Steve Jobs Biography & USPTO Patent Records', url: 'https://en.wikipedia.org/wiki/Steve_Jobs' },
+        { id: '12', label: 'Forbes 2026 Billionaires Benchmark', url: 'https://www.forbes.com/billionaires/' }
+      ];
+
+      /* ---------- UI Dictionary (Bilingual) ---------- */
+      var I18N = {
+        zh: {
+          brandSub: 'Steve Jobs · 1955–2011',
+          navMain: 'MAIN · 仪表盘',
+          navOverview: '总览看板',
+          navFinancials: '营收与复利沙盘',
+          navProducts: '2×2 与产品矩阵',
+          navMoat: '护城河与能力雷达',
+          navTimeline: '坪效与三幕演进',
+          navPeers: '五位科技宗师对标',
+          navChecklist: '乔布斯法则自测',
+          navOthers: 'OTHERS · 项目导航',
+          navHome: '王安安数据中心',
+          navBlocks: 'Pro Blocks 研报库',
+          navGoogle: 'Google 20 高管',
+          navOriginal: '6 章原版深度研报',
+          sidebarCardDesc: '全部财务数据严格核验自 Apple 10-K、Disney/Pixar Exhibit 99.1 与 USPTO 专利档案。',
+          sidebarCardBtn: '查看 12 份监管档案 ↗',
+          pageTitle: '史蒂夫·乔布斯 (1955–2011) 战略复盘看板',
+          pageSub: '2×2 极简战略减法 × Whole Widget 全栈闭环 × SEC 10-K (1997–2011) 实证研究',
+          ctaSim: '复利沙盘',
+          eraAll: '1997–2011 全周期', era97: '1997 绝地救亡', era07: '2007 iPhone 元年', era11: '2011 登顶全球 #1',
+          openOriginal: '打开 6 章原版 ↗',
+          chipRev: '14 年营收扩张', chipRd: 'FY11 研发杠杆', chipLegacy: '2026 生态延续',
+          kpi1Title: '市值跃迁与营收反转', kpi1Sub: 'Apple 1997–2011 二次回归', kpi1Stock: '拆股调整股价 (97→11)',
+          kpi2Title: '零负债现金池与研发杠杆', kpi2Sub: 'FY2011 SEC Form 10-K', zeroDebt: '零长期债务',
+          marginMix: 'FY11 盈利质量与研发费率结构', kpi2Gm: 'FY2011 毛利率 Gross Margin', kpi2Opm: 'FY2011 营业利润率 Operating', kpi2Rd: '研发费用占营收比 R&D / Sales',
+          kpi3Title: '跨界资本与设计零售霸权', kpi3Sub: 'Pixar · USPTO · Apple Store', kpi3StoreLbl: 'Apple Store 坪效', kpi3StoreSub: '全美零售 #1', kpi3DisLbl: '迪士尼个人持股',
+          kpi3Pixar: 'Pixar 收购 → IPO → 迪士尼并购', kpi3Patents: '署名美国专利 (生前 + 追授)', kpi3Stores: 'FY11 全球直营店 (平均单店)',
+          viewSeg: 'FY11 产品线', viewTurn: '97–11 逆转', viewCash: '07–11 现金/净利', statNiCagr: '07–11 净利 CAGR',
+          simTitle: '乔布斯创新周期价值复利沙盘', simSub: '历史真实周期预设 vs 自定义参数推演',
+          pre1T: '① 苹果回归', pre2T: '② 皮克斯资本', pre3T: '③ 97–26 延续',
+          simPrincipal: '初始本金 ($)', simYears: '持有年限 (Y)', simCagr: '年化 CAGR (%)',
+          simDivLbl: '叠加生态成熟期股息再投 (+0.8%/年)', simEndLbl: '期末预计总市值', simGainLbl: '累计净资本利得',
+          prodTitle: '2×2 救亡四宫格与传奇产品矩阵', prodSub: '1997 砍掉 70% SKU (350+ → 4) · 点击产品行展开微观执行机制', mobileShare: '移动终端 69.2%',
+          g22Consumer: '消费级 Consumer', g22Pro: '专业级 Pro', g22Desktop: '台式 Desktop', g22Portable: '便携 Portable',
+          g22Imac: '$1,299 一体化果冻机', g22Pmac: '创意专业工作站', g22Ibook: '无线 Wi-Fi 普及先锋', g22Pbook: '钛合金移动生产力',
+          moatTitle: '四重核心护城河与五维能力画像', moatSub: '点击支柱卡片联动高亮对应能力维度，开关宗师对比曲线', wideMoat: '极宽护城河 Wide Moat',
+          radarHead: '五维商业能力标杆对比 (10分制)',
+          retailTitle: 'Apple Store 坪效统治力 ($/ft²)', retailSub: '超越奢侈珠宝巨头 Tiffany 逾 50% (Fortune / Macworld)',
+          balanceTitle: '商业遗产定评 vs 管理反思', balGenius: '正向遗产 (3)', balCritical: '客观局限 (3)',
+          feedTitle: '三幕人生演进与四大战役复盘', feedSub: '1985–1997 十二年“荒野流放”才是其商业心智质变的熔炉',
+          feedActs: '三幕人生', feedLessons: '四大教训', feedLaws: '三条铁律', feedAll: '全部',
+          peerTitle: '传奇科技领袖五维横向对标表', peerSub: '乔布斯 vs 盖茨 vs 贝索斯 vs 黄仁勋 vs 马斯克：五种商业范式实证拆解',
+          catAll: '全部宗师 (5)', catCore: '研究基准', catPlat: '软件与云生态派', catHard: '硬科技与全栈派',
+          thFounder: '创始人与缔造企业', thMoat: '核心商业护城河范式', thOrg: '组织与战略方法论', thCap: '标志性市值/财富里程碑', thMargin: '利润率特征', thVerdict: '与乔布斯商业模式异同评估',
+          checkTitle: '“乔布斯法则” 6 项企业与产品护城河自测', checkSub: '勾选状态自动保存在本地，用于筛选具备长期定价权的伟大科技公司',
+          checkAll: '全部勾选', checkReset: '重置',
+          srcTitle: '12 份 SEC EDGAR 与权威历史档案', srcSub: '所有指标均可点击溯源，仅供商业史与战略研究参考',
+          footerLeft: '王安安数据中心 · Anan Value Investing Research · AlignUI Catalyst 仪表盘视觉体系',
+          footHome: '门户首页', footOrig: '6 章原版报告'
+        },
+        en: {
+          brandSub: 'Steve Jobs · 1955–2011',
+          navMain: 'MAIN · DASHBOARD',
+          navOverview: 'Overview',
+          navFinancials: 'Revenue & Simulator',
+          navProducts: '2×2 & Product Matrix',
+          navMoat: 'Moats & 5-Axis Radar',
+          navTimeline: 'Retail & Three Acts',
+          navPeers: '5 Tech Founders',
+          navChecklist: 'Jobs Law Checklist',
+          navOthers: 'OTHERS · PORTAL',
+          navHome: 'Anan Research Home',
+          navBlocks: 'Pro Blocks Gallery',
+          navGoogle: 'Google 20 Leaders',
+          navOriginal: 'Original 6-Ch Report',
+          sidebarCardDesc: 'Every figure is verified against Apple 10-K filings, Disney/Pixar Exhibit 99.1, and USPTO records.',
+          sidebarCardBtn: 'Inspect 12 Filings ↗',
+          pageTitle: 'Steve Jobs (1955–2011) Strategic Dashboard',
+          pageSub: '2×2 Focus Discipline × Whole-Widget Integration × SEC 10-K (1997–2011) Evidence',
+          ctaSim: 'Simulator',
+          eraAll: '1997–2011 Full Cycle', era97: '1997 Rescue', era07: '2007 iPhone Era', era11: '2011 #1 Market Cap',
+          openOriginal: 'Open 6-Ch Report ↗',
+          chipRev: '14-Yr Sales Expansion', chipRd: 'FY11 R&D Leverage', chipLegacy: '2026 Compounding',
+          kpi1Title: 'Market Cap & Revenue Turnaround', kpi1Sub: 'Apple 1997–2011 Second Act', kpi1Stock: 'Split-Adj Stock (97→11)',
+          kpi2Title: 'Debt-Free Cash & 2.2% R&D', kpi2Sub: 'FY2011 SEC Form 10-K', zeroDebt: 'Zero Long-Term Debt',
+          marginMix: 'FY11 Margin Quality & R&D Mix', kpi2Gm: 'FY2011 Gross Margin', kpi2Opm: 'FY2011 Operating Margin', kpi2Rd: 'R&D Expense / Net Sales',
+          kpi3Title: 'Pixar Exit & Patent/Retail Crown', kpi3Sub: 'Pixar · USPTO · Apple Store', kpi3StoreLbl: 'Apple Store Sales/ft²', kpi3StoreSub: '#1 U.S. Retail', kpi3DisLbl: 'Disney Equity Stake',
+          kpi3Pixar: 'Pixar Buyout → IPO → Disney', kpi3Patents: 'U.S. Patents (Life + Posthumous)', kpi3Stores: 'FY11 Retail Stores (Avg/Store)',
+          viewSeg: 'FY11 Segments', viewTurn: '97–11 Turnaround', viewCash: '07–11 Cash / NI', statNiCagr: '07–11 NI CAGR',
+          simTitle: 'Innovation Compounding Simulator', simSub: 'Historical Cycles vs. Custom Compounding',
+          pre1T: '① Apple Act II', pre2T: '② Pixar Capital', pre3T: '③ 97–26 Full Era',
+          simPrincipal: 'Principal ($)', simYears: 'Years (Y)', simCagr: 'Annual CAGR (%)',
+          simDivLbl: 'Add Mature-Era Dividend Reinvest (+0.8%/yr)', simEndLbl: 'Projected Ending Value', simGainLbl: 'Cumulative Net Gain',
+          prodTitle: '2×2 Rescue Grid & Product Matrix', prodSub: '1997 SKU Purge (350+ → 4) · Click any row to expand execution', mobileShare: 'Mobile 69.2%',
+          g22Consumer: 'Consumer', g22Pro: 'Pro', g22Desktop: 'Desktop', g22Portable: 'Portable',
+          g22Imac: '$1,299 All-in-One Icon', g22Pmac: 'Pro Creative Tower', g22Ibook: 'Wi-Fi Consumer Laptop', g22Pbook: 'Titanium Pro Portable',
+          moatTitle: 'Four Economic Moats & 5-Axis Radar', moatSub: 'Select any moat pillar to highlight its axis and toggle founders', wideMoat: 'Wide Moat',
+          radarHead: '5-Axis Founder Capability Benchmark (0–10)',
+          retailTitle: 'Apple Store Sales/ft² Supremacy', retailSub: 'Outpaced luxury jeweler Tiffany by >50% (Fortune / Macworld)',
+          balanceTitle: 'Enduring Genius vs. Critical Lens', balGenius: 'Enduring Legacy (3)', balCritical: 'Critical Lens (3)',
+          feedTitle: 'Three-Act Evolution & 4 Key Lessons', feedSub: 'The 1985–1997 wilderness crucible forged his strategic maturity',
+          feedActs: 'Three Acts', feedLessons: '4 Lessons', feedLaws: '3 Laws', feedAll: 'All',
+          peerTitle: 'Iconic Tech Founders 5-Paradigm Matrix', peerSub: 'Jobs vs. Gates vs. Bezos vs. Huang vs. Musk: side-by-side comparison',
+          catAll: 'All Founders (5)', catCore: 'Benchmark', catPlat: 'Software & Cloud', catHard: 'Hard-Tech Stack',
+          thFounder: 'Founder & Enterprise', thMoat: 'Core Moat Paradigm', thOrg: 'Org & Strategy', thCap: 'Valuation Milestone', thMargin: 'Margin Profile', thVerdict: 'Comparison vs. Steve Jobs',
+          checkTitle: '“Steve Jobs Law” 6-Point Moat Diagnostic', checkSub: 'Saved locally — evaluate any tech firm for durable Jobs-grade moats',
+          checkAll: 'Check All', checkReset: 'Reset',
+          srcTitle: '12 Verified SEC EDGAR & Archive Sources', srcSub: 'Click any primary filing to verify metrics; research use only',
+          footerLeft: 'Anan Research Portal · AlignUI Catalyst Dashboard Architecture',
+          footHome: 'Portal Home', footOrig: 'Original 6-Ch Report'
+        }
+      };
+
+      /* ---------- Application State ---------- */
+      var savedChecks = null;
+      try { savedChecks = JSON.parse(safeGet('anan_sj_checklist_v1', 'null')); } catch (e) {}
+      if (!Array.isArray(savedChecks) || savedChecks.length !== 6) {
+        savedChecks = [true, true, true, false, false, false];
+      }
+
+      var state = {
+        lang: safeGet('anan_lang', 'zh') === 'en' ? 'en' : 'zh',
+        theme: (function () {
+          var t = safeGet('anan_theme', 'light');
+          return (t === 'light' || t === 'paper' || t === 'dark') ? t : 'light';
+        })(),
+        accent: safeGet('anan_accent', 'orange'),
+        era: 'all',
+        kpi1Era: 'FY11',
+        chartView: 'segments',
+        activeBarIdx: 0,
+        activePillar: 0,
+        openProduct: 0,
+        radarSeries: { jobs: true, gates: true, bezos: true },
+        balanceTab: 'genius',
+        feedTab: 'acts',
+        peerCat: 'all',
+        peerQuery: '',
+        checks: savedChecks,
+        sim: { preset: 'p1', principal: 10000, years: 14, cagr: 39.3, div: false }
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var isEn = function () { return state.lang === 'en'; };
+
+      function fmtMoney(n) {
+        if (!isFinite(n)) return '$0';
+        if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+        if (n >= 1e6) return '$' + Math.round(n).toLocaleString('en-US');
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      /* ---------- Theme, Accent & Language Application ---------- */
+      function applyThemeAndAccent() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-accent', state.accent);
+        document.documentElement.lang = isEn() ? 'en' : 'zh-CN';
+        safeSet('anan_theme', state.theme);
+        safeSet('anan_accent', state.accent);
+        safeSet('anan_lang', state.lang);
+
+        var skinNames = isEn()
+          ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
+          : { light: '纯白', paper: '暖纸', dark: '暗夜' };
+        var skinIcons = { light: '☀', paper: '◐', dark: '☾' };
+        if ($('skinToggleBtn')) $('skinToggleBtn').textContent = skinIcons[state.theme] + ' ' + skinNames[state.theme];
+        if ($('sidebarSkinBtn')) $('sidebarSkinBtn').textContent = skinIcons[state.theme];
+        if ($('langToggleBtn')) $('langToggleBtn').textContent = isEn() ? 'EN / 中' : '中 / EN';
+
+        document.querySelectorAll('[data-accent-pick]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-accent-pick') === state.accent);
+        });
+      }
+
+      function applyI18n() {
+        var dict = I18N[state.lang] || I18N.zh;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        if ($('globalSearch')) $('globalSearch').placeholder = isEn() ? 'Filter founders / metrics...' : '筛选宗师 / 指标...';
+        if ($('peerSearch')) $('peerSearch').placeholder = isEn() ? 'Search founder, company, paradigm...' : '搜索创始人 / 企业 / 范式...';
+      }
+
+      /* ---------- Render Thesis & KPI #1 Sparkline ---------- */
+      function renderThesis() {
+        var t = ERA_THESIS[state.era] || ERA_THESIS.all;
+        $('thesisKicker').textContent = isEn() ? t.enKicker : t.zhKicker;
+        $('thesisText').innerHTML = isEn() ? t.en : t.zh;
+      }
+
+      function renderKpi1() {
+        var info = KPI1_ERAS[state.kpi1Era] || KPI1_ERAS.FY11;
+        $('kpi1Val').textContent = info.cap;
+        var d = $('kpi1Delta');
+        d.textContent = info.delta;
+        d.className = 'pill ' + info.deltaClass;
+        $('kpi1Row1Lbl').textContent = (isEn() ? info.idx === 0 ? 'FY97 Net Sales' : state.kpi1Era + ' Net Sales' : state.kpi1Era + ' 年度净营收');
+        $('kpi1Row1Val').textContent = info.rev;
+        $('kpi1Row2Lbl').textContent = (isEn() ? state.kpi1Era + ' Net Income' : state.kpi1Era + ' 年度净利润');
+        $('kpi1Row2Val').textContent = info.ni;
+
+        // Draw sparkline across TURNAROUND_DATA
+        var svg = $('kpi1Spark');
+        var pts = TURNAROUND_DATA.map(function (item, idx) {
+          var x = 10 + (idx / (TURNAROUND_DATA.length - 1)) * 240;
+          var y = 38 - (item.rev / 115) * 32;
+          return { x: x, y: y, yr: item.yr, rev: item.rev };
+        });
+        var poly = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+        var area = '10,40 ' + poly + ' 250,40';
+        var hi = pts[info.idx] || pts[5];
+        svg.innerHTML =
+          '<defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="var(--accent)" stop-opacity="0.26"/>' +
+          '<stop offset="100%" stop-color="var(--accent)" stop-opacity="0.01"/>' +
+          '</linearGradient></defs>' +
+          '<polygon points="' + area + '" fill="url(#sparkFill)"/>' +
+          '<polyline points="' + poly + '" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          pts.map(function (p, i) {
+            var active = i === info.idx;
+            return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (active ? 4.5 : 2.5) + '" fill="' + (active ? 'var(--accent)' : 'var(--bg-surface)') + '" stroke="var(--accent)" stroke-width="1.8"/>';
+          }).join('') +
+          '<text x="' + Math.min(220, Math.max(12, hi.x - 12)) + '" y="10" font-size="10" font-family="var(--font-mono)" fill="var(--text-soft)">' + hi.yr + ' $' + hi.rev.toFixed(1) + 'B</text>';
+      }
+
+      /* ---------- Render Main Interactive SVG Chart (3 Views) ---------- */
+      function renderMainChart() {
+        var svg = $('mainChartSvg');
+        var leg = $('mainChartLegend');
+        var badge = $('mainChartBadge');
+        var callout = $('mainChartCallout');
+        var title = $('mainChartTitle');
+        var sub = $('mainChartSub');
+
+        var W = 680, H = 275;
+        var pad = { t: 24, r: 22, b: 42, l: 48 };
+        var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+        var gridHtml = '';
+        var barsHtml = '';
+
+        if (state.chartView === 'segments') {
+          title.textContent = isEn() ? 'FY2010 vs. FY2011 Net Sales by Product Line ($B)' : 'FY2010 vs FY2011 六大产品线净营收拆解 ($B)';
+          sub.textContent = isEn() ? 'iPhone (+87%) & iPad (+311%) surged while boldly cannibalizing iPod (-10%)' : 'iPhone (+87%) 与 iPad (+311%) 爆发式接棒，主动完成对 iPod (-10%) 的自我蚕食';
+          badge.textContent = 'FY11 Total: $108.25B';
+          leg.innerHTML =
+            '<span class="legend-item"><span class="dot" style="background:var(--stroke-sub);"></span>' + (isEn() ? 'FY2010 Net Sales' : 'FY2010 净营收') + '</span>' +
+            '<span class="legend-item"><span class="dot" style="background:var(--accent);"></span>' + (isEn() ? 'FY2011 Net Sales' : 'FY2011 净营收') + '</span>';
+
+          var maxY = 52;
+          for (var g = 0; g <= 4; g++) {
+            var val = (maxY / 4) * g;
+            var gy = pad.t + ph - (g / 4) * ph;
+            gridHtml += '<line x1="' + pad.l + '" y1="' + gy + '" x2="' + (W - pad.r) + '" y2="' + gy + '" stroke="var(--stroke-soft)" stroke-dasharray="' + (g === 0 ? '0' : '3 3') + '"/>';
+            gridHtml += '<text x="' + (pad.l - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11" font-family="var(--font-mono)" fill="var(--text-soft)">$' + val.toFixed(0) + 'B</text>';
+          }
+
+          var step = pw / SEGMENTS_DATA.length;
+          var bw = 24;
+          var actIdx = Math.min(state.activeBarIdx, SEGMENTS_DATA.length - 1);
+          SEGMENTS_DATA.forEach(function (d, i) {
+            var cx = pad.l + step * (i + 0.5);
+            var h10 = (d.fy10 / maxY) * ph;
+            var h11 = (d.fy11 / maxY) * ph;
+            var yoy = ((d.fy11 - d.fy10) / d.fy10) * 100;
+            var isAct = i === actIdx;
+            barsHtml += '<g class="chart-bar-hit" data-bar-idx="' + i + '">' +
+              (isAct ? '<rect x="' + (cx - step * 0.44) + '" y="' + (pad.t - 4) + '" width="' + (step * 0.88) + '" height="' + (ph + 8) + '" rx="8" fill="var(--accent-soft)"/>' : '') +
+              '<rect x="' + (cx - bw - 2) + '" y="' + (pad.t + ph - h10) + '" width="' + bw + '" height="' + h10 + '" rx="5" fill="var(--stroke-sub)"/>' +
+              '<rect x="' + (cx + 2) + '" y="' + (pad.t + ph - h11) + '" width="' + bw + '" height="' + h11 + '" rx="5" fill="var(--accent)"/>' +
+              '<text x="' + (cx + 2 + bw / 2) + '" y="' + (pad.t + ph - h11 - 6) + '" text-anchor="middle" font-size="10.5" font-weight="600" font-family="var(--font-mono)" fill="var(--text-strong)">$' + d.fy11.toFixed(1) + 'B</text>' +
+              '<text x="' + cx + '" y="' + (pad.t + ph + 18) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-strong)">' + (isEn() ? d.en : d.zh) + '</text>' +
+              '<text x="' + cx + '" y="' + (pad.t + ph + 33) + '" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="' + (yoy >= 0 ? 'var(--green-text)' : 'var(--red-text)') + '">' + (yoy >= 0 ? '+' : '') + yoy.toFixed(0) + '%</text>' +
+              '</g>';
+          });
+          var sel = SEGMENTS_DATA[actIdx];
+          var selYoy = ((sel.fy11 - sel.fy10) / sel.fy10) * 100;
+          callout.innerHTML = '<span><strong>' + (isEn() ? sel.en : sel.zh) + '</strong> · FY2010 <span class="mono">$' + sel.fy10.toFixed(2) + 'B</span> → FY2011 <strong class="mono">$' + sel.fy11.toFixed(2) + 'B</strong></span>' +
+            '<span class="pill ' + (selYoy >= 0 ? 'pill-green' : 'pill-red') + '">' + (selYoy >= 0 ? '+' : '') + selYoy.toFixed(1) + '% YoY · ' + ((sel.fy11 / 108.25) * 100).toFixed(1) + '% Share</span>';
+
+        } else if (state.chartView === 'turnaround') {
+          title.textContent = isEn() ? '1997–2011 Apple Revenue & Net Income Turnaround ($B)' : '1997–2011 苹果年度营收与净利润绝地逆转 ($B)';
+          sub.textContent = isEn() ? 'From FY97 -$1.05B loss to FY11 $25.92B net income (15.3× revenue expansion)' : '从 FY97 亏损 -$1.05B 到 FY11 净赚 $25.92B（14 年营收扩张 15.3 倍）';
+          badge.textContent = '15.3× Revenue Leap';
+          leg.innerHTML =
+            '<span class="legend-item"><span class="dot" style="background:var(--accent);"></span>' + (isEn() ? 'Annual Net Sales ($B)' : '年度净营收 ($B)') + '</span>' +
+            '<span class="legend-item"><span class="dot" style="background:var(--green);"></span>' + (isEn() ? 'Annual Net Income ($B)' : '年度净利润 ($B)') + '</span>';
+
+          var maxR = 120;
+          for (var g2 = 0; g2 <= 4; g2++) {
+            var v2 = (maxR / 4) * g2;
+            var gy2 = pad.t + ph - (g2 / 4) * ph;
+            gridHtml += '<line x1="' + pad.l + '" y1="' + gy2 + '" x2="' + (W - pad.r) + '" y2="' + gy2 + '" stroke="var(--stroke-soft)" stroke-dasharray="' + (g2 === 0 ? '0' : '3 3') + '"/>';
+            gridHtml += '<text x="' + (pad.l - 8) + '" y="' + (gy2 + 4) + '" text-anchor="end" font-size="11" font-family="var(--font-mono)" fill="var(--text-soft)">$' + v2.toFixed(0) + 'B</text>';
+          }
+          var step2 = pw / TURNAROUND_DATA.length;
+          var act2 = Math.min(state.activeBarIdx, TURNAROUND_DATA.length - 1);
+          var linePts = [];
+          TURNAROUND_DATA.forEach(function (d, i) {
+            var cx = pad.l + step2 * (i + 0.5);
+            var hRev = (d.rev / maxR) * ph;
+            var yNi = pad.t + ph - ((d.ni + 4) / 34) * ph;
+            linePts.push(cx.toFixed(1) + ',' + yNi.toFixed(1));
+            var isAct = i === act2;
+            barsHtml += '<g class="chart-bar-hit" data-bar-idx="' + i + '">' +
+              (isAct ? '<rect x="' + (cx - step2 * 0.42) + '" y="' + (pad.t - 4) + '" width="' + (step2 * 0.84) + '" height="' + (ph + 8) + '" rx="8" fill="var(--accent-soft)"/>' : '') +
+              '<rect x="' + (cx - 17) + '" y="' + (pad.t + ph - hRev) + '" width="34" height="' + hRev + '" rx="6" fill="var(--accent)" opacity="' + (isAct ? '1' : '0.82') + '"/>' +
+              '<text x="' + cx + '" y="' + (pad.t + ph - hRev - 6) + '" text-anchor="middle" font-size="10.5" font-weight="600" font-family="var(--font-mono)" fill="var(--text-strong)">$' + d.rev.toFixed(1) + 'B</text>' +
+              '<text x="' + cx + '" y="' + (pad.t + ph + 20) + '" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--text-strong)">' + d.yr + '</text>' +
+              '</g>';
+          });
+          barsHtml += '<polyline points="' + linePts.join(' ') + '" fill="none" stroke="var(--green)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
+          TURNAROUND_DATA.forEach(function (d, i) {
+            var cx = pad.l + step2 * (i + 0.5);
+            var yNi = pad.t + ph - ((d.ni + 4) / 34) * ph;
+            barsHtml += '<circle cx="' + cx + '" cy="' + yNi + '" r="' + (i === act2 ? 5.5 : 4) + '" fill="var(--bg-surface)" stroke="var(--green)" stroke-width="2.4" pointer-events="none"/>';
+          });
+          var sel2 = TURNAROUND_DATA[act2];
+          var nm = (sel2.ni / sel2.rev) * 100;
+          callout.innerHTML = '<span><strong>' + sel2.yr + '</strong> · ' + (isEn() ? 'Net Sales' : '净营收') + ' <strong class="mono">$' + sel2.rev.toFixed(2) + 'B</strong> · ' + (isEn() ? 'Net Income' : '净利润') + ' <strong class="mono">$' + sel2.ni.toFixed(2) + 'B</strong></span>' +
+            '<span class="pill ' + (sel2.ni >= 0 ? 'pill-green' : 'pill-red') + '">' + (isEn() ? 'Net Margin ' : '净利率 ') + nm.toFixed(1) + '%</span>';
+
+        } else {
+          title.textContent = isEn() ? 'FY2007–FY2011 iPhone Golden 5 Years: Cash Fortress vs. Net Income ($B)' : 'FY2007–FY2011 iPhone 黄金五年：现金储备 vs 年度净利润 ($B)';
+          sub.textContent = isEn() ? 'In 4 years post-iPhone, net income jumped 7.4× (+65% CAGR) & cash rose 5.3×' : '初代 iPhone 问世 4 个财年内，年度净利润暴增 7.4 倍，账面现金扩张 5.3 倍且零长债';
+          badge.textContent = 'Cash $81.57B · $0 Debt';
+          leg.innerHTML =
+            '<span class="legend-item"><span class="dot" style="background:var(--blue);"></span>' + (isEn() ? 'Cash & Marketable Securities ($B)' : '现金及有价证券储备 ($B)') + '</span>' +
+            '<span class="legend-item"><span class="dot" style="background:var(--green);"></span>' + (isEn() ? 'Annual Net Income ($B)' : '年度净利润 ($B)') + '</span>';
+
+          var maxC = 90;
+          for (var g3 = 0; g3 <= 4; g3++) {
+            var v3 = (maxC / 4) * g3;
+            var gy3 = pad.t + ph - (g3 / 4) * ph;
+            gridHtml += '<line x1="' + pad.l + '" y1="' + gy3 + '" x2="' + (W - pad.r) + '" y2="' + gy3 + '" stroke="var(--stroke-soft)" stroke-dasharray="' + (g3 === 0 ? '0' : '3 3') + '"/>';
+            gridHtml += '<text x="' + (pad.l - 8) + '" y="' + (gy3 + 4) + '" text-anchor="end" font-size="11" font-family="var(--font-mono)" fill="var(--text-soft)">$' + v3.toFixed(0) + 'B</text>';
+          }
+          var step3 = pw / CASH_DATA.length;
+          var act3 = Math.min(state.activeBarIdx, CASH_DATA.length - 1);
+          var pts3 = [];
+          CASH_DATA.forEach(function (d, i) {
+            var cx = pad.l + step3 * (i + 0.5);
+            var hCash = (d.cash / maxC) * ph;
+            var yNi = pad.t + ph - (d.ni / 30) * ph;
+            pts3.push(cx.toFixed(1) + ',' + yNi.toFixed(1));
+            var isAct = i === act3;
+            barsHtml += '<g class="chart-bar-hit" data-bar-idx="' + i + '">' +
+              (isAct ? '<rect x="' + (cx - step3 * 0.4) + '" y="' + (pad.t - 4) + '" width="' + (step3 * 0.8) + '" height="' + (ph + 8) + '" rx="8" fill="var(--blue-soft)"/>' : '') +
+              '<rect x="' + (cx - 22) + '" y="' + (pad.t + ph - hCash) + '" width="44" height="' + hCash + '" rx="6" fill="var(--blue)" opacity="' + (isAct ? '1' : '0.80') + '"/>' +
+              '<text x="' + cx + '" y="' + (pad.t + ph - hCash - 6) + '" text-anchor="middle" font-size="10.5" font-weight="600" font-family="var(--font-mono)" fill="var(--text-strong)">$' + d.cash.toFixed(1) + 'B</text>' +
+              '<text x="' + cx + '" y="' + (pad.t + ph + 20) + '" text-anchor="middle" font-size="11.5" font-weight="600" font-family="var(--font-mono)" fill="var(--text-strong)">' + d.yr + '</text>' +
+              '</g>';
+          });
+          barsHtml += '<polyline points="' + pts3.join(' ') + '" fill="none" stroke="var(--green)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
+          CASH_DATA.forEach(function (d, i) {
+            var cx = pad.l + step3 * (i + 0.5);
+            var yNi = pad.t + ph - (d.ni / 30) * ph;
+            barsHtml += '<circle cx="' + cx + '" cy="' + yNi + '" r="' + (i === act3 ? 5.5 : 4) + '" fill="var(--bg-surface)" stroke="var(--green)" stroke-width="2.4" pointer-events="none"/>';
+          });
+          var sel3 = CASH_DATA[act3];
+          callout.innerHTML = '<span><strong>' + sel3.yr + '</strong> · ' + (isEn() ? 'Cash Fortress' : '现金储备') + ' <strong class="mono">$' + sel3.cash.toFixed(2) + 'B</strong> · ' + (isEn() ? 'Net Income' : '净利润') + ' <strong class="mono">$' + sel3.ni.toFixed(2) + 'B</strong></span>' +
+            '<span class="pill pill-green">' + (isEn() ? 'Cash / NI ' : '现金覆盖净利 ') + (sel3.cash / sel3.ni).toFixed(1) + '×</span>';
+        }
+
+        svg.innerHTML = gridHtml + barsHtml;
+        svg.querySelectorAll('[data-bar-idx]').forEach(function (g) {
+          g.addEventListener('click', function () {
+            state.activeBarIdx = parseInt(g.getAttribute('data-bar-idx'), 10) || 0;
+            renderMainChart();
+          });
+          g.addEventListener('mouseenter', function () {
+            state.activeBarIdx = parseInt(g.getAttribute('data-bar-idx'), 10) || 0;
+            renderMainChart();
+          });
+        });
+      }
+
+      /* ---------- Render Interactive Compounding Simulator ---------- */
+      function renderSimulator() {
+        var P = Math.max(100, Number(state.sim.principal) || 10000);
+        var Y = Math.max(1, Math.min(50, Math.round(Number(state.sim.years) || 14)));
+        var baseR = Math.max(0.5, Math.min(100, Number(state.sim.cagr) || 39.3));
+        var effR = baseR + (state.sim.div ? 0.8 : 0);
+
+        var endVal = P * Math.pow(1 + effR / 100, Y);
+        var baseEnd = P * Math.pow(1 + baseR / 100, Y);
+        var moic = endVal / P;
+        var midY = Math.max(1, Math.round(Y / 2));
+        var midVal = P * Math.pow(1 + effR / 100, midY);
+
+        $('simEndVal').textContent = fmtMoney(endVal);
+        $('simGainVal').textContent = fmtMoney(endVal - P);
+        $('simMoicBadge').textContent = moic.toFixed(1) + '×';
+        $('simMidText').innerHTML = (isEn() ? 'Year ' + midY + ' Midpoint: ' : '第 ' + midY + ' 年中期节点: ') + '<strong class="mono">' + fmtMoney(midVal) + '</strong>';
+        $('simRateText').textContent = effR.toFixed(2) + '% / yr';
+
+        // Draw SVG dual curve
+        var W = 440, H = 120, padL = 8, padR = 8, padT = 12, padB = 18;
+        var pw = W - padL - padR, ph = H - padT - padB;
+        var maxV = Math.max(endVal, baseEnd, P * 1.1);
+        var ptsEff = [], ptsBase = [];
+        for (var i = 0; i <= Y; i++) {
+          var x = padL + (i / Y) * pw;
+          var vE = P * Math.pow(1 + effR / 100, i);
+          var vB = P * Math.pow(1 + baseR / 100, i);
+          ptsEff.push(x.toFixed(1) + ',' + (padT + ph - (vE / maxV) * ph).toFixed(1));
+          ptsBase.push(x.toFixed(1) + ',' + (padT + ph - (vB / maxV) * ph).toFixed(1));
+        }
+        var area = padL + ',' + (padT + ph) + ' ' + ptsEff.join(' ') + ' ' + (padL + pw) + ',' + (padT + ph);
+        $('simChartSvg').innerHTML =
+          '<defs><linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--accent)" stop-opacity="0.26"/><stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/></linearGradient></defs>' +
+          '<line x1="' + padL + '" y1="' + (padT + ph) + '" x2="' + (padL + pw) + '" y2="' + (padT + ph) + '" stroke="var(--stroke-soft)"/>' +
+          '<polygon points="' + area + '" fill="url(#simGrad)"/>' +
+          (state.sim.div ? '<polyline points="' + ptsBase.join(' ') + '" fill="none" stroke="var(--text-soft)" stroke-width="1.6" stroke-dasharray="4 3"/>' : '') +
+          '<polyline points="' + ptsEff.join(' ') + '" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<text x="' + padL + '" y="' + (H - 3) + '" font-size="10" font-family="var(--font-mono)" fill="var(--text-soft)">Y0 (' + fmtMoney(P) + ')</text>' +
+          '<text x="' + (padL + pw) + '" y="' + (H - 3) + '" text-anchor="end" font-size="10" font-family="var(--font-mono)" fill="var(--accent-text)">Y' + Y + ' (' + fmtMoney(endVal) + ')</text>';
+      }
+
+      /* ---------- Render Product List (Catalyst "My Products") ---------- */
+      function renderProducts() {
+        var box = $('productList');
+        box.innerHTML = PRODUCTS.map(function (p, i) {
+          var isOpen = state.openProduct === i;
+          return '<div class="product-item' + (isOpen ? ' open' : '') + '">' +
+            '<button class="product-head" type="button" data-prod-idx="' + i + '" aria-expanded="' + isOpen + '">' +
+              '<div class="product-icon" style="background:' + p.bg + ';color:' + p.color + ';">' + p.icon + '</div>' +
+              '<div class="product-meta">' +
+                '<div class="product-name">' + (isEn() ? p.enName : p.zhName) + '</div>' +
+                '<div class="product-desc">' + (isEn() ? p.enSub : p.zhSub) + '</div>' +
+              '</div>' +
+              '<div class="product-right">' +
+                '<div class="product-rev">' + p.rev + '</div>' +
+                '<div class="product-share">' + p.share + '</div>' +
+              '</div>' +
+            '</button>' +
+            '<div class="product-body">' +
+              '<div>' + (isEn() ? p.enBody : p.zhBody) + '</div>' +
+              '<div class="product-mech">' + (isEn() ? p.enMech : p.zhMech) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        box.querySelectorAll('[data-prod-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-prod-idx'), 10);
+            state.openProduct = state.openProduct === idx ? -1 : idx;
+            renderProducts();
+          });
+        });
+      }
+
+      /* ---------- Render Moats & 5-Axis Radar ---------- */
+      function renderMoatsAndRadar() {
+        var grid = $('pillarGrid');
+        grid.innerHTML = PILLARS.map(function (p, i) {
+          return '<button class="pillar-btn' + (state.activePillar === i ? ' active' : '') + '" type="button" data-pillar="' + i + '">' +
+            '<div class="pillar-top"><span class="pillar-num">' + p.num + '</span><span class="pillar-metric">' + (isEn() ? p.enMetric : p.zhMetric) + '</span></div>' +
+            '<div class="pillar-name">' + (isEn() ? p.enName : p.zhName) + '</div>' +
+          '</button>';
+        }).join('');
+        grid.querySelectorAll('[data-pillar]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activePillar = parseInt(btn.getAttribute('data-pillar'), 10) || 0;
+            renderMoatsAndRadar();
+          });
+        });
+
+        var curPillar = PILLARS[state.activePillar] || PILLARS[0];
+        $('pillarNoteBox').innerHTML = isEn() ? curPillar.enNote : curPillar.zhNote;
+
+        // Radar SVG
+        var axes = isEn() ? RADAR_AXES.en : RADAR_AXES.zh;
+        var cx = 115, cy = 112, R = 74, total = axes.length;
+        var svgHtml = '';
+
+        // Concentric pentagons
+        [2, 4, 6, 8, 10].forEach(function (ring) {
+          var r = (ring / 10) * R;
+          var pts = [];
+          for (var i = 0; i < total; i++) {
+            var ang = -Math.PI / 2 + (i * 2 * Math.PI) / total;
+            pts.push((cx + Math.cos(ang) * r).toFixed(1) + ',' + (cy + Math.sin(ang) * r).toFixed(1));
+          }
+          svgHtml += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="var(--stroke-soft)" stroke-width="' + (ring === 10 ? 1.3 : 1) + '"/>';
+        });
+        // Spokes & Axis labels
+        for (var a = 0; a < total; a++) {
+          var angA = -Math.PI / 2 + (a * 2 * Math.PI) / total;
+          var ex = cx + Math.cos(angA) * R;
+          var ey = cy + Math.sin(angA) * R;
+          var lx = cx + Math.cos(angA) * (R + 18);
+          var ly = cy + Math.sin(angA) * (R + 15);
+          var isHi = a === curPillar.axis;
+          svgHtml += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + (isHi ? 'var(--accent)' : 'var(--stroke-soft)') + '" stroke-width="' + (isHi ? 1.6 : 1) + '"/>';
+          svgHtml += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="' + (isHi ? '700' : '500') + '" fill="' + (isHi ? 'var(--accent-text)' : 'var(--text-soft)') + '">' + (a + 1) + '</text>';
+        }
+        // Series polygons
+        RADAR_SERIES.forEach(function (s) {
+          if (!state.radarSeries[s.key]) return;
+          var pts = s.vals.map(function (v, idx) {
+            var ang = -Math.PI / 2 + (idx * 2 * Math.PI) / total;
+            var r = (v / 10) * R;
+            return (cx + Math.cos(ang) * r).toFixed(1) + ',' + (cy + Math.sin(ang) * r).toFixed(1);
+          });
+          svgHtml += '<polygon points="' + pts.join(' ') + '" fill="' + s.color + '" fill-opacity="0.16" stroke="' + s.color + '" stroke-width="2"/>';
+        });
+        $('radarSvg').innerHTML = svgHtml;
+
+        // Horizontal comparison bars alongside radar
+        $('axisBars').innerHTML = axes.map(function (lbl, idx) {
+          var isHi = idx === curPillar.axis;
+          var jobsV = RADAR_SERIES[0].vals[idx];
+          var gatesV = RADAR_SERIES[1].vals[idx];
+          var bezosV = RADAR_SERIES[2].vals[idx];
+          return '<div>' +
+            '<div class="axis-row-head">' +
+              '<span class="axis-row-lbl" style="' + (isHi ? 'color:var(--accent-text);font-weight:700;' : '') + '">' + (idx + 1) + '. ' + lbl + '</span>' +
+              '<span class="axis-row-scores">' +
+                (state.radarSeries.jobs ? '<span style="color:var(--accent-text);font-weight:700;">' + jobsV.toFixed(1) + '</span>' : '') +
+                (state.radarSeries.gates ? '<span style="color:var(--green-text);">' + gatesV.toFixed(1) + '</span>' : '') +
+                (state.radarSeries.bezos ? '<span style="color:var(--blue);">' + bezosV.toFixed(1) + '</span>' : '') +
+              '</span>' +
+            '</div>' +
+            '<div class="axis-track"><div class="axis-fill" style="width:' + (jobsV * 10) + '%;background:' + (isHi ? 'var(--accent)' : 'var(--text-strong)') + ';opacity:' + (state.radarSeries.jobs ? '0.9' : '0.2') + ';"></div></div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------- Render Retail Sales/ft² & Balance Scorecard ---------- */
+      function renderRetailAndBalance() {
+        $('retailList').innerHTML = RETAIL_BENCHMARKS.map(function (item) {
+          var pct = (item.val / 4200) * 100;
+          return '<div>' +
+            '<div class="retail-row-top">' +
+              '<div><div class="retail-name">' + (isEn() ? item.en : item.zh) + '</div><div class="retail-sub">' + (isEn() ? item.enSub : item.zhSub) + '</div></div>' +
+              '<div class="retail-val">$' + item.val.toLocaleString('en-US') + '/ft²</div>' +
+            '</div>' +
+            '<div class="retail-track"><div class="retail-fill" style="width:' + pct.toFixed(1) + '%;background:' + item.color + ';"></div></div>' +
+          '</div>';
+        }).join('');
+
+        var list = BALANCE_DATA[state.balanceTab] || BALANCE_DATA.genius;
+        $('balanceList').innerHTML = list.map(function (b) {
+          return '<div class="balance-item"><strong>' + (isEn() ? b.enT : b.zhT) + '</strong>' + (isEn() ? b.enD : b.zhD) + '</div>';
+        }).join('');
+      }
+
+      /* ---------- Render Three-Act & Lessons Feed ---------- */
+      function renderFeed() {
+        var rows = FEED_ITEMS.filter(function (it) {
+          return state.feedTab === 'all' || it.type === state.feedTab;
+        });
+        $('feedList').innerHTML = rows.map(function (it) {
+          return '<div class="feed-item">' +
+            '<div class="feed-badge" style="background:' + it.bg + ';color:' + it.color + ';">' + it.badge + '</div>' +
+            '<div class="feed-body">' +
+              '<div class="feed-head"><span class="feed-title">' + (isEn() ? it.enT : it.zhT) + '</span><span class="pill pill-neutral">' + it.tag + '</span></div>' +
+              '<p class="feed-desc">' + (isEn() ? it.enD : it.zhD) + '</p>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------- Render 5-Founder Peer Benchmark Table ---------- */
+      function renderPeers() {
+        var q = (state.peerQuery || '').trim().toLowerCase();
+        var filtered = PEER_ROWS.filter(function (row) {
+          if (state.peerCat !== 'all' && row.category !== state.peerCat) return false;
+          if (!q) return true;
+          var d = isEn() ? row.en : row.zh;
+          var hay = (d.company + ' ' + d.leader + ' ' + d.positioning + ' ' + d.culture + ' ' + d.verdict + ' ' + row.en.company).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        $('peerCountBadge').textContent = filtered.length + ' / ' + PEER_ROWS.length;
+        if (!filtered.length) {
+          $('peerTableBody').innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-soft);">' + (isEn() ? 'No matching founders found.' : '未找到匹配的科技宗师记录。') + '</td></tr>';
+          return;
+        }
+        $('peerTableBody').innerHTML = filtered.map(function (row) {
+          var d = isEn() ? row.en : row.zh;
+          return '<tr class="' + (row.benchmark ? 'benchmark-row' : '') + '">' +
+            '<td><div class="founder-cell"><div class="founder-av" style="background:' + row.avBg + ';">' + row.av + '</div><div><div class="founder-name">' + d.company + '</div><div class="founder-co">' + d.leader + '</div></div></div></td>' +
+            '<td>' + d.positioning + '</td>' +
+            '<td>' + d.culture + '</td>' +
+            '<td class="mono" style="font-size:12px;color:var(--text-strong);font-weight:600;">' + d.headcount + '</td>' +
+            '<td><span class="pill ' + (row.benchmark ? 'pill-orange' : 'pill-neutral') + '">' + d.margins + '</span></td>' +
+            '<td>' + d.verdict + ' <a class="cite" href="' + row.sourceUrl + '" target="_blank" rel="noopener noreferrer">' + row.sourceLabel + ' ↗</a></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      /* ---------- Render Interactive 6-Point Checklist ---------- */
+      function renderChecklist() {
+        var count = state.checks.filter(Boolean).length;
+        var pct = Math.round((count / CHECKLIST_ITEMS.length) * 100);
+        $('checkScoreText').textContent = count + ' / 6 (' + pct + '%)';
+        $('checkBarFill').style.width = pct + '%';
+        if ($('navCheckBadge')) $('navCheckBadge').textContent = count + '/6';
+
+        var pill = $('checkVerdictPill');
+        if (count >= 5) {
+          pill.className = 'pill pill-green';
+          pill.textContent = isEn() ? 'Jobs-Grade Wide Moat' : '乔布斯级极宽护城河';
+        } else if (count >= 3) {
+          pill.className = 'pill pill-orange';
+          pill.textContent = isEn() ? 'Watchlist Compounder' : '核心观察名单';
+        } else {
+          pill.className = 'pill pill-red';
+          pill.textContent = isEn() ? 'High Disruption Risk' : '护城河薄弱警惕';
+        }
+
+        $('checkList').innerHTML = CHECKLIST_ITEMS.map(function (item, idx) {
+          var on = !!state.checks[idx];
+          return '<div class="check-item' + (on ? ' checked' : '') + '" role="checkbox" aria-checked="' + on + '" tabindex="0" data-check-idx="' + idx + '">' +
+            '<div class="check-box">' + (on ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>' : '') + '</div>' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">' +
+                '<span class="check-title">' + (isEn() ? item.titleEn : item.titleZh) + '</span>' +
+                '<span class="pill pill-neutral" style="font-size:10.5px;">' + (isEn() ? item.tagEn : item.tagZh) + '</span>' +
+              '</div>' +
+              '<div class="check-desc">' + (isEn() ? item.descEn : item.descZh) + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        $('checkList').querySelectorAll('[data-check-idx]').forEach(function (el) {
+          function toggle() {
+            var i = parseInt(el.getAttribute('data-check-idx'), 10);
+            state.checks[i] = !state.checks[i];
+            safeSet('anan_sj_checklist_v1', JSON.stringify(state.checks));
+            renderChecklist();
+          }
+          el.addEventListener('click', toggle);
+          el.addEventListener('keydown', function (ev) {
+            if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); toggle(); }
+          });
+        });
+      }
+
+      /* ---------- Render 12 Primary Sources ---------- */
+      function renderSources() {
+        $('sourceList').innerHTML = PRIMARY_SOURCES.map(function (s) {
+          return '<a class="source-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">' +
+            '<span><span class="source-idx">[' + s.id + ']</span>' + s.label + '</span>' +
+            '<span style="flex-shrink:0;color:var(--accent-text);">↗</span>' +
+          '</a>';
+        }).join('');
+      }
+
+      function renderAll() {
+        applyThemeAndAccent();
+        applyI18n();
+        renderThesis();
+        renderKpi1();
+        renderMainChart();
+        renderSimulator();
+        renderProducts();
+        renderMoatsAndRadar();
+        renderRetailAndBalance();
+        renderFeed();
+        renderPeers();
+        renderChecklist();
+        renderSources();
+      }
+
+      /* ---------- Event Wiring ---------- */
+      function wireEvents() {
+        // Mobile Sidebar Drawer
+        var sidebar = $('sidebar'), backdrop = $('drawerBackdrop');
+        function setDrawer(open) {
+          sidebar.classList.toggle('open', open);
+          backdrop.classList.toggle('open', open);
+        }
+        $('openDrawerBtn').addEventListener('click', function () { setDrawer(!sidebar.classList.contains('open')); });
+        backdrop.addEventListener('click', function () { setDrawer(false); });
+        $('sidebarNav').querySelectorAll('.nav-item').forEach(function (a) {
+          a.addEventListener('click', function () {
+            $('sidebarNav').querySelectorAll('.nav-item').forEach(function (x) { x.classList.remove('active'); });
+            a.classList.add('active');
+            setDrawer(false);
+          });
+        });
+
+        // Language & 3-Skin Toggle
+        $('langToggleBtn').addEventListener('click', function () {
+          state.lang = isEn() ? 'zh' : 'en';
+          renderAll();
+        });
+        function cycleSkin() {
+          var order = ['light', 'paper', 'dark'];
+          state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+          applyThemeAndAccent();
+        }
+        $('skinToggleBtn').addEventListener('click', cycleSkin);
+        $('sidebarSkinBtn').addEventListener('click', cycleSkin);
+
+        // Accent Picker
+        document.querySelectorAll('[data-accent-pick]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.accent = btn.getAttribute('data-accent-pick');
+            applyThemeAndAccent();
+          });
+        });
+
+        // Top Era Filter Strip
+        $('eraFilterTabs').querySelectorAll('[data-era]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.era = btn.getAttribute('data-era');
+            $('eraFilterTabs').querySelectorAll('[data-era]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            if (state.era === 'fy97') state.kpi1Era = 'FY97';
+            else if (state.era === 'fy07') state.kpi1Era = 'FY07';
+            else if (state.era === 'fy11' || state.era === 'all') state.kpi1Era = 'FY11';
+            $('kpi1EraPills').querySelectorAll('[data-k1]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-k1') === state.kpi1Era); });
+            renderThesis();
+            renderKpi1();
+          });
+        });
+
+        // KPI1 Mini Era Switcher
+        $('kpi1EraPills').querySelectorAll('[data-k1]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.kpi1Era = btn.getAttribute('data-k1');
+            $('kpi1EraPills').querySelectorAll('[data-k1]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderKpi1();
+          });
+        });
+
+        // Main Chart Tabs
+        $('chartViewTabs').querySelectorAll('[data-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.chartView = btn.getAttribute('data-view');
+            state.activeBarIdx = state.chartView === 'segments' ? 0 : (state.chartView === 'turnaround' ? 5 : 4);
+            $('chartViewTabs').querySelectorAll('[data-view]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderMainChart();
+          });
+        });
+
+        // Simulator Presets & Controls
+        $('simPresets').querySelectorAll('[data-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-preset');
+            var pr = PRESETS[key];
+            if (!pr) return;
+            state.sim = { preset: key, principal: pr.principal, years: pr.years, cagr: pr.priceCagr, div: pr.div };
+            $('simPrincipal').value = pr.principal;
+            $('simYears').value = pr.years;
+            $('simCagr').value = pr.priceCagr;
+            $('simDivCheck').checked = pr.div;
+            $('simPresets').querySelectorAll('[data-preset]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderSimulator();
+          });
+        });
+        ['simPrincipal', 'simYears', 'simCagr'].forEach(function (id) {
+          $(id).addEventListener('input', function () {
+            state.sim.principal = Number($('simPrincipal').value) || 10000;
+            state.sim.years = Number($('simYears').value) || 14;
+            state.sim.cagr = Number($('simCagr').value) || 39.3;
+            renderSimulator();
+          });
+        });
+        $('simDivCheck').addEventListener('change', function () {
+          state.sim.div = $('simDivCheck').checked;
+          renderSimulator();
+        });
+
+        // Radar Series Toggles
+        $('radarToggles').querySelectorAll('[data-series]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var s = btn.getAttribute('data-series');
+            state.radarSeries[s] = !state.radarSeries[s];
+            btn.classList.toggle('active', state.radarSeries[s]);
+            renderMoatsAndRadar();
+          });
+        });
+
+        // Balance Tabs
+        $('balanceTabs').querySelectorAll('[data-bal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.balanceTab = btn.getAttribute('data-bal');
+            $('balanceTabs').querySelectorAll('[data-bal]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderRetailAndBalance();
+          });
+        });
+
+        // Feed Tabs
+        $('feedTabs').querySelectorAll('[data-feed]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.feedTab = btn.getAttribute('data-feed');
+            $('feedTabs').querySelectorAll('[data-feed]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderFeed();
+          });
+        });
+
+        // Peer Category Tabs & Search
+        $('peerCatTabs').querySelectorAll('[data-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.peerCat = btn.getAttribute('data-cat');
+            $('peerCatTabs').querySelectorAll('[data-cat]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderPeers();
+          });
+        });
+        $('peerSearch').addEventListener('input', function () {
+          state.peerQuery = $('peerSearch').value;
+          renderPeers();
+        });
+        $('globalSearch').addEventListener('input', function () {
+          state.peerQuery = $('globalSearch').value;
+          $('peerSearch').value = state.peerQuery;
+          renderPeers();
+        });
+        $('globalSearch').addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' && $('globalSearch').value.trim()) {
+            var el = $('sec-peers');
+            if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+
+        // Checklist Bulk Actions
+        $('checkAllBtn').addEventListener('click', function () {
+          state.checks = [true, true, true, true, true, true];
+          safeSet('anan_sj_checklist_v1', JSON.stringify(state.checks));
+          renderChecklist();
+        });
+        $('checkResetBtn').addEventListener('click', function () {
+          state.checks = [false, false, false, false, false, false];
+          safeSet('anan_sj_checklist_v1', JSON.stringify(state.checks));
+          renderChecklist();
+        });
+      }
+
+      wireEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -2981,6 +2981,109 @@
     })();
   </script>
 <!-- PORTAL_MUI_OPT_CSS_END -->
+  <style id="ananHomeHeaderOverrides">
+    /* Exact Homepage Floating Pill Header + Pixel-Parallel Alignment with Sidebar & Main Content */
+    header.mui-appbar.anan-home-header {
+      position: sticky !important;
+      top: 10px !important;
+      z-index: 1150 !important;
+      height: auto !important;
+      padding: 14px var(--portal-detail-gutter, 20px) 0 !important;
+      background: transparent !important;
+      border-bottom: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      pointer-events: none !important;
+    }
+    header.mui-appbar.anan-home-header .header-inner {
+      pointer-events: auto !important;
+      width: 100% !important;
+      max-width: calc(var(--portal-detail-width, 1560px) - var(--portal-detail-gutter, 20px) * 2) !important;
+      height: 58px !important;
+      margin: 0 auto !important;
+      padding: 0 12px 0 16px !important;
+      border-radius: 16px !important;
+      background: var(--hdr-surface) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1px solid var(--hdr-border) !important;
+      box-shadow: var(--hdr-shadow) !important;
+    }
+    /* Match Homepage Pill Controls (override #portalDetailChrome legacy radii & widths) */
+    header.mui-appbar.anan-home-header #langSwitchGroup {
+      border-radius: 999px !important;
+      background: var(--hdr-weak) !important;
+      border: 1px solid var(--hdr-border) !important;
+      padding: 3px !important;
+      height: 34px !important;
+    }
+    header.mui-appbar.anan-home-header #langSwitchGroup button {
+      border-radius: 999px !important;
+      height: 26px !important;
+      padding: 0 9px !important;
+    }
+    header.mui-appbar.anan-home-header #langSwitchGroup button.active {
+      background: var(--hdr-surface-solid) !important;
+      color: var(--hdr-accent) !important;
+    }
+    header.mui-appbar.anan-home-header .quick-search-wrap {
+      width: auto !important;
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    header.mui-appbar.anan-home-header .quick-search-input {
+      width: 176px !important;
+      height: 34px !important;
+      border-radius: 999px !important;
+      background: var(--hdr-weak) !important;
+      border: 1px solid var(--hdr-border) !important;
+      padding: 0 40px 0 30px !important;
+    }
+    header.mui-appbar.anan-home-header .quick-search-input:focus {
+      width: 224px !important;
+      background: var(--hdr-surface-solid) !important;
+      border-color: var(--hdr-accent) !important;
+      box-shadow: 0 0 0 3px var(--hdr-accent-bg) !important;
+    }
+    header.mui-appbar.anan-home-header #sidebarToggleBtn {
+      border-radius: 9px !important;
+      width: 32px !important;
+      height: 32px !important;
+      flex: 0 0 32px !important;
+      background: var(--hdr-weak) !important;
+      border: 1px solid var(--hdr-border) !important;
+      color: var(--hdr-text-sub) !important;
+    }
+    header.mui-appbar.anan-home-header #sidebarToggleBtn:hover {
+      background: var(--hdr-accent-bg) !important;
+      border-color: var(--hdr-accent-border) !important;
+      color: var(--hdr-accent) !important;
+    }
+    /* Keep .layout-shell always parallel with floating header */
+    body.sidebar-collapsed .layout-shell {
+      max-width: var(--portal-detail-width, 1560px) !important;
+    }
+    .layout-shell {
+      padding-top: 20px !important;
+    }
+    @media (max-width: 1080px) {
+      header.mui-appbar.anan-home-header .quick-search-wrap { display: none !important; }
+    }
+    @media (max-width: 720px) {
+      header.mui-appbar.anan-home-header {
+        top: 8px !important;
+        padding: 8px 12px 0 !important;
+      }
+      header.mui-appbar.anan-home-header .header-inner {
+        height: 54px !important;
+        border-radius: 14px !important;
+        padding: 0 10px 0 12px !important;
+        border: 1px solid var(--hdr-border) !important;
+        box-shadow: var(--hdr-shadow) !important;
+      }
+    }
+  </style>
 </head>
 <body>
 <div id="portalDetailBackdrop" aria-hidden="true"></div>

@@ -628,48 +628,78 @@
     .browser-url { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-soft-400); font-family: var(--font-mono); }
     .browser-chrome-icons { display: inline-flex; align-items: center; gap: 10px; color: var(--text-soft-400); }
 
-    .browser-canvas { display: grid; grid-template-columns: 0.92fr 1.18fr 1fr; gap: 16px; padding: 18px 18px 86px; align-items: start; animation: fadeIn 240ms var(--ease-out); }
+    .browser-canvas { display: grid; grid-template-columns: 0.9fr 1.24fr 0.96fr; gap: 15px; padding: 16px 16px 76px; align-items: start; animation: fadeIn 240ms var(--ease-out); }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    .bento-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    .ui-card { background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-regular-xs); }
-    .ui-profile-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 13px; margin-bottom: 10px; border-bottom: 1px solid var(--stroke-soft-200); }
-    .ui-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-lighter); color: var(--primary-base); border: 1px solid var(--primary-alpha-24); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ui-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px; font-size: 0.8125rem; color: var(--text-sub-600); }
-    .ui-menu-row strong { color: var(--text-strong-950); font-family: var(--font-mono); font-size: 0.8rem; }
-    .ui-divider-dashed { border-top: 1px dashed var(--stroke-soft-200); margin: 10px 0; }
-    .ui-action-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); border-radius: 14px; }
+    .bento-col { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+    .ui-card { background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); border-radius: 16px; padding: 15px; box-shadow: 0 2px 8px -4px rgba(14, 18, 27, 0.06); }
+    .ui-profile-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--stroke-soft-200); }
+    .ui-avatar { width: 38px; height: 38px; border-radius: 50%; color: #ffffff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px -4px rgba(14,18,27,0.22); }
+    .ui-pro-chip { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; background: #fff1eb; color: #f2552c; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.04em; flex-shrink: 0; }
+    [data-theme="dark"] .ui-pro-chip { background: rgba(242,85,44,0.18); color: #ff7a55; }
+    .ui-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 4px; font-size: 0.8125rem; color: var(--text-sub-600); cursor: pointer; border-radius: 8px; transition: background 140ms; }
+    .ui-toggle-row:hover { background: var(--bg-weak-50); color: var(--text-strong-950); }
+    .ui-toggle-left { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+    .ui-switch-track { width: 32px; height: 18px; border-radius: 999px; background: var(--bg-soft-200); border: 1px solid var(--stroke-soft-200); position: relative; transition: background 180ms; flex-shrink: 0; }
+    .ui-switch-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 180ms ease; }
+    [data-theme="dark"] .ui-switch-track { background: #f2552c; border-color: #f2552c; }
+    [data-theme="dark"] .ui-switch-track::after { transform: translateX(14px); }
+    .ui-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 5px; font-size: 0.8rem; color: var(--text-sub-600); border-radius: 8px; transition: background 140ms, color 140ms; cursor: pointer; }
+    .ui-menu-row:hover { background: var(--bg-weak-50); color: var(--text-strong-950); }
+    .ui-menu-row-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .ui-menu-row strong { color: var(--text-strong-950); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+    .ui-divider-dashed { border-top: 1px dashed var(--stroke-soft-200); margin: 9px 0; }
+    .ui-action-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 9px 10px; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); border-radius: 14px; }
     .ui-action-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px; border-radius: 8px; border: none; background: transparent; cursor: pointer; color: var(--text-sub-600); font-size: 0.75rem; font-weight: 500; }
     .ui-action-pill:hover { background: var(--bg-weak-50); color: var(--text-strong-950); }
-    .ui-file-badge { width: 34px; height: 38px; border-radius: 8px; background: var(--warning-lighter); color: var(--warning-dark); border: 1px solid var(--orange-alpha-24); font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ui-progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-soft-200); overflow: hidden; margin: 10px 0 8px; }
+    .ui-peek-card { position: relative; text-align: center; padding: 18px 14px 12px; opacity: 0.78; cursor: pointer; }
+    .ui-peek-av { width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #fff; }
+    .ui-file-badge { width: 34px; height: 38px; border-radius: 8px; background: #fff1eb; color: #e54822; border: 1px solid rgba(242,85,44,0.22); font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    [data-theme="dark"] .ui-file-badge { background: rgba(242,85,44,0.16); color: #ff7a55; }
+    .ui-progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--bg-soft-200); overflow: hidden; margin: 9px 0 7px; }
     .ui-progress-fill { height: 100%; border-radius: 999px; background: var(--success-base); }
+    .ui-progress-fill.is-orange { background: #f2552c; }
+    .ui-invite-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ui-circle-ico { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25); display: inline-flex; align-items: center; justify-content: center; color: var(--text-sub-600); flex-shrink: 0; }
+    .ui-invite-bar { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .ui-invite-input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--stroke-soft-200); background: var(--bg-white-0); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: var(--text-soft-400); }
+    .ui-invite-scope { display: inline-flex; align-items: center; gap: 4px; color: var(--text-sub-600); font-size: 0.72rem; white-space: nowrap; }
+    .ui-invite-btn { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--stroke-soft-200); background: var(--bg-white-0); color: var(--text-strong-950); font-size: 0.76rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background 140ms, border-color 140ms; }
+    .ui-invite-btn:hover { background: var(--bg-weak-50); border-color: var(--stroke-sub-300); }
     .ui-mini-chip { padding: 4px 9px; border-radius: 7px; font-size: 0.75rem; font-weight: 500; background: var(--bg-weak-50); color: var(--text-sub-600); border: 1px solid var(--stroke-soft-200); }
     .ui-mini-chip-accent { background: var(--warning-lighter); color: var(--warning-dark); border-color: transparent; }
-    .ui-member-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; padding: 5px; border-radius: 9px; transition: background 140ms; }
+    .ui-member-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; padding: 6px 5px; border-radius: 10px; transition: background 140ms; }
     .ui-member-row:hover { background: var(--bg-weak-50); }
-    .ui-member-av { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ui-center-card { text-align: center; padding: 20px 18px; }
-    .ui-center-icon { width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); display: flex; align-items: center; justify-content: center; color: var(--text-sub-600); }
-    .ui-thesis-box { text-align: left; padding: 11px 12px; border-radius: 10px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.78rem; line-height: 1.58; color: var(--text-sub-600); margin: 12px 0; }
-    .ui-tag-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.72rem; color: var(--text-sub-600); font-weight: 500; }
+    .ui-member-av { width: 32px; height: 32px; border-radius: 50%; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ui-member-perm { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--text-sub-600); white-space: nowrap; }
+    .ui-center-card { text-align: center; padding: 20px 16px 18px; }
+    .ui-center-icon-ring { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); display: flex; align-items: center; justify-content: center; }
+    .ui-center-icon { width: 38px; height: 38px; margin: 0; border-radius: 50%; background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200); box-shadow: 0 2px 6px rgba(14,18,27,0.06); display: flex; align-items: center; justify-content: center; color: var(--text-sub-600); }
+    .ui-field-label { text-align: left; font-size: 0.74rem; font-weight: 500; color: var(--text-strong-950); margin-bottom: 6px; }
+    .ui-field-box { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--stroke-soft-200); background: var(--bg-white-0); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-sub-600); margin-bottom: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .ui-btn-dark-solid { width: 100%; height: 38px; border-radius: 10px; border: none; background: #1c1c1e; color: #ffffff; font-size: 0.82rem; font-weight: 500; cursor: pointer; transition: background 140ms ease, transform 140ms ease; }
+    .ui-btn-dark-solid:hover { background: #2e2e32; }
+    [data-theme="dark"] .ui-btn-dark-solid { background: #ffffff; color: #171717; }
+    .ui-underlined-link { background: none; border: none; padding: 0; color: var(--text-strong-950); font-size: 0.76rem; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .ui-tag-input-box { display: flex; align-items: center; justify-content: space-between; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--stroke-soft-200); background: var(--bg-white-0); font-size: 0.74rem; color: var(--text-soft-400); margin-bottom: 9px; }
+    .ui-tag-chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 7px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.71rem; color: var(--text-sub-600); font-weight: 500; }
 
     .browser-fade-veil {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 138px;
+      position: absolute; left: 0; right: 0; bottom: 0; height: 146px;
       background: linear-gradient(180deg, rgba(255,255,255,0) 0%, color-mix(in srgb, var(--bg-white-0) 92%, transparent) 64%, var(--bg-white-0) 100%);
       pointer-events: none; z-index: 4;
     }
 
     .floating-cta-pill {
-      position: relative; z-index: 6; max-width: 680px; margin: -52px auto 0;
-      padding: 12px 14px 12px 16px; border-radius: 18px; background-color: #1c1c1e; color: #ffffff;
+      position: relative; z-index: 6; max-width: 710px; margin: -56px auto 0;
+      padding: 13px 15px 13px 18px; border-radius: 20px; background-color: #1c1c1e; color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 40px -12px rgba(14, 18, 27, 0.36), 0 4px 12px rgba(14, 18, 27, 0.18);
+      box-shadow: 0 22px 44px -12px rgba(14, 18, 27, 0.4), 0 4px 12px rgba(14, 18, 27, 0.18);
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .floating-cta-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .floating-cta-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
-    .floating-cta-title { font-size: 0.9rem; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .floating-cta-sub { font-size: 0.75rem; color: #a3a3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .floating-cta-icon { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+    .floating-cta-title { font-size: 0.92rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .floating-cta-sub { font-size: 0.76rem; color: #a3a3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* ==========================================================================
        4. EXACT latest image.png: Multi-Page Stacked Coverage Deck
@@ -1731,6 +1761,7 @@
         font-size: 0.875rem; font-weight: 500; cursor: pointer;
       }
       [data-theme="dark"] .dms-explore-btn { background: #ffffff; color: #171717; }
+      .ui-peek-card { display: none; }
 
       /* Section 5 Mobile AlignUI Company & Investor Blocks Grid */
       .cb-head { margin-bottom: 28px; }
@@ -1859,21 +1890,21 @@
             <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="nav-dropdown">
-            <button type="button" class="nav-dd-item" data-open="on-11-blockbuster-products">
+            <button type="button" class="nav-dd-item" data-open="google-12-products">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司产品拆解</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">Google 12 款核心产品商业中枢</span></span>
             </button>
-            <button type="button" class="nav-dd-item" data-open="google-20-executives">
+            <button type="button" class="nav-dd-item" data-open="spcx-20-executives">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span></span><span class="nav-dd-desc" data-i18n="ddExecD">SpaceX 20 位核心高管与董事会</span></span>
             </button>
-            <button type="button" class="nav-dd-item" data-open="altria-corporate-culture">
+            <button type="button" class="nav-dd-item" data-open="brk-48-companies">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">巴菲特 48 家投资公司全景中枢</span></span>
             </button>
-            <button type="button" class="nav-dd-item" data-open="steve-jobs-monograph">
+            <button type="button" class="nav-dd-item" data-open="jobs-quotes-vol1">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
-              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯经典语录与产品哲学档案</span></span>
             </button>
           </div>
         </div>
@@ -1970,10 +2001,10 @@
 
     <div class="fs-body">
       <nav class="fs-nav-list fs-flat" aria-label="全屏导航">
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:0;" data-open="on-11-blockbuster-products"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="fs-row-label" data-i18n="ddCompanyT">公司与产品拆解</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:1;" data-open="google-20-executives"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="fs-row-label" data-i18n="ddExecT">高管全景图谱</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:2;" data-open="altria-corporate-culture"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="fs-row-label" data-i18n="ddCultureT">企业文化与组织</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-        <button type="button" class="fs-flat-row fs-stagger" style="--i:3;" data-open="steve-jobs-monograph"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span class="fs-row-label" data-i18n="ddFrameT">领袖专论与框架</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:0;" data-open="google-12-products"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="fs-row-label" data-i18n="ddCompanyT">公司产品拆解</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:1;" data-open="spcx-20-executives"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="fs-row-label" data-i18n="ddExecT">高管全景图谱</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:2;" data-open="brk-48-companies"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="fs-row-label" data-i18n="ddCultureT">企业文化与组织</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:3;" data-open="jobs-quotes-vol1"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span class="fs-row-label" data-i18n="ddFrameT">领袖专论与框架</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <a class="fs-flat-row fs-stagger" style="--i:4;" href="./blocks.html"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg><span class="fs-row-label" data-i18n="navBlocks">研报库</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <button type="button" class="fs-flat-row fs-stagger" style="--i:5;" data-open="google-12-products"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span class="fs-row-label" data-i18n="resWorkT">Google 12 大产品中枢</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <a class="fs-flat-row fs-stagger" style="--i:6;" href="#coverage" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="fs-row-label" data-i18n="navCoverage">研究覆盖</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
@@ -2064,14 +2095,14 @@
         <div class="showcase-mobile-carousel">
           <div class="smc-left">
             <span class="smc-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
             </span>
             <div style="min-width:0;flex:1;">
               <div class="smc-title-row">
-                <span class="smc-title" id="smc-title">高管全景图谱</span>
-                <span class="badge badge-neutral" id="smc-badge">GOOGL</span>
+                <span class="smc-title" id="smc-title">公司产品拆解</span>
+                <span class="badge badge-orange" id="smc-badge">GOOGL</span>
               </div>
-              <div class="smc-desc" id="smc-desc">20 位核心高管权力版图与资本配置</div>
+              <div class="smc-desc" id="smc-desc">Google 12 款核心产品商业中枢</div>
             </div>
           </div>
           <div class="smc-nav">
@@ -2085,28 +2116,28 @@
         </div>
 
         <div class="showcase-tabs-row" role="tablist">
-          <button type="button" class="showcase-tab" role="tab" data-tab="company">
+          <button type="button" class="showcase-tab is-active" role="tab" data-tab="company">
             <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddCompanyT">公司与产品拆解</span><span class="badge badge-neutral">ONON</span></span>
-            <span class="showcase-tab-desc" data-i18n="ddCompanyD">11 款爆款单品与 66.9% 毛利护城河</span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddCompanyT">公司产品拆解</span><span class="badge badge-neutral">GOOGL</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddCompanyD">Google 12 款核心产品商业中枢</span>
           </button>
 
-          <button type="button" class="showcase-tab is-active" role="tab" data-tab="executive">
+          <button type="button" class="showcase-tab" role="tab" data-tab="executive">
             <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
-            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">GOOGL</span></span>
-            <span class="showcase-tab-desc" data-i18n="ddExecD">20 位核心高管权力版图与资本配置</span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddExecT">高管全景图谱</span><span class="badge badge-orange">SPCX</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddExecD">SpaceX 20 位核心高管与董事会</span>
           </button>
 
           <button type="button" class="showcase-tab" role="tab" data-tab="culture">
             <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">MO</span></span>
-            <span class="showcase-tab-desc" data-i18n="ddCultureD">5,900 人极简架构与 57 年股息复利</span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddCultureT">企业文化与组织</span><span class="badge badge-orange">BRK</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddCultureD">巴菲特 48 家投资公司全景中枢</span>
           </button>
 
           <button type="button" class="showcase-tab" role="tab" data-tab="framework">
             <span class="showcase-tab-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-orange">AAPL</span></span>
-            <span class="showcase-tab-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span>
+            <span class="showcase-tab-title-row"><span class="showcase-tab-title" data-i18n="ddFrameT">领袖专论与框架</span><span class="badge badge-orange">JOBS</span></span>
+            <span class="showcase-tab-desc" data-i18n="ddFrameD">乔布斯经典语录与产品哲学档案</span>
           </button>
         </div>
 
@@ -2114,7 +2145,7 @@
           <div class="browser-window">
             <div class="browser-chrome">
               <span class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></span>
-              <span class="browser-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="browser-url-text">anan.research/googl/20-executives</span></span>
+              <span class="browser-url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="browser-url-text">anan.research/reports/drv_google_09.html</span></span>
               <span class="browser-chrome-icons"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
             </div>
             <div id="browser-canvas-mount"></div>
@@ -2125,8 +2156,8 @@
             <div class="floating-cta-left">
               <span class="floating-cta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
               <div style="min-width:0;">
-                <div class="floating-cta-title" id="pill-title">Alphabet &amp; Google 20 大核心高管全景研报</div>
-                <div class="floating-cta-sub" id="pill-sub">完整 6 大章节 · 20 位高管档案与单季 $513.6 亿 CapEx 沙盘</div>
+                <div class="floating-cta-title" id="pill-title">Alphabet &amp; Google 全线 12 款核心产品商业中枢</div>
+                <div class="floating-cta-sub" id="pill-sub">Search · YouTube · Ads · Cloud · Gemini · Waymo 一站式交互研报</div>
               </div>
             </div>
             <button type="button" class="btn btn-fancy-orange btn-sm" id="pill-cta-btn">
@@ -2457,112 +2488,185 @@
   <script>
     (function () {
       const SHOWCASE = {
-        executive: {
-          url: 'anan.research/googl/20-executives', articleId: 'google-20-executives',
-          libraryUrl: './google-executives.html?company=google', secondaryOpen: 'google-culture-org',
-          pillTitle: 'Alphabet & Google 20 大核心高管全景研报',
-          pillSub: '完整 6 大章节 · 20 位高管权力图谱与单季 $513.6 亿 CapEx 资本配置沙盘',
-          ctaLabel: '阅读研报 · GOOGL',
-          profile: { av: 'SP', name: 'Sundar Pichai', sub: 'Alphabet & Google CEO', tag: 'GOOGL', tagClass: 'badge-orange' },
-          metrics: [
-            { label: 'Q3 2026 合并营收', val: '$127.58B (+25%)' },
-            { label: '集团营业利润率', val: '31.8% ($40.58B)' },
-            { label: '组织架构特征', val: '无 COO · 20.4万人' },
-            { label: '新三年最高激励', val: '$692M (TSR挂钩)' }
-          ],
-          footVersion: 'v2.6 · SEC 10-Q & DEF 14A',
-          progressCard: { code: 'CAPEX', title: '谷歌商业模式架构深度拆解', status: '已完成拆解', pct: 88, sub: '单季 $513.6 亿 CapEx 首次反超经营现金流', chip1: '自研 TPU 集群', chip2: '全栈 AI 转型', open: 'google-biz-model' },
-          listCard: {
-            title: '核心权力中枢高管与研报', sub: '点击直达对应已上传深度分析页面',
-            rows: [
-              { av: 'AA', name: 'Anat Ashkenazi · 20 大高管图谱', sub: 'CFO · 资本配置与折旧纪律', role: '高管研报', open: 'google-20-executives' },
-              { av: 'DH', name: '全线 12 款核心产品商业中枢', sub: 'Search · YouTube · Cloud · Gemini', role: '产品研报', open: 'google-12-products' },
-              { av: 'TK', name: 'Alphabet 商业模式架构拆解', sub: '算力变现与搜索广告双轮护城河', role: '商业模式', open: 'google-biz-model' },
-              { av: 'RP', name: '谷歌未来十年（2026–2032）战略', sub: 'AI 基础设施周期与 Other Bets', role: '长期战略', open: 'google-future-strategy' }
-            ]
-          },
-          centerCard: { title: '核心研究结论', sub: '不设 COO 架构下的全栈 AI 执行力检验', thesis: '皮查伊通过扁平事业群直管与自研 TPU 算力底座，在单季 $513.6 亿资本开支爬坡期依然维持 31.8% 营业利润率。', btnLabel: '打开 20 大高管深度研报', secondary: '阅读谷歌企业文化与组织架构研报 →' },
-          tags: ['GOOGL', '高管全景', '无 COO', '全栈 AI', '资本配置', 'DEF 14A']
-        },
         company: {
-          url: 'anan.research/onon/11-blockbuster-products', articleId: 'on-11-blockbuster-products',
-          libraryUrl: './google-executives.html?company=on', secondaryOpen: 'on-biz-model',
-          pillTitle: '昂跑 On Holding (ONON) 11 大核心爆款产品研报',
-          pillSub: 'Cloud 6 常青宇宙 · 单品商业经济学如何托举 66.9% 集团毛利率',
-          ctaLabel: '阅读研报 · ONON',
-          profile: { av: 'ON', name: 'On Holding 昂跑', sub: 'NYSE: ONON · 瑞士运动品牌', tag: '66.9% GM', tagClass: 'badge-green' },
+          url: 'anan.research/reports/drv_google_09.html',
+          reportUrl: './reports/drv_google_09.html',
+          articleId: 'google-12-products',
+          libraryUrl: './google-executives.html?company=google',
+          pillTitle: 'Alphabet & Google 全线 12 款核心产品商业中枢',
+          pillSub: 'Search · YouTube · Ads · Cloud · Gemini · Waymo 一站式交互研报',
+          ctaLabel: '阅读研报 - GOOGL',
+          profile: { av: 'GG', avBg: 'linear-gradient(135deg,#4285f4,#2563eb)', name: 'Google 12 大产品中枢', sub: 'Alphabet Inc. · GOOGL', tag: 'PRO' },
           metrics: [
-            { label: '集团综合毛利率', val: '66.9% (行业领先)' },
-            { label: '主力零售价格带', val: '$160 – $180' },
-            { label: 'Cloud 6 前掌拓宽', val: '89.5 → 96.4mm' },
-            { label: 'RTINGS 稳定/耐磨', val: '9.0/10 · 0.5mm' }
+            { icon: 'chart', label: 'Q3 搜索营收', val: '$63.35B (+12%)' },
+            { icon: 'globe', label: '传统搜索份额', val: '91.05%' },
+            { icon: 'spark', label: 'AI Overviews', val: '2.5B+ 月活' }
           ],
-          footVersion: 'v2.6 · 11 款主力单品拆解',
-          progressCard: { code: 'SKU', title: '昂跑商业模式架构深度拆解', status: '高全价率验证', pct: 92, sub: '66.9% 毛利率 · 严控渠道折扣与 DTC 占比跃升', chip1: '常青 SKU 矩阵', chip2: '提价锚点 $160+', open: 'on-biz-model' },
+          actionAdd: '打开 12 款产品中枢',
+          actionLib: '查看谷歌全集 (10 篇)',
+          footVersion: 'v2.6 · Alphabet Q3 2026 10-Q',
+          peek: { av: 'GM', avBg: 'linear-gradient(135deg,#8b5cf6,#6366f1)', name: 'Gemini 4 & Waymo', sub: '全栈 AI 算力 · 自动驾驶' },
+          progressCard: { code: 'HUB', title: 'Google_12_Products_Hub.html', pctLabel: '12/12', pct: 86, sub: '年化 $2,534B 搜索现金牛 · 85.4% 交易意图垄断份额' },
           listCard: {
-            title: '核心爆款产品与全景研报', sub: '点击直达昂跑已上传深度分析页面',
+            title: 'Google 12 款核心产品矩阵',
+            sub: '涵盖搜索、视频、广告、云服务与端侧生态',
+            inputPlaceholder: 'reports/drv_google_09.html',
+            inputScope: '12 款可切',
+            inputBtn: '直达研报',
+            sectionLabel: '核心旗舰产品拆解',
             rows: [
-              { av: 'C6', name: 'Cloud 6 与 11 大爆款矩阵', sub: '免系带一脚蹬心智 · $160–$180', role: '产品研报', open: 'on-11-blockbuster-products' },
-              { av: 'BM', name: 'On Holding 商业模式深度拆解', sub: '高全价率纪律与 66.9% 毛利密码', role: '商业模式', open: 'on-biz-model' },
-              { av: 'LS', name: '2026–2032 未来战略与增长曲线', sub: 'LightSpray 自动化喷织与多场景扩张', role: '未来战略', open: 'on-future-strategy' },
-              { av: 'EX', name: '18 大核心高管与董事会全景', sub: '创始人联席共治与全球执行梯队', role: '高管图谱', open: 'on-18-executives' }
-            ]
+              { av: 'SR', avBg: '#e8f0fe', avColor: '#1a73e8', name: 'Google Search & AI Mode', sub: '单季 $63.35B (+12.0%) · 91.05% 份额', role: '搜索中枢' },
+              { av: 'YT', avBg: '#fee2e2', avColor: '#dc2626', name: 'YouTube 视频帝国', sub: '年化 $60B+ · 客厅 CTV 绝对第一', role: '视频生态' },
+              { av: 'GC', avBg: '#dcfce7', avColor: '#15803d', name: 'Google Cloud & Gemini', sub: '年化 $38.7B+ · 自研 TPU 成本壁垒', role: '算力云' }
+            ],
+            bottomLinkTitle: '公开免费交互式研报中枢',
+            bottomLinkSub: '点击任意卡片即刻进入 12 款产品完整拆解页'
           },
-          centerCard: { title: '单品商业经济学', sub: '把爆品沉淀为跨越十年的常青树', thesis: '昂跑通过 Cloud 6 宽楦人体工学升级、严苛批发准入与高全价销售纪律，将集团毛利率稳稳托举至 66.9%。', btnLabel: '打开 11 大爆款深度研报', secondary: '阅读昂跑商业模式架构深度拆解 →' },
-          tags: ['ONON', 'Cloud 6', '66.9% 毛利', '高全价率', '品牌定价权', 'DTC']
+          centerCard: {
+            title: '搜索印钞机的自我革命',
+            sub: 'Query Fan-Out × 实时购物图谱混合引擎',
+            fieldLabel: '研报直达路径',
+            fieldVal: 'reports/drv_google_09.html',
+            btnLabel: '打开 Google 12 产品中枢',
+            prompt: '想浏览谷歌全部深度研究？',
+            secondary: '查看谷歌 10 篇研报全集'
+          },
+          tags: ['Search $253B', 'AIO 2.5B', 'YouTube', 'TPU 算力']
+        },
+        executive: {
+          url: 'anan.research/reports/drv_spcx_06.html',
+          reportUrl: './reports/drv_spcx_06.html',
+          articleId: 'spcx-20-executives',
+          libraryUrl: './google-executives.html?company=spcx',
+          pillTitle: 'SpaceX (SPCX) 20 大核心高管与董事会全景中枢',
+          pillSub: 'Musk · Shotwell · Johnsen · Hughes · Edwards 等 20 位领袖深度解构',
+          ctaLabel: '阅读研报 - SPCX',
+          profile: { av: 'EM', avBg: 'linear-gradient(135deg,#1e293b,#4f46e5)', name: 'Elon Musk · SpaceX', sub: '20 大核心高管与董事会', tag: 'PRO' },
+          metrics: [
+            { icon: 'chart', label: '三栖帝国估值', val: '$1.77T' },
+            { icon: 'globe', label: '组织团队规模', val: '2.26 万人' },
+            { icon: 'spark', label: '高管档案覆盖', val: '20 位核心领袖' }
+          ],
+          actionAdd: '打开 20 大高管中枢',
+          actionLib: '查看 SpaceX 全集 (6 篇)',
+          footVersion: 'v2.6 · SpaceX 权力版图档案',
+          peek: { av: 'GS', avBg: 'linear-gradient(135deg,#0ea5e9,#2563eb)', name: 'Gwynne Shotwell', sub: '总裁兼 COO · 商业发射操盘手' },
+          progressCard: { code: 'EXEC', title: 'SpaceX_20_Executives_Hub.html', pctLabel: '20/20', pct: 92, sub: '从百万美元火箭赌注到「航天+连接+超级智能」三栖架构' },
+          listCard: {
+            title: 'SpaceX 核心高管与董事会图谱',
+            sub: '无中间官僚层级 · 第一性原理与高频执行梯队',
+            inputPlaceholder: 'reports/drv_spcx_06.html',
+            inputScope: '20 位可切',
+            inputBtn: '直达研报',
+            sectionLabel: '核心权力中枢人物',
+            rows: [
+              { av: 'EM', avBg: '#ede9fe', avColor: '#6d28d9', name: '埃隆·马斯克 (Elon Musk)', sub: 'CEO & 首席工程师 · 战略与资本统筹', role: '一号位' },
+              { av: 'GS', avBg: '#e0f2fe', avColor: '#0369a1', name: '格温·肖特韦尔 (Shotwell)', sub: '总裁 & COO · Falcon/Starlink 商业落地', role: '核心二号' },
+              { av: 'BJ', avBg: '#fef3c7', avColor: '#b45309', name: 'Bret Johnsen & 工程梯队', sub: 'CFO 与星舰/星链/龙飞船一线领袖', role: '高管团队' }
+            ],
+            bottomLinkTitle: '完整履历与股权绑定分析',
+            bottomLinkSub: '含四大领导力支柱与航天/AI 横向对比矩阵'
+          },
+          centerCard: {
+            title: '三栖帝国的权力枢纽',
+            sub: '用高频现金牛反哺极限前沿的组织范式',
+            fieldLabel: '研报直达路径',
+            fieldVal: 'reports/drv_spcx_06.html',
+            btnLabel: '打开 SpaceX 20 高管中枢',
+            prompt: '想浏览 SpaceX 全部深度研究？',
+            secondary: '查看 SpaceX 6 篇研报全集'
+          },
+          tags: ['Elon Musk', 'Shotwell', '第一性原理', 'Starlink']
         },
         culture: {
-          url: 'anan.research/mo/corporate-culture', articleId: 'altria-corporate-culture',
-          libraryUrl: './google-executives.html?company=altria', secondaryOpen: 'altria-10-products',
-          pillTitle: '奥驰亚 Altria (MO) 企业文化与组织架构研报',
-          pillSub: '5,900 人极简控股中台 · 人均创收 $341 万与连续 57 年 61 次加息奇迹',
-          ctaLabel: '阅读研报 · MO',
-          profile: { av: 'MO', name: 'Altria Group 奥驰亚', sub: 'NYSE: MO · 防御型现金牛', tag: '57Y DIV', tagClass: 'badge-orange' },
+          url: 'anan.research/reports/drv_brk_02.html',
+          reportUrl: './reports/drv_brk_02.html',
+          articleId: 'brk-48-companies',
+          libraryUrl: './google-executives.html?company=brk',
+          pillTitle: '巴菲特 48 家投资公司全景深度研报中枢',
+          pillSub: '苹果 · 运通 · 谷歌 · 可口可乐 · 日本五大商社 · 喜诗糖果 · 比亚迪全覆盖',
+          ctaLabel: '阅读研报 - BRK',
+          profile: { av: 'WB', avBg: 'linear-gradient(135deg,#059669,#047857)', name: '巴菲特 48 家公司中枢', sub: 'Berkshire Hathaway · BRK', tag: 'PRO' },
           metrics: [
-            { label: '集团员工总数', val: '5,900 人 (极简)' },
-            { label: 'FY25 人均创收', val: '$3.41M / 人' },
-            { label: '调整后 OCI 率', val: '62.4%' },
-            { label: '连续股息增长', val: '57 年 · 61 次' }
+            { icon: 'chart', label: '第一重仓苹果', val: '$75.9B (25%)' },
+            { icon: 'globe', label: '苹果 FY25 营收', val: '$416.2B' },
+            { icon: 'spark', label: '标的中枢覆盖', val: '48 家经典企业' }
           ],
-          footVersion: 'v2.6 · FY2025 10-K & 2026 Q3',
-          progressCard: { code: 'DIV', title: '奥驰亚 10 大爆款产品矩阵中枢', status: '连续 57 年加息', pct: 96, sub: '年化股息 $4.44/股 · 62.4% 调整后 OCI 利润率', chip1: '控股+共享中台', chip2: '无烟双轨转型', open: 'altria-10-products' },
+          actionAdd: '打开 48 家公司中枢',
+          actionLib: '查看伯克希尔档案 (2 篇)',
+          footVersion: 'v2.6 · BRK 13F & 股东信核验',
+          peek: { av: 'AX', avBg: 'linear-gradient(135deg,#0284c7,#1d4ed8)', name: 'American Express', sub: '美国运通 · 百年支付网络复利' },
+          progressCard: { code: '13F', title: 'Buffett_48_Companies_Hub.html', pctLabel: '48/48', pct: 95, sub: '护城河 × 资本配置双维审视 · 内置股东盈余复利推演器' },
           listCard: {
-            title: '运营子公司与转型研报矩阵', sub: '点击直达奥驰亚文化与产品深度分析',
+            title: '巴菲特 48 家核心持仓公司矩阵',
+            sub: '跨越半个世纪的超级消费品、金融与能源复利版图',
+            inputPlaceholder: 'reports/drv_brk_02.html',
+            inputScope: '48 家可切',
+            inputBtn: '直达研报',
+            sectionLabel: '核心代表战役拆解',
             rows: [
-              { av: 'PM', name: 'Philip Morris USA · 企业文化研报', sub: '5,900 人极简架构与强定价权现金牛', role: '企业文化', open: 'altria-corporate-culture' },
-              { av: 'HX', name: '10 大爆款产品矩阵商业中枢', sub: 'Marlboro · on! · Black & Mild 全拆解', role: '产品研报', open: 'altria-10-products' },
-              { av: 'NJ', name: 'NJOY / Ploom 合规期权矩阵', sub: '无烟双轨转型与 FDA 监管护城河', role: '产品研报', open: 'altria-10-products' },
-              { av: 'US', name: 'USSTC 与 57 年股息复利纪律', sub: '62.4% OCI 利润率与股东回报复盘', role: '企业文化', open: 'altria-corporate-culture' }
-            ]
+              { av: 'AP', avBg: '#f3f4f6', avColor: '#111827', name: '苹果公司 Apple (AAPL)', sub: '$75.90B 持仓 · 史上最大单笔美元盈利', role: '第一重仓' },
+              { av: 'KO', avBg: '#fee2e2', avColor: '#b91c1c', name: '可口可乐 & 美国运通', sub: '超级消费心智垄断与永续特许经营权', role: '永续持有' },
+              { av: 'JP', avBg: '#dcfce7', avColor: '#15803d', name: '日本五大商社 & 喜诗糖果', sub: '日元低息融资套利与极高 ROIC 典范', role: '经典战役' }
+            ],
+            bottomLinkTitle: '完整 8 大研究章节与核查清单',
+            bottomLinkSub: '涵盖持仓脉络、护城河拆解、回购复利与巴菲特箴言'
           },
-          centerCard: { title: '组织文化与资本纪律', sub: 'Moving Beyond Smoking 与极致人效平衡', thesis: '以仅 5,900 人架构创造 $1.18M 人均净利，将 FDA 严监管门槛转化为护城河，连续 57 年诚实返还股东现金。', btnLabel: '打开奥驰亚文化深度研报', secondary: '阅读奥驰亚 10 大爆款产品矩阵中枢 →' },
-          tags: ['MO', '企业文化', '57 年加息', '人均 $3.41M', 'FDA 壁垒', '高股息']
+          centerCard: {
+            title: '护城河 × 资本配置纪律',
+            sub: '时间如何长期奖励具备定价权的好生意',
+            fieldLabel: '研报直达路径',
+            fieldVal: 'reports/drv_brk_02.html',
+            btnLabel: '打开巴菲特 48 家公司中枢',
+            prompt: '想查看伯克希尔治理文化？',
+            secondary: '查看伯克希尔专题档案'
+          },
+          tags: ['BRK 48家', 'Apple $75.9B', '经济商誉', '回购复利']
         },
         framework: {
-          url: 'anan.research/jobs/steve-jobs-and-framework', articleId: 'steve-jobs-monograph',
-          libraryUrl: './google-executives.html?company=jobs', secondaryOpen: 'framework-fcf-compounding',
-          pillTitle: '史蒂夫·乔布斯专论 & 价值投资核心框架',
-          pillSub: 'Apple 2×2 救亡四宫格、2.2% 极简研发杠杆与自由现金流安全边际方法论',
-          ctaLabel: '阅读专论 · JOBS',
-          profile: { av: 'SJ', name: 'Steve Jobs (1955–2011)', sub: 'Apple / Pixar / NeXT 商业复盘', tag: '115× 市值', tagClass: 'badge-blue' },
+          url: 'anan.research/reports/drv_apple_01.html',
+          reportUrl: './reports/drv_apple_01.html',
+          articleId: 'jobs-quotes-vol1',
+          libraryUrl: './google-executives.html?company=apple',
+          pillTitle: '乔布斯经典语录 · 第一卷（人生哲学与产品审美）',
+          pillSub: '16 条权威原话 · 创造哲学五阶沙盘 · 打造伟大产品 8 项自检清单',
+          ctaLabel: '阅读专论 - JOBS',
+          profile: { av: 'SJ', avBg: 'linear-gradient(135deg,#27272a,#52525b)', name: '史蒂夫·乔布斯 · 卷一', sub: 'Apple · NeXT · Pixar', tag: 'PRO' },
           metrics: [
-            { label: '二次执掌市值跃升', val: '$3B → $350B' },
-            { label: 'FY11 营收 / 净利', val: '$108.2B / $25.9B' },
-            { label: '极简研发费率杠杆', val: '仅 2.2% 营收' },
-            { label: '零负债现金储备池', val: '$81.6B (FY11)' }
+            { icon: 'chart', label: '本卷权威原话', val: '16 条典藏原话' },
+            { icon: 'globe', label: '创造哲学沙盘', val: '5 阶完整闭环' },
+            { icon: 'spark', label: '伟大产品自检', val: '8 项核查清单' }
           ],
-          footVersion: 'v2.6 · SEC 10-K (1997–2011)',
-          progressCard: { code: '10-K', title: '巴菲特 · 财报洞察与商业周期', status: '全栈闭环验证', pct: 100, sub: '2×2 产品聚焦 + 单一损益表 + 专家治企操作系统', chip1: 'Pixar $7.4B', chip2: '450+ 核心专利', open: 'framework-fcf-compounding' },
+          actionAdd: '打开乔布斯语录卷一',
+          actionLib: '查看苹果与乔布斯全集',
+          footVersion: 'v2.6 · 思想与语录档案馆 Vol.01',
+          peek: { av: 'WW', avBg: 'linear-gradient(135deg,#f97316,#ea580c)', name: 'Whole Widget 闭环', sub: '软硬件一体化底层护城河' },
+          progressCard: { code: 'VOL', title: 'Steve_Jobs_Quotes_Vol01.html', pctLabel: '16/16', pct: 100, sub: '设计是产品如何运作 · 专注是对一千个好点子说「不」' },
           listCard: {
-            title: '关联专论与投资大师长文', sub: '点击任意篇目直接跳转对应已上传研报',
+            title: '乔布斯创造哲学与核心研究模块',
+            sub: '从内心热爱、审美洁癖到极简交付的底层产品心法',
+            inputPlaceholder: 'reports/drv_apple_01.html',
+            inputScope: 'Vol.01 开篇',
+            inputBtn: '直达研报',
+            sectionLabel: '卷一核心主题拆解',
             rows: [
-              { av: 'SJ', name: '史蒂夫·乔布斯深度商业研报', sub: 'Whole Widget 全栈闭环与 2.2% 研发杠杆', role: '人物传记', open: 'steve-jobs-monograph' },
-              { av: 'CM', name: '查理·芒格 · 品牌定价与组织文化', sub: '潮汐游泳、护城河与组织文化复利', role: '投资大师', open: 'framework-people-culture-moat' },
-              { av: 'WB', name: '巴菲特 · 财报洞察、杠杆与周期', sub: '自由现金流、债务纪律与安全边际', role: '财报分析', open: 'framework-fcf-compounding' }
-            ]
+              { av: '01', avBg: '#f3f4f6', avColor: '#18181b', name: '设计是产品如何运作', sub: '产品审美与四层底层护城河深度对照', role: '产品哲学' },
+              { av: '02', avBg: '#fff1eb', avColor: '#ea580c', name: '专注就是对好点子说「不」', sub: '极简减法艺术与 8 项伟大产品自检清单', role: '专注极简' },
+              { av: '03', avBg: '#e0e7ff', avColor: '#4338ca', name: 'Stay Hungry, Stay Foolish', sub: '16 条权威原话精粹与三大认知误区压测', role: '原话典藏' }
+            ],
+            bottomLinkTitle: '交互式五阶沙盘与自检图表',
+            bottomLinkSub: '涵盖 1955–2011 Apple / NeXT / Pixar 生平权威信源'
           },
-          centerCard: { title: '“乔布斯法则”与减法艺术', sub: '决定不做什么，与决定做什么同样重要', thesis: '1997 年回归苹果砍掉 70% 产品线聚焦 2×2 四宫格，以 2.2% 极简研发费率撬动全球最高零售坪效。', btnLabel: '打开乔布斯商业专论', secondary: '阅读巴菲特财报洞察与估值框架 →' },
-          tags: ['JOBS', '乔布斯', 'Whole Widget', '2×2 聚焦', 'ROIC', '安全边际']
+          centerCard: {
+            title: '伟大产品的底层法则',
+            sub: '唯有热爱与极简专注，才能成就伟大作品',
+            fieldLabel: '研报直达路径',
+            fieldVal: 'reports/drv_apple_01.html',
+            btnLabel: '打开乔布斯语录第一卷',
+            prompt: '想阅读更多苹果与乔布斯专论？',
+            secondary: '查看苹果与乔布斯全部档案'
+          },
+          tags: ['Steve Jobs', '产品设计', '专注减法', '16 条原话']
         }
       };
 
@@ -2642,6 +2746,9 @@
         'steve-jobs-monograph': './reports/steve_jobs_1955_2011_15.html',
         'costco-12-segments': './reports/drv_cost_01.html',
         'costco-24-executives': './reports/drv_cost_02.html',
+        'spcx-20-executives': './reports/drv_spcx_06.html',
+        'brk-48-companies': './reports/drv_brk_02.html',
+        'jobs-quotes-vol1': './reports/drv_apple_01.html',
         'framework-people-culture-moat': './reports/munger_vol_11.html',
         'framework-fcf-compounding': './reports/drv_buffett_10.html'
       };
@@ -2706,10 +2813,10 @@
           navCoverage: '研究覆盖',
           navPrinciples: '公司档案',
           navResources: '更多档案',
-          ddCompanyT: '公司与产品拆解', ddCompanyD: '11 大爆款矩阵与 66.9% 毛利经济学',
-          ddExecT: '高管全景图谱', ddExecD: '20 大核心高管权力版图与资本配置',
-          ddCultureT: '企业文化与组织', ddCultureD: '5,900 人极简中台与 57 年股息复利',
-          ddFrameT: '领袖专论与框架', ddFrameD: '乔布斯全栈闭环与自由现金流估值',
+          ddCompanyT: '公司产品拆解', ddCompanyD: 'Google 12 款核心产品商业中枢',
+          ddExecT: '高管全景图谱', ddExecD: 'SpaceX 20 位核心高管与董事会',
+          ddCultureT: '企业文化与组织', ddCultureD: '巴菲特 48 家投资公司全景中枢',
+          ddFrameT: '领袖专论与框架', ddFrameD: '乔布斯经典语录与产品哲学档案',
           resWorkT: 'Google 12 大产品中枢', resWorkD: 'Search · YouTube · Cloud · Gemini 全景商业拆解',
           resSubT: 'Costco FY2026 财报拆解', resSubD: '$303.15B 全产品与服务 12 大板块深度研报中枢',
           resValT: '估值与复利模型', resValD: '巴菲特财报洞察、债务杠杆与安全边际',
@@ -2761,10 +2868,10 @@
           navCoverage: 'Coverage',
           navPrinciples: 'Companies',
           navResources: 'Archive',
-          ddCompanyT: 'Company & Products', ddCompanyD: '11 blockbuster SKUs & 66.9% gross margin moat',
-          ddExecT: 'Executive Profiles', ddExecD: '20 core Alphabet leaders & capital allocation',
-          ddCultureT: 'Corporate Culture', ddCultureD: '5,900-staff lean hub & 57-year dividend streak',
-          ddFrameT: 'Founders & Framework', ddFrameD: 'Steve Jobs whole-widget & FCF valuation',
+          ddCompanyT: 'Product Breakdown', ddCompanyD: 'Google 12 flagship products commercial hub',
+          ddExecT: 'Executive Profiles', ddExecD: 'SpaceX 20 senior executives & board map',
+          ddCultureT: 'Culture & Holdings', ddCultureD: 'Buffett 48 investment companies hub',
+          ddFrameT: 'Founders & Quotes', ddFrameD: 'Steve Jobs Vol.1 design & focus archive',
           resWorkT: 'Google 12 Products Hub', resWorkD: 'Interactive commercial hub for Search, Cloud & Gemini',
           resSubT: 'Costco FY2026 Deep Dive', resSubD: '$303.15B 12-segment financial & product breakdown',
           resValT: 'FCF Valuation Model', resValD: 'Buffett financial insights & margin of safety',
@@ -2838,7 +2945,7 @@
 
       const state = {
         lang: safeGet('anan_lang', 'zh'),
-        activeTab: 'executive',
+        activeTab: 'company',
         deckCompany: 'biz',
         deckPageIdx: 0,
         codeTab: 'globals',
@@ -3065,10 +3172,10 @@
         const isEn = state.lang === 'en';
         const dict = I18N[state.lang] || I18N.zh;
         const tabMeta = {
-          company: { t: dict.ddCompanyT, d: dict.ddCompanyD, tag: 'ONON' },
-          executive: { t: dict.ddExecT, d: dict.ddExecD, tag: 'GOOGL' },
-          culture: { t: dict.ddCultureT, d: dict.ddCultureD, tag: 'MO' },
-          framework: { t: dict.ddFrameT, d: dict.ddFrameD, tag: 'AAPL' }
+          company: { t: dict.ddCompanyT, d: dict.ddCompanyD, tag: 'GOOGL' },
+          executive: { t: dict.ddExecT, d: dict.ddExecD, tag: 'SPCX' },
+          culture: { t: dict.ddCultureT, d: dict.ddCultureD, tag: 'BRK' },
+          framework: { t: dict.ddFrameT, d: dict.ddFrameD, tag: 'JOBS' }
         }[tabKey];
         if (tabMeta) {
           const smcT = document.getElementById('smc-title');
@@ -3082,65 +3189,188 @@
         document.getElementById('browser-url-text').textContent = d.url;
         document.getElementById('pill-title').textContent = d.pillTitle;
         document.getElementById('pill-sub').textContent = d.pillSub;
-        document.getElementById('pill-cta-label').textContent = isEn ? `Read Report · ${d.profile.tag}` : d.ctaLabel;
-        document.getElementById('pill-cta-btn').onclick = () => openArticle(d.articleId);
+        document.getElementById('pill-cta-label').textContent = isEn ? `Explore - ${tabMeta ? tabMeta.tag : 'PRO'}` : d.ctaLabel;
+        document.getElementById('pill-cta-btn').onclick = () => openReportUrl(d.reportUrl);
+
+        const metricIcons = {
+          chart: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+          globe: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg>`,
+          spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9"/></svg>`
+        };
 
         document.getElementById('browser-canvas-mount').innerHTML = `
           <div class="browser-canvas">
+            <!-- Left Column (Mirrors Profile + Dark Mode Toggle + Nav Menu + Social Bar + Peek Card) -->
             <div class="bento-col">
-              <div class="ui-card" style="cursor:pointer;" data-open="${d.articleId}">
-                <div class="ui-profile-head">
+              <div class="ui-card">
+                <div class="ui-profile-head" style="cursor:pointer;" data-open-url="${d.reportUrl}">
                   <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                    <span class="ui-avatar">${d.profile.av}</span>
-                    <div style="min-width:0;"><div style="font-size:0.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.profile.name}</div><div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.profile.sub}</div></div>
+                    <span class="ui-avatar" style="background:${d.profile.avBg};">${d.profile.av}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-strong-950);">${d.profile.name}</div>
+                      <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.profile.sub}</div>
+                    </div>
                   </div>
-                  <span class="badge ${d.profile.tagClass}">${d.profile.tag}</span>
+                  <span class="ui-pro-chip">${d.profile.tag}</span>
                 </div>
-                <div>${d.metrics.map(m => `<div class="ui-menu-row"><span>${m.label}</span><strong class="tabular-nums">${m.val}</strong></div>`).join('')}</div>
+
+                <div class="ui-toggle-row" data-toggle-dark role="button" tabindex="0">
+                  <span class="ui-toggle-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>${isEn ? 'Dark Mode' : '暗夜模式'}</span>
+                  </span>
+                  <span class="ui-switch-track" aria-hidden="true"></span>
+                </div>
+
                 <div class="ui-divider-dashed"></div>
-                <div class="paragraph-xs font-mono" style="color:var(--text-soft-400);">${d.footVersion}</div>
+
+                <div>
+                  ${d.metrics.map(m => `
+                    <div class="ui-menu-row" data-open-url="${d.reportUrl}">
+                      <span class="ui-menu-row-left">${metricIcons[m.icon] || ''}<span>${m.label}</span></span>
+                      <strong class="tabular-nums">${m.val}</strong>
+                    </div>`).join('')}
+                </div>
+
+                <div class="ui-divider-dashed"></div>
+
+                <div class="ui-menu-row" data-open-url="${d.reportUrl}">
+                  <span class="ui-menu-row-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>${d.actionAdd}</span>
+                  </span>
+                </div>
+                <div class="ui-menu-row" data-open-url="${d.libraryUrl}">
+                  <span class="ui-menu-row-left">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>${d.actionLib}</span>
+                  </span>
+                </div>
+
+                <div style="margin-top:8px;padding:0 5px;" class="paragraph-xs font-mono">${d.footVersion}</div>
               </div>
+
               <div class="ui-action-strip">
-                <button type="button" class="ui-action-pill" data-open="${d.articleId}">${isEn ? '♡ Save' : '♡ 收藏'}</button>
-                <button type="button" class="ui-action-pill" data-open="${d.articleId}">${isEn ? '▤ Index' : '▤ 章节'}</button>
+                <button type="button" class="ui-action-pill" data-open-url="${d.reportUrl}">${isEn ? '♡ Save' : '♡ 收藏'}</button>
+                <button type="button" class="ui-action-pill" data-open-url="${d.reportUrl}">${isEn ? '▤ Chapters' : '▤ 目录'}</button>
                 <button type="button" class="ui-action-pill" data-toast-copy="${d.url}">${isEn ? '↗ Share' : '↗ 分享'}</button>
               </div>
+
+              <div class="ui-card ui-peek-card" data-open-url="${d.reportUrl}">
+                <div class="ui-peek-av" style="background:${d.peek.avBg};">${d.peek.av}</div>
+                <div style="font-size:0.84rem;font-weight:600;color:var(--text-strong-950);">${d.peek.name}</div>
+                <div class="paragraph-xs" style="margin-top:2px;">${d.peek.sub}</div>
+              </div>
             </div>
+
+            <!-- Middle Column (Mirrors Coral File Progress Card + Invite/Directory Card with 3 Rows) -->
             <div class="bento-col">
-              <div class="ui-card" style="cursor:pointer;" data-open="${d.progressCard.open || d.articleId}">
-                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">
-                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                    <span class="ui-file-badge">${d.progressCard.code}</span>
-                    <div style="min-width:0;"><div style="font-size:0.84rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.progressCard.title}</div><div class="paragraph-xs">${d.progressCard.sub}</div></div>
+              <div class="ui-card" style="cursor:pointer;" data-open-url="${d.reportUrl}">
+                <div style="display:flex;align-items:center;gap:11px;">
+                  <span class="ui-file-badge">${d.progressCard.code}</span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                      <span style="font-size:0.83rem;font-weight:600;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.progressCard.title}</span>
+                      <span class="paragraph-xs font-mono" style="color:var(--text-sub-600);white-space:nowrap;">${d.progressCard.pctLabel}</span>
+                    </div>
+                    <div class="ui-progress-track"><div class="ui-progress-fill is-orange" style="width:${d.progressCard.pct}%;"></div></div>
+                    <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.progressCard.sub}</div>
                   </div>
-                  <span style="display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:500;color:var(--success-dark);white-space:nowrap;"><span style="width:14px;height:14px;border-radius:50%;background:var(--success-base);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;">✓</span>${isEn ? 'Verified' : d.progressCard.status}</span>
                 </div>
-                <div class="ui-progress-track"><div class="ui-progress-fill" style="width:${d.progressCard.pct}%;"></div></div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"><span class="ui-mini-chip">${d.progressCard.chip1}</span><span class="ui-mini-chip ui-mini-chip-accent">${d.progressCard.chip2}</span></div>
               </div>
+
               <div class="ui-card">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                  <div><div style="font-size:0.875rem;font-weight:600;">${d.listCard.title}</div><div class="paragraph-xs">${d.listCard.sub}</div></div>
-                  <button type="button" class="btn btn-stroke btn-xs" data-open-url="${d.libraryUrl}">${isEn ? 'All →' : '全部 →'}</button>
+                <div class="ui-invite-head">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <span class="ui-circle-ico">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+                    </span>
+                    <div style="min-width:0;">
+                      <div style="font-size:0.87rem;font-weight:600;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.listCard.title}</div>
+                      <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.listCard.sub}</div>
+                    </div>
+                  </div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:8px;">
-                  ${d.listCard.rows.map(r => `<div class="ui-member-row" data-open="${r.open}"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="ui-member-av">${r.av}</span><div style="min-width:0;"><div style="font-size:0.825rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div><div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.sub}</div></div></div><span class="badge badge-neutral">${r.role}</span></div>`).join('')}
+
+                <div class="ui-divider-dashed"></div>
+
+                <div style="font-size:0.74rem;font-weight:500;color:var(--text-strong-950);">${isEn ? 'Direct Report Entry' : '研报页面直达'}</div>
+                <div class="ui-invite-bar">
+                  <div class="ui-invite-input" style="cursor:pointer;" data-open-url="${d.reportUrl}">
+                    <span class="font-mono" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.listCard.inputPlaceholder}</span>
+                    <span class="ui-invite-scope">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+                      <span>${d.listCard.inputScope}</span>
+                    </span>
+                  </div>
+                  <button type="button" class="ui-invite-btn" data-open-url="${d.reportUrl}">${isEn ? 'Open' : d.listCard.inputBtn}</button>
+                </div>
+
+                <div style="font-size:0.75rem;font-weight:600;color:var(--text-strong-950);margin:14px 0 8px;">${d.listCard.sectionLabel}</div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  ${d.listCard.rows.map(r => `
+                    <div class="ui-member-row" data-open-url="${d.reportUrl}">
+                      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                        <span class="ui-member-av" style="background:${r.avBg};color:${r.avColor};">${r.av}</span>
+                        <div style="min-width:0;">
+                          <div style="font-size:0.82rem;font-weight:600;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.name}</div>
+                          <div class="paragraph-xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.sub}</div>
+                        </div>
+                      </div>
+                      <span class="ui-member-perm">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+                        <span>${r.role}</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                      </span>
+                    </div>`).join('')}
+                </div>
+
+                <div class="ui-divider-dashed"></div>
+
+                <div style="display:flex;align-items:center;gap:10px;padding:4px 2px;cursor:pointer;opacity:0.78;" data-open-url="${d.reportUrl}">
+                  <span class="ui-circle-ico" style="width:28px;height:28px;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </span>
+                  <div style="min-width:0;">
+                    <div style="font-size:0.78rem;font-weight:500;color:var(--text-strong-950);">${d.listCard.bottomLinkTitle}</div>
+                    <div class="paragraph-xs">${d.listCard.bottomLinkSub}</div>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <!-- Right Column (Mirrors Double-Halo Centered CTA Card + Add Tags Card) -->
             <div class="bento-col">
               <div class="ui-card ui-center-card">
-                <div class="ui-center-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-                <div style="font-size:0.95rem;font-weight:600;margin-bottom:3px;">${d.centerCard.title}</div>
+                <div class="ui-center-icon-ring">
+                  <div class="ui-center-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                </div>
+                <div style="font-size:0.96rem;font-weight:600;color:var(--text-strong-950);margin-bottom:4px;">${d.centerCard.title}</div>
                 <div class="paragraph-xs">${d.centerCard.sub}</div>
-                <div class="ui-divider-dashed"></div>
-                <div class="ui-thesis-box">${d.centerCard.thesis}</div>
-                <button type="button" class="btn btn-fancy-neutral" style="width:100%;" data-open="${d.articleId}">${isEn ? 'Open Full Monograph' : d.centerCard.btnLabel}</button>
-                <div style="margin-top:10px;"><button type="button" class="announcement-cta-inline" style="font-size:0.75rem;" data-open="${d.secondaryOpen || d.articleId}">${d.centerCard.secondary}</button></div>
+                <div class="ui-divider-dashed" style="margin:13px 0;"></div>
+                <div class="ui-field-label">${d.centerCard.fieldLabel} <span style="color:#f2552c;">*</span></div>
+                <div class="ui-field-box" style="cursor:pointer;" data-open-url="${d.reportUrl}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span style="overflow:hidden;text-overflow:ellipsis;">${d.centerCard.fieldVal}</span>
+                </div>
+                <button type="button" class="ui-btn-dark-solid" data-open-url="${d.reportUrl}">${isEn ? 'Open Full Analysis Page' : d.centerCard.btnLabel}</button>
+                <div class="paragraph-xs" style="margin-top:12px;">${d.centerCard.prompt}</div>
+                <div style="margin-top:3px;">
+                  <button type="button" class="ui-underlined-link" data-open-url="${d.libraryUrl}">${d.centerCard.secondary}</button>
+                </div>
               </div>
+
               <div class="ui-card">
-                <div style="font-size:0.84rem;font-weight:600;margin-bottom:8px;">${isEn ? 'Research Anchor Tags' : '研究锚点标签'} <span class="paragraph-xs">(max.6)</span></div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">${d.tags.map(t => `<span class="ui-tag-chip">${t}</span>`).join('')}</div>
+                <div style="font-size:0.82rem;font-weight:600;color:var(--text-strong-950);margin-bottom:8px;">${isEn ? 'Research Anchor Tags' : '研究锚点标签'} <span class="paragraph-xs" style="font-weight:400;">(max.6)</span></div>
+                <div class="ui-tag-input-box" style="cursor:pointer;" data-open-url="${d.reportUrl}">
+                  <span>${isEn ? 'Explore tags...' : '检索核心研究标签...'}</span>
+                  <span style="font-size:0.9rem;line-height:1;">+</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${d.tags.map(t => `<span class="ui-tag-chip">${t} <span style="opacity:0.5;font-size:0.68rem;">×</span></span>`).join('')}
+                </div>
               </div>
             </div>
           </div>`;
@@ -3680,6 +3910,7 @@
           return;
         }
         if (e.target.closest('[data-close-drawer]')) setMobileMenu(false);
+        if (e.target.closest('[data-toggle-dark]')) { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); renderStackedDeck(); renderPrinciples(); return; }
         const tb = e.target.closest('[data-tab]'); if (tb) return renderShowcase(tb.dataset.tab);
         const dc = e.target.closest('[data-deck-company]'); if (dc) { state.deckCompany = dc.dataset.deckCompany; state.deckPageIdx = 0; return renderStackedDeck(); }
         const dp = e.target.closest('[data-deck-page]'); if (dp) { state.deckPageIdx = Number(dp.dataset.deckPage); return renderStackedDeck(); }

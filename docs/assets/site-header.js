@@ -669,6 +669,8 @@
     function mountUnifiedFooter() {
       var isPreview = /[?&]preview=1\b/.test(window.location.search || '');
       if (isPreview) return;
+      var legacyFt = document.getElementById('anan-report-footer');
+      if (legacyFt && legacyFt.parentNode) legacyFt.parentNode.removeChild(legacyFt);
       if (document.querySelector('.footer-wordmark-stage') || document.getElementById('anan-site-footer')) return;
       var ft = document.createElement('footer');
       ft.id = 'anan-site-footer';

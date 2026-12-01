@@ -123,8 +123,8 @@
       }
     }
 
-    // 3. Standalone AlignUI Pro Outlined Wordmark Footer
-    if (!isFramed && !document.getElementById('anan-report-footer')) {
+    // 3. Standalone AlignUI Pro Outlined Wordmark Footer (skip when unified #anan-site-footer is present)
+    if (!isFramed && !document.getElementById('anan-report-footer') && !document.getElementById('anan-site-footer') && !document.getElementById('site-header')) {
       const ft = document.createElement('footer');
       ft.id = 'anan-report-footer';
       ft.className = 'anan-report-footer';

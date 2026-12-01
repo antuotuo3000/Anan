@@ -1360,41 +1360,47 @@
       input, .input-field, .command-input { font-size: 16px !important; }
       button, a, input { touch-action: manipulation; }
 
-      /* Floating Rounded Mobile Header — 1:1 Unified Across Portal */
+      /* 1:1 Exact alignui.com Mobile Header: Flat Clean Sticky Bar + Borderless Ghost Icons + Rounded Sub-Banner */
       .announcement-bar { display: none; }
       .site-header {
-        position: sticky; top: 8px; padding: 8px 12px 0;
-        background: transparent; backdrop-filter: none;
-      }
-      .header-inner {
-        height: 54px; border-radius: 14px;
-        border: 1px solid var(--stroke-soft-200);
-        box-shadow: var(--shadow-floating-bar);
+        position: sticky; top: 0; padding: 0;
         background: color-mix(in srgb, var(--bg-white-0) 94%, transparent);
         backdrop-filter: blur(14px);
-        padding: 0 10px 0 12px; gap: 8px;
       }
-      .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
-      .brand-name { display: inline; font-size: 0.9375rem; }
+      .header-inner {
+        height: 58px; border-radius: 0; border: none; box-shadow: none;
+        background: transparent; backdrop-filter: none;
+        padding: 0 16px; gap: 8px;
+      }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-name { display: inline; font-size: 0.95rem; font-weight: 600; }
       .brand-version { display: none !important; }
-      .skin-trigger-wrap, #btn-mobile-search { display: none !important; }
-      .lang-switch { display: inline-flex !important; }
-      .day-night-btn { display: inline-flex !important; }
-      .header-actions { gap: 6px; }
-      .mobile-icon-btn {
-        background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
+      .header-actions { gap: 4px; }
+      .lang-switch {
+        display: inline-flex !important;
+        height: 30px; padding: 2px;
+      }
+      .lang-btn { height: 24px; padding: 0 8px; font-size: 0.72rem; }
+      .day-night-btn {
+        display: inline-flex !important;
+        background: transparent; border: none; box-shadow: none;
         width: 34px; height: 34px; border-radius: 9px;
         color: var(--text-strong-950);
       }
+      .day-night-btn:hover { background: var(--bg-weak-50); border: none; }
+      .mobile-icon-btn {
+        display: inline-flex !important;
+        background: transparent; border: none; width: 34px; height: 34px;
+        border-radius: 9px; color: var(--text-strong-950);
+      }
       .mobile-icon-btn:hover { background: var(--bg-weak-50); }
-      .skin-popover { right: -4px; width: min(244px, calc(100vw - 24px)); }
 
       .mobile-sub-banner {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        margin: 12px 12px 6px; padding: 11px 14px; border-radius: 13px;
+        margin: 4px 16px 6px; padding: 11px 14px; border-radius: 13px;
         background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
         color: var(--text-sub-600); font-size: 0.84rem; text-align: left;
-        cursor: pointer; width: calc(100% - 24px);
+        cursor: pointer; width: calc(100% - 32px);
       }
       .mobile-sub-banner strong { color: var(--text-strong-950); font-weight: 500; }
 
@@ -1797,40 +1803,7 @@
         </button>
 
         <!-- Header Skin & Theme Switcher -->
-        <div class="skin-trigger-wrap">
-          <button type="button" class="skin-btn" id="btn-header-skin" aria-expanded="false" title="肤色与主题切换">
-            <span class="skin-live-dot" aria-hidden="true"></span>
-            <span id="header-skin-label" data-i18n="skinLabel">肤色</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-
-          <div class="skin-popover" id="header-skin-popover" role="dialog" aria-label="肤色切换">
-            <div class="paragraph-xs" style="font-weight:500;margin-bottom:8px;" data-i18n="skinSurfaceTitle">页面肤色 (Skin)</div>
-            <div class="skin-mode-grid">
-              <button type="button" class="skin-mode-btn is-active" data-set-theme="light">
-                <span class="skin-chip-preview" style="background:#ffffff;"></span>
-                <span data-i18n="skinLight">纯白</span>
-              </button>
-              <button type="button" class="skin-mode-btn" data-set-theme="paper">
-                <span class="skin-chip-preview" style="background:#f6f1e6;"></span>
-                <span data-i18n="skinPaper">暖纸</span>
-              </button>
-              <button type="button" class="skin-mode-btn" data-set-theme="dark">
-                <span class="skin-chip-preview" style="background:#171717;"></span>
-                <span data-i18n="skinDark">暗夜</span>
-              </button>
-            </div>
-
-            <div class="paragraph-xs" style="font-weight:500;margin-bottom:8px;" data-i18n="skinAccentTitle">强调配色 (Accent)</div>
-            <div class="skin-swatch-row">
-              <button type="button" class="skin-swatch-btn is-active" data-set-accent="blue" title="Align Blue"><span class="rail-color-dot" style="background:#335cff;"></span></button>
-              <button type="button" class="skin-swatch-btn" data-set-accent="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#f2552c;"></span></button>
-              <button type="button" class="skin-swatch-btn" data-set-accent="green" title="Emerald Green"><span class="rail-color-dot" style="background:#1fc16b;"></span></button>
-              <button type="button" class="skin-swatch-btn" data-set-accent="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#22d3bb;"></span></button>
-              <button type="button" class="skin-swatch-btn" data-set-accent="neutral" title="Monochrome"><span class="rail-color-dot" style="background:#7b7b7b;"></span></button>
-            </div>
-          </div>
-        </div>
+        
 
         <!-- Mobile & iPad Portrait Quick Search + Morphing Hamburger Menu -->
         <button type="button" class="mobile-icon-btn" id="btn-mobile-search" aria-label="搜索研报" title="搜索研报">

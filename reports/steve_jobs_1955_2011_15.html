@@ -2120,6 +2120,658 @@
     }
 
 
+  
+    /* ==========================================================================
+       Homepage-Identical Sticky Floating Navbar + Color-Synced MUI Sapphire Blue
+       Preserves 100% of Original MUI Background, Left Sidebar & 6-Ch Content
+       ========================================================================== */
+    :root,
+    html[data-theme="light"] {
+      --hdr-accent: var(--mui-primary-main);
+      --hdr-accent-hover: var(--mui-primary-light);
+      --hdr-accent-bg: var(--mui-primary-bg);
+      --hdr-accent-border: var(--mui-primary-border);
+      --hdr-accent-shadow: rgba(0, 115, 230, 0.28);
+      --hdr-on-fill: #ffffff;
+      --hdr-surface: rgba(255, 255, 255, 0.94);
+      --hdr-surface-solid: #ffffff;
+      --hdr-weak: #f1f5f9;
+      --hdr-border: #e2e8f0;
+      --hdr-text-strong: #0f1924;
+      --hdr-text-sub: #475569;
+      --hdr-text-soft: #64748b;
+      --hdr-shadow: 0 10px 28px -12px rgba(15, 25, 36, 0.12), 0 1px 3px rgba(15, 25, 36, 0.05);
+      --hdr-dd-shadow: 0 18px 38px -12px rgba(15, 25, 36, 0.16);
+    }
+
+    html[data-theme="dark"] {
+      --hdr-accent: var(--mui-primary-light);
+      --hdr-accent-hover: var(--mui-primary-lighter);
+      --hdr-accent-bg: rgba(51, 153, 255, 0.16);
+      --hdr-accent-border: rgba(51, 153, 255, 0.36);
+      --hdr-accent-shadow: rgba(51, 153, 255, 0.32);
+      --hdr-on-fill: #ffffff;
+      --hdr-surface: rgba(15, 25, 36, 0.90);
+      --hdr-surface-solid: #0f1924;
+      --hdr-weak: rgba(30, 48, 72, 0.72);
+      --hdr-border: rgba(51, 153, 255, 0.18);
+      --hdr-text-strong: #f3f6f9;
+      --hdr-text-sub: #b2bac2;
+      --hdr-text-soft: #7e8c9a;
+      --hdr-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+      --hdr-dd-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.68);
+    }
+
+    /* Optional Warm Paper Reading Surface from Homepage Skin Switcher */
+    html[data-theme="light"][data-surface="paper"] {
+      --bg-canvas: #f6f1e6;
+      --bg-canvas-elevated: #efe8da;
+      --bg-paper: rgba(253, 250, 243, 0.96);
+      --bg-paper-solid: #fdfaf3;
+      --bg-subtle: #efe8da;
+      --border-subtle: #e4dac9;
+      --border-default: #d6cab6;
+      --divider: #e4dac9;
+      --hdr-surface: rgba(253, 250, 243, 0.94);
+      --hdr-surface-solid: #fdfaf3;
+      --hdr-weak: #efe8da;
+      --hdr-border: #e2d8c7;
+    }
+
+    /* Accent overrides when user actively switches accent inside Skin Popover */
+    html[data-hdr-accent="orange"] {
+      --mui-primary-main: #fa7319; --mui-primary-light: #ff8c3a; --mui-primary-lighter: #ffab6b;
+      --mui-primary-bg: rgba(250, 115, 25, 0.11); --mui-primary-border: rgba(250, 115, 25, 0.32);
+      --hdr-accent: #fa7319; --hdr-accent-bg: rgba(250, 115, 25, 0.11); --hdr-accent-shadow: rgba(250, 115, 25, 0.30);
+    }
+    html[data-hdr-accent="green"] {
+      --mui-primary-main: #15803d; --mui-primary-light: #22c55e; --mui-primary-lighter: #4ade80;
+      --mui-primary-bg: rgba(34, 197, 94, 0.11); --mui-primary-border: rgba(34, 197, 94, 0.32);
+      --hdr-accent: #16a34a; --hdr-accent-bg: rgba(34, 197, 94, 0.11); --hdr-accent-shadow: rgba(34, 197, 94, 0.28);
+    }
+    html[data-hdr-accent="teal"] {
+      --mui-primary-main: #0d9488; --mui-primary-light: #2dd4bf; --mui-primary-lighter: #5eead4;
+      --mui-primary-bg: rgba(20, 184, 166, 0.11); --mui-primary-border: rgba(20, 184, 166, 0.32);
+      --hdr-accent: #0d9488; --hdr-accent-bg: rgba(20, 184, 166, 0.11); --hdr-accent-shadow: rgba(20, 184, 166, 0.28);
+    }
+    html[data-hdr-accent="neutral"] {
+      --mui-primary-main: #171717; --mui-primary-light: #525252; --mui-primary-lighter: #737373;
+      --mui-primary-bg: rgba(23, 23, 23, 0.08); --mui-primary-border: rgba(23, 23, 23, 0.24);
+      --hdr-accent: #171717; --hdr-accent-bg: rgba(23, 23, 23, 0.08); --hdr-accent-shadow: rgba(23, 23, 23, 0.22);
+    }
+    html[data-theme="dark"][data-hdr-accent="neutral"] {
+      --mui-primary-main: #e5e7eb; --mui-primary-light: #f3f4f6; --mui-primary-lighter: #ffffff;
+      --hdr-accent: #f3f4f6; --hdr-on-fill: #0f1924; --hdr-accent-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Embed mode: hide top header if loaded inside iframe */
+    html.is-embed-mode .anan-home-header { display: none !important; }
+
+    /* Sticky Floating Homepage Header */
+    header.mui-appbar.anan-home-header {
+      position: sticky;
+      top: 0;
+      z-index: 1150;
+      height: auto;
+      padding: 10px 16px 6px;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      pointer-events: none;
+    }
+    .anan-home-header .header-inner {
+      pointer-events: auto;
+      height: 58px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 12px 0 14px;
+      border-radius: 16px;
+      background: var(--hdr-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hdr-border);
+      box-shadow: var(--hdr-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .anan-home-header .header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .anan-home-header #sidebarToggleBtn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--hdr-border);
+      background: var(--hdr-weak);
+      color: var(--hdr-text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .anan-home-header #sidebarToggleBtn:hover {
+      background: var(--hdr-accent-bg);
+      border-color: var(--hdr-accent-border);
+      color: var(--hdr-accent);
+    }
+    .anan-home-header .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--hdr-text-strong);
+    }
+    /* Logo color synced to original page's MUI Sapphire Blue (#0073E6 / #3399FF) */
+    .anan-home-header .brand-mark,
+    .anan-fs-menu .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--hdr-accent);
+      color: var(--hdr-on-fill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px var(--hdr-accent-shadow);
+      transition: background 160ms ease, box-shadow 160ms ease;
+    }
+    .anan-home-header .brand-name,
+    .anan-fs-menu .brand-name {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--hdr-text-strong);
+    }
+    .anan-home-header .brand-version,
+    .anan-fs-menu .brand-version {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--hdr-accent);
+      background: var(--hdr-accent-bg);
+      border: 1px solid var(--hdr-accent-border);
+    }
+
+    /* Main Nav & Color-Synced Menu Hover / Active Effects */
+    .anan-home-header .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .anan-home-header .nav-item { position: relative; }
+    .anan-home-header .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--hdr-text-sub);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .anan-home-header .nav-link:hover,
+    .anan-home-header .nav-link.is-active,
+    .anan-home-header .nav-item.is-open > .nav-link {
+      background: var(--hdr-accent-bg);
+      color: var(--hdr-accent);
+    }
+    .anan-home-header .nav-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--hdr-text-soft);
+      transition: transform 150ms ease, color 150ms ease;
+    }
+    .anan-home-header .nav-item:hover .nav-chevron,
+    .anan-home-header .nav-item.is-open .nav-chevron,
+    .anan-home-header .nav-link.is-active .nav-chevron {
+      color: var(--hdr-accent);
+    }
+    .anan-home-header .nav-item:hover .nav-chevron,
+    .anan-home-header .nav-item.is-open .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .anan-home-header .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      width: 326px;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--hdr-surface-solid);
+      border: 1px solid var(--hdr-border);
+      box-shadow: var(--hdr-dd-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1200;
+    }
+    .anan-home-header .nav-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
+    }
+    .anan-home-header .nav-item:hover .nav-dropdown,
+    .anan-home-header .nav-item.is-open .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .anan-home-header .nav-dd-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .anan-home-header .nav-dd-item:hover,
+    .anan-home-header .nav-dd-item.is-current {
+      background: var(--hdr-accent-bg);
+    }
+    .anan-home-header .nav-dd-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--hdr-surface-solid);
+      border: 1px solid var(--hdr-border);
+      color: var(--hdr-text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    .anan-home-header .nav-dd-item:hover .nav-dd-icon,
+    .anan-home-header .nav-dd-item.is-current .nav-dd-icon {
+      color: var(--hdr-accent);
+      border-color: var(--hdr-accent-border);
+    }
+    .anan-home-header .nav-dd-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--hdr-text-strong);
+      transition: color 140ms ease;
+    }
+    .anan-home-header .nav-dd-item:hover .nav-dd-title,
+    .anan-home-header .nav-dd-item.is-current .nav-dd-title {
+      color: var(--hdr-accent);
+    }
+    .anan-home-header .nav-dd-desc {
+      font-size: 0.75rem;
+      color: var(--hdr-text-sub);
+      line-height: 1.45;
+      display: block;
+      margin-top: 1px;
+    }
+    .anan-home-header .hdr-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 19px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-family: var(--font-mono, monospace);
+      background: var(--hdr-accent-bg);
+      color: var(--hdr-accent);
+      border: 1px solid var(--hdr-accent-border);
+    }
+    .anan-home-header .hdr-badge-green {
+      background: var(--mui-success-bg);
+      color: var(--mui-success-text);
+      border-color: var(--mui-success-border);
+    }
+
+    /* Right Controls: Search Pill, Lang Pill, Skin Popover */
+    .anan-home-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .anan-home-header .quick-search-wrap {
+      position: relative;
+      width: auto;
+      display: flex;
+      align-items: center;
+    }
+    .anan-home-header .quick-search-input {
+      width: 162px;
+      height: 34px;
+      padding: 0 38px 0 30px;
+      border-radius: 999px;
+      background: var(--hdr-weak);
+      border: 1px solid var(--hdr-border);
+      color: var(--hdr-text-strong);
+      font-size: 0.8125rem;
+      transition: all 150ms ease;
+    }
+    .anan-home-header .quick-search-input:focus {
+      width: 210px;
+      background: var(--hdr-surface-solid);
+      border-color: var(--hdr-accent);
+      box-shadow: 0 0 0 3px var(--hdr-accent-bg);
+      outline: none;
+    }
+    .anan-home-header .quick-search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--hdr-text-soft);
+      display: inline-flex;
+      pointer-events: none;
+    }
+    .anan-home-header .quick-search-kbd {
+      position: absolute;
+      right: 8px;
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--hdr-surface-solid);
+      border: 1px solid var(--hdr-border);
+      color: var(--hdr-text-soft);
+      pointer-events: none;
+    }
+
+    .anan-home-header .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--hdr-weak);
+      border: 1px solid var(--hdr-border);
+      gap: 2px;
+    }
+    .anan-home-header .lang-switch .mui-lang-btn {
+      height: 26px;
+      padding: 0 9px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--hdr-text-sub);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .anan-home-header .lang-switch .mui-lang-btn:hover { color: var(--hdr-text-strong); }
+    .anan-home-header .lang-switch .mui-lang-btn.active {
+      background: var(--hdr-surface-solid);
+      color: var(--hdr-accent);
+      box-shadow: 0 1px 2px rgba(10, 13, 20, 0.08);
+    }
+
+    .anan-home-header .skin-trigger-wrap { position: relative; }
+    .anan-home-header .skin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--hdr-surface-solid);
+      border: 1px solid var(--hdr-border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--hdr-text-sub);
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .anan-home-header .skin-btn:hover {
+      background: var(--hdr-accent-bg);
+      color: var(--hdr-accent);
+      border-color: var(--hdr-accent-border);
+    }
+    .anan-home-header .skin-live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--hdr-accent);
+      box-shadow: 0 0 0 2px var(--hdr-accent-bg);
+      flex-shrink: 0;
+    }
+    .anan-home-header .skin-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 256px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--hdr-surface-solid);
+      border: 1px solid var(--hdr-border);
+      box-shadow: var(--hdr-dd-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: all 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1250;
+    }
+    .anan-home-header .skin-popover.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .anan-home-header .skin-pop-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--hdr-text-sub);
+      margin-bottom: 8px;
+    }
+    .anan-home-header .skin-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .anan-home-header .skin-mode-btn,
+    .anan-fs-menu .skin-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--hdr-border);
+      background: var(--hdr-surface-solid);
+      color: var(--hdr-text-sub);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .anan-home-header .skin-mode-btn.is-active,
+    .anan-fs-menu .skin-mode-btn.is-active {
+      border-color: var(--hdr-accent);
+      background: var(--hdr-accent-bg);
+      color: var(--hdr-accent);
+      font-weight: 700;
+    }
+    .anan-home-header .skin-chip-preview {
+      width: 22px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid var(--hdr-border);
+    }
+    .anan-home-header .skin-swatch-row,
+    .anan-fs-menu .skin-swatch-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .anan-home-header .skin-swatch-btn,
+    .anan-fs-menu .skin-swatch-btn {
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--hdr-border);
+      background: var(--hdr-surface-solid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .anan-home-header .skin-swatch-btn.is-active,
+    .anan-fs-menu .skin-swatch-btn.is-active {
+      border-color: var(--hdr-accent);
+      background: var(--hdr-accent-bg);
+      box-shadow: 0 0 0 1px var(--hdr-accent);
+    }
+    .anan-home-header .rail-color-dot,
+    .anan-fs-menu .rail-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Mobile Header Buttons & Full-Screen Menu */
+    .anan-home-header .mobile-icon-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--hdr-border);
+      background: var(--hdr-surface-solid);
+      color: var(--hdr-text-strong);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .anan-home-header .hb-lines { display: flex; flex-direction: column; gap: 3.5px; width: 15px; }
+    .anan-home-header .hb-bar { height: 1.7px; background: currentColor; border-radius: 99px; }
+    .anan-home-header .hb-bar-2 { width: 11px; margin-left: auto; }
+
+    .anan-fs-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      height: 100dvh;
+      width: 100%;
+      background: var(--hdr-surface-solid);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 0s linear 360ms;
+    }
+    .anan-fs-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      clip-path: inset(0 0 0% 0);
+      transition: clip-path 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, visibility 0s linear 0s;
+    }
+    .anan-fs-menu .fs-topbar {
+      flex-shrink: 0;
+      height: 62px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--hdr-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .anan-fs-menu .fs-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--hdr-weak);
+      border: 1px solid var(--hdr-border);
+      color: var(--hdr-text-strong);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .anan-fs-menu .fs-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .anan-fs-menu .fs-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--hdr-text-strong);
+      border: 1px solid var(--hdr-border);
+      background: var(--hdr-surface-solid);
+      text-decoration: none;
+    }
+    .anan-fs-menu .fs-link.is-active,
+    .anan-fs-menu .fs-link:hover {
+      background: var(--hdr-accent-bg);
+      color: var(--hdr-accent);
+      border-color: var(--hdr-accent-border);
+    }
+    .anan-fs-menu .fs-footer {
+      padding: 16px 18px;
+      border-top: 1px solid var(--hdr-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Keep Original Left Sidebar & Main Content Seamlessly Below Sticky Header */
+    .mui-sidebar { top: 84px !important; }
+    .layout-shell { padding-top: 18px; }
+
+    @media (max-width: 1080px) {
+      .anan-home-header .main-nav,
+      .anan-home-header .quick-search-wrap { display: none; }
+      .anan-home-header .mobile-icon-btn { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      header.mui-appbar.anan-home-header { padding: 0; }
+      .anan-home-header .header-inner {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        box-shadow: none;
+        padding: 0 12px;
+      }
+      .anan-home-header .brand-version,
+      .anan-home-header .skin-trigger-wrap { display: none; }
+      input, select { font-size: 16px !important; }
+    }
+
   </style>
 <!-- PORTAL_MUI_OPT_CSS_START -->
   <script id="portalDetailPreferences">
@@ -2329,7 +2981,6 @@
     })();
   </script>
 <!-- PORTAL_MUI_OPT_CSS_END -->
-  <link rel="stylesheet" href="../styles/report-alignui.css" />
 </head>
 <body>
 <div id="portalDetailBackdrop" aria-hidden="true"></div>
@@ -2339,44 +2990,187 @@
   <div id="muiSnackbar" role="status" aria-live="polite"></div>
 
   <!-- Sticky MUI Frosted Glass AppBar -->
-  <header class="mui-appbar">
-    <div class="mui-appbar-inner">
-      <div class="appbar-left">
-        <button type="button" id="sidebarToggleBtn" class="mui-icon-btn" aria-label="切换目录侧边栏" title="展开/收起章节目录">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    <!-- Homepage-Identical Sticky Floating Header (Logo & Menu Colors Synced to MUI Blue) -->
+  <header class="site-header mui-appbar anan-home-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" id="sidebarToggleBtn" aria-label="切换目录侧边栏" title="展开/收起左侧研究目录">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         </button>
-        <span class="brand-monogram mono">SJ</span>
-        <nav class="breadcrumbs" aria-label="面包屑导航">
-          <a class="crumb-link hide-sm" href="../index.html">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--mui-primary-main);"><path d="M2 5.2L9.5 9.5v8.3L2 13.5V5.2zm20 0L14.5 9.5v8.3L22 13.5V5.2zM12 2L4.6 6.2 12 10.4l7.4-4.2L12 2z"/></svg>
-            <span>数据中心</span>
-          </a>
-          <span class="hide-sm" style="opacity:0.45;">/</span>
-          <span class="crumb-current">史蒂夫·乔布斯 (Steve Jobs) 深度商业研究报告</span>
-        </nav>
-        <span class="mui-chip mui-chip-primary mono hide-sm">APPLE · PIXAR · NEXT</span>
-        <span class="mui-chip mui-chip-success mono hide-sm">SEC 10-K (1997–2011)</span>
+        <a href="../index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor" />
+              <rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72" />
+              <circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="brand-name">Anan</span>
+        </a>
+        <span class="brand-version">v2.6</span>
       </div>
 
-      <div class="appbar-right">
+      <nav class="main-nav" aria-label="主导航">
+        <div class="nav-item">
+          <button type="button" class="nav-link is-active" data-hdr-dd>
+            <span data-hdr-zh="研究专栏" data-hdr-en="Research">研究专栏</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="./On_11_Blockbuster_Products.html" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-hdr-zh="公司与产品拆解" data-hdr-en="Company &amp; Products">公司与产品拆解</span><span class="hdr-badge hdr-badge-green">ONON</span></span><span class="nav-dd-desc" data-hdr-zh="11 大爆款矩阵与 66.9% 毛利经济学" data-hdr-en="11 products &amp; 66.9% gross margin">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
+            </a>
+            <a href="../google-executives.html" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-hdr-zh="高管全景图谱" data-hdr-en="Executive Power Map">高管全景图谱</span><span class="hdr-badge">GOOGL</span></span><span class="nav-dd-desc" data-hdr-zh="20 大核心高管权力版图与资本配置" data-hdr-en="20 senior leaders &amp; capital allocation">20 大核心高管权力版图与资本配置</span></span>
+            </a>
+            <a href="./Altria_Corporate_Culture_Analysis.html" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-hdr-zh="企业文化与组织" data-hdr-en="Culture &amp; Org">企业文化与组织</span><span class="hdr-badge">MO</span></span><span class="nav-dd-desc" data-hdr-zh="5,900 人极简中台与 57 年股息复利" data-hdr-en="5,900-staff hub &amp; 57-yr dividend">5,900 人极简中台与 57 年股息复利</span></span>
+            </a>
+            <a href="../steve-jobs.html" class="nav-dd-item is-current">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
+              <span style="flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-hdr-zh="领袖专论与框架" data-hdr-en="Founders &amp; Framework">领袖专论与框架</span><span class="hdr-badge">AAPL</span></span><span class="nav-dd-desc" data-hdr-zh="乔布斯全栈闭环与自由现金流估值" data-hdr-en="Steve Jobs whole-widget &amp; FCF">乔布斯全栈闭环与自由现金流估值</span></span>
+            </a>
+          </div>
+        </div>
+
+        <a href="../blocks.html" class="nav-link" style="gap:6px;"><span data-hdr-zh="研报库" data-hdr-en="Blocks">研报库</span><span class="hdr-badge">PRO</span></a>
+        <a href="../index.html#coverage" class="nav-link" data-hdr-zh="研究覆盖" data-hdr-en="Coverage">研究覆盖</a>
+        <a href="../index.html#principles" class="nav-link" data-hdr-zh="核查原则" data-hdr-en="Principles">核查原则</a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-link" data-hdr-dd>
+            <span data-hdr-zh="更多档案" data-hdr-en="More">更多档案</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            <a href="../index.html#showcase" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
+              <span><span class="nav-dd-title" data-hdr-zh="公司拆解工作台" data-hdr-en="Research Workbench">公司拆解工作台</span><span class="nav-dd-desc" data-hdr-zh="浏览 4 大专题的交互式研报卡片" data-hdr-en="Interactive cards across 4 themes">浏览 4 大专题的交互式研报卡片</span></span>
+            </a>
+            <a href="../index.html#customizer-section" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              <span><span class="nav-dd-title" data-hdr-zh="订阅与外观定制" data-hdr-en="Subscribe &amp; Theme">订阅与外观定制</span><span class="nav-dd-desc" data-hdr-zh="订阅季度研究备忘录与主题切换" data-hdr-en="Quarterly memos &amp; reading themes">订阅季度研究备忘录与主题切换</span></span>
+            </a>
+            <a href="#sec-04" class="nav-dd-item">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span><span class="nav-dd-title" data-hdr-zh="估值与复利模型" data-hdr-en="Compounding Simulator">估值与复利模型</span><span class="nav-dd-desc" data-hdr-zh="直达第 04 章乔布斯创新周期复利模拟器" data-hdr-en="Jump to Ch.04 Innovation Compounding Sim">直达第 04 章乔布斯创新周期复利模拟器</span></span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Retains Original Quick Jump Input & Popover inside Homepage Search Pill -->
         <div class="quick-search-wrap">
           <span class="quick-search-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           </span>
-          <input type="search" id="quickJumpInput" class="quick-search-input" placeholder="检索章节或指标…" aria-label="快速跳转章节或指标" autocomplete="off" />
+          <input type="search" id="quickJumpInput" class="quick-search-input" placeholder="Quick search..." aria-label="快速跳转章节或指标" autocomplete="off" />
           <span class="quick-search-kbd mono">⌘K</span>
           <div id="quickJumpPopover" class="quick-jump-popover"></div>
         </div>
-        <div id="langSwitchGroup" class="mui-lang-switch" role="group" aria-label="语言切换">
-          <button type="button" id="langZhBtn" class="mui-lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
+
+        <!-- Retains Original #langZhBtn / #langEnBtn inside Homepage Bilingual Switch -->
+        <div id="langSwitchGroup" class="lang-switch" role="group" aria-label="中英文切换">
+          <button type="button" id="langZhBtn" class="mui-lang-btn active" data-lang="zh" aria-pressed="true">中</button>
           <button type="button" id="langEnBtn" class="mui-lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <button type="button" id="appbarThemeBtn" class="mui-theme-icon-btn" aria-label="切换深浅色主题" title="切换浅色 / 深色主题">
-          <span id="appbarThemeIcon" style="display:inline-flex;align-items:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></span>
+
+        <!-- Homepage-Identical Skin & Accent Popover (Synced with Original Light/Dark + Canvas Charts) -->
+        <div class="skin-trigger-wrap">
+          <button type="button" class="skin-btn" id="btn-header-skin" aria-expanded="false" title="肤色与主题切换">
+            <span class="skin-live-dot" aria-hidden="true"></span>
+            <span data-hdr-zh="肤色" data-hdr-en="Theme">肤色</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div class="skin-popover" id="header-skin-popover" role="dialog" aria-label="肤色切换">
+            <div class="skin-pop-lbl" data-hdr-zh="页面肤色 (Skin)" data-hdr-en="Page Surface (Skin)">页面肤色 (Skin)</div>
+            <div class="skin-mode-grid">
+              <button type="button" class="skin-mode-btn is-active" data-hdr-skin="light">
+                <span class="skin-chip-preview" style="background:#f8fafc;"></span>
+                <span data-hdr-zh="纯白" data-hdr-en="Light">纯白</span>
+              </button>
+              <button type="button" class="skin-mode-btn" data-hdr-skin="paper">
+                <span class="skin-chip-preview" style="background:#f6f1e6;"></span>
+                <span data-hdr-zh="暖纸" data-hdr-en="Paper">暖纸</span>
+              </button>
+              <button type="button" class="skin-mode-btn" data-hdr-skin="dark">
+                <span class="skin-chip-preview" style="background:#090d16;"></span>
+                <span data-hdr-zh="暗夜" data-hdr-en="Dark">暗夜</span>
+              </button>
+            </div>
+
+            <div class="skin-pop-lbl" data-hdr-zh="主题配色 (Logo &amp; 菜单同步)" data-hdr-en="Accent (Syncs Logo &amp; Menu)">主题配色 (Logo &amp; 菜单同步)</div>
+            <div class="skin-swatch-row">
+              <button type="button" class="skin-swatch-btn is-active" data-hdr-accent-btn="blue" title="MUI Sapphire Blue (原版对应色)"><span class="rail-color-dot" style="background:#0073E6;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#fa7319;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="green" title="Emerald Green"><span class="rail-color-dot" style="background:#16a34a;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#0d9488;"></span></button>
+              <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="neutral" title="Monochrome"><span class="rail-color-dot" style="background:#171717;"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden legacy hook so original script references stay 100% intact -->
+        <button type="button" id="appbarThemeBtn" style="display:none;" aria-hidden="true"><span id="appbarThemeIcon"></span></button>
+
+        <!-- Mobile Full-Screen Menu Trigger -->
+        <button type="button" class="mobile-icon-btn" id="btn-mobile-menu" aria-label="打开全屏导航菜单" aria-expanded="false">
+          <span class="hb-lines" aria-hidden="true">
+            <span class="hb-bar hb-bar-1"></span>
+            <span class="hb-bar hb-bar-2"></span>
+            <span class="hb-bar hb-bar-3"></span>
+          </span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Homepage-Identical Full-Screen Mobile Menu -->
+  <div class="anan-fs-menu" id="ananFsMenu" role="dialog" aria-modal="true" aria-label="导航菜单" aria-hidden="true">
+    <div class="fs-topbar">
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor" />
+            <rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72" />
+            <circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff" />
+          </svg>
+        </span>
+        <span class="brand-name">Anan</span>
+        <span class="brand-version">v2.6</span>
+      </a>
+      <button type="button" class="fs-close-btn" id="btnCloseFsMenu" aria-label="关闭菜单">✕</button>
+    </div>
+    <div class="fs-body">
+      <a href="../index.html" class="fs-link"><span data-hdr-zh="门户首页" data-hdr-en="Portal Home">门户首页</span><span>→</span></a>
+      <a href="../blocks.html" class="fs-link"><span>Pro Blocks 研报库</span><span class="hdr-badge">PRO</span></a>
+      <a href="../google-executives.html" class="fs-link"><span>Google 20 大高管图谱</span><span class="hdr-badge">GOOGL</span></a>
+      <a href="./On_11_Blockbuster_Products.html" class="fs-link"><span>昂跑 On Holding 11 款爆品</span><span class="hdr-badge hdr-badge-green">ONON</span></a>
+      <a href="./Altria_Corporate_Culture_Analysis.html" class="fs-link"><span>奥驰亚 Altria 企业文化</span><span class="hdr-badge">MO</span></a>
+      <a href="../steve-jobs.html" class="fs-link is-active"><span>史蒂夫·乔布斯商业专论</span><span class="hdr-badge">AAPL</span></a>
+    </div>
+    <div class="fs-footer">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="skin-mode-btn is-active" data-hdr-skin="light" style="padding:6px 12px;flex-direction:row;">纯白</button>
+          <button type="button" class="skin-mode-btn" data-hdr-skin="paper" style="padding:6px 12px;flex-direction:row;">暖纸</button>
+          <button type="button" class="skin-mode-btn" data-hdr-skin="dark" style="padding:6px 12px;flex-direction:row;">暗夜</button>
+        </div>
+      </div>
+      <div class="skin-swatch-row">
+        <button type="button" class="skin-swatch-btn is-active" data-hdr-accent-btn="blue"><span class="rail-color-dot" style="background:#0073E6;"></span></button>
+        <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="orange"><span class="rail-color-dot" style="background:#fa7319;"></span></button>
+        <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="green"><span class="rail-color-dot" style="background:#16a34a;"></span></button>
+        <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="teal"><span class="rail-color-dot" style="background:#0d9488;"></span></button>
+        <button type="button" class="skin-swatch-btn" data-hdr-accent-btn="neutral"><span class="rail-color-dot" style="background:#171717;"></span></button>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Centered Shell -->
   <div class="layout-shell">
@@ -2408,40 +3202,29 @@
       <!-- Unified MUI Navigation Card: Site Portal Nav + Report TOC -->
       <nav class="sidebar-card" aria-label="站点导航与章节目录">
         <!-- SITE_RELATED_NAV_START -->
-        <div class="co-side-nav" id="companySubfolderHub" data-co-key="AAPL">
+        <div class="co-side-nav" id="companySubfolderHub" data-co-key="ANAN_PORTAL">
           <div class="co-side-head">
-            <span class="co-side-title mono">AAPL · 06/14</span>
+            <span class="co-side-title mono">ANAN · 01/05</span>
             <a href="../index.html" class="co-side-home" data-i18n-zh="← 首页" data-i18n-en="← Home">← 首页</a>
           </div>
           <div class="co-side-actions">
-            <a class="co-hub-btn" id="coHubPrevBtn" href="../../Others/Apple_Corporate_Culture_Blueprint.html" data-i18n-zh="← 上一篇" data-i18n-en="← Prev">← 上一篇</a>
-            <a class="co-hub-btn" id="coHubNextBtn" href="../../hardware/Apple_12_Products.single.html" data-i18n-zh="下一篇 →" data-i18n-en="Next →">下一篇 →</a>
+            <a class="co-hub-btn" id="coHubPrevBtn" href="./Altria_Corporate_Culture_Analysis.html" data-i18n-zh="← 上一篇" data-i18n-en="← Prev">← 上一篇</a>
+            <a class="co-hub-btn" id="coHubNextBtn" href="../google-executives.html" data-i18n-zh="下一篇 →" data-i18n-en="Next →">下一篇 →</a>
           </div>
           <div class="co-hub-pills">
-            <button type="button" class="co-hub-pill active" data-co-cat="ALL" data-i18n-zh="全部 (14)" data-i18n-en="All (14)">全部 (14)</button>
-            <button type="button" class="co-hub-pill" data-co-cat="Company" data-i18n-zh="公司深度 (2)" data-i18n-en="Company (2)">公司深度 (2)</button>
-            <button type="button" class="co-hub-pill" data-co-cat="CorporateCulture" data-i18n-zh="企业文化 (2)" data-i18n-en="CorporateCulture (2)">企业文化 (2)</button>
-            <button type="button" class="co-hub-pill" data-co-cat="Other" data-i18n-zh="Other (1)" data-i18n-en="Other (1)">Other (1)</button>
-            <button type="button" class="co-hub-pill" data-co-cat="SeniorExecutive" data-i18n-zh="高管人物 (1)" data-i18n-en="SeniorExecutive (1)">高管人物 (1)</button>
-            <button type="button" class="co-hub-pill" data-co-cat="hardware" data-i18n-zh="硬件产品 (8)" data-i18n-en="hardware (8)">硬件产品 (8)</button>
+            <button type="button" class="co-hub-pill active" data-co-cat="ALL" data-i18n-zh="全部 (5)" data-i18n-en="All (5)">全部 (5)</button>
+            <button type="button" class="co-hub-pill" data-co-cat="Leader" data-i18n-zh="领袖高管 (2)" data-i18n-en="Leaders (2)">领袖高管 (2)</button>
+            <button type="button" class="co-hub-pill" data-co-cat="Company" data-i18n-zh="公司文化 (2)" data-i18n-en="Company (2)">公司文化 (2)</button>
+            <button type="button" class="co-hub-pill" data-co-cat="Portal" data-i18n-zh="模块库 (1)" data-i18n-en="Blocks (1)">模块库 (1)</button>
           </div>
           <div class="co-side-list">
-            <a class="co-hub-item" data-co-item-cat="Company" href="../../Company/苹果公司商业模式解构.html" title="苹果公司 Apple Inc. (AAPL) 商业模式架构深度拆解"><span class="co-hub-ticker mono">01</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果公司 Apple Inc. (AAPL) 商业模式架构深度拆解" data-i18n-en="Apple Inc. Apple Inc. (AAPL) Business Model Deep DiveBreakdown">苹果公司 Apple Inc. (AAPL) 商业模式架构深度拆解</span><span class="co-hub-meta mono">Company</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="Company" href="../../Company/苹果未来十年（2026–2032）战略图谱.html" title="苹果公司 2026–2032 未来战略与新增长曲线观测站"><span class="co-hub-ticker mono">02</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果公司 2026–2032 未来战略与新增长曲线观测站" data-i18n-en="Apple Inc. 2026–2032 &amp;">苹果公司 2026–2032 未来战略与新增长曲线观测站</span><span class="co-hub-meta mono">Company</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="CorporateCulture" href="../../CorporateCulture/苹果企业文化与组织操作系统.html" title="苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承"><span class="co-hub-ticker mono">03</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承" data-i18n-en="AppleCorporate Culture &amp;:, &amp;">苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承</span><span class="co-hub-meta mono">CorporateCulture</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="CorporateCulture" href="../../CorporateCulture/苹果公司 Apple Inc. 企业文化与组织架构深度研究报告.html" title="苹果公司 Apple Inc. (AAPL) 企业文化与组织架构深度研究报告"><span class="co-hub-ticker mono">04</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果公司 Apple Inc. (AAPL) 企业文化与组织架构深度研究报告" data-i18n-en="Apple Inc. Apple Inc. (AAPL) Corporate Culture &amp; Org Architecture Deep Dive">苹果公司 Apple Inc. (AAPL) 企业文化与组织架构深度研究报告</span><span class="co-hub-meta mono">CorporateCulture</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="Other" href="../../Others/Apple_Corporate_Culture_Blueprint.html" title="苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承"><span class="co-hub-ticker mono">05</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承" data-i18n-en="AppleCorporate Culture &amp;:, &amp;">苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承</span><span class="co-hub-meta mono">Others</span></span></a>
-            <a class="co-hub-item active" data-co-item-cat="SeniorExecutive" href="steve_jobs_1955_2011_15.html" title="史蒂夫·乔布斯 Steve Jobs (1955–2011) 深度商业与产品战略研究报告"><span class="co-hub-ticker mono">06</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="史蒂夫·乔布斯 Steve Jobs (1955–2011) 深度商业与产品战略研究报告" data-i18n-en="Steve Jobs (1955–2011) Business &amp; Product Strategy Deep Dive">史蒂夫·乔布斯 Steve Jobs (1955–2011) 深度商业与产品战略研究报告</span><span class="co-hub-meta mono">SeniorExecutive/Steve Jobs</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/Apple_12_Products.single.html" title="Apple 苹果全产品线 12 大板块深度研报中枢（FY2026 $478.83B 全景拆解）"><span class="co-hub-ticker mono">07</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Apple 苹果全产品线 12 大板块深度研报中枢（FY2026 $478.83B 全景拆解）" data-i18n-en="Apple 12 Deep DiveReport (FY2026 $478.83B OverviewBreakdown)">Apple 苹果全产品线 12 大板块深度研报中枢（FY2026 $478.83B 全景拆解）</span><span class="co-hub-meta mono">hardware</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/Airpods/apple_airpods_h2.html" title="Apple AirPods 声学穿戴产品力、H2 计算音频与千亿商业模式深度研究报告"><span class="co-hub-ticker mono">08</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Apple AirPods 声学穿戴产品力、H2 计算音频与千亿商业模式深度研究报告" data-i18n-en="Apple AirPods, H2 &amp; 00MBusiness ModelDeep Dive Research Report">Apple AirPods 声学穿戴产品力、H2 计算音频与千亿商业模式深度研究报告</span><span class="co-hub-meta mono">hardware/Airpods</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/Home/apple_home_homeview_ai.html" title="Apple Home 智能家居产品力、HomeView 端侧 AI 中枢与隐私商业模式深度研究报告"><span class="co-hub-ticker mono">09</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Apple Home 智能家居产品力、HomeView 端侧 AI 中枢与隐私商业模式深度研究报告" data-i18n-en="Apple Home, HomeView AI &amp; Business ModelDeep Dive Research Report">Apple Home 智能家居产品力、HomeView 端侧 AI 中枢与隐私商业模式深度研究报告</span><span class="co-hub-meta mono">hardware/Home</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/Vision_pro/apple_vision_pro_m5_r1_b2b.html" title="Apple Vision Pro 空间计算产品力、M5+R1 硅基双芯与 B2B 商业模式深度研究报告"><span class="co-hub-ticker mono">10</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Apple Vision Pro 空间计算产品力、M5+R1 硅基双芯与 B2B 商业模式深度研究报告" data-i18n-en="Apple Vision Pro, M5+R1 &amp; B2B Business ModelDeep Dive Research Report">Apple Vision Pro 空间计算产品力、M5+R1 硅基双芯与 B2B 商业模式深度研究报告</span><span class="co-hub-meta mono">hardware/Vision_pro</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/Watch/apple_watch_iwatch.html" title="Apple Watch (iWatch) 智能手表产品力、医疗健康壁垒与单机经济深度研究报告"><span class="co-hub-ticker mono">11</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Apple Watch (iWatch) 智能手表产品力、医疗健康壁垒与单机经济深度研究报告" data-i18n-en="Apple Watch (iWatch), &amp; Deep Dive Research Report">Apple Watch (iWatch) 智能手表产品力、医疗健康壁垒与单机经济深度研究报告</span><span class="co-hub-meta mono">hardware/Watch</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/iPhone/Apple_iPhone_Strategy_Blueprint.html" title="苹果 iPhone 产品线工程与双波段定价战略图谱"><span class="co-hub-ticker mono">12</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果 iPhone 产品线工程与双波段定价战略图谱" data-i18n-en="Apple iPhone &amp;">苹果 iPhone 产品线工程与双波段定价战略图谱</span><span class="co-hub-meta mono">hardware/iPhone</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/iPhone/iPhone.html" title="苹果公司 Apple Inc. (NASDAQ: AAPL) &amp; iPhone 生态深度研究报告"><span class="co-hub-ticker mono">13</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="苹果公司 Apple Inc. (NASDAQ: AAPL) &amp; iPhone 生态深度研究报告" data-i18n-en="Apple Inc. Apple Inc. (NASDAQ: AAPL) &amp; iPhone Deep Dive Research Report">苹果公司 Apple Inc. (NASDAQ: AAPL) &amp; iPhone 生态深度研究报告</span><span class="co-hub-meta mono">hardware/iPhone</span></span></a>
-            <a class="co-hub-item" data-co-item-cat="hardware" href="../../hardware/ipad/apple_ipad_oled.html" title="Apple iPad 平板产品力、串联 OLED 与搭售商业模式深度研究报告"><span class="co-hub-ticker mono">14</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Apple iPad 平板产品力、串联 OLED 与搭售商业模式深度研究报告" data-i18n-en="Apple iPad, OLED &amp; Business ModelDeep Dive Research Report">Apple iPad 平板产品力、串联 OLED 与搭售商业模式深度研究报告</span><span class="co-hub-meta mono">hardware/ipad</span></span></a>
+            <a class="co-hub-item active" data-co-item-cat="Leader" href="../steve-jobs.html" aria-current="page" title="史蒂夫·乔布斯 (1955–2011) 深度商业与产品战略研报"><span class="co-hub-ticker mono">01</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="史蒂夫·乔布斯 (1955–2011) 深度商业研究报告" data-i18n-en="Steve Jobs (1955–2011) Strategic Monograph">史蒂夫·乔布斯 (1955–2011) 深度商业研究报告</span><span class="co-hub-meta mono">AAPL · 当前阅读</span></span></a>
+            <a class="co-hub-item" data-co-item-cat="Leader" href="../google-executives.html" title="Alphabet &amp; Google 20 大核心高管全景深度研报"><span class="co-hub-ticker mono">02</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="Alphabet &amp; Google 20 大核心高管全景图谱" data-i18n-en="Google 20 Senior Executives Analysis">Alphabet &amp; Google 20 大核心高管全景图谱</span><span class="co-hub-meta mono">GOOGL · 高管图谱</span></span></a>
+            <a class="co-hub-item" data-co-item-cat="Company" href="./On_11_Blockbuster_Products.html" title="昂跑 On Holding 11 大核心爆款产品深度研报"><span class="co-hub-ticker mono">03</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="昂跑 On Holding 11 大爆款产品矩阵" data-i18n-en="On Holding 11 Blockbuster Products">昂跑 On Holding 11 大爆款产品矩阵</span><span class="co-hub-meta mono">ONON · 产品矩阵</span></span></a>
+            <a class="co-hub-item" data-co-item-cat="Company" href="./Altria_Corporate_Culture_Analysis.html" title="奥驰亚集团 Altria 企业文化与组织架构深度研报"><span class="co-hub-ticker mono">04</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="奥驰亚 Altria 企业文化与组织架构" data-i18n-en="Altria Corporate Culture &amp; Organization">奥驰亚 Altria 企业文化与组织架构</span><span class="co-hub-meta mono">MO · 企业文化</span></span></a>
+            <a class="co-hub-item" data-co-item-cat="Portal" href="../blocks.html" title="AlignUI Pro Blocks 研报模块库"><span class="co-hub-ticker mono">05</span><span class="co-hub-info"><span class="co-hub-title" data-i18n-zh="王安安数据中心 · Pro Blocks 研报库" data-i18n-en="Anan Research · Pro Blocks Gallery">王安安数据中心 · Pro Blocks 研报库</span><span class="co-hub-meta mono">PRO · 16 模块</span></span></a>
           </div>
-          <script>(function(){var h=document.getElementById("companySubfolderHub");if(!h)return;var sk="co_hub_cat_"+(h.getAttribute("data-co-key")||"");function applyCat(cat){var ps=h.querySelectorAll("[data-co-cat]");var okAny=false;for(var i=0;i<ps.length;i++){var ok=ps[i].getAttribute("data-co-cat")===cat;ps[i].classList.toggle("active",ok);if(ok)okAny=true;}if(!okAny&&ps.length){cat="ALL";ps[0].classList.add("active");}var its=h.querySelectorAll("[data-co-item-cat]");for(var j=0;j<its.length;j++){its[j].classList.toggle("co-hub-hidden",!(cat==="ALL"||its[j].getAttribute("data-co-item-cat")===cat));}try{if(sk)sessionStorage.setItem(sk,cat);}catch(e){}}try{var saved=sk?sessionStorage.getItem(sk):null;if(saved&&saved!=="ALL")applyCat(saved);}catch(e){}h.addEventListener("click",function(e){var t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(!t||!t.closest)return;var b=t.closest("[data-co-cat]");if(b){e.preventDefault();applyCat(b.getAttribute("data-co-cat")||"ALL");}},true);var act=h.querySelector(".co-hub-item.active");if(act&&act.scrollIntoView){try{act.scrollIntoView({block:"nearest"});}catch(e){}}document.addEventListener("keydown",function(e){if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;if(e.key==="["){var pb=document.getElementById("coHubPrevBtn");if(pb)pb.click();}if(e.key==="]"){var nb=document.getElementById("coHubNextBtn");if(nb)nb.click();}});})();</script>
+          <script>(function(){var h=document.getElementById("companySubfolderHub");if(!h)return;var sk="co_hub_cat_"+(h.getAttribute("data-co-key")||"");function applyCat(cat){var ps=h.querySelectorAll("[data-co-cat]");var okAny=false;for(var i=0;i<ps.length;i++){var ok=ps[i].getAttribute("data-co-cat")===cat;ps[i].classList.toggle("active",ok);if(ok)okAny=true;}if(!okAny&&ps.length){cat="ALL";ps[0].classList.add("active");}var its=h.querySelectorAll("[data-co-item-cat]");for(var j=0;j<its.length;j++){its[j].classList.toggle("co-hub-hidden",!(cat==="ALL"||its[j].getAttribute("data-co-item-cat")===cat));}try{if(sk)sessionStorage.setItem(sk,cat);}catch(e){}}h.addEventListener("click",function(e){var t=e.target&&e.target.nodeType===3?e.target.parentElement:e.target;if(!t||!t.closest)return;var b=t.closest("[data-co-cat]");if(b){e.preventDefault();applyCat(b.getAttribute("data-co-cat")||"ALL");}},true);})();</script>
         </div>
         <!-- SITE_RELATED_NAV_END -->
 
@@ -4027,6 +4810,154 @@
       else init();
     })();
   </script>
-  <script src="../js/report-alignui.js"></script>
+
+  <!-- Homepage Header Interactive Bridge (Skin, Accent, Bilingual & Mobile Menu) -->
+  <script>
+    (function () {
+      'use strict';
+      function safeGet(k, fb) { try { var v = window.localStorage.getItem(k); return v !== null && v !== '' ? v : fb; } catch (e) { return fb; } }
+      function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+      // Check embed mode
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.documentElement.classList.add('is-embed-mode');
+        }
+      } catch (e) {}
+
+      var root = document.documentElement;
+      var skinBtn = document.getElementById('btn-header-skin');
+      var skinPop = document.getElementById('header-skin-popover');
+      var fsMenu = document.getElementById('ananFsMenu');
+      var fsOpenBtn = document.getElementById('btn-mobile-menu');
+      var fsCloseBtn = document.getElementById('btnCloseFsMenu');
+
+      // Sync surface (light / paper / dark) with original MUI light/dark engine
+      function applyHeaderSkin(skin, triggerOrig) {
+        if (skin === 'dark') {
+          root.removeAttribute('data-surface');
+          safeSet('anan_sj_surface', 'dark');
+          if (triggerOrig) {
+            var darkBtn = document.getElementById('sideThemeDarkBtn');
+            if (darkBtn) darkBtn.click();
+          }
+        } else if (skin === 'paper') {
+          root.setAttribute('data-surface', 'paper');
+          safeSet('anan_sj_surface', 'paper');
+          if (triggerOrig) {
+            var lightBtn = document.getElementById('sideThemeLightBtn');
+            if (lightBtn) lightBtn.click();
+          }
+        } else {
+          root.removeAttribute('data-surface');
+          safeSet('anan_sj_surface', 'light');
+          if (triggerOrig) {
+            var lBtn = document.getElementById('sideThemeLightBtn');
+            if (lBtn) lBtn.click();
+          }
+        }
+        var cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : (root.getAttribute('data-surface') === 'paper' ? 'paper' : 'light');
+        document.querySelectorAll('[data-hdr-skin]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-hdr-skin') === cur);
+        });
+      }
+
+      // Sync accent color (default: original page's MUI Sapphire Blue #0073E6)
+      function applyHeaderAccent(acc) {
+        if (!acc || acc === 'blue') {
+          root.removeAttribute('data-hdr-accent');
+          acc = 'blue';
+        } else {
+          root.setAttribute('data-hdr-accent', acc);
+        }
+        safeSet('anan_sj_hdr_accent', acc);
+        document.querySelectorAll('[data-hdr-accent-btn]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-hdr-accent-btn') === acc);
+        });
+      }
+
+      // Sync header bilingual labels with original #langZhBtn / #langEnBtn
+      function syncHeaderLang() {
+        var enBtn = document.getElementById('langEnBtn');
+        var isEn = (enBtn && enBtn.classList.contains('active')) || root.lang === 'en';
+        document.querySelectorAll('[data-hdr-zh]').forEach(function (el) {
+          el.textContent = el.getAttribute(isEn ? 'data-hdr-en' : 'data-hdr-zh');
+        });
+      }
+
+      // Wire Skin Popover
+      if (skinBtn && skinPop) {
+        skinBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var open = !skinPop.classList.contains('is-open');
+          skinPop.classList.toggle('is-open', open);
+          skinBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.addEventListener('click', function (ev) {
+          if (skinPop.classList.contains('is-open') && (!ev.target || !skinPop.contains(ev.target))) {
+            skinPop.classList.remove('is-open');
+            skinBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-hdr-skin]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyHeaderSkin(btn.getAttribute('data-hdr-skin'), true);
+        });
+      });
+
+      document.querySelectorAll('[data-hdr-accent-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyHeaderAccent(btn.getAttribute('data-hdr-accent-btn'));
+        });
+      });
+
+      // Keep skin pills synced if user clicks original sidebar Light/Dark buttons
+      ['sideThemeLightBtn', 'sideThemeDarkBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function () {
+            if (id === 'sideThemeDarkBtn') root.removeAttribute('data-surface');
+            setTimeout(function () {
+              var cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : (root.getAttribute('data-surface') === 'paper' ? 'paper' : 'light');
+              document.querySelectorAll('[data-hdr-skin]').forEach(function (b) {
+                b.classList.toggle('is-active', b.getAttribute('data-hdr-skin') === cur);
+              });
+            }, 20);
+          });
+        }
+      });
+
+      // Sync header labels when original lang buttons clicked
+      ['langZhBtn', 'langEnBtn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', function () { setTimeout(syncHeaderLang, 20); });
+      });
+
+      // Mobile Full-Screen Menu
+      if (fsMenu && fsOpenBtn && fsCloseBtn) {
+        fsOpenBtn.addEventListener('click', function () {
+          fsMenu.classList.add('is-open');
+          fsMenu.setAttribute('aria-hidden', 'false');
+        });
+        fsCloseBtn.addEventListener('click', function () {
+          fsMenu.classList.remove('is-open');
+          fsMenu.setAttribute('aria-hidden', 'true');
+        });
+      }
+
+      // Restore saved accent (default MUI Sapphire Blue) & paper surface if saved
+      applyHeaderAccent(safeGet('anan_sj_hdr_accent', 'blue'));
+      var savedSurf = safeGet('anan_sj_surface', '');
+      if (savedSurf === 'paper' && root.getAttribute('data-theme') !== 'dark') {
+        applyHeaderSkin('paper', false);
+      } else {
+        applyHeaderSkin(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+      }
+      setTimeout(syncHeaderLang, 30);
+    })();
+  </script>
+
 </body>
 </html>

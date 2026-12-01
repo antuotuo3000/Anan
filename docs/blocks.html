@@ -257,6 +257,83 @@
       border: 1px solid var(--stroke-soft-200);
     }
 
+    /* 1:1 AlignUI Figma Inline Icon-Tab Filter Bar */
+    .cat-filter-band .group-inner { padding: 30px 32px 32px; }
+    .cat-filter-band .group-head { margin-bottom: 18px; }
+    .align-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+    .align-cat-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-sub-600);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+      white-space: nowrap;
+    }
+    .align-cat-tab:hover {
+      color: var(--text-strong-950);
+      background: var(--bg-weak-50);
+    }
+    .align-cat-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--text-soft-400);
+      transition: color 150ms var(--ease);
+    }
+    .align-cat-tab:hover .align-cat-ico {
+      color: var(--tab-accent, var(--primary-base));
+    }
+    .align-cat-cnt {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-soft-400);
+      opacity: 0.8;
+    }
+    .align-cat-tab.is-active {
+      background: var(--bg-white-0);
+      border-color: #2563eb;
+      color: var(--text-strong-950);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(14, 18, 27, 0.05), 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+    .align-cat-tab.is-active .align-cat-ico {
+      color: var(--tab-accent, #335cff);
+    }
+    .align-cat-tab.is-active .align-cat-cnt {
+      color: var(--text-sub-600);
+      opacity: 1;
+    }
+    [data-theme="dark"] .align-cat-tab.is-active {
+      background: var(--bg-weak-50);
+      border-color: var(--primary-base);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 3px rgba(104, 149, 255, 0.16);
+    }
+    @media (max-width: 720px) {
+      .cat-filter-band .group-inner { padding: 24px 18px 26px; }
+      .align-cat-tabs { gap: 6px; }
+      .align-cat-tab { height: 36px; padding: 0 11px; font-size: 0.8125rem; gap: 6px; border-radius: 10px; }
+      .align-cat-ico { width: 15px; height: 15px; }
+    }
+
     .blocks-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
     }
@@ -604,22 +681,53 @@
           </${end}>`;
       }
 
+      const CAT_VISUALS = {
+        all: {
+          accent: '#335cff',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>'
+        },
+        biz: {
+          accent: '#335cff',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>'
+        },
+        prod: {
+          accent: '#f2552c',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Zm-.25 4.25a1 1 0 1 0-1.5 1.32 5.7 5.7 0 0 0 8.5 0 1 1 0 1 0-1.5-1.32 3.7 3.7 0 0 1-5.5 0Z"/></svg>'
+        },
+        exec: {
+          accent: '#7d52f4',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>'
+        },
+        culture: {
+          accent: '#1fc16b',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>'
+        },
+        fin: {
+          accent: '#0ea5e9',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>'
+        },
+        investor: {
+          accent: '#f59e0b',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>'
+        }
+      };
+
       function renderBlocks() {
         const isEn = state.lang === 'en';
         const mount = document.getElementById('blocks-groups-mount');
         const activeCat = state.cat && state.cat !== 'all' ? state.cat : null;
         const q = (state.q || '').trim().toLowerCase();
 
-        const catTiles = CATS.map(c => {
-          const rs = REPORTS.filter(r => r.cats.includes(c.id));
-          const added = rs.filter(r => r.isNew).length;
-          return tile({
-            title: isEn ? c.en : c.zh,
-            sub: isEn ? 'Category' : '研究分类',
-            count: countText(rs.length, added, isEn),
-            cls: (rs.length === 0 ? 'is-empty ' : '') + (activeCat === c.id ? 'is-active' : ''),
-            attrs: rs.length ? `data-cat="${c.id}"` : 'disabled'
-          });
+        const tabDefs = [{ id: 'all', zh: '全部', en: 'All' }].concat(CATS);
+        const catTabsHtml = tabDefs.map(c => {
+          const isAll = c.id === 'all';
+          const cnt = isAll ? REPORTS.length : REPORTS.filter(r => r.cats.includes(c.id)).length;
+          const isAct = isAll ? !activeCat : activeCat === c.id;
+          const vis = CAT_VISUALS[c.id] || CAT_VISUALS.all;
+          return `<button type="button" class="align-cat-tab${isAct ? ' is-active' : ''}" data-cat="${c.id}" style="--tab-accent:${vis.accent};" title="${isEn ? c.en : c.zh} (${cnt})" role="tab" aria-selected="${isAct ? 'true' : 'false'}">
+            <span class="align-cat-ico">${vis.svg}</span>
+            <span>${isEn ? c.en : c.zh}</span>
+          </button>`;
         }).join('');
 
         const catObj = CATS.find(c => c.id === activeCat);
@@ -696,15 +804,15 @@
         </div>`;
 
         mount.innerHTML = `
-          ${!q ? `<section class="section-band">
+          <section class="section-band cat-filter-band">
             <div class="framed"><div class="group-inner">
               <div class="group-head"><div>
                 <h2 class="group-title">${isEn ? 'Core Deep-Dive Collection' : '核心全景深度研报总集'}</h2>
-                <p class="group-desc">${isEn ? 'Uploaded deep-dive reports organised by research dimension.' : '已收录的深度研报，按研究维度分类。'}</p>
+                <p class="group-desc">${isEn ? 'Uploaded deep-dive reports organised by research dimension.' : '已收录的深度研报，按研究维度即时筛选。'}</p>
               </div><span class="group-meta">${countText(totalReports, totalNew, isEn).replace(/<[^>]+>/g, ' ')}</span></div>
-              <div class="tiles-grid tiles-6col">${catTiles}</div>
+              <div class="align-cat-tabs" role="tablist" aria-label="${isEn ? 'Filter by dimension' : '按研究维度筛选'}">${catTabsHtml}</div>
             </div></div>
-          </section>` : ''}
+          </section>
           <section class="section-band" id="research-modules">
             <div class="framed"><div class="group-inner">
               <div class="group-head"><div>
@@ -786,9 +894,9 @@
         if (e.target.closest('#btn-clear-all-filters')) { state.cat = 'all'; setQuery(''); sInpEl?.focus(); return; }
         const f = e.target.closest('[data-cat]');
         if (f) {
-          state.cat = state.cat === f.dataset.cat ? 'all' : f.dataset.cat;
+          const nextCat = f.dataset.cat;
+          state.cat = nextCat === 'all' ? 'all' : (state.cat === nextCat ? 'all' : nextCat);
           renderBlocks();
-          if (state.cat !== 'all') document.getElementById('research-modules')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
       });

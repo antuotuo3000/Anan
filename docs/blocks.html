@@ -907,8 +907,8 @@
 
         mount.innerHTML = `
           <section class="section-band cat-filter-band">
-            <div class="framed"><div class="group-inner">
-              <div class="cat-guide-rail">
+            <div class="framed"><div class="group-inner" style="padding-top:34px;padding-bottom:32px;">
+              <div class="cat-guide-rail" style="margin-bottom:20px;">
                 <span class="cat-guide-node is-edge-left" aria-hidden="true"></span>
                 <span class="cat-pill-cluster">
                   <span class="cat-pill-node is-left" aria-hidden="true"></span>
@@ -916,10 +916,6 @@
                   <span class="cat-pill-node" aria-hidden="true"></span>
                 </span>
                 <span class="cat-guide-node is-edge-right" aria-hidden="true"></span>
-              </div>
-              <div class="cat-display-row">
-                <h2 class="cat-display-title">${isEn ? 'Core deep-dive reports<br>filtered by dimension.' : '核心全景深度研报总集<br>按研究维度即时筛选。'}</h2>
-                <span class="group-meta">${countText(totalReports, totalNew, isEn).replace(/<[^>]+>/g, ' ')}</span>
               </div>
               <div class="align-cat-tabs" role="tablist" aria-label="${isEn ? 'Filter by dimension' : '按研究维度筛选'}">${catTabsHtml}</div>
             </div></div>

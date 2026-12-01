@@ -719,55 +719,54 @@
       box-shadow: 0 12px 32px -12px rgba(14, 18, 27, 0.10); overflow: hidden;
     }
     .deck-front-bar {
-      height: 44px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+      height: 44px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       border-bottom: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
     }
-    .deck-front-body {
-      display: grid; grid-template-columns: 196px 1fr 1.05fr; min-height: 360px;
-      animation: fadeIn 220ms var(--ease-out);
+    .deck-bar-actions {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; color: var(--text-soft-400);
     }
-    .deck-stepper-col {
-      padding: 20px 16px; border-right: 1px solid var(--stroke-soft-200);
-      background: var(--bg-white-0); display: flex; flex-direction: column; gap: 14px;
+    .deck-bar-icon-btn {
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--text-soft-400); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 140ms, color 140ms, border-color 140ms;
     }
-    .deck-step {
-      position: relative; padding: 6px 8px; border-radius: 8px; cursor: pointer;
-      transition: background 140ms;
+    .deck-bar-icon-btn:hover {
+      background: var(--bg-white-0); border-color: var(--stroke-soft-200); color: var(--text-strong-950);
     }
-    .deck-step:hover { background: var(--bg-weak-50); }
-    .deck-step.is-current::after {
-      content: ''; position: absolute; right: -17px; top: 8px; bottom: 8px;
-      width: 2.5px; border-radius: 2px; background: var(--accent-orange);
+    .deck-live-viewport {
+      position: relative; width: 100%; height: 540px; overflow: hidden;
+      background: var(--bg-white-0);
     }
-    .deck-step-meta { font-size: 0.6875rem; color: var(--text-soft-400); display: flex; align-items: center; gap: 5px; }
-    .deck-step.is-current .deck-step-meta { color: var(--accent-orange); font-weight: 500; }
-    .deck-step-label { font-size: 0.8125rem; font-weight: 500; color: var(--text-sub-600); margin-top: 2px; }
-    .deck-step.is-current .deck-step-label { color: var(--text-strong-950); }
-
-    .deck-preview-col {
-      padding: 22px 20px; background: var(--bg-weak-25);
-      border-right: 1px solid var(--stroke-soft-200);
+    .deck-live-iframe {
+      position: absolute; top: 0; left: 0; z-index: 1; width: 1280px; height: 820px;
+      border: 0; background: var(--bg-white-0); transform-origin: top left;
+      display: block;
     }
-    .deck-preview-card {
-      margin-top: 14px; padding: 18px; border-radius: 14px; background: var(--bg-white-0);
-      border: 1px solid var(--stroke-soft-200); box-shadow: var(--shadow-regular-xs);
+    .deck-live-loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 0.84rem; color: var(--text-soft-400); pointer-events: none; z-index: 0;
+      transition: opacity 180ms ease;
     }
-    .deck-detail-col { padding: 22px 24px; background: var(--bg-white-0); display: flex; flex-direction: column; gap: 14px; }
-    .deck-file-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--stroke-soft-200); background: var(--bg-weak-25);
-      cursor: pointer; transition: border-color 0.16s, background-color 0.16s, transform 0.16s;
+    .deck-live-loading.is-hidden { opacity: 0; visibility: hidden; }
+    .deck-floating-btn-wrap {
+      position: relative; z-index: 6; display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap; margin-top: -22px;
     }
-    .deck-file-row:hover {
-      border-color: var(--primary-base); background: var(--bg-white-0); transform: translateX(2px);
-    }
-    .deck-floating-btn-wrap { position: relative; z-index: 6; text-align: center; margin-top: -22px; }
     .deck-explore-btn {
       display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px;
       border-radius: 12px; background: #1c1c1e; color: #ffffff; border: 1px solid rgba(255,255,255,0.1);
       box-shadow: 0 12px 28px -8px rgba(14,18,27,0.34); font-size: 0.84rem; font-weight: 500; cursor: pointer;
     }
     .deck-explore-btn:hover { background: #2c2c2e; }
+    .deck-cat-all-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 16px;
+      border-radius: 12px; background: var(--bg-white-0); color: var(--text-strong-950);
+      border: 1px solid var(--stroke-soft-200); box-shadow: 0 8px 20px -8px rgba(14,18,27,0.16);
+      font-size: 0.82rem; font-weight: 500; cursor: pointer;
+    }
+    .deck-cat-all-btn:hover { background: var(--bg-weak-50); border-color: var(--stroke-sub-300); }
+    [data-theme="dark"] .deck-explore-btn { background: #ffffff; color: #171717; }
 
     /* ==========================================================================
        5. Interactive 5-Point Fundamental Checklist Workspace
@@ -1547,20 +1546,20 @@
         width: 1px; background: var(--stroke-soft-200);
       }
       .company-pill-btn > span:not(.pill-app-icon) { display: none; }
-      .company-pill-btn .pill-app-icon { width: 28px; height: 28px; border-radius: 50%; font-size: 0.65rem; }
+      .company-pill-btn .pill-app-icon { width: 26px; height: 26px; border-radius: 50%; font-size: 0.65rem; }
       .company-pill-btn.is-active {
-        flex: 2.3 1 auto; justify-content: flex-start; gap: 8px;
-        padding: 0 14px 0 6px; border-radius: 999px;
+        flex: 2.4 1 auto; justify-content: flex-start; gap: 7px;
+        padding: 0 12px 0 6px; border-radius: 999px;
         background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
         box-shadow: var(--shadow-regular-xs);
       }
       .company-pill-btn.is-active::after { display: none; }
       .company-pill-btn.is-active > span:nth-child(2) {
-        display: inline; font-size: 0.84rem; font-weight: 500;
+        display: inline; font-size: 0.82rem; font-weight: 500;
         color: var(--text-strong-950); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
 
-      /* Hide Desktop Stacked Deck & Show Exact Screenshot 3 Mobile Stage */
+      /* Hide Desktop Stacked Deck & Show Real Mobile Page Inside Phone Mockup */
       .deck-layer-back-2, .deck-layer-back-1, .deck-front-window, .deck-floating-btn-wrap { display: none !important; }
       .deck-mobile-stage {
         display: block; border-radius: 20px;
@@ -1574,10 +1573,11 @@
       .dms-tab {
         position: relative; height: 48px; padding: 0 6px;
         border: none; background: transparent; cursor: pointer;
-        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-        font-size: 0.78rem; font-weight: 500; color: var(--text-soft-400);
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        font-size: 0.74rem; font-weight: 500; color: var(--text-soft-400);
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
+      .dms-tab span { overflow: hidden; text-overflow: ellipsis; }
       .dms-tab:not(:last-child)::after {
         content: ''; position: absolute; right: 0; top: 14px; bottom: 14px;
         width: 1px; background: var(--stroke-soft-200);
@@ -1588,30 +1588,36 @@
         height: 2px; background: var(--tab-accent, var(--accent-orange));
       }
       .dms-desc {
-        text-align: center; font-size: 0.84rem; line-height: 1.55;
-        color: var(--text-sub-600); padding: 18px 20px 16px;
+        text-align: center; font-size: 0.82rem; line-height: 1.5;
+        color: var(--text-sub-600); padding: 14px 16px 12px;
       }
-      .dms-phone-wrap { position: relative; padding: 0 20px 22px; }
+      .dms-phone-wrap { position: relative; padding: 0 12px 18px; }
       .dms-phone-frame {
         position: relative; border-radius: 26px; overflow: hidden;
         background: var(--bg-white-0); border: 1px solid var(--stroke-soft-200);
-        box-shadow: 0 12px 32px -12px rgba(14, 18, 27, 0.12);
-        padding: 12px 16px 76px;
+        box-shadow: 0 14px 34px -12px rgba(14, 18, 27, 0.14);
+        padding: 0;
       }
       .dms-status-bar {
         display: flex; align-items: center; justify-content: space-between;
         font-size: 0.72rem; font-weight: 600; color: var(--text-strong-950);
-        padding: 2px 4px 12px;
-      }
-      .dms-phone-head {
-        display: flex; align-items: center; justify-content: space-between;
-        padding-bottom: 12px; margin-bottom: 12px;
+        padding: 10px 16px 8px;
+        background: var(--bg-white-0);
         border-bottom: 1px solid var(--stroke-soft-200);
       }
+      .dms-live-viewport {
+        position: relative; width: 100%; height: 480px; overflow: hidden;
+        background: var(--bg-white-0);
+      }
+      .dms-live-iframe {
+        position: relative; z-index: 1;
+        width: 100%; height: 480px; border: 0; display: block;
+        background: var(--bg-white-0);
+      }
       .dms-phone-fade {
-        position: absolute; left: 0; right: 0; bottom: 0; height: 112px;
-        background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 92%, transparent) 64%, var(--bg-white-0) 100%);
-        pointer-events: none;
+        position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
+        background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 90%, transparent) 66%, var(--bg-white-0) 100%);
+        pointer-events: none; z-index: 2;
       }
       .dms-cta-wrap { position: relative; z-index: 4; margin-top: -54px; padding: 0 8px; }
       .dms-explore-btn {
@@ -1771,17 +1777,17 @@
             <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="nav-dropdown">
-            <a href="#showcase" class="nav-dd-item">
+            <button type="button" class="nav-dd-item" data-open="google-12-products">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
-              <span><span class="nav-dd-title" data-i18n="resWorkT">公司拆解工作台</span><span class="nav-dd-desc" data-i18n="resWorkD">浏览 4 大专题的交互式研报卡片</span></span>
-            </a>
-            <a href="#customizer-section" class="nav-dd-item">
-              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-              <span><span class="nav-dd-title" data-i18n="resSubT">订阅与外观定制</span><span class="nav-dd-desc" data-i18n="resSubD">订阅季度研究备忘录与主题切换</span></span>
-            </a>
+              <span><span class="nav-dd-title" data-i18n="resWorkT">Google 12 大产品中枢</span><span class="nav-dd-desc" data-i18n="resWorkD">Search · YouTube · Cloud · Gemini 全景商业拆解</span></span>
+            </button>
+            <button type="button" class="nav-dd-item" data-open="costco-12-segments">
+              <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg></span>
+              <span><span class="nav-dd-title" data-i18n="resSubT">Costco FY2026 财报拆解</span><span class="nav-dd-desc" data-i18n="resSubD">$303.15B 全产品与服务 12 大板块深度研报中枢</span></span>
+            </button>
             <button type="button" class="nav-dd-item" data-open="framework-fcf-compounding">
               <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-              <span><span class="nav-dd-title" data-i18n="resValT">估值与复利模型</span><span class="nav-dd-desc" data-i18n="resValD">自由现金流与安全边际保守情景矩阵</span></span>
+              <span><span class="nav-dd-title" data-i18n="resValT">估值与复利模型</span><span class="nav-dd-desc" data-i18n="resValD">巴菲特财报洞察、债务杠杆与安全边际</span></span>
             </button>
           </div>
         </div>
@@ -1858,7 +1864,7 @@
         <button type="button" class="fs-flat-row fs-stagger" style="--i:2;" data-open="altria-corporate-culture"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="fs-row-label" data-i18n="ddCultureT">企业文化与组织</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <button type="button" class="fs-flat-row fs-stagger" style="--i:3;" data-open="steve-jobs-monograph"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span class="fs-row-label" data-i18n="ddFrameT">领袖专论与框架</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <a class="fs-flat-row fs-stagger" style="--i:4;" href="./blocks.html"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg><span class="fs-row-label" data-i18n="navBlocks">研报库</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-        <a class="fs-flat-row fs-stagger" style="--i:5;" href="#showcase" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span class="fs-row-label" data-i18n="resWorkT">公司拆解工作台</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:5;" data-open="google-12-products"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span class="fs-row-label" data-i18n="resWorkT">Google 12 大产品中枢</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
         <a class="fs-flat-row fs-stagger" style="--i:6;" href="#coverage" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="fs-row-label" data-i18n="navCoverage">研究覆盖</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <a class="fs-flat-row fs-stagger" style="--i:7;" href="#principles" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="fs-row-label" data-i18n="navPrinciples">核查原则</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         <button type="button" class="fs-flat-row fs-stagger" style="--i:8;" data-open="framework-fcf-compounding"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="fs-row-label" data-i18n="resValT">估值与复利模型</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
@@ -1895,7 +1901,7 @@
 
         <div class="hero-inner">
           <!-- Trust Avatar Stack Chip -->
-          <div class="hero-trust-chip">
+          <div class="hero-trust-chip" style="cursor:pointer;" data-open="google-12-products">
             <span class="avatar-stack" aria-hidden="true">
               <span class="stack-dot" style="background:#1fc16b;">GO</span>
               <span class="stack-dot" style="background:#f2552c;">ON</span>
@@ -2040,27 +2046,30 @@
           </div>
 
           <div class="company-pills-wrap" id="deck-company-pills">
-            <button type="button" class="company-pill-btn is-active" data-deck-company="googl">
-              <span class="pill-app-icon" style="background:#1fc16b;">GO</span>
-              <span>Alphabet &amp; Google</span>
+            <button type="button" class="company-pill-btn is-active" data-deck-company="biz">
+              <span class="pill-app-icon" style="background:#1fc16b;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg></span>
+              <span data-i18n="catBiz">商业模式</span>
               <span class="badge badge-green">NEW</span>
             </button>
-            <button type="button" class="company-pill-btn" data-deck-company="onon">
-              <span class="pill-app-icon" style="background:#f2552c;">ON</span>
-              <span data-i18n="pillOn">On Holding 昂跑</span>
+            <button type="button" class="company-pill-btn" data-deck-company="prod">
+              <span class="pill-app-icon" style="background:#f2552c;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Z"/></svg></span>
+              <span data-i18n="catProd">产品与服务</span>
             </button>
-            <button type="button" class="company-pill-btn" data-deck-company="mo">
-              <span class="pill-app-icon" style="background:#335cff;">MO</span>
-              <span data-i18n="pillMo">Altria 奥驰亚</span>
+            <button type="button" class="company-pill-btn" data-deck-company="exec">
+              <span class="pill-app-icon" style="background:#7d52f4;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg></span>
+              <span data-i18n="catExec">高管与董事</span>
             </button>
-            <button type="button" class="company-pill-btn" data-deck-company="aapl">
-              <span class="pill-app-icon" style="background:#171717;">AP</span>
-              <span data-i18n="pillAapl">Apple · 乔布斯专论</span>
+            <button type="button" class="company-pill-btn" data-deck-company="culture">
+              <span class="pill-app-icon" style="background:#335cff;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg></span>
+              <span data-i18n="catCulture">企业文化</span>
             </button>
-            <button type="button" class="company-pill-btn" data-deck-company="cost">
-              <span class="pill-app-icon" style="background:#fb3748;">CO</span>
-              <span data-i18n="pillCost">Costco 会员飞轮</span>
-              <span class="badge badge-green">LIVE</span>
+            <button type="button" class="company-pill-btn" data-deck-company="fin">
+              <span class="pill-app-icon" style="background:#0ea5e9;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg></span>
+              <span data-i18n="catFin">财报分析</span>
+            </button>
+            <button type="button" class="company-pill-btn" data-deck-company="investor">
+              <span class="pill-app-icon" style="background:#fb3748;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg></span>
+              <span data-i18n="catInvestor">知名投资人</span>
             </button>
           </div>
 
@@ -2454,192 +2463,60 @@
         }
       };
 
-      // Multi-Page Stacked Deck Data (All files wired directly to uploaded HTML reports)
+      // Multi-Page Stacked Deck Data (6 Research Dimensions × 3 Real Uploaded HTML Pages)
       const DECK_COMPANIES = {
-        googl: {
-          name: 'Alphabet & Google', ticker: 'NASDAQ: GOOGL', color: '#1fc16b',
-          articleId: 'google-20-executives', libraryUrl: './google-executives.html?company=google',
+        biz: {
+          name: '商业模式', enName: 'Business Model', color: '#1fc16b', catUrl: './blocks.html?cat=biz',
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>',
           pages: [
-            {
-              title: '资本配置与商业模式', desc: '单季 $513.6 亿 CapEx 与 Alphabet 商业模式及未来十年战略',
-              stepIndex: 2,
-              previewTag: 'TICKER: NASDAQ: GOOGL', previewName: 'Alphabet 全栈 AI 资本周期', previewVal: '$127.58B', previewSub: 'Q3 2026 营收 (+25%) · 营业利润率 31.8%',
-              detailTitle: '已上传核心分析页面（点击直达）', detailSub: '区分扩张性 AI 算力 CapEx 与核心搜索现金奶牛',
-              files: [
-                { name: 'Google 20 大核心高管全景深度研报', meta: '核心主研报 · 20 位高管与 CapEx 沙盘', tag: '高管与董事', url: './reports/Google_20_Senior_Executives.single.html' },
-                { name: '谷歌 Alphabet 商业模式架构深度拆解', meta: '商业模式 · 搜索 / 云 / AI 算力闭环', tag: '商业模式', url: './reports/drv_google_03.html' },
-                { name: '谷歌未来十年（2026–2032）战略图谱', meta: '长期战略 · TPU 与下一代增长曲线', tag: '战略图谱', url: './reports/drv_google_04.html' }
-              ]
-            },
-            {
-              title: '20 位核心高管与文化', desc: '不设 COO 架构下的高管梯队、控股伞隔离与组织操作系统',
-              stepIndex: 1,
-              previewTag: 'ORG: FLAT EXECUTIVE MATRIX', previewName: 'Sundar Pichai 权力中枢', previewVal: '20 位高管', previewSub: '直管 20.4 万员工 · 涵盖 DeepMind / Cloud / YouTube',
-              detailTitle: '高管与组织文化研报（点击直达）', detailSub: '从 Ashkenazi 到 Hassabis 的跨业务协同能力',
-              files: [
-                { name: 'Google 20 大核心高管全景深度研报', meta: '20 位核心业务掌门人完整履历与激励', tag: '高管主报', url: './reports/Google_20_Senior_Executives.single.html' },
-                { name: '谷歌企业文化与组织架构深度研究报告', meta: '组织架构 · 实证人才科学与创新纪律', tag: '企业文化', url: './reports/drv_google_05.html' },
-                { name: '谷歌企业文化与组织操作系统图谱', meta: '控股伞隔离 · AI 大一统组织演进', tag: '组织图谱', url: './reports/drv_google_02.html' }
-              ]
-            },
-            {
-              title: '12 款核心产品中枢', desc: 'Search、YouTube、Cloud、Gemini 全线 12 款核心产品深度拆解',
-              stepIndex: 3,
-              previewTag: 'MOAT SCORE: 9.2 / 10', previewName: 'Alphabet 12 款核心产品矩阵', previewVal: '31.8% OPM', previewSub: '搜索现金牛 + TPU 算力成本壁垒 + 10 份研报全集',
-              detailTitle: '产品矩阵与研报合集（点击直达）', detailSub: '已收录于王安安数据中心谷歌深度研报库',
-              files: [
-                { name: 'Google 全线 12 款核心产品商业研报中枢', meta: '特别推荐 · Search · YouTube · Cloud · Gemini', tag: '产品中枢', url: './reports/drv_google_09.html' },
-                { name: '谷歌商业模式架构深度拆解（高管视角）', meta: '商业模式与资本配置交叉验证', tag: '商业模式', url: './reports/drv_google_07.html' },
-                { name: '查看 Alphabet & Google 全部 10 份研报', meta: '进入谷歌专属研报目录页', tag: '全部 10 份', url: './google-executives.html?company=google' }
-              ]
-            }
+            { short: '谷歌商业模式', enShort: 'Google Model', title: '谷歌 Alphabet 商业模式架构深度拆解', enTitle: 'Alphabet Business Model Architecture', desc: '搜索现金牛、自研 TPU 算力成本壁垒与云服务 AI 商业闭环全景拆解。', enDesc: 'Search cash cow, custom TPU cost moat, and full-stack AI cloud economics.', url: './reports/drv_google_03.html' },
+            { short: '昂跑商业模式', enShort: 'On Holding Model', title: '昂跑 On Holding 商业模式架构深度拆解', enTitle: 'On Holding Business Model Breakdown', desc: '66.9% 行业顶尖毛利率背后的全价率纪律、批发准入与 DTC 直营双引擎。', enDesc: 'How full-price discipline and DTC mix lift gross margin to 66.9%.', url: './reports/drv_on_04.html' },
+            { short: '谷歌十年战略', enShort: 'Google 2026–32', title: '谷歌未来十年（2026–2032）战略图谱', enTitle: 'Google 2026–2032 Strategic Roadmap', desc: '跨越算力基础设施周期，透视 Gemini、Waymo 与下一代增长曲线布局。', enDesc: 'Navigating AI capex cycles across Gemini, Cloud, and Waymo.', url: './reports/drv_google_04.html' }
           ]
         },
-        onon: {
-          name: 'On Holding 昂跑', ticker: 'NYSE: ONON', color: '#f2552c',
-          articleId: 'on-11-blockbuster-products', libraryUrl: './google-executives.html?company=on',
+        prod: {
+          name: '产品与服务', enName: 'Products & Services', color: '#f2552c', catUrl: './blocks.html?cat=prod',
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Z"/></svg>',
           pages: [
-            {
-              title: '单品毛利与商业模式', desc: '高全价率常青款如何托举 66.9% 行业顶尖毛利率',
-              stepIndex: 2,
-              previewTag: 'TICKER: NYSE: ONON', previewName: 'Cloud 6 常青产品宇宙', previewVal: '66.9% GM', previewSub: '主力价带 $160–$180 · 前掌拓宽 +6.9mm',
-              detailTitle: '昂跑核心分析页面（点击直达）', detailSub: '全价率纪律、DTC 占比与商业模式拆解',
-              files: [
-                { name: '昂跑 On Holding 11 大核心爆款产品研报', meta: '特别推荐 · Cloud 6 / LightSpray 全拆解', tag: '产品主报', url: './reports/On_11_Blockbuster_Products.html' },
-                { name: '昂跑 On Holding 商业模式架构深度拆解', meta: '66.9% 毛利经济学与批发/DTC 双引擎', tag: '商业模式', url: './reports/drv_on_04.html' },
-                { name: '昂跑 2026–2032 未来战略与新增长曲线', meta: '服饰、网球与全球门店扩张观测站', tag: '长期战略', url: './reports/drv_on_01.html' }
-              ]
-            },
-            {
-              title: '18 大高管与组织图谱', desc: '创始人联席共治、椋鸟群智文化与 18 位高管董事会全景',
-              stepIndex: 1,
-              previewTag: 'MATRIX: 18 EXECUTIVES', previewName: '创始人联席共治梯队', previewVal: '18 位高管', previewSub: 'Allemann · Coppetti · Caspar · Hoffmann 治理架构',
-              detailTitle: '高管与组织文化研报（点击直达）', detailSub: '透视昂跑高执行力背后的组织基因',
-              files: [
-                { name: '昂跑 18 大核心高管与董事会全景深度中枢', meta: '特别推荐 · 18 位核心高管与董事履历', tag: '高管中枢', url: './reports/drv_on_05.html' },
-                { name: '昂跑企业文化与组织操作系统图谱', meta: '椋鸟群智 · 全价北极星与联席治理', tag: '企业文化', url: './reports/drv_on_02.html' }
-              ]
-            },
-            {
-              title: '企业文化与全部研报', desc: '从产品力到组织文化，完整检视昂跑十年复购护城河',
-              stepIndex: 3,
-              previewTag: 'MOAT CHECK: 6 REPORTS', previewName: '昂跑长期定价权检验', previewVal: '6 份全集', previewSub: '工程性能兑现溢价 · 品牌势能仍在扩张期',
-              detailTitle: '企业文化与合集入口（点击直达）', detailSub: '进入昂跑全部 6 份已上传深度研报',
-              files: [
-                { name: '昂跑 On Holding 企业文化与组织架构研报', meta: '深度研究报告 · 文化基因与激励机制', tag: '企业文化', url: './reports/drv_on_03.html' },
-                { name: '查看 On Holding 昂跑全部 6 份研报', meta: '进入昂跑专属研报目录页', tag: '全部 6 份', url: './google-executives.html?company=on' }
-              ]
-            }
+            { short: '谷歌 12 款产品', enShort: 'Google 12 Hub', title: 'Alphabet & Google 全线 12 款核心产品商业中枢', enTitle: 'Google 12 Core Products Commercial Hub', desc: 'Search、YouTube、Ads、Cloud、Gemini 等 12 大核心产品交互式深度研报中枢。', enDesc: 'Interactive 12-product commercial hub covering Search, YouTube, Cloud & Gemini.', url: './reports/drv_google_09.html' },
+            { short: '昂跑 11 大爆款', enShort: 'On 11 SKUs', title: '昂跑 On Holding 11 大核心爆款产品深度研报', enTitle: 'On Holding 11 Blockbuster Products', desc: '从 Cloud 6 常青宇宙到 LightSpray 自动化喷织，完整拆解单品商业经济学。', enDesc: 'Cloud 6 evergreen universe to LightSpray racing unit economics.', url: './reports/On_11_Blockbuster_Products.html' },
+            { short: '奥驰亚 10 大产品', enShort: 'Altria 10 Hub', title: '奥驰亚 Altria 10 大爆款产品矩阵深度商业中枢', enTitle: 'Altria 10-Product Commercial Hub', desc: 'Marlboro 强定价权现金牛底座与 on! / NJOY 无烟双轨转型全景拆解。', enDesc: 'Marlboro pricing power paired with on! and NJOY smoke-free portfolio.', url: './reports/drv_altria_01.html' }
           ]
         },
-        mo: {
-          name: 'Altria Group 奥驰亚', ticker: 'NYSE: MO', color: '#335cff',
-          articleId: 'altria-corporate-culture', libraryUrl: './google-executives.html?company=altria',
+        exec: {
+          name: '高管与董事', enName: 'Executives & Board', color: '#7d52f4', catUrl: './blocks.html?cat=exec',
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>',
           pages: [
-            {
-              title: '57 年股息复利与文化', desc: '连续 57 年 61 次加息、5,900 人极简中台与 $4.44/股返还',
-              stepIndex: 2,
-              previewTag: 'TICKER: NYSE: MO', previewName: '防御型现金牛复利机器', previewVal: '62.4% OCI', previewSub: '5,900 人极简架构 · 人均创收 $3.41M',
-              detailTitle: '奥驰亚已上传研报（点击直达）', detailSub: 'Moving Beyond Smoking 与极致人效拆解',
-              files: [
-                { name: '奥驰亚集团企业文化与组织架构深度研报', meta: '核心主研报 · 5,900 人架构与 57 年加息', tag: '企业文化', url: './reports/Altria_Corporate_Culture_Analysis.html' },
-                { name: '奥驰亚 10 大爆款产品矩阵深度商业中枢', meta: '特别推荐 · Marlboro · on! · Black & Mild', tag: '产品中枢', url: './reports/drv_altria_01.html' },
-                { name: '查看 Altria 奥驰亚全部已上传研报', meta: '进入奥驰亚专属研报目录页', tag: '研报合集', url: './google-executives.html?company=altria' }
-              ]
-            },
-            {
-              title: '10 大爆款产品矩阵', desc: 'Marlboro 现金牛底座与 on! / NJOY 无烟双轨转型',
-              stepIndex: 1,
-              previewTag: 'HEADCOUNT: 5,900 STAFF', previewName: '人均净利 $1.18M 效率', previewVal: '$3.41M/人', previewSub: 'Philip Morris USA / USSTC / Helix / NJOY 协同',
-              detailTitle: '产品矩阵与组织文化（点击直达）', detailSub: '母公司专司资本配置，子公司深耕垂直品类',
-              files: [
-                { name: '奥驰亚 10 大爆款产品矩阵深度商业中枢', meta: '10 大核心品牌营收利润与定价权拆解', tag: '产品中枢', url: './reports/drv_altria_01.html' },
-                { name: '奥驰亚集团企业文化与组织架构深度研报', meta: '四大文化支柱与历史资本配置复盘', tag: '企业文化', url: './reports/Altria_Corporate_Culture_Analysis.html' }
-              ]
-            },
-            {
-              title: '现金牛转型核查流', desc: '在缩量与转型行业中识别高确定性股东回报',
-              stepIndex: 3,
-              previewTag: 'YIELD & DISCIPLINE', previewName: '奥驰亚文化法则清单', previewVal: '$4.44/股', previewSub: '提价覆盖销量下滑 + 无烟矩阵接力',
-              detailTitle: '核心分析页面（点击直达）', detailSub: '持续追踪 on! 增速与股息自由现金流覆盖率',
-              files: [
-                { name: '奥驰亚集团企业文化与组织架构深度研报', meta: '资本纪律、FDA 壁垒与股东回报核查', tag: '企业文化', url: './reports/Altria_Corporate_Culture_Analysis.html' },
-                { name: '查看 Altria 奥驰亚全部已上传研报', meta: '进入奥驰亚专属研报目录页', tag: '研报合集', url: './google-executives.html?company=altria' }
-              ]
-            }
+            { short: '谷歌 20 大高管', enShort: 'Google 20 Execs', title: 'Alphabet & Google 20 大核心高管全景深度研报', enTitle: 'Google 20 Senior Executives Dossier', desc: '不设 COO 架构下的 20 位核心业务掌门人权力版图、薪酬激励与资本配置。', enDesc: 'Flat non-COO org chart, 20 core leaders, TSR incentives & AI capex.', url: './reports/Google_20_Senior_Executives.single.html' },
+            { short: 'Costco 24 高管', enShort: 'Costco 24 Execs', title: 'Costco Wholesale 24 位核心高管团队全景中枢', enTitle: 'Costco 24 Core Executives Hub', desc: 'Vachris、Millerchip 领衔的内部晋升管理梯队与极低流失率治理密码。', enDesc: 'Vachris, Millerchip & 24 internal-promotion leaders powering Costco.', url: './reports/drv_cost_02.html' },
+            { short: '昂跑 18 大高管', enShort: 'On 18 Execs', title: '昂跑 On Running 18 大核心高管与董事会全景中枢', enTitle: 'On Holding 18 Executives & Board Hub', desc: '创始人联席共治架构与全球鞋服零售执行梯队深度履历拆解。', enDesc: 'Co-founder governance and global retail leadership dossier.', url: './reports/drv_on_05.html' }
           ]
         },
-        aapl: {
-          name: '史蒂夫·乔布斯专论', ticker: 'BIOGRAPHY · JOBS', color: '#171717',
-          articleId: 'steve-jobs-monograph', libraryUrl: './google-executives.html?company=jobs',
+        culture: {
+          name: '企业文化', enName: 'Corporate Culture', color: '#335cff', catUrl: './blocks.html?cat=culture',
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>',
           pages: [
-            {
-              title: '2×2 救亡四宫格战略', desc: '1997 年砍掉 70% 产品线后的极致减法商业复盘',
-              stepIndex: 2,
-              previewTag: 'SEC 10-K: 1997–2011', previewName: '史蒂夫·乔布斯全栈帝国', previewVal: '$3B→$350B', previewSub: 'FY11 营收 $108.2B · 净利 $25.9B · 2.2% 研发率',
-              detailTitle: '乔布斯已上传深度研报（点击直达）', detailSub: 'Apple / Pixar / NeXT 商业逆转与人物传记全集',
-              files: [
-                { name: '史蒂夫·乔布斯 (1955–2011) 深度商业报告', meta: '核心主研报 · Whole Widget 全栈与 10-K 复盘', tag: '主研报', url: './reports/steve_jobs_1955_2011_15.html' },
-                { name: '第 07 卷 · 极简减法、创意破局与笃信前行', meta: '乔布斯人物传记专题卷', tag: '商业模式', url: './reports/jobs_vol_07.html' },
-                { name: '第 10 卷 · 产品矩阵、空间美学与十年复利', meta: '零售坪效与端到端体验闭环', tag: '产品美学', url: './reports/jobs_vol_10.html' }
-              ]
-            },
-            {
-              title: '2.2% 极简研发杠杆', desc: '单一损益表与职能型专家治企的组织奇迹',
-              stepIndex: 1,
-              previewTag: 'R&D / REV: 2.2%', previewName: '全球最高零售坪效', previewVal: '450+ 专利', previewSub: 'Pixar $7.4B 并购 · 软硬服一体化体验闭环',
-              detailTitle: '工艺执念与领导力专题（点击直达）', detailSub: '用战略克制换取惊人的单位投入产出比',
-              files: [
-                { name: '第 06 卷 · 工艺执念、教育启迪与商业本质', meta: '极简研发杠杆与产品定义权', tag: '工艺本质', url: './reports/jobs_vol_06.html' },
-                { name: '乔布斯经典语录 · 第三卷（领导力与商业洞察）', meta: '逆境重生与职能型专家治企', tag: '领导力', url: './reports/drv_apple_03.html' }
-              ]
-            },
-            {
-              title: '人物传记全集与框架', desc: '11 份乔布斯专论 + 巴菲特财报洞察方法论交叉验证',
-              stepIndex: 3,
-              previewTag: 'BIOGRAPHY: 11 REPORTS', previewName: '产品定义权与复利筛选器', previewVal: '11 份全集', previewSub: '是否掌控端到端体验 · 是否具备真实自由现金流',
-              detailTitle: '全集与估值框架入口（点击直达）', detailSub: '直达乔布斯全集或巴菲特财报分析',
-              files: [
-                { name: '查看史蒂夫·乔布斯全部 11 份传记研报', meta: '进入史蒂夫·乔布斯人物传记目录页', tag: '全部 11 份', url: './google-executives.html?company=jobs' },
-                { name: '巴菲特 · 财报洞察、债务杠杆与商业周期', meta: '自由现金流与安全边际估值框架', tag: '财报分析', url: './reports/drv_buffett_10.html' }
-              ]
-            }
+            { short: '奥驰亚企业文化', enShort: 'Altria Culture', title: '奥驰亚集团 Altria 企业文化与组织架构深度研报', enTitle: 'Altria Corporate Culture & Organization', desc: '5,900 人极简控股中台、人均创收 $3.41M 与连续 57 年加息组织纪律。', enDesc: '5,900-staff lean hub, $3.41M rev/employee & 57-year dividend streak.', url: './reports/Altria_Corporate_Culture_Analysis.html' },
+            { short: '谷歌组织图谱', enShort: 'Google Culture', title: '谷歌企业文化与组织操作系统图谱', enTitle: 'Google Culture & Org Operating System', desc: '控股伞隔离、AI 大一统重组与实证人才科学背后的组织进化逻辑。', enDesc: 'Alphabet holding structure, unified AI org & empirical talent science.', url: './reports/drv_google_02.html' },
+            { short: '昂跑组织文化', enShort: 'On Culture', title: '昂跑企业文化与组织操作系统图谱', enTitle: 'On Holding Culture & Operating System', desc: '椋鸟群智协同、全价北极星指标与创始人联席共治的文化底层。', enDesc: 'Murmuration culture, full-price north star & co-founder alignment.', url: './reports/drv_on_02.html' }
           ]
         },
-        cost: {
-          name: 'Costco 好市多', ticker: 'NASDAQ: COST', color: '#fb3748',
-          articleId: 'costco-12-segments', libraryUrl: './google-executives.html?company=cost',
+        fin: {
+          name: '财报分析', enName: 'Financial Analysis', color: '#0ea5e9', catUrl: './blocks.html?cat=fin',
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>',
           pages: [
-            {
-              title: 'FY2026 12 大板块全景', desc: 'FY2026 $303.15B 营收拆解、会员费飞轮与 Kirkland 护城河',
-              stepIndex: 1,
-              previewTag: 'FY2026: $303.15B FULL HUB', previewName: 'Costco 规模共享经济', previewVal: '$303.15B', previewSub: '92.9% 北美续费率 · 12 大产品与服务板块全景拆解',
-              detailTitle: 'Costco 已上传研报（点击直达）', detailSub: '含 FY2026 全产品线财报拆解与 24 位高管全景中枢',
-              files: [
-                { name: 'Costco 全产品与服务 12 大板块深度研报中枢', meta: '特别推荐 · FY2026 $303.15B 财报与业务全景', tag: '财报分析', url: './reports/drv_cost_01.html' },
-                { name: 'Costco 24 位核心高管团队全景深度研报中枢', meta: '特别推荐 · Vachris · Millerchip 等 24 位高管', tag: '高管与董事', url: './reports/drv_cost_02.html' }
-              ]
-            },
-            {
-              title: '24 位核心高管与治理', desc: 'Ron Vachris 与 Gary Millerchip 领衔的内部晋升管理梯队',
-              stepIndex: 2,
-              previewTag: 'EXECUTIVES: 24 LEADERS', previewName: '极低流失率与内部传承', previewVal: '24 位高管', previewSub: '严格恪守毛利加价上限，把规模红利持续返还会员',
-              detailTitle: '高管团队与合集入口（点击直达）', detailSub: '深度拆解 Costco 高员工留存与高管治理密码',
-              files: [
-                { name: 'Costco 24 位核心高管团队全景深度研报中枢', meta: 'CEO / CFO / 全球采销与运营核心人物全档案', tag: '高管中枢', url: './reports/drv_cost_02.html' },
-                { name: '查看 Costco 好市多全部已上传研报', meta: '进入 Costco 专属研报目录页', tag: '研报合集', url: './google-executives.html?company=cost' }
-              ]
-            },
-            {
-              title: '财报与安全边际追踪', desc: '将会员飞轮财报拆解与全站 75 份财报分析横向对照',
-              stepIndex: 3,
-              previewTag: 'FINANCIAL DEEP DIVE', previewName: '好市多长期复利引擎', previewVal: '92.9% 续费', previewSub: '极致库存周转 + 极简 SKU + 会员费纯利支撑',
-              detailTitle: '财报分析直达（点击直达）', detailSub: '直达 Costco FY2026 财报拆解或全站财报分析库',
-              files: [
-                { name: 'Costco 全产品与服务 12 大板块深度研报中枢', meta: 'FY2026 $303.15B 收入、毛利与会员费结构', tag: '财报分析', url: './reports/drv_cost_01.html' },
-                { name: '浏览全站 75 份财报分析深度研报库', meta: '按「财报分析」维度筛选全部已上传公司研报', tag: '财报全集', url: './blocks.html?cat=fin' }
-              ]
-            }
+            { short: 'Costco 财报', enShort: 'Costco FY26', title: 'Costco 好市多 FY2026 $303.15B 12 大板块全景拆解', enTitle: 'Costco FY2026 $303.15B Financial Hub', desc: '92.9% 续费率会员费纯利结构、极简 SKU 库存周转与 12 大业务财报拆解。', enDesc: '$303.15B revenue, membership fee pure-profit engine & 12-segment model.', url: './reports/drv_cost_01.html' },
+            { short: 'H&H 26Q3 持仓', enShort: 'H&H 2026Q3', title: '段永平 (H&H) 2026Q3 持仓全景深度研报', enTitle: 'Duan Yongping H&H 2026Q3 Portfolio', desc: '基于最新 13F 披露深度还原苹果、伯克希尔、谷歌等核心重仓股配置逻辑。', enDesc: 'Latest 13F breakdown of Apple, Berkshire, Google & core holdings.', url: './reports/drv_duan_34.html' },
+            { short: '巴菲特财报洞察', enShort: 'Buffett Fin', title: '巴菲特 · 财报洞察、债务杠杆与商业周期', enTitle: 'Buffett Financial Insights & Cycles', desc: '自由现金流折现、浮存金杠杆纪律与安全边际估值核心框架精要。', enDesc: 'Owner earnings, float leverage discipline & margin of safety.', url: './reports/drv_buffett_10.html' }
+          ]
+        },
+        investor: {
+          name: '知名投资人', enName: 'Famous Investors', color: '#fb3748', catUrl: './blocks.html?cat=investor',
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>',
+          pages: [
+            { short: '史蒂夫·乔布斯', enShort: 'Steve Jobs', title: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告', enTitle: 'Steve Jobs (1955–2011) Monograph', desc: 'Apple 2×2 救亡四宫格、2.2% 极简研发杠杆与全栈闭环商业逆转复盘。', enDesc: 'Apple 2×2 turnaround, 2.2% R&D leverage & whole-widget moat.', url: './reports/steve_jobs_1955_2011_15.html' },
+            { short: '段永平第27卷', enShort: 'Duan Vol.27', title: '段永平经典语录 · 第 27 卷（清仓神华换泡泡与高球观）', enTitle: 'Duan Yongping Archive · Vol. 27', desc: '2026 理性换仓律、反透支加班企业文化与高尔夫概率思维深度实录。', enDesc: '2026 portfolio rotation, anti-overtime culture & probability odds.', url: './reports/duan_vol_27.html' },
+            { short: '查理·芒格第11卷', enShort: 'Munger Vol.11', title: '查理·芒格经典语录 · 第十一卷（潮汐游泳与组织文化）', enTitle: 'Charlie Munger Archive · Vol. 11', desc: '多元思维模型、品牌定价权与长期主义组织文化的典藏复盘。', enDesc: 'Latticework of mental models, pricing power & enduring culture.', url: './reports/munger_vol_11.html' }
           ]
         }
       };
@@ -2730,9 +2607,9 @@
           ddExecT: '高管全景图谱', ddExecD: '20 大核心高管权力版图与资本配置',
           ddCultureT: '企业文化与组织', ddCultureD: '5,900 人极简中台与 57 年股息复利',
           ddFrameT: '领袖专论与框架', ddFrameD: '乔布斯全栈闭环与自由现金流估值',
-          resWorkT: '公司拆解工作台', resWorkD: '浏览 4 大专题的交互式研报卡片',
-          resSubT: '订阅与外观定制', resSubD: '订阅季度研究备忘录与主题切换',
-          resValT: '估值与复利模型', resValD: '自由现金流与安全边际保守情景矩阵',
+          resWorkT: 'Google 12 大产品中枢', resWorkD: 'Search · YouTube · Cloud · Gemini 全景商业拆解',
+          resSubT: 'Costco FY2026 财报拆解', resSubD: '$303.15B 全产品与服务 12 大板块深度研报中枢',
+          resValT: '估值与复利模型', resValD: '巴菲特财报洞察、债务杠杆与安全边际',
           quickSearch: '快速搜索...',
           skinLabel: '肤色',
           skinSurfaceTitle: '页面肤色 (Skin)',
@@ -2747,7 +2624,7 @@
           heroCtaMain: '开始阅读研报',
           heroCtaMuted: '- 全部免费开源',
           deckHeading: '多页面公司与专题<br/>深度研究覆盖库',
-          pillOn: 'On Holding 昂跑', pillMo: 'Altria 奥驰亚', pillAapl: 'Apple · 乔布斯专论', pillCost: 'Costco 会员飞轮',
+          catBiz: '商业模式', catProd: '产品与服务', catExec: '高管与董事', catCulture: '企业文化', catFin: '财报分析', catInvestor: '知名投资人',
           prinPill: '✓ 买入前基本面纪律', prinTitle: '买入前的五项基本面核查原则',
           prinSub: '勾选下方任意原则，右侧实时推演该标的的安全边际与长期复利成色。',
           formulaTitle: '长期复利底层恒等式', verdictHeading: '当前核查结论',
@@ -2782,9 +2659,9 @@
           ddExecT: 'Executive Profiles', ddExecD: '20 core Alphabet leaders & capital allocation',
           ddCultureT: 'Corporate Culture', ddCultureD: '5,900-staff lean hub & 57-year dividend streak',
           ddFrameT: 'Founders & Framework', ddFrameD: 'Steve Jobs whole-widget & FCF valuation',
-          resWorkT: 'Research Showcase', resWorkD: 'Interactive breakdown cards across 4 core pillars',
-          resSubT: 'Subscribe & Skins', resSubD: 'Quarterly investment memos & live theme skins',
-          resValT: 'FCF Valuation Model', resValD: 'Margin of safety & conservative return matrix',
+          resWorkT: 'Google 12 Products Hub', resWorkD: 'Interactive commercial hub for Search, Cloud & Gemini',
+          resSubT: 'Costco FY2026 Deep Dive', resSubD: '$303.15B 12-segment financial & product breakdown',
+          resValT: 'FCF Valuation Model', resValD: 'Buffett financial insights & margin of safety',
           quickSearch: 'Quick search...',
           skinLabel: 'Skin',
           skinSurfaceTitle: 'Surface Skin',
@@ -2799,7 +2676,7 @@
           heroCtaMain: 'Start Reading',
           heroCtaMuted: "- It's free",
           deckHeading: 'Multi-page company &<br/>thematic research flows',
-          pillOn: 'On Holding (ONON)', pillMo: 'Altria Group (MO)', pillAapl: 'Apple · Steve Jobs', pillCost: 'Costco Flywheel',
+          catBiz: 'Business Model', catProd: 'Products & Services', catExec: 'Executives & Board', catCulture: 'Corporate Culture', catFin: 'Financial Analysis', catInvestor: 'Famous Investors',
           prinPill: '✓ Pre-Buy Fundamental Discipline', prinTitle: 'Five Principles Before Any Purchase',
           prinSub: 'Toggle any criterion below to evaluate business quality and margin of safety in real time.',
           formulaTitle: 'Long-Term Compounding Identity', verdictHeading: 'Live Checklist Verdict',
@@ -2850,7 +2727,7 @@
       const state = {
         lang: safeGet('anan_lang', 'zh'),
         activeTab: 'executive',
-        deckCompany: 'googl',
+        deckCompany: 'biz',
         deckPageIdx: 0,
         codeTab: 'globals',
         theme: safeGet('anan_theme', 'light'),
@@ -3099,7 +2976,7 @@
         document.getElementById('browser-canvas-mount').innerHTML = `
           <div class="browser-canvas">
             <div class="bento-col">
-              <div class="ui-card">
+              <div class="ui-card" style="cursor:pointer;" data-open="${d.articleId}">
                 <div class="ui-profile-head">
                   <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                     <span class="ui-avatar">${d.profile.av}</span>
@@ -3157,10 +3034,24 @@
           </div>`;
       }
 
+      let lastDeckIsMobile = window.matchMedia('(max-width: 720px)').matches;
+
+      function fitDeckIframeScale() {
+        const vp = document.getElementById('deck-live-viewport');
+        const iframe = document.getElementById('deck-live-iframe');
+        if (!vp || !iframe) return;
+        const w = vp.clientWidth || 920;
+        const scale = Math.min(1, w / 1280);
+        iframe.style.transform = `scale(${scale.toFixed(4)})`;
+        iframe.style.height = Math.round(540 / scale) + 'px';
+      }
+
       function renderStackedDeck() {
-        const comp = DECK_COMPANIES[state.deckCompany];
+        const comp = DECK_COMPANIES[state.deckCompany] || DECK_COMPANIES.biz;
         if (!comp) return;
         const isEn = state.lang === 'en';
+        const isMobile = window.matchMedia('(max-width: 720px)').matches;
+        lastDeckIsMobile = isMobile;
         document.querySelectorAll('[data-deck-company]').forEach(b => b.classList.toggle('is-active', b.dataset.deckCompany === state.deckCompany));
 
         const pages = comp.pages;
@@ -3169,24 +3060,37 @@
         const backIndices = [0, 1, 2].filter(i => i !== activeIdx);
         const back2 = pages[backIndices[0]];
         const back1 = pages[backIndices[1]];
-
-        const steps = isEn
-          ? ['Business Model', 'Executive Matrix', 'Capital Allocation', 'Moat Benchmark', 'Margin of Safety']
-          : ['商业模式与定位', '高管与组织架构', '财务与资本配置', '护城河与竞争对比', '估值与安全边际'];
+        const catName = isEn ? comp.enName : comp.name;
+        const pTitle = p => (isEn ? (p.enTitle || p.title) : p.title);
+        const pShort = p => (isEn ? (p.enShort || p.short) : p.short);
+        const pDesc = p => (isEn ? (p.enDesc || p.desc) : p.desc);
+        const previewSrc = `${activePage.url}?preview=1&theme=${encodeURIComponent(state.theme)}&lang=${encodeURIComponent(state.lang)}`;
 
         const tabIcons = [
           `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>`,
           `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
           `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>`
         ];
+        const chromeRightIcons = `
+          <span class="deck-bar-actions">
+            <button type="button" class="deck-bar-icon-btn" data-open-url="${activePage.url}" title="${isEn ? 'Open full page' : '新页打开完整分析'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </button>
+            <button type="button" class="deck-bar-icon-btn" data-deck-page="${(activeIdx + 1) % pages.length}" title="${isEn ? 'Next report' : '切换下一份真实页面'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button type="button" class="deck-bar-icon-btn" data-open-url="${comp.catUrl}" title="${isEn ? 'All in category' : '查看该分类全部研报'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </span>`;
 
         document.getElementById('stacked-deck-mount').innerHTML = `
-          <!-- Screenshot 3: Exact AlignUI Mobile Stage (3 Underlined Tabs + iPhone 9:41 Mockup + Dark CTA) -->
+          <!-- Real Mobile Responsive Page Embedded Inside iPhone 9:41 Frame (<= 720px) -->
           <div class="deck-mobile-stage" style="--tab-accent:${comp.color};">
             <div class="dms-tabs" role="tablist">
-              ${pages.map((p, idx) => `<button type="button" class="dms-tab ${idx === activeIdx ? 'is-active' : ''}" data-deck-page="${idx}">${tabIcons[idx] || ''}<span>${p.title}</span></button>`).join('')}
+              ${pages.map((p, idx) => `<button type="button" class="dms-tab ${idx === activeIdx ? 'is-active' : ''}" data-deck-page="${idx}">${tabIcons[idx] || ''}<span>${pShort(p)}</span></button>`).join('')}
             </div>
-            <div class="dms-desc">${activePage.desc}</div>
+            <div class="dms-desc">${pDesc(activePage)}</div>
             <div class="dms-phone-wrap">
               <div class="dms-phone-frame">
                 <div class="dms-status-bar">
@@ -3196,138 +3100,85 @@
                     <svg width="18" height="10" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="17" height="10" rx="2.5"/><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M20 4v4" stroke-linecap="round"/></svg>
                   </span>
                 </div>
-                <div class="dms-phone-head">
-                  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                    <span class="pill-app-icon" style="width:24px;height:24px;font-size:0.62rem;background:${comp.color};">${comp.ticker.slice(0, 2)}</span>
-                    <div style="min-width:0;">
-                      <div style="font-size:0.82rem;font-weight:600;color:var(--text-strong-950);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${comp.name}</div>
-                      <div style="font-size:0.7rem;color:var(--text-soft-400);">${activePage.title}</div>
-                    </div>
-                  </div>
-                  <span class="badge badge-neutral font-mono">${comp.ticker}</span>
+                <div class="dms-live-viewport">
+                  <div class="deck-live-loading">${isEn ? 'Loading real mobile report…' : '正在加载手机端真实分析页面…'}</div>
+                  ${isMobile ? `<iframe class="dms-live-iframe" id="dms-live-iframe" src="${previewSrc}" title="${pTitle(activePage)}" loading="lazy"></iframe>` : ''}
+                  <div class="dms-phone-fade"></div>
                 </div>
-                <div style="padding:14px 12px;border-radius:14px;background:var(--bg-weak-50);border:1px dashed var(--stroke-soft-200);text-align:center;margin-bottom:12px;">
-                  <div class="font-mono tabular-nums" style="font-size:1.35rem;font-weight:600;color:var(--text-strong-950);">${activePage.previewVal}</div>
-                  <div style="font-size:0.72rem;color:var(--text-sub-600);margin-top:3px;">${activePage.previewName}</div>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;">
-                  ${activePage.files.map(f => `
-                    <div class="deck-file-row" data-open-url="${f.url || ''}">
-                      <div style="min-width:0;">
-                        <div class="font-mono" style="font-size:0.74rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
-                        <div class="paragraph-xs">${f.meta}</div>
-                      </div>
-                      <span class="badge badge-blue">${f.tag}</span>
-                    </div>`).join('')}
-                </div>
-                <div class="dms-phone-fade"></div>
               </div>
               <div class="dms-cta-wrap">
-                <button type="button" class="dms-explore-btn" data-open="${comp.articleId}">
-                  <span>${isEn ? 'Explore Report' : '阅读完整研报'}</span>
-                  <span style="opacity:0.65;">- ${comp.name}</span>
+                <button type="button" class="dms-explore-btn" data-open-url="${activePage.url}">
+                  <span>${isEn ? 'Open Full Page' : '打开完整分析页'}</span>
+                  <span style="opacity:0.65;">- ${pShort(activePage)}</span>
                   <span>›</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <div class="deck-layer-tab deck-layer-back-2" data-deck-page="${backIndices[0]}" title="${back2.title}">
+          <!-- Exact AlignUI Desktop 3-Layer Stacked Real Page Deck (> 720px) -->
+          <div class="deck-layer-tab deck-layer-back-2" data-deck-page="${backIndices[0]}" title="${pTitle(back2)}">
             <div class="deck-layer-title">
-              <span class="badge badge-neutral font-mono">P${backIndices[0] + 1}</span>
-              <span class="deck-layer-name">${back2.title}</span>
-              <span class="deck-layer-desc">· ${back2.desc}</span>
+              <span class="pill-app-icon" style="width:20px;height:20px;border-radius:6px;background:var(--bg-weak-100);color:var(--text-sub-600);">${tabIcons[backIndices[0]] || ''}</span>
+              <span class="deck-layer-name">${pShort(back2)}</span>
+              <span class="deck-layer-desc">${pDesc(back2)}</span>
             </div>
-            <span class="paragraph-xs">${isEn ? 'Switch ↗' : '点击切换 ↗'}</span>
+            <span class="deck-bar-actions" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </span>
           </div>
 
-          <div class="deck-layer-tab deck-layer-back-1" data-deck-page="${backIndices[1]}" title="${back1.title}">
+          <div class="deck-layer-tab deck-layer-back-1" data-deck-page="${backIndices[1]}" title="${pTitle(back1)}">
             <div class="deck-layer-title">
-              <span class="badge badge-neutral font-mono">P${backIndices[1] + 1}</span>
-              <span class="deck-layer-name">${back1.title}</span>
-              <span class="deck-layer-desc">· ${back1.desc}</span>
+              <span class="pill-app-icon" style="width:20px;height:20px;border-radius:6px;background:var(--bg-weak-100);color:var(--text-sub-600);">${tabIcons[backIndices[1]] || ''}</span>
+              <span class="deck-layer-name">${pShort(back1)}</span>
+              <span class="deck-layer-desc">${pDesc(back1)}</span>
             </div>
-            <span class="paragraph-xs">${isEn ? 'Switch ↗' : '点击切换 ↗'}</span>
+            <span class="deck-bar-actions" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </span>
           </div>
 
           <div class="deck-front-window">
             <div class="deck-front-bar">
               <div class="deck-layer-title">
-                <span class="pill-app-icon" style="width:20px;height:20px;font-size:0.6rem;background:${comp.color};">${comp.ticker.slice(0, 2)}</span>
-                <span class="deck-layer-name">${activePage.title}</span>
-                <span class="deck-layer-desc">· ${activePage.desc}</span>
+                <span class="pill-app-icon" style="width:22px;height:22px;border-radius:6px;background:${comp.color};">${comp.icon}</span>
+                <span class="deck-layer-name">${pShort(activePage)}</span>
+                <span class="deck-layer-desc">${pDesc(activePage)}</span>
               </div>
-              <span class="font-mono paragraph-xs">${comp.ticker}</span>
+              ${chromeRightIcons}
             </div>
 
-            <div class="deck-front-body">
-              <div class="deck-stepper-col">
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                  <span class="pill-app-icon" style="background:${comp.color};">${comp.name.slice(0, 2)}</span>
-                  <span style="font-size:0.82rem;font-weight:600;">${comp.name}</span>
-                </div>
-                ${steps.map((s, idx) => {
-                  const done = idx < activePage.stepIndex;
-                  const curr = idx === activePage.stepIndex;
-                  return `<div class="deck-step ${curr ? 'is-current' : ''}" data-deck-page="${idx % 3}">
-                    <div class="deck-step-meta">Step ${idx + 1}/5 ${done ? '<span style="color:var(--success-base);">●</span>' : ''}</div>
-                    <div class="deck-step-label">${s}</div>
-                  </div>`;
-                }).join('')}
-              </div>
-
-              <div class="deck-preview-col">
-                <div style="font-size:0.84rem;font-weight:600;">${isEn ? 'Preview' : '研究摘要预览'}</div>
-                <div class="paragraph-xs">${isEn ? 'Click stacked page headers above to switch research views.' : '点击上方露出的分页条可无缝切换不同研究视角。'}</div>
-
-                <div class="deck-preview-card" style="cursor:pointer;" data-open="${comp.articleId}">
-                  <div class="paragraph-xs font-mono" style="color:var(--text-soft-400);margin-bottom:14px;">${activePage.previewTag}</div>
-                  <div style="padding:20px 14px;border-radius:12px;background:var(--bg-weak-50);border:1px dashed var(--stroke-soft-200);text-align:center;margin-bottom:14px;">
-                    <div class="font-mono tabular-nums" style="font-size:1.65rem;font-weight:600;color:var(--text-strong-950);">${activePage.previewVal}</div>
-                    <div class="paragraph-xs" style="margin-top:4px;">${isEn ? 'Key Anchor Metric' : '核心锚点指标'}</div>
-                  </div>
-                  <div class="paragraph-xs" style="color:var(--text-soft-400);">${comp.ticker}</div>
-                  <div style="font-size:0.95rem;font-weight:600;margin:2px 0 4px;">${activePage.previewName}</div>
-                  <div class="paragraph-xs">${activePage.previewSub}</div>
-                </div>
-              </div>
-
-              <div class="deck-detail-col">
-                <div>
-                  <div style="font-size:0.95rem;font-weight:600;margin-bottom:3px;">${activePage.detailTitle}</div>
-                  <div class="paragraph-xs">${activePage.detailSub}</div>
-                </div>
-                <div style="padding:14px;border-radius:12px;border:1px dashed var(--stroke-sub-300);background:var(--bg-weak-25);text-align:center;">
-                  <div style="font-size:0.8rem;font-weight:500;margin-bottom:4px;">${isEn ? 'Full Interactive Report Archived' : '完整交互研报已归档'}</div>
-                  <div class="paragraph-xs" style="margin-bottom:10px;">${isEn ? 'Jump straight to the uploaded report or company library' : '点击下方按钮直接跳转已上传研报或公司合集'}</div>
-                  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn btn-stroke btn-xs" data-open="${comp.articleId}">${isEn ? 'Open Report' : '打开核心研报'}</button>
-                    <button type="button" class="btn btn-stroke btn-xs" data-open-url="${comp.libraryUrl}">${isEn ? 'All Reports →' : '该公司全部研报 →'}</button>
-                  </div>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;">
-                  ${activePage.files.map(f => `
-                    <div class="deck-file-row" data-open-url="${f.url || ''}">
-                      <div style="min-width:0;">
-                        <div class="font-mono" style="font-size:0.78rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${f.name}</div>
-                        <div class="paragraph-xs">${f.meta}</div>
-                      </div>
-                      <span class="badge badge-blue">${f.tag}</span>
-                    </div>`).join('')}
-                </div>
-              </div>
+            <div class="deck-live-viewport" id="deck-live-viewport">
+              <div class="deck-live-loading">${isEn ? 'Loading live analysis page…' : '正在加载真实深度分析页面…'}</div>
+              ${!isMobile ? `<iframe class="deck-live-iframe" id="deck-live-iframe" src="${previewSrc}" title="${pTitle(activePage)}" loading="lazy"></iframe>` : ''}
             </div>
 
-            <div class="browser-fade-veil" style="height:82px;"></div>
+            <div class="browser-fade-veil" style="height:86px;"></div>
           </div>
 
           <div class="deck-floating-btn-wrap">
-            <button type="button" class="deck-explore-btn" ${comp.articleId ? `data-open="${comp.articleId}"` : `data-toast-soon="${comp.name}"`}>
-              <span>${comp.articleId ? (isEn ? 'Explore Report' : '阅读完整研报') : (isEn ? 'Notify Me' : '加入更新提醒')} · ${comp.name}</span>
+            <button type="button" class="deck-explore-btn" data-open-url="${activePage.url}">
+              <span>${isEn ? 'Open Full Page' : '打开完整分析页'} · ${pShort(activePage)}</span>
               <span>›</span>
+            </button>
+            <button type="button" class="deck-cat-all-btn" data-open-url="${comp.catUrl}">
+              <span>${isEn ? `All ${catName}` : `全部「${catName}」研报`} →</span>
             </button>
           </div>
         `;
+        const activeIframe = document.getElementById(isMobile ? 'dms-live-iframe' : 'deck-live-iframe');
+        if (activeIframe) {
+          activeIframe.addEventListener('load', () => {
+            const loader = activeIframe.parentElement && activeIframe.parentElement.querySelector('.deck-live-loading');
+            if (loader) loader.classList.add('is-hidden');
+          }, { once: true });
+        }
+        if (!isMobile) requestAnimationFrame(fitDeckIframeScale);
       }
 
       function renderPrinciples() {
@@ -3633,12 +3484,15 @@
       if (typeof window.addEventListener === 'function') {
         window.addEventListener('resize', () => {
           if (window.innerWidth > 960) setMobileMenu(false);
+          const nowMobile = window.matchMedia('(max-width: 720px)').matches;
+          if (nowMobile !== lastDeckIsMobile) renderStackedDeck();
+          else fitDeckIframeScale();
         });
       }
 
-      document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); });
+      document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); renderStackedDeck(); });
       const dayNightBtn = document.getElementById('btn-day-night');
-      if (dayNightBtn) dayNightBtn.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); };
+      if (dayNightBtn) dayNightBtn.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); renderStackedDeck(); };
       document.querySelectorAll('[data-set-accent]').forEach(b => b.onclick = () => { state.accent = b.dataset.setAccent; applyAppearance(); });
       document.querySelectorAll('[data-set-radius]').forEach(b => b.onclick = () => { state.radius = b.dataset.setRadius; applyAppearance(); });
       document.getElementById('btn-open-search').onclick = openCmd;

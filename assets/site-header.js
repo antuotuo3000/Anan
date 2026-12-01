@@ -87,21 +87,21 @@
             '<span data-sh-zh="研究专栏" data-sh-en="Research">研究专栏</span>' + CHEV_SVG +
           '</button>' +
           '<div class="sh-dropdown">' +
-            '<a href="' + base + 'google-executives.html?company=on" class="sh-dd-item">' +
+            '<a href="' + base + 'reports/On_11_Blockbuster_Products.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>' +
               '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="公司与产品拆解" data-sh-en="Company &amp; Products">公司与产品拆解</span><span class="sh-dd-desc" data-sh-zh="昂跑 11 大爆款矩阵与 66.9% 毛利经济学" data-sh-en="On Holding 11 blockbusters &amp; 66.9% gross margin">昂跑 11 大爆款矩阵与 66.9% 毛利经济学</span></span>' +
             '</a>' +
-            '<a href="' + base + 'google-executives.html?company=google" class="sh-dd-item">' +
+            '<a href="' + base + 'reports/Google_20_Senior_Executives.single.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>' +
               '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="高管全景图谱" data-sh-en="Executive Power Map">高管全景图谱</span><span class="sh-dd-desc" data-sh-zh="Alphabet 20 大核心高管权力版图与资本配置" data-sh-en="Alphabet 20 senior executives &amp; capital allocation">Alphabet 20 大核心高管权力版图与资本配置</span></span>' +
             '</a>' +
-            '<a href="' + base + 'google-executives.html?company=altria" class="sh-dd-item">' +
+            '<a href="' + base + 'reports/Altria_Corporate_Culture_Analysis.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>' +
               '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="企业文化与组织" data-sh-en="Culture &amp; Org">企业文化与组织</span><span class="sh-dd-desc" data-sh-zh="奥驰亚 5,900 人极简中台与 57 年股息复利" data-sh-en="Altria 5,900-staff lean hub &amp; 57-yr dividend">奥驰亚 5,900 人极简中台与 57 年股息复利</span></span>' +
             '</a>' +
-            '<a href="' + base + 'google-executives.html?company=jobs" class="sh-dd-item">' +
+            '<a href="' + base + 'reports/steve_jobs_1955_2011_15.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="领袖与投资大师档案" data-sh-en="Founders &amp; Investors">领袖与投资大师档案</span><span class="sh-dd-desc" data-sh-zh="乔布斯、巴菲特、芒格、格雷厄姆、段永平、李录、林奇、马斯克" data-sh-en="Jobs, Buffett, Munger, Graham, Duan, Li Lu, Lynch &amp; Musk">乔布斯、巴菲特、芒格、格雷厄姆、段永平、李录、林奇、马斯克</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="领袖与投资大师档案" data-sh-en="Founders &amp; Investors">领袖与投资大师档案</span><span class="sh-dd-desc" data-sh-zh="乔布斯全栈闭环、巴菲特、芒格、段永平深度专论" data-sh-en="Jobs monograph, Buffett, Munger &amp; Duan Yongping">乔布斯全栈闭环、巴菲特、芒格、段永平深度专论</span></span>' +
             '</a>' +
           '</div>' +
         '</div>' +
@@ -115,17 +115,17 @@
             '<span data-sh-zh="更多档案" data-sh-en="Resources">更多档案</span>' + CHEV_SVG +
           '</button>' +
           '<div class="sh-dropdown">' +
-            '<a href="' + base + 'index.html#showcase" class="sh-dd-item">' +
+            '<a href="' + base + 'reports/drv_google_09.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="公司拆解工作台" data-sh-en="Research Workbench">公司拆解工作台</span><span class="sh-dd-desc" data-sh-zh="浏览 4 大专题的交互式研报卡片" data-sh-en="Browse interactive research cards across 4 pillars">浏览 4 大专题的交互式研报卡片</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="Google 12 大产品中枢" data-sh-en="Google 12 Products Hub">Google 12 大产品中枢</span><span class="sh-dd-desc" data-sh-zh="Search · YouTube · Cloud · Gemini 全景商业拆解" data-sh-en="Search, YouTube, Cloud &amp; Gemini interactive hub">Search · YouTube · Cloud · Gemini 全景商业拆解</span></span>' +
             '</a>' +
-            '<a href="' + base + 'blocks.html" class="sh-dd-item">' +
+            '<a href="' + base + 'blocks.html?cat=fin" class="sh-dd-item">' +
+              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="财报分析深度全集" data-sh-en="Financial Analysis Hub">财报分析深度全集</span><span class="sh-dd-desc" data-sh-zh="直达 75 份财报拆解与自由现金流估值页面" data-sh-en="75 uploaded financial &amp; FCF valuation breakdowns">直达 75 份财报拆解与自由现金流估值页面</span></span>' +
+            '</a>' +
+            '<a href="' + base + 'reports/drv_cost_01.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="全部公司与研报库" data-sh-en="All Companies &amp; Reports">全部公司与研报库</span><span class="sh-dd-desc" data-sh-zh="按研究维度与公司/名人浏览全部已上传研报" data-sh-en="Browse all uploaded reports by dimension &amp; entity">按研究维度与公司/名人浏览全部已上传研报</span></span>' +
-            '</a>' +
-            '<a href="' + base + 'index.html#customizer-section" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="订阅与外观定制" data-sh-en="Newsletter &amp; Skins">订阅与外观定制</span><span class="sh-dd-desc" data-sh-zh="订阅季度研究备忘录与主题切换" data-sh-en="Quarterly research memos &amp; reading themes">订阅季度研究备忘录与主题切换</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="Costco FY2026 财报拆解" data-sh-en="Costco FY2026 Deep Dive">Costco FY2026 财报拆解</span><span class="sh-dd-desc" data-sh-zh="$303.15B 全产品与服务 12 大板块深度研报中枢" data-sh-en="$303.15B 12-segment financial &amp; product hub">$303.15B 全产品与服务 12 大板块深度研报中枢</span></span>' +
             '</a>' +
           '</div>' +
         '</div>' +
@@ -144,13 +144,13 @@
   function mountOverlays() {
     var rows = [
       [base + 'blocks.html', '研报库', 'Blocks', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/>'],
-      [base + 'google-executives.html?company=jobs', '史蒂夫·乔布斯', 'Steve Jobs', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
-      [base + 'google-executives.html?company=google', '谷歌高管图谱', 'Google Executives', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],
-      [base + 'google-executives.html?company=on', '昂跑产品拆解', 'On Holding', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
-      [base + 'google-executives.html?company=altria', '奥驰亚企业文化', 'Altria Culture', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
-      [base + 'google-executives.html?company=buffett', '巴菲特档案', 'Warren Buffett', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
-      [base + 'google-executives.html?company=munger', '芒格档案', 'Charlie Munger', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
-      [base + 'index.html#principles', '核查原则', 'Principles', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>']
+      [base + 'reports/drv_google_09.html', '谷歌 12 款核心产品中枢', 'Google 12 Products Hub', '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/>'],
+      [base + 'reports/Google_20_Senior_Executives.single.html', '谷歌 20 大高管图谱', 'Google 20 Executives', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],
+      [base + 'reports/On_11_Blockbuster_Products.html', '昂跑 11 大爆款拆解', 'On Holding 11 Products', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
+      [base + 'reports/Altria_Corporate_Culture_Analysis.html', '奥驰亚企业文化', 'Altria Culture', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+      [base + 'reports/steve_jobs_1955_2011_15.html', '史蒂夫·乔布斯专论', 'Steve Jobs Monograph', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
+      [base + 'reports/drv_cost_01.html', 'Costco FY2026 财报', 'Costco FY2026 Report', '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'],
+      [base + 'reports/drv_buffett_10.html', '巴菲特财报洞察', 'Buffett Financials', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>']
     ];
     var fsMenu = document.createElement('div');
     fsMenu.className = 'sh-fs-menu';
@@ -666,6 +666,48 @@
       paintSeries(activeSeriesId);
     }
 
+    function mountUnifiedFooter() {
+      var isPreview = /[?&]preview=1\b/.test(window.location.search || '');
+      if (isPreview) return;
+      if (document.querySelector('.footer-wordmark-stage') || document.getElementById('anan-site-footer')) return;
+      var ft = document.createElement('footer');
+      ft.id = 'anan-site-footer';
+      ft.innerHTML = '' +
+        '<div class="sh-footer-framed">' +
+          '<div class="sh-footer-disclaimer" id="sh-footer-disclaimer"></div>' +
+          '<div class="sh-footer-ruler" aria-hidden="true"></div>' +
+          '<div class="sh-footer-copy" id="sh-footer-copy"></div>' +
+          '<div class="sh-footer-wm-stage" aria-hidden="true">' +
+            '<svg class="sh-footer-wm-svg" viewBox="0 0 1000 235" preserveAspectRatio="xMidYMax meet">' +
+              '<text id="sh-footer-wm-text" class="sh-footer-wm-text" x="512" y="208" text-anchor="middle" font-size="224">王安安</text>' +
+            '</svg>' +
+            '<div class="sh-footer-wm-fade"></div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(ft);
+    }
+
+    function syncUnifiedFooter() {
+      var disc = document.getElementById('sh-footer-disclaimer');
+      var copy = document.getElementById('sh-footer-copy');
+      var wm = document.getElementById('sh-footer-wm-text');
+      if (!disc && !wm) return;
+      var en = isEn();
+      if (disc) {
+        disc.innerHTML = en
+          ? '<strong>Disclaimer:</strong> All company analyses, executive dossiers, corporate culture studies, and valuation discussions on this site are independent personal research notes compiled from public disclosures for educational reflection only, and do not constitute investment advice.'
+          : '<strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。';
+      }
+      if (copy) {
+        copy.textContent = en
+          ? '© 2026 Anan Research. All rights reserved.'
+          : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
+      }
+      if (wm) {
+        wm.textContent = en ? 'Anan' : '王安安';
+      }
+    }
+
     window.addEventListener('scroll', function () {
       host.classList.toggle('sh-scrolled', window.scrollY > 8);
     }, { passive: true });
@@ -675,14 +717,17 @@
       syncUI();
       syncReportWidth();
       renderSeriesCollection();
+      syncUnifiedFooter();
     }).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang', 'data-lang', 'data-theme', 'data-sidebar-collapsed']
     });
 
+    mountUnifiedFooter();
     renderSeriesCollection();
     syncReportWidth();
     syncUI();
+    syncUnifiedFooter();
   }
 
   if (document.readyState === 'loading') {

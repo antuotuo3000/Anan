@@ -372,12 +372,31 @@
       .footer-inner { padding: 22px 16px 0; }
       .footer-wm-svg { max-height: 112px; }
     }
-  </style>
+  
+    /* 研究分类 / 研究模块卡片 (AlignUI Pro Blocks 样式) */
+    .tiles-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+    .tile{display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none;color:inherit;background:none;border:none;padding:0;cursor:pointer;font:inherit;text-align:center}
+    .tile-tray{width:100%;aspect-ratio:1.36/1;border-radius:22px;background:var(--bg-weak-100);padding:11% 10%;display:flex;transition:transform .25s cubic-bezier(.22,1,.36,1),background-color .2s}
+    .tile-window{flex:1;border-radius:14px;background:var(--bg-white-0);box-shadow:0 1px 3px rgba(14,18,27,.08);padding:12px 16px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;min-width:0;position:relative}
+    .tile-bar{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;justify-content:space-between}
+    .tile-dot{width:11px;height:11px;border-radius:50%;background:var(--bg-weak-100)}
+    .tile-lines{display:inline-flex;gap:4px}.tile-lines b{width:22px;height:5px;border-radius:3px;background:var(--bg-weak-100)}
+    .tile-name{font-size:clamp(.95rem,1.7vw,1.25rem);font-weight:500;color:var(--text-sub-600);letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tile-sub{font-size:clamp(.85rem,1.5vw,1.1rem);color:var(--stroke-sub-300);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tile-label{margin-top:14px;font-size:.9375rem;font-weight:500;color:var(--text-strong-950)}
+    .tile-count{margin-top:3px;font-size:.8125rem;color:var(--text-soft-400);display:inline-flex;gap:6px;align-items:center}
+    .tile-new{color:var(--primary-base);font-weight:500}
+    .tile:hover .tile-tray{transform:translateY(-3px);background:var(--bg-weak-50)}
+    .tile.is-active .tile-tray{box-shadow:0 0 0 2px var(--primary-base)}
+    .tile.is-empty{opacity:.55;cursor:default}.tile.is-empty:hover .tile-tray{transform:none;background:var(--bg-weak-100)}
+    .filter-chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--stroke-soft-200);background:var(--bg-weak-50);font-size:.8125rem;color:var(--text-strong-950);cursor:pointer}
+    @media(max-width:900px){.tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.group-inner{padding:36px 16px 40px}}
+</style>
 </head>
 <body>
   <div class="announcement-bar">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    <span data-i18n="annText">全站 4 份深度研报已完成 AlignUI Pro 模块化重排与三肤色适配</span>
+    <span data-i18n="annText">已收录 4 份深度研报：苹果、谷歌、昂跑、奥驰亚</span>
     <a class="announcement-cta" href="./reports/Google_20_Senior_Executives.single.html" data-i18n="annCta">立即浏览 →</a>
   </div>
 
@@ -394,7 +413,7 @@
           </span>
           <span class="brand-name">王安安</span>
         </a>
-        <span class="pro-pill">PRO</span>
+        
       </div>
 
       <nav class="main-nav" aria-label="主导航">
@@ -430,22 +449,10 @@
             <span data-i18n="eyebrow">Research Monographs &amp; Blocks</span>
             <span class="pro-pill">PRO</span>
           </span>
-          <h1 class="hero-title" data-i18n-html="heroTitle">深度商业研究模块<br/>全景研报与核心框架库</h1>
-          <p class="hero-sub" data-i18n="heroSub">按 AlignUI Pro Blocks 模块化体系重构全部公司拆解、高管权力图谱、企业文化基因与估值沙盘，点击任意卡片直达对应深度研报章节。</p>
+          <h1 class="hero-title" data-i18n-html="heroTitle">深度商业研究模块<br/>公司与名人研报库</h1>
+          <p class="hero-sub" data-i18n="heroSub">仅收录已上传的深度研报：按研究维度与公司 / 名人分类浏览，点击卡片直达对应研报。</p>
 
-          <div class="filter-toolbar">
-            <div class="filter-pills" id="filter-pills">
-              <button type="button" class="filter-pill is-active" data-cat="all"><span data-i18n="fAll">全部模块</span><span class="filter-count">16</span></button>
-              <button type="button" class="filter-pill" data-cat="monograph"><span data-i18n="fMono">核心全景研报</span><span class="filter-count">4</span></button>
-              <button type="button" class="filter-pill" data-cat="executive"><span data-i18n="fExec">高管与组织</span><span class="filter-count">6</span></button>
-              <button type="button" class="filter-pill" data-cat="product"><span data-i18n="fProd">产品与文化</span><span class="filter-count">6</span></button>
-            </div>
-            <div class="block-search-box">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-soft-400)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="block-search" class="block-search-input" placeholder="筛选 GOOGL / ONON / MO / AAPL..." autocomplete="off" />
-            </div>
           </div>
-        </div>
       </div>
     </section>
 
@@ -484,13 +491,13 @@
 
       const I18N = {
         zh: {
-          annText: '全站 4 份深度研报已完成 AlignUI Pro 模块化重排与三肤色适配',
+          annText: '已收录 4 份深度研报：苹果、谷歌、昂跑、奥驰亚',
           annCta: '立即浏览 →',
           navHome: '首页', navBlocks: '研报模块库', navCoverage: '研究覆盖', navPrinciples: '核查原则',
           backHome: '← 返回首页',
           eyebrow: 'Research Monographs & Blocks',
-          heroTitle: '深度商业研究模块<br/>全景研报与核心框架库',
-          heroSub: '按 AlignUI Pro Blocks 模块化体系重构全部公司拆解、高管权力图谱、企业文化基因与估值沙盘，点击任意卡片直达对应深度研报章节。',
+          heroTitle: '深度商业研究模块<br/>公司与名人研报库',
+          heroSub: '仅收录已上传的深度研报：按研究维度与公司 / 名人分类浏览，点击卡片直达对应研报。',
           fAll: '全部模块', fMono: '核心全景研报', fExec: '高管与组织', fProd: '产品与文化',
           searchPh: '筛选 GOOGL / ONON / MO / AAPL...'
         },
@@ -500,191 +507,34 @@
           navHome: 'Home', navBlocks: 'Blocks', navCoverage: 'Coverage', navPrinciples: 'Principles',
           backHome: '← Home',
           eyebrow: 'Research Monographs & Blocks',
-          heroTitle: 'Elevate your investing<br/>with deep research blocks',
-          heroSub: 'Every company teardown, executive power map, corporate culture study, and FCF valuation model reorganized in AlignUI Pro Blocks.',
+          heroTitle: 'Deep research modules<br/>by company &amp; person',
+          heroSub: 'Only uploaded deep-dive reports, organised by research dimension and by company / person.',
           fAll: 'All Blocks', fMono: 'Core Monographs', fExec: 'Executives & Org', fProd: 'Products & Culture',
           searchPh: 'Filter GOOGL / ONON / MO / AAPL...'
         }
       };
 
-      const GROUPS = [
-        {
-          id: 'monograph',
-          gridClass: 'grid-2col',
-          zhTitle: '核心全景深度研报总集',
-          enTitle: 'Core Deep-Dive Monographs',
-          zhDesc: '4 份完整交互式单文件研报，保留全部原始数据、图表与高管/单品切换中枢，全面适配 AlignUI Pro 视觉体系。',
-          enDesc: '4 complete interactive monographs with full original datasets, charts, and executive/product switchers in AlignUI Pro.',
-          cards: [
-            {
-              ticker: 'GOOGL', href: './google-executives.html',
-              zhTitle: 'Alphabet & Google 20 大核心高管全景', enTitle: 'Alphabet & Google 20 Senior Executives',
-              zhDesc: '皮查伊无 COO 架构、单季 $513.6B CapEx 沙盘与 20 位事业群掌门人权力版图。',
-              enDesc: 'No-COO org structure, $51.36B quarterly CapEx sandbox, and 20 core executive dossiers.',
-              badge1: '20 Executives', badge2: '+NEW', badge2Class: 'blk-badge-new',
-              thumb: 'bars', kpi: '$127.58B', kpiSub: 'Q3 2026 Revenue (+25%)', tag: 'GOOGL · 6 Chapters'
-            },
-            {
-              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html',
-              zhTitle: '昂跑 On Holding 11 大核心爆款矩阵', enTitle: 'On Holding 11 Blockbuster Products',
-              zhDesc: '从 Cloud 6 常青底座到 LightSpray 机器人鞋面，拆解 66.9% 集团毛利率护城河。',
-              enDesc: 'From Cloud 6 evergreen core to LightSpray robotics—unpacking the 66.9% gross margin moat.',
-              badge1: '11 SKUs', badge2: '66.9% GM', badge2Class: 'blk-badge-green',
-              thumb: 'rows', kpi: '66.9%', kpiSub: 'Group Gross Margin', tag: 'ONON · 11 SKUs',
-              rows: [['Cloud 6 Evergreen', '$160–180'], ['Cloudmonster', 'Growth Engine'], ['LightSpray™', '3-Min Robot']]
-            },
-            {
-              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html',
-              zhTitle: '奥驰亚 Altria 企业文化与组织架构', enTitle: 'Altria Corporate Culture & Organization',
-              zhDesc: '5,900 人极简共享中台创造 $341 万超高人均创收，穿越 57 年 61 次股息增长。',
-              enDesc: '5,900-staff lean hub driving $3.41M revenue/employee and a 57-year dividend streak.',
-              badge1: '57-Yr Dividend', badge2: '$3.41M/Emp', badge2Class: 'blk-badge-green',
-              thumb: 'bars-green', kpi: '57 Yrs', kpiSub: '61 Consecutive Dividend Hikes', tag: 'NYSE: MO'
-            },
-            {
-              ticker: 'AAPL', href: './steve-jobs.html',
-              zhTitle: '史蒂夫·乔布斯 商业与产品战略专论', enTitle: 'Steve Jobs (1955–2011) Strategic Monograph',
-              zhDesc: '2×2 救亡四宫格、“Whole Widget”软硬一体闭环、2.2% 研发杠杆与 $816 亿现金池。',
-              enDesc: '2×2 product grid, Whole Widget integration, 2.2% R&D leverage, and $81.6B net cash.',
-              badge1: '1955–2011', badge2: '2.2% R&D', badge2Class: 'blk-badge-new',
-              thumb: 'rows', kpi: '$81.6B', kpiSub: 'Zero-Debt Cash Reserve', tag: 'AAPL · Whole Widget',
-              rows: [['Product Focus', '2×2 Grid'], ['R&D / Revenue', '2.2% Leverage'], ['Retail / Sq.Ft', '#1 Global']]
-            }
-          ]
-        },
-        {
-          id: 'executive',
-          gridClass: '',
-          zhTitle: '高管权力图谱与治理模块',
-          enTitle: 'Executive & Governance Blocks',
-          zhDesc: '直达 Alphabet 高管架构、资本开支沙盘、AI 模型统帅与乔布斯产品哲学的核心拆解章节。',
-          enDesc: 'Jump straight into executive power maps, AI CapEx economics, and founder leadership frameworks.',
-          cards: [
-            {
-              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-01',
-              zhTitle: '无 COO 扁平帝国架构', enTitle: 'No-COO Flat Empire Org',
-              zhDesc: '皮查伊直管 20.4 万员工的事业群汇报矩阵与决策速度权衡。', enDesc: 'Direct-report structure governing 204k employees across Search, Cloud & DeepMind.',
-              badge1: 'Org Chart', badge2: 'GOOGL', thumb: 'rows', kpi: '204K', kpiSub: 'Flat Direct-Report Hub', tag: 'SEC-01',
-              rows: [['Search & Ads', 'Direct'], ['DeepMind AI', 'Direct']]
-            },
-            {
-              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-04',
-              zhTitle: '单季 $513.6B AI CapEx 沙盘', enTitle: '$51.36B AI CapEx Sandbox',
-              zhDesc: '资本开支首次反超经营现金流，自研 TPU 集群的折旧与 ROIC 推演。', enDesc: 'Quarterly AI infrastructure spend surpassing OCF—TPU depreciation & ROIC analysis.',
-              badge1: 'CapEx Model', badge2: '+NEW', badge2Class: 'blk-badge-new', thumb: 'bars', kpi: '$51.36B', kpiSub: 'Single-Quarter AI CapEx', tag: 'SEC-04'
-            },
-            {
-              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-02',
-              zhTitle: '四大领导力与激励契约', enTitle: 'Leadership & $692M TSR Plan',
-              zhDesc: '拆解 DEF 14A 真实三年最高 $6.92 亿 TSR 挂钩激励包与股东对齐度。', enDesc: 'Auditing DEF 14A 3-year TSR-linked compensation alignment with long-term owners.',
-              badge1: 'DEF 14A', badge2: 'GOOGL', thumb: 'rows', kpi: '$692M', kpiSub: '3-Year TSR Max Package', tag: 'SEC-02',
-              rows: [['TSR Weight', 'Performance'], ['Op Margin', '31.8%']]
-            },
-            {
-              ticker: 'GOOGL', href: './reports/Google_20_Senior_Executives.single.html#sec-06',
-              zhTitle: 'CEO 股东治理核查清单', enTitle: 'Executive Governance Checklist',
-              zhDesc: '交互式评估超大规模科技统帅的执行纪律、护城河与反垄断韧性。', enDesc: 'Interactive scorecard auditing execution discipline and capital allocation quality.',
-              badge1: 'Checklist', badge2: 'Interactive', badge2Class: 'blk-badge-green', thumb: 'rows', kpi: '6 Checks', kpiSub: 'Interactive Audit Deck', tag: 'SEC-06',
-              rows: [['✓ AI Full-Stack', 'Passed'], ['✓ Cloud Margin', 'Passed']]
-            },
-            {
-              ticker: 'AAPL', href: './steve-jobs.html#sec-01',
-              zhTitle: '2×2 救亡四宫格战略', enTitle: 'The 2×2 Turnaround Grid',
-              zhDesc: '砍掉 70% 冗余产品线，用消费/专业 × 桌面/便携四款单品起死回生。', enDesc: 'Cutting 70% of SKUs down to a ruthless 4-quadrant consumer/pro product matrix.',
-              badge1: 'Strategy', badge2: 'AAPL', thumb: 'rows', kpi: '4 SKUs', kpiSub: 'Consumer × Pro Focus', tag: 'JOBS-01',
-              rows: [['Consumer', 'iMac · iBook'], ['Pro', 'PowerMac · PB']]
-            },
-            {
-              ticker: 'AAPL', href: './steve-jobs.html#sec-02',
-              zhTitle: 'Whole Widget 全栈闭环', enTitle: 'Whole Widget Integration',
-              zhDesc: '硬件、OS、芯片与零售端到端控制如何以 2.2% 研发费率碾压行业。', enDesc: 'End-to-end hardware, software, silicon, and retail leverage at 2.2% R&D/Sales.',
-              badge1: 'Moat', badge2: 'AAPL', thumb: 'bars-green', kpi: '2.2%', kpiSub: 'R&D / Revenue Efficiency', tag: 'JOBS-02'
-            }
-          ]
-        },
-        {
-          id: 'product',
-          gridClass: '',
-          zhTitle: '产品经济学与企业文化模块',
-          enTitle: 'Product Economics & Culture Blocks',
-          zhDesc: '拆解昂跑单品毛利飞轮与奥驰亚极简组织文化、现金奶牛定价权的底层商业逻辑。',
-          enDesc: 'Deconstructing On Holding SKU margin mechanics and Altria lean cash-cow organizational discipline.',
-          cards: [
-            {
-              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html#sec-01',
-              zhTitle: 'Cloud 6 四层通勤力学架构', enTitle: 'Cloud 6 4-Layer Mechanics',
-              zhDesc: '前掌拓宽 89.5→96.4mm，免系带一脚蹬心智如何稳固品牌现金奶牛。', enDesc: 'Forefoot widening (89.5→96.4mm) expanding slip-on commuting into an evergreen franchise.',
-              badge1: 'SKU Anatomy', badge2: 'ONON', thumb: 'rows', kpi: '96.4mm', kpiSub: 'Ergonomic Forefoot Upgrade', tag: 'ON-01',
-              rows: [['RTINGS Stability', '9.0 / 10'], ['Outsole Wear', '0.5mm']]
-            },
-            {
-              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html#sec-04',
-              zhTitle: '66.9% 毛利率瀑布拆解', enTitle: '66.9% Gross Margin Bridge',
-              zhDesc: '高全价率常青款 + DTC 直营跃升，解释昂跑远超传统运动巨头的盈利能力。', enDesc: 'Full-price evergreen SKUs and DTC mix powering industry-leading 66.9% gross margins.',
-              badge1: 'Unit Economics', badge2: '66.9% GM', badge2Class: 'blk-badge-green', thumb: 'bars', kpi: '66.9%', kpiSub: 'Industry-Leading GM', tag: 'ON-04'
-            },
-            {
-              ticker: 'ONON', href: './reports/On_11_Blockbuster_Products.html#sec-03',
-              zhTitle: '全球高端跑鞋实测横评', enTitle: 'Global Footwear Benchmark',
-              zhDesc: '对比 Hoka / Nike / Brooks 实测缓震、重量、耐磨与零售价格带锚点。', enDesc: 'Head-to-head lab comparison across cushioning, durability, and $160–$190 pricing power.',
-              badge1: 'Benchmark', badge2: 'ONON', thumb: 'rows', kpi: '$160–190', kpiSub: 'Premium Price Anchor', tag: 'ON-03',
-              rows: [['Cloud 6', '$160'], ['Cloudmonster', '$170']]
-            },
-            {
-              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html#sec-01',
-              zhTitle: '5,900 人极简共享中台', enTitle: '5,900-Staff Lean Shared Hub',
-              zhDesc: '用极少人头撬动 $200B+ 零售终端生态，人均创收高达 $341 万美元。', enDesc: 'Ultra-lean headquarters orchestrating $3.41M revenue per employee with low entropy.',
-              badge1: 'Org Culture', badge2: 'MO', thumb: 'rows', kpi: '$3.41M', kpiSub: 'Revenue Per Employee', tag: 'MO-01',
-              rows: [['Headcount', '5,900'], ['Op Margin', '60%+ Core']]
-            },
-            {
-              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html#sec-04',
-              zhTitle: '57 年 61 次股息复利引擎', enTitle: '57-Year Dividend Compounder',
-              zhDesc: '超低维护资本开支 + 80% 派息率纪律，穿越通胀与行业周期的股息王。', enDesc: 'Minimal maintenance CapEx and disciplined 80% payout fueling 61 consecutive hikes.',
-              badge1: 'Capital Alloc', badge2: '57 Yrs', badge2Class: 'blk-badge-green', thumb: 'bars-green', kpi: '61 Hikes', kpiSub: 'Dividend King Track Record', tag: 'MO-04'
-            },
-            {
-              ticker: 'MO', href: './reports/Altria_Corporate_Culture_Analysis.html#sec-06',
-              zhTitle: '现金牛与转型核查清单', enTitle: 'Cash-Cow Transition Checklist',
-              zhDesc: '6 项量化指标检验传统高息巨头在无烟化双轨转型中的护城河成色。', enDesc: '6-point quantitative audit of pricing power and smoke-free transition discipline.',
-              badge1: 'Checklist', badge2: 'Interactive', badge2Class: 'blk-badge-new', thumb: 'rows', kpi: '6 Rules', kpiSub: 'Altria Culture Scorecard', tag: 'MO-06',
-              rows: [['✓ Pricing Power', 'Marlboro'], ['✓ FCF Payout', 'Disciplined']]
-            }
-          ]
-        }
+      const CATS = [
+        { id: 'biz',      zh: '商业模式',   en: 'Business Model' },
+        { id: 'prod',     zh: '产品与服务', en: 'Products & Services' },
+        { id: 'exec',     zh: '高管与董事', en: 'Executives & Directors' },
+        { id: 'culture',  zh: '企业文化',   en: 'Corporate Culture' },
+        { id: 'fin',      zh: '财报分析',   en: 'Financial Analysis' },
+        { id: 'investor', zh: '知名投资人', en: 'Famous Investors' }
       ];
-
-      function renderMiniThumb(c) {
-        if (c.thumb === 'bars' || c.thumb === 'bars-green') {
-          const cls = c.thumb === 'bars-green' ? 'is-gr' : 'is-hi';
-          return `
-            <div class="mini-ui">
-              <div class="mini-top"><span class="mini-dots"><span></span><span></span><span></span></span><span class="mini-tag">${c.tag}</span></div>
-              <div>
-                <div class="mini-kpi-big">${c.kpi}</div>
-                <div class="mini-sub">${c.kpiSub}</div>
-                <div class="mini-bars">
-                  <span class="mini-bar" style="height:38%;"></span>
-                  <span class="mini-bar" style="height:52%;"></span>
-                  <span class="mini-bar" style="height:46%;"></span>
-                  <span class="mini-bar ${cls}" style="height:76%;"></span>
-                  <span class="mini-bar ${cls}" style="height:100%;"></span>
-                </div>
-              </div>
-            </div>`;
-        }
-        return `
-          <div class="mini-ui">
-            <div class="mini-top"><span class="mini-dots"><span></span><span></span><span></span></span><span class="mini-tag">${c.tag}</span></div>
-            <div>
-              <div class="mini-kpi-big">${c.kpi}</div>
-              <div class="mini-sub">${c.kpiSub}</div>
-              <div class="mini-rows">
-                ${(c.rows || []).map(r => `<div class="mini-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}
-              </div>
-            </div>
-          </div>`;
-      }
+      // 仅收录已上传的 4 份 html 研报
+      const REPORTS = [
+        { entity: 'apple',  href: './steve-jobs.html', cats: ['biz', 'prod', 'fin'], isNew: true },
+        { entity: 'google', href: './google-executives.html', cats: ['exec'], isNew: true },
+        { entity: 'on',     href: './reports/On_11_Blockbuster_Products.html', cats: ['prod'], isNew: true },
+        { entity: 'altria', href: './reports/Altria_Corporate_Culture_Analysis.html', cats: ['culture'], isNew: true }
+      ];
+      const ENTITIES = [
+        { id: 'apple',  zh: '苹果',   en: 'Apple',    sub: 'Apple Inc.' },
+        { id: 'google', zh: '谷歌',   en: 'Google',   sub: 'Alphabet Inc.' },
+        { id: 'on',     zh: '昂跑',   en: 'On Holding', sub: 'On Holding AG' },
+        { id: 'altria', zh: '奥驰亚', en: 'Altria',   sub: 'Altria Group' }
+      ];
 
       function buildHref(baseHref) {
         const [pathPart, hashPart] = baseHref.split('#');
@@ -692,57 +542,86 @@
         return pathPart + qs + (hashPart ? '#' + hashPart : '');
       }
 
+      function countText(total, added, isEn) {
+        const base = isEn ? `${total} ${total === 1 ? 'Report' : 'Reports'}` : `${total} 份报告`;
+        const plus = added > 0 ? `<span class="tile-new">${isEn ? `+${added} New` : `+${added} 新增`}</span>` : '';
+        return base + plus;
+      }
+
+      function tile(opts) {
+        const tag = opts.href ? 'a' : 'button type="button"';
+        const end = opts.href ? 'a' : 'button';
+        const href = opts.href ? ` href="${opts.href}"` : '';
+        return `
+          <${tag} class="tile ${opts.cls || ''}"${href} ${opts.attrs || ''}>
+            <span class="tile-tray">
+              <span class="tile-window">
+                <span class="tile-bar"><i class="tile-dot"></i><span class="tile-lines"><b></b><b></b><b></b></span></span>
+                <span class="tile-name">${opts.title}</span>
+                <span class="tile-sub">${opts.sub}</span>
+              </span>
+            </span>
+            <span class="tile-label">${opts.title}</span>
+            <span class="tile-count">${opts.count}</span>
+          </${end}>`;
+      }
+
       function renderBlocks() {
         const isEn = state.lang === 'en';
-        const q = state.q.trim().toLowerCase();
         const mount = document.getElementById('blocks-groups-mount');
-        let html = '';
+        const activeCat = state.cat && state.cat !== 'all' ? state.cat : null;
 
-        GROUPS.forEach(g => {
-          if (state.cat !== 'all' && state.cat !== g.id) return;
-          const cards = g.cards.filter(c => {
-            if (!q) return true;
-            return (c.ticker + ' ' + c.zhTitle + ' ' + c.enTitle + ' ' + c.zhDesc + ' ' + c.enDesc + ' ' + c.badge1).toLowerCase().includes(q);
+        const catTiles = CATS.map(c => {
+          const rs = REPORTS.filter(r => r.cats.includes(c.id));
+          const added = rs.filter(r => r.isNew).length;
+          return tile({
+            title: isEn ? c.en : c.zh,
+            sub: isEn ? 'Category' : '研究分类',
+            count: countText(rs.length, added, isEn),
+            cls: (rs.length === 0 ? 'is-empty ' : '') + (activeCat === c.id ? 'is-active' : ''),
+            attrs: rs.length ? `data-cat="${c.id}"` : 'disabled'
           });
-          if (!cards.length) return;
+        }).join('');
 
-          html += `
-            <section class="section-band">
-              <div class="framed crosshair-top">
-                <div class="group-inner">
-                  <div class="group-head">
-                    <div>
-                      <h2 class="group-title">${isEn ? g.enTitle : g.zhTitle}</h2>
-                      <p class="group-desc">${isEn ? g.enDesc : g.zhDesc}</p>
-                    </div>
-                    <span class="group-meta">${cards.length} ${isEn ? 'Blocks' : '个研究模块'}</span>
-                  </div>
-                  <div class="blocks-grid ${g.gridClass}">
-                    ${cards.map(c => `
-                      <a class="block-card" href="${buildHref(c.href)}">
-                        <div class="block-thumb-tray">${renderMiniThumb(c)}</div>
-                        <div class="block-card-body">
-                          <div class="block-card-top">
-                            <span class="block-card-title">${isEn ? c.enTitle : c.zhTitle}</span>
-                            <span class="block-card-arrow">↗</span>
-                          </div>
-                          <p class="block-card-desc">${isEn ? c.enDesc : c.zhDesc}</p>
-                          <div class="block-card-foot">
-                            <span class="blk-badge">${c.badge1}</span>
-                            <span class="blk-badge ${c.badge2Class || ''}">${c.badge2}</span>
-                          </div>
-                        </div>
-                      </a>`).join('')}
-                  </div>
-                </div>
-              </div>
-            </section>`;
-        });
+        const catObj = CATS.find(c => c.id === activeCat);
+        const chip = catObj
+          ? `<button type="button" class="filter-chip" data-cat="all">${isEn ? 'Filter' : '筛选'}：${isEn ? catObj.en : catObj.zh} <span>✕</span></button>`
+          : '';
 
-        if (!html) {
-          html = `<section class="section-band"><div class="framed"><div class="group-inner" style="text-align:center;color:var(--text-soft-400);">${isEn ? 'No matching research blocks found.' : '未找到匹配的研究模块，试试搜索 GOOGL / ONON / MO / AAPL'}</div></div></section>`;
-        }
-        mount.innerHTML = html;
+        const ents = ENTITIES.map(en => {
+          const rs = REPORTS.filter(r => r.entity === en.id && (!activeCat || r.cats.includes(activeCat)));
+          return { en, rs };
+        }).filter(x => x.rs.length > 0);
+
+        const entTiles = ents.map(({ en, rs }) => tile({
+          title: isEn ? en.en : en.zh,
+          sub: en.sub,
+          count: countText(rs.length, rs.filter(r => r.isNew).length, isEn),
+          href: buildHref(rs[0].href)
+        })).join('');
+
+        const totalReports = REPORTS.length;
+        const totalNew = REPORTS.filter(r => r.isNew).length;
+
+        mount.innerHTML = `
+          <section class="section-band">
+            <div class="framed"><div class="group-inner">
+              <div class="group-head"><div>
+                <h2 class="group-title">${isEn ? 'Core Deep-Dive Collection' : '核心全景深度研报总集'}</h2>
+                <p class="group-desc">${isEn ? 'Uploaded deep-dive reports organised by research dimension.' : '已收录的深度研报，按研究维度分类。'}</p>
+              </div><span class="group-meta">${countText(totalReports, totalNew, isEn).replace(/<[^>]+>/g, ' ')}</span></div>
+              <div class="tiles-grid">${catTiles}</div>
+            </div></div>
+          </section>
+          <section class="section-band" id="research-modules">
+            <div class="framed"><div class="group-inner">
+              <div class="group-head"><div>
+                <h2 class="group-title">${isEn ? 'Research Modules' : '研究模块'}</h2>
+                <p class="group-desc">${isEn ? 'Browse by company or public figure.' : '按公司或名人浏览，点击卡片进入对应研报。'}</p>
+              </div>${chip}</div>
+              <div class="tiles-grid">${entTiles || `<p class="group-desc">${isEn ? 'No reports in this category yet.' : '该分类暂无研报。'}</p>`}</div>
+            </div></div>
+          </section>`;
       }
 
       function applyAll() {
@@ -762,8 +641,7 @@
           const k = el.dataset.i18nHtml;
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
-        document.getElementById('block-search').placeholder = dict.searchPh;
-        document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.setLang === state.lang));
+                document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.setLang === state.lang));
 
         const skinMap = state.lang === 'en'
           ? { light: 'Light', paper: 'Paper', dark: 'Dark' }
@@ -787,9 +665,9 @@
         if (l) { state.lang = l.dataset.setLang; applyAll(); return; }
         const f = e.target.closest('[data-cat]');
         if (f) {
-          state.cat = f.dataset.cat;
-          document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('is-active', b === f));
+          state.cat = state.cat === f.dataset.cat ? 'all' : f.dataset.cat;
           renderBlocks();
+          if (state.cat !== 'all') document.getElementById('research-modules')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         }
       });
@@ -799,11 +677,7 @@
         state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
         applyAll();
       };
-      document.getElementById('block-search').oninput = e => {
-        state.q = e.target.value;
-        renderBlocks();
-      };
-
+      
       applyAll();
     })();
   </script>

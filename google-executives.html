@@ -96,45 +96,166 @@
       line-height: 1.65;
       color: var(--text-sub-600);
       max-width: 560px;
-      margin-bottom: 24px;
+      margin-bottom: 0;
     }
-    .company-pills {
+
+    /* 1:1 AlignUI Figma Architectural Guide Rail + Inline Icon-Tab Filter Bar */
+    .cat-filter-band {
+      position: relative;
+      background: var(--bg-white-0);
+      overflow-x: clip;
+    }
+    .cat-filter-band .framed { position: relative; }
+    .cat-filter-band .group-inner {
+      position: relative;
+      padding: 34px 44px 32px;
+    }
+    .cat-guide-rail {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      max-width: 760px;
-      padding: 2px 0;
+      align-items: center;
+      margin-bottom: 20px;
     }
-    .company-pill {
+    .cat-guide-rail::before {
+      content: '';
+      position: absolute;
+      left: -50vw;
+      right: -50vw;
+      top: 50%;
+      height: 1px;
+      background: var(--stroke-soft-200);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cat-guide-node {
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      margin-top: -3.5px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300);
+      border-radius: 1.5px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .cat-guide-node.is-edge-left { left: -47.5px; }
+    .cat-guide-node.is-edge-right { right: -47.5px; }
+    .cat-pill-cluster {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
+      gap: 20px;
+      background: var(--bg-white-0);
+      padding-left: 0;
+      padding-right: 4px;
+    }
+    .cat-pill-node {
+      width: 7px;
+      height: 7px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300);
+      border-radius: 1.5px;
+      flex-shrink: 0;
+    }
+    .cat-pill-node.is-left {
+      position: absolute;
+      left: -24px;
+      top: 50%;
+      margin-top: -3.5px;
+    }
+    .cat-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: var(--bg-white-0);
       border: 1px solid var(--stroke-soft-200);
-      background: var(--bg-weak-50);
-      font-family: inherit;
-      font-size: 0.84rem;
+      box-shadow: 0 2px 6px rgba(14, 18, 27, 0.045), 0 1px 2px rgba(14, 18, 27, 0.03);
+      font-size: 0.8125rem;
       font-weight: 500;
       color: var(--text-sub-600);
+      letter-spacing: -0.01em;
+    }
+    .cat-eyebrow-pill svg {
+      color: var(--text-soft-400);
+      flex-shrink: 0;
+      transform: rotate(35deg);
+    }
+    .align-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .align-cat-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub-600);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       cursor: pointer;
+      transition: color 150ms ease, background-color 150ms ease, opacity 150ms ease;
       white-space: nowrap;
-      transition: all 140ms ease;
+      outline: none;
     }
-    .company-pill.is-zero {
-      opacity: 0.48;
+    .align-cat-tab.is-zero { opacity: 0.45; }
+    .align-cat-tab:hover {
+      opacity: 1;
+      color: var(--text-strong-950);
+      background: rgba(14, 18, 27, 0.032);
     }
-    .company-pill:hover {
-      background: var(--bg-white-0);
-      border-color: var(--stroke-sub-300);
+    .align-cat-tab:focus-visible {
+      box-shadow: 0 0 0 2px var(--primary-base);
+    }
+    .align-cat-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--text-soft-400);
+      transition: color 150ms ease;
+    }
+    .align-cat-tab:hover .align-cat-ico {
+      color: var(--tab-accent, var(--primary-base));
+    }
+    .align-cat-tab.is-active {
+      opacity: 1;
+      background: var(--bg-weak-50);
+      color: var(--text-strong-950);
+      font-weight: 500;
+    }
+    .align-cat-tab.is-active .align-cat-ico {
+      color: var(--tab-accent, #7d52f4);
+    }
+    [data-theme="dark"] .align-cat-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="dark"] .align-cat-tab.is-active {
+      background: var(--bg-weak-100);
       color: var(--text-strong-950);
     }
-    .company-pill.is-active {
-      background: var(--text-strong-950);
-      border-color: var(--text-strong-950);
-      color: var(--bg-white-0);
+    @media (max-width: 720px) {
+      .cat-filter-band .group-inner { padding: 26px 18px 24px; }
+      .cat-guide-node.is-edge-left { left: -21.5px; }
+      .cat-guide-node.is-edge-right { right: -21.5px; }
+      .cat-pill-cluster { gap: 12px; }
+      .align-cat-tabs { gap: 6px; }
+      .align-cat-tab { height: 36px; padding: 0 11px; font-size: 0.8125rem; gap: 6px; border-radius: 9px; }
+      .align-cat-ico { width: 15px; height: 15px; }
     }
 
     .group-inner { padding: 48px 32px 60px; }
@@ -346,7 +467,26 @@
           </div>
           <h1 class="hero-title" id="co-title">谷歌</h1>
           <p class="hero-sub" id="co-sub">收录该公司已上传的全部 HTML 深度研报页面，点击卡片直接打开原版报告。</p>
-          <div class="company-pills" id="company-pills"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band cat-filter-band">
+      <div class="framed">
+        <div class="group-inner">
+          <div class="cat-guide-rail">
+            <span class="cat-guide-node is-edge-left" aria-hidden="true"></span>
+            <span class="cat-pill-cluster">
+              <span class="cat-pill-node is-left" aria-hidden="true"></span>
+              <span class="cat-eyebrow-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                <span id="cat-eyebrow-label">研究维度分类</span>
+              </span>
+              <span class="cat-pill-node" aria-hidden="true"></span>
+            </span>
+            <span class="cat-guide-node is-edge-right" aria-hidden="true"></span>
+          </div>
+          <div class="align-cat-tabs" id="company-pills" role="tablist"></div>
         </div>
       </div>
     </section>
@@ -530,13 +670,30 @@
           ? '© 2026 Anan Research. All rights reserved.'
           : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
 
+        var CAT_VISUALS = {
+          all: { accent: '#335cff', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>' },
+          biz: { accent: '#335cff', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>' },
+          prod: { accent: '#f2552c', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Zm-.25 4.25a1 1 0 1 0-1.5 1.32 5.7 5.7 0 0 0 8.5 0 1 1 0 1 0-1.5-1.32 3.7 3.7 0 0 1-5.5 0Z"/></svg>' },
+          exec: { accent: '#7d52f4', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>' },
+          culture: { accent: '#1fc16b', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>' },
+          fin: { accent: '#0ea5e9', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>' },
+          investor: { accent: '#f59e0b', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>' }
+        };
+        var eyebrowLbl = document.getElementById('cat-eyebrow-label');
+        if (eyebrowLbl) eyebrowLbl.textContent = isEn ? 'Dimension-specific' : '研究维度分类';
+
         document.getElementById('company-pills').innerHTML = CATS_LIST.map(function (c) {
           var cnt = c.id === 'all'
             ? coAll.length
             : coAll.filter(function (r) { return r.cats.indexOf(c.id) !== -1; }).length;
-          var cls = 'company-pill' + (activeCat === c.id ? ' is-active' : '') + (cnt === 0 && c.id !== 'all' ? ' is-zero' : '');
-          return '<button type="button" class="' + cls + '" data-cat="' + c.id + '">' +
-            (isEn ? c.en : c.zh) + ' <span style="opacity:.65;font-size:.75rem;">' + cnt + '</span></button>';
+          var vis = CAT_VISUALS[c.id] || CAT_VISUALS.all;
+          var isAct = activeCat === c.id;
+          var cls = 'align-cat-tab' + (isAct ? ' is-active' : '') + (cnt === 0 && c.id !== 'all' ? ' is-zero' : '');
+          var label = isEn ? c.en : c.zh;
+          return '<button type="button" class="' + cls + '" data-cat="' + c.id + '" style="--tab-accent:' + vis.accent + ';" title="' + label + ' (' + cnt + ')" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '">' +
+            '<span class="align-cat-ico">' + vis.svg + '</span>' +
+            '<span>' + label + '</span>' +
+          '</button>';
         }).join('');
 
         var featSec = document.getElementById('featured-section');

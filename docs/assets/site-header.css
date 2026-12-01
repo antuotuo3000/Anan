@@ -843,7 +843,7 @@ footer#anan-site-footer .sh-footer-wm-fade {
   footer#anan-site-footer .sh-footer-wm-svg { max-height: 120px; margin-bottom: -6px; }
 }
 
-/* Embedded preview mode (?preview=1): fixed viewport, zero scrollbars */
+/* Embedded preview mode (?preview=1): fixed viewport, zero scrollbars, left sidebar collapsed */
 html.sh-preview-mode,
 html.sh-preview-mode body {
   overflow: hidden !important;
@@ -862,3 +862,25 @@ html.sh-preview-mode *::-webkit-scrollbar {
   width: 0 !important;
   height: 0 !important;
 }
+html.sh-preview-mode #muiSidebar,
+html.sh-preview-mode aside.mui-sidebar,
+html.sh-preview-mode #portalDetailBackdrop,
+html.sh-preview-mode #drawerBackdrop {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+html.sh-preview-mode body .layout-shell,
+html.sh-preview-mode .layout-shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: var(--portal-detail-width, 1520px) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--portal-detail-gutter, 20px) !important;
+  box-sizing: border-box !important;
+}
+

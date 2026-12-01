@@ -3641,8 +3641,13 @@
               const idoc = activeIframe.contentDocument;
               if (idoc) {
                 idoc.documentElement.classList.add('sh-preview-mode');
+                idoc.documentElement.setAttribute('data-sidebar-collapsed', '1');
                 idoc.documentElement.style.overflow = 'hidden';
-                if (idoc.body) idoc.body.style.overflow = 'hidden';
+                if (idoc.body) {
+                  idoc.body.classList.add('sidebar-collapsed');
+                  idoc.body.classList.remove('portal-detail-drawer');
+                  idoc.body.style.overflow = 'hidden';
+                }
               }
               if (activeIframe.contentWindow) activeIframe.contentWindow.scrollTo(0, 0);
             } catch (e) {}

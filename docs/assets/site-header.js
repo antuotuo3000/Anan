@@ -21,6 +21,8 @@
   }
   if (isPreview) {
     document.documentElement.classList.add('sh-preview-mode');
+    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+    if (document.body) document.body.classList.add('sidebar-collapsed');
   }
 
   var urlParams = (function () {
@@ -789,6 +791,16 @@
     });
 
     function syncInitialPreferences(phase) {
+      if (isPreview) {
+        if (document.documentElement.getAttribute('data-sidebar-collapsed') !== '1') {
+          document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+        }
+        if (document.body) {
+          document.body.classList.add('sidebar-collapsed');
+          document.body.classList.remove('portal-detail-drawer');
+        }
+        syncReportWidth();
+      }
       if (userInteracted) return;
       var curTheme = document.documentElement.getAttribute('data-theme') || 'light';
       if (desiredTheme === 'dark' || desiredTheme === 'light' || desiredTheme === 'paper') {

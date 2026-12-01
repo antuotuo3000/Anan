@@ -393,6 +393,7 @@
     @media(max-width:900px){.tiles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.group-inner{padding:36px 16px 40px}}
 </style>
   <link rel="stylesheet" href="./assets/site-header.css" />
+  <script src="./assets/reports-catalog.js"></script>
 </head>
 <body>
   
@@ -476,27 +477,14 @@
         }
       };
 
-      const CATS = [
-        { id: 'biz',      zh: '商业模式',   en: 'Business Model' },
-        { id: 'prod',     zh: '产品与服务', en: 'Products & Services' },
-        { id: 'exec',     zh: '高管与董事', en: 'Executives & Directors' },
-        { id: 'culture',  zh: '企业文化',   en: 'Corporate Culture' },
-        { id: 'fin',      zh: '财报分析',   en: 'Financial Analysis' },
-        { id: 'investor', zh: '知名投资人', en: 'Famous Investors' }
-      ];
-      // 仅收录已上传的 4 份 html 研报
-      const REPORTS = [
-        { entity: 'apple',  href: './steve-jobs.html', cats: ['biz', 'prod', 'fin'], isNew: true },
-        { entity: 'google', href: './google-executives.html', cats: ['exec'], isNew: true },
-        { entity: 'on',     href: './reports/On_11_Blockbuster_Products.html', cats: ['prod'], isNew: true },
-        { entity: 'altria', href: './reports/Altria_Corporate_Culture_Analysis.html', cats: ['culture'], isNew: true }
-      ];
-      const ENTITIES = [
-        { id: 'apple',  zh: '苹果',   en: 'Apple',    sub: 'Apple Inc.' },
-        { id: 'google', zh: '谷歌',   en: 'Google',   sub: 'Alphabet Inc.' },
-        { id: 'on',     zh: '昂跑',   en: 'On Holding', sub: 'On Holding AG' },
-        { id: 'altria', zh: '奥驰亚', en: 'Altria',   sub: 'Altria Group' }
-      ];
+      const CATS = (window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.cats) || [];
+      const REPORTS = ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.reports) || []).map(r => ({
+        entity: r.entity,
+        href: './reports/' + r.file,
+        cats: r.cats || [],
+        isNew: Boolean(r.isNew)
+      }));
+      const ENTITIES = (window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.entities) || [];
 
       function buildHref(baseHref) {
         const [pathPart, hashPart] = baseHref.split('#');

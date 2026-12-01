@@ -262,6 +262,7 @@
     }
   </style>
   <link rel="stylesheet" href="./assets/site-header.css" />
+  <script src="./assets/reports-catalog.js"></script>
 </head>
 <body>
   <header id="anan-site-header" class="anan-sh" data-page-type="portal"></header>
@@ -316,56 +317,27 @@
         theme: params.get('theme') || safeGet('anan_theme', 'light')
       };
 
-      var COMPANIES = [
-        { id: 'apple',  zh: '苹果',   en: 'Apple',      subZh: 'Apple Inc. · 已上传 HTML 深度研报',   subEn: 'Apple Inc. · Uploaded HTML Reports' },
-        { id: 'google', zh: '谷歌',   en: 'Google',     subZh: 'Alphabet Inc. · 已上传 HTML 深度研报', subEn: 'Alphabet Inc. · Uploaded HTML Reports' },
-        { id: 'on',     zh: '昂跑',   en: 'On Holding', subZh: 'On Holding AG · 已上传 HTML 深度研报', subEn: 'On Holding AG · Uploaded HTML Reports' },
-        { id: 'altria', zh: '奥驰亚', en: 'Altria',     subZh: 'Altria Group · 已上传 HTML 深度研报',  subEn: 'Altria Group · Uploaded HTML Reports' }
-      ];
-
-      // 仅收录已上传的 HTML 文件（后续新增公司 HTML 只需在此追加）
-      var UPLOADED_HTML = [
-        {
-          company: 'apple',
-          file: 'steve_jobs_1955_2011_15.html',
-          href: './reports/steve_jobs_1955_2011_15.html',
-          zhTitle: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告',
-          enTitle: 'Steve Jobs (1955–2011) Deep Business Monograph',
-          zhCat: '商业模式 · 产品与服务 · 财报分析',
-          enCat: 'Business Model · Products · Financials',
-          isNew: true
-        },
-        {
-          company: 'google',
-          file: 'Google_20_Senior_Executives.single.html',
-          href: './reports/Google_20_Senior_Executives.single.html',
-          zhTitle: 'Alphabet & Google 20 大核心高管全景深度研报',
-          enTitle: 'Alphabet & Google 20 Senior Executives Report',
-          zhCat: '高管与董事',
-          enCat: 'Executives & Directors',
-          isNew: true
-        },
-        {
-          company: 'on',
-          file: 'On_11_Blockbuster_Products.html',
-          href: './reports/On_11_Blockbuster_Products.html',
-          zhTitle: '昂跑 On Holding 11 大核心爆款产品深度研报',
-          enTitle: 'On Holding 11 Blockbuster Products Report',
-          zhCat: '产品与服务',
-          enCat: 'Products & Services',
-          isNew: true
-        },
-        {
-          company: 'altria',
-          file: 'Altria_Corporate_Culture_Analysis.html',
-          href: './reports/Altria_Corporate_Culture_Analysis.html',
-          zhTitle: '奥驰亚集团 Altria 企业文化与组织架构深度研报',
-          enTitle: 'Altria Corporate Culture & Organization Report',
-          zhCat: '企业文化',
-          enCat: 'Corporate Culture',
-          isNew: true
-        }
-      ];
+      var CAT_MAP = {};
+      ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.cats) || []).forEach(function (c) { CAT_MAP[c.id] = c; });
+      var COMPANIES = ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.entities) || []).map(function (e) {
+        return {
+          id: e.id, zh: e.zh, en: e.en,
+          subZh: e.sub + ' · 已上传 HTML 深度研报',
+          subEn: e.sub + ' · Uploaded HTML Reports'
+        };
+      });
+      var UPLOADED_HTML = ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.reports) || []).map(function (r) {
+        return {
+          company: r.entity,
+          file: r.file,
+          href: './reports/' + r.file,
+          zhTitle: r.zhTitle,
+          enTitle: r.enTitle,
+          zhCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].zh) || id; }).join(' · '),
+          enCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].en) || id; }).join(' · '),
+          isNew: Boolean(r.isNew)
+        };
+      });
 
       if (!COMPANIES.some(function (c) { return c.id === state.company; })) {
         state.company = 'google';

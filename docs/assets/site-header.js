@@ -20,7 +20,10 @@
   function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
   function isEn() {
-    var l = (document.documentElement.getAttribute('lang') || document.documentElement.getAttribute('data-lang') || safeGet('anan_lang', 'zh')).toLowerCase();
+    var dl = (document.documentElement.getAttribute('data-lang') || '').toLowerCase();
+    if (dl === 'en') return true;
+    if (dl === 'zh') return false;
+    var l = (document.documentElement.getAttribute('lang') || safeGet('anan_lang', 'zh')).toLowerCase();
     return l.indexOf('en') === 0;
   }
 
@@ -98,7 +101,7 @@
             '</a>' +
             '<a href="' + base + 'google-executives.html?company=apple" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="领袖专论与框架" data-sh-en="Founders &amp; Framework">领袖专论与框架</span><span class="sh-dd-desc" data-sh-zh="乔布斯全栈闭环、2×2 救亡与商业复利遗产" data-sh-en="Steve Jobs Whole Widget &amp; compounding legacy">乔布斯全栈闭环、2×2 救亡与商业复利遗产</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="领袖与投资大师档案" data-sh-en="Founders &amp; Investors">领袖与投资大师档案</span><span class="sh-dd-desc" data-sh-zh="乔布斯、巴菲特、芒格、格雷厄姆、段永平、李录、林奇、马斯克" data-sh-en="Jobs, Buffett, Munger, Graham, Duan, Li Lu, Lynch &amp; Musk">乔布斯、巴菲特、芒格、格雷厄姆、段永平、李录、林奇、马斯克</span></span>' +
             '</a>' +
           '</div>' +
         '</div>' +
@@ -118,7 +121,7 @@
             '</a>' +
             '<a href="' + base + 'blocks.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="全部公司与研报库" data-sh-en="All Companies &amp; Reports">全部公司与研报库</span><span class="sh-dd-desc" data-sh-zh="按研究维度与公司浏览全部已上传研报" data-sh-en="Browse all uploaded reports by dimension &amp; company">按研究维度与公司浏览全部已上传研报</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="全部公司与研报库" data-sh-en="All Companies &amp; Reports">全部公司与研报库</span><span class="sh-dd-desc" data-sh-zh="按研究维度与公司/名人浏览全部 40 份已上传研报" data-sh-en="Browse all 40 uploaded reports by dimension &amp; entity">按研究维度与公司/名人浏览全部 40 份已上传研报</span></span>' +
             '</a>' +
             '<a href="' + base + 'index.html#customizer-section" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>' +
@@ -140,13 +143,13 @@
 
   function mountOverlays() {
     var rows = [
-      [base + 'google-executives.html?company=on', '公司与产品拆解', 'Company &amp; Products', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
-      [base + 'google-executives.html?company=google', '高管全景图谱', 'Executive Power Map', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],
-      [base + 'google-executives.html?company=altria', '企业文化与组织', 'Culture &amp; Org', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
-      [base + 'google-executives.html?company=apple', '领袖专论与框架', 'Founders &amp; Framework', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
       [base + 'blocks.html', '研报库', 'Blocks', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/>'],
-      [base + 'index.html#showcase', '公司拆解工作台', 'Research Workbench', '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/>'],
-      [base + 'index.html#coverage', '研究覆盖', 'Coverage', '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'],
+      [base + 'google-executives.html?company=apple', '苹果 / 乔布斯', 'Apple / Steve Jobs', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
+      [base + 'google-executives.html?company=google', '谷歌高管图谱', 'Google Executives', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],
+      [base + 'google-executives.html?company=on', '昂跑产品拆解', 'On Holding', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
+      [base + 'google-executives.html?company=altria', '奥驰亚企业文化', 'Altria Culture', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+      [base + 'google-executives.html?company=buffett', '巴菲特档案', 'Warren Buffett', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
+      [base + 'google-executives.html?company=munger', '芒格档案', 'Charlie Munger', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
       [base + 'index.html#principles', '核查原则', 'Principles', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>']
     ];
     var fsMenu = document.createElement('div');
@@ -185,14 +188,35 @@
       '</div>';
     document.body.appendChild(fsMenu);
 
-    // 统一快捷搜索弹窗（与主页一致，详情页同时支持检索本页章节 + 全站研报）
-    var SEARCH_ITEMS = [
+    var FALLBACK_ITEMS = [
       { zh: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告', en: 'Steve Jobs (1955–2011) Strategic Monograph', sub: 'Apple · steve_jobs_1955_2011_15.html', kw: 'apple aapl jobs 苹果 乔布斯', href: base + 'reports/steve_jobs_1955_2011_15.html' },
       { zh: 'Alphabet & Google 20 大核心高管全景研报', en: 'Alphabet & Google 20 Senior Executives', sub: 'Google · Google_20_Senior_Executives.single.html', kw: 'google googl alphabet 谷歌 高管', href: base + 'reports/Google_20_Senior_Executives.single.html' },
       { zh: '昂跑 On Holding 11 大核心爆款产品研报', en: 'On Holding 11 Blockbuster Products', sub: 'On Holding · On_11_Blockbuster_Products.html', kw: 'on onon 昂跑 产品 爆款', href: base + 'reports/On_11_Blockbuster_Products.html' },
       { zh: '奥驰亚 Altria 企业文化与组织架构研报', en: 'Altria Corporate Culture & Organization', sub: 'Altria · Altria_Corporate_Culture_Analysis.html', kw: 'altria mo 奥驰亚 文化 股息', href: base + 'reports/Altria_Corporate_Culture_Analysis.html' },
-      { zh: '研报库 · 全部研究分类与公司模块', en: 'Research Blocks · Categories & Companies', sub: 'blocks.html', kw: 'blocks 研报库 分类 公司', href: base + 'blocks.html' }
+      { zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库 分类 公司 巴菲特 芒格 格雷厄姆 段永平 李录 林奇 马斯克', href: base + 'blocks.html' }
     ];
+
+    function getSearchItems() {
+      var cat = window.ANAN_REPORTS_CATALOG;
+      if (cat && Array.isArray(cat.reports) && cat.reports.length) {
+        var entityMap = {};
+        (cat.entities || []).forEach(function (e) { entityMap[e.id] = e; });
+        var list = cat.reports.map(function (r) {
+          var ent = entityMap[r.entity] || {};
+          return {
+            zh: r.zhTitle,
+            en: r.enTitle,
+            sub: (ent.zh || r.entity) + ' · ' + r.file,
+            kw: (ent.zh || '') + ' ' + (ent.en || '') + ' ' + (ent.ticker || '') + ' ' + r.entity + ' ' + r.file,
+            href: base + 'reports/' + r.file
+          };
+        });
+        list.push({ zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库', href: base + 'blocks.html' });
+        return list;
+      }
+      return FALLBACK_ITEMS;
+    }
+
     var cmdBack = document.createElement('div');
     cmdBack.className = 'sh-cmd-backdrop';
     cmdBack.id = 'sh-cmd-backdrop';
@@ -200,7 +224,7 @@
       '<div class="sh-cmd-dialog">' +
         '<div class="sh-cmd-bar">' +
           SEARCH_SVG +
-          '<input type="search" id="sh-cmd-input" class="sh-cmd-input" placeholder="搜索研报、股票代码…" autocomplete="off" />' +
+          '<input type="search" id="sh-cmd-input" class="sh-cmd-input" placeholder="搜索研报、公司、投资大师…" autocomplete="off" />' +
           '<button type="button" class="sh-cmd-close" id="sh-cmd-close">取消</button>' +
         '</div>' +
         '<div class="sh-cmd-list" id="sh-cmd-list"></div>' +
@@ -235,10 +259,11 @@
         }).join('');
       }
 
-      var hits = SEARCH_ITEMS.filter(function (it) {
+      var items = getSearchItems();
+      var hits = items.filter(function (it) {
         if (!term) return true;
         return (it.zh + ' ' + it.en + ' ' + it.kw + ' ' + it.sub).toLowerCase().indexOf(term) !== -1;
-      });
+      }).slice(0, term ? 30 : 12);
       if (hits.length) {
         html += '<div class="sh-cmd-group">' + (en ? 'Uploaded Reports' : '已上传研报与导航') + '</div>';
         html += hits.map(function (it) {
@@ -258,7 +283,7 @@
       if (open) {
         var inp = document.getElementById('sh-cmd-input');
         if (inp) {
-          inp.placeholder = isEn() ? 'Search reports, tickers…' : '搜索研报、股票代码…';
+          inp.placeholder = isEn() ? 'Search reports, companies, investors…' : '搜索研报、公司、投资大师…';
           inp.value = '';
           renderSearch('');
           setTimeout(function () { inp.focus(); }, 40);
@@ -281,8 +306,14 @@
       });
       var zhB = document.getElementById('langZhBtn');
       var enB = document.getElementById('langEnBtn');
-      if (zhB) zhB.textContent = '中';
-      if (enB) enB.textContent = 'EN';
+      if (zhB) {
+        zhB.textContent = '中';
+        zhB.classList.toggle('active', !en);
+      }
+      if (enB) {
+        enB.textContent = 'EN';
+        enB.classList.toggle('active', en);
+      }
 
       var label = en ? '中' : 'EN';
       var lBtn = document.getElementById('sh-lang-toggle');
@@ -296,9 +327,15 @@
 
     function toggleLang() {
       var en = isEn();
+      var legacyZh = document.getElementById('langZh');
+      var legacyEn = document.getElementById('langEn');
       var zhB = document.getElementById('langZhBtn');
       var enB = document.getElementById('langEnBtn');
-      if (zhB && enB) {
+      if (legacyZh && legacyEn) {
+        (en ? legacyZh : legacyEn).click();
+        document.documentElement.setAttribute('lang', en ? 'zh-CN' : 'en');
+        document.documentElement.setAttribute('data-lang', en ? 'zh' : 'en');
+      } else if (zhB && enB) {
         (en ? zhB : enB).click();
       } else {
         var next = en ? 'zh' : 'en';
@@ -307,24 +344,93 @@
         document.documentElement.setAttribute('data-lang', next);
         window.dispatchEvent(new CustomEvent('anan:langchange', { detail: { lang: next } }));
       }
-      setTimeout(syncUI, 0);
+      setTimeout(syncUI, 20);
+    }
+
+    // Bridge clicking #langZhBtn / #langEnBtn on Template B (Li Lu) pages that only bind #langZh / #langEn
+    var rZh = document.getElementById('langZhBtn');
+    var rEn = document.getElementById('langEnBtn');
+    if (rZh && document.getElementById('langZh')) {
+      rZh.addEventListener('click', function () {
+        document.getElementById('langZh').click();
+        document.documentElement.setAttribute('lang', 'zh-CN');
+        document.documentElement.setAttribute('data-lang', 'zh');
+        setTimeout(syncUI, 20);
+      });
+    }
+    if (rEn && document.getElementById('langEn')) {
+      rEn.addEventListener('click', function () {
+        document.getElementById('langEn').click();
+        document.documentElement.setAttribute('lang', 'en');
+        document.documentElement.setAttribute('data-lang', 'en');
+        setTimeout(syncUI, 20);
+      });
     }
 
     function toggleTheme() {
       var next = isDark() ? 'light' : 'dark';
-      var appThemeBtn = document.getElementById('appbarThemeBtn');
-      var lightB = document.getElementById('sideThemeLightBtn');
-      var darkB = document.getElementById('sideThemeDarkBtn');
+      var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('sideLightBtn');
+      var darkB = document.getElementById('sideThemeDarkBtn') || document.getElementById('sideDarkBtn');
+      var singleB = document.getElementById('btnTheme') || document.getElementById('themeToggle') || document.getElementById('themeToggleBtn') || document.getElementById('appbarThemeBtn');
       if (lightB && darkB) {
         (next === 'dark' ? darkB : lightB).click();
-      } else if (appThemeBtn) {
-        appThemeBtn.click();
-      } else {
-        safeSet('anan_theme', next);
-        document.documentElement.setAttribute('data-theme', next);
-        window.dispatchEvent(new CustomEvent('anan:themechange', { detail: { theme: next } }));
+      } else if (singleB) {
+        singleB.click();
       }
-      setTimeout(syncUI, 0);
+      // Fallback if page didn't flip data-theme
+      setTimeout(function () {
+        if ((document.documentElement.getAttribute('data-theme') || 'light') !== next) {
+          document.documentElement.setAttribute('data-theme', next);
+        }
+        safeSet('anan_theme', next);
+        window.dispatchEvent(new CustomEvent('anan:themechange', { detail: { theme: next } }));
+        syncUI();
+      }, 20);
+    }
+
+    // Unified Sidebar Toggle: handles Template B natively + desktop collapse fallback for templates that only toggle mobile .open
+    var sideToggleBtn = document.getElementById('sidebarToggleBtn');
+    if (sideToggleBtn) {
+      var isTemplateB = !!(document.getElementById('btnToggleSidebar') || document.getElementById('sidebarToggle'));
+      var bd = document.getElementById('portalDetailBackdrop') || document.getElementById('drawerBackdrop');
+      if (!bd) {
+        bd = document.createElement('div');
+        bd.id = 'portalDetailBackdrop';
+        document.body.appendChild(bd);
+      }
+      bd.addEventListener('click', function () {
+        document.body.classList.remove('portal-detail-drawer');
+        var sb = document.getElementById('muiSidebar');
+        if (sb) sb.classList.remove('open');
+      });
+      sideToggleBtn.addEventListener('click', function () {
+        var beforeAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
+        var beforeBody = document.body.classList.contains('sidebar-collapsed');
+        if (isTemplateB) {
+          if (window.innerWidth <= 1023) {
+            document.body.classList.toggle('portal-detail-drawer');
+          } else {
+            var c = beforeAttr === '1';
+            if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
+            else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
+            setTimeout(syncReportWidth, 40);
+          }
+          return;
+        }
+        // Fallback for Template A pages whose own click handler only toggles mobile drawer
+        if (window.innerWidth > 1023) {
+          setTimeout(function () {
+            var afterAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
+            var afterBody = document.body.classList.contains('sidebar-collapsed');
+            if (afterAttr === beforeAttr && afterBody === beforeBody) {
+              var c = afterAttr === '1';
+              if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
+              else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
+              setTimeout(syncReportWidth, 40);
+            }
+          }, 0);
+        }
+      });
     }
 
     var lBtn = document.getElementById('sh-lang-toggle');
@@ -354,7 +460,7 @@
     if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false); });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { setMenu(false); setSearch(false); }
+      if (e.key === 'Escape') { setMenu(false); setSearch(false); document.body.classList.remove('portal-detail-drawer'); }
       if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
           !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
         e.preventDefault();
@@ -378,12 +484,34 @@
       }
     });
 
+    // Scroll-spy for unified #tocNavList
+    if (isReport) {
+      var tocLinks = [].slice.call(document.querySelectorAll('#tocNavList a[href^="#"]'));
+      if (tocLinks.length && 'IntersectionObserver' in window) {
+        var secs = tocLinks.map(function (a) {
+          return { a: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+        }).filter(function (x) { return x.el; });
+        if (secs.length) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (ent) {
+              if (ent.isIntersecting) {
+                tocLinks.forEach(function (a) { a.classList.remove('active'); });
+                var match = secs.find(function (x) { return x.el === ent.target; });
+                if (match) match.a.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+          secs.forEach(function (x) { io.observe(x.el); });
+        }
+      }
+    }
+
     function syncReportWidth() {
       if (!isReport || window.innerWidth <= 720) {
         host.style.removeProperty('--sh-max-w');
         return;
       }
-      var shell = document.querySelector('.layout-shell');
+      var shell = document.querySelector('.layout-shell, .shell#appShell');
       if (!shell) return;
       var cs = window.getComputedStyle(shell);
       var padL = parseFloat(cs.paddingLeft) || 0;
@@ -397,9 +525,12 @@
     }, { passive: true });
     window.addEventListener('resize', syncReportWidth, { passive: true });
 
-    new MutationObserver(syncUI).observe(document.documentElement, {
+    new MutationObserver(function () {
+      syncUI();
+      syncReportWidth();
+    }).observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['lang', 'data-lang', 'data-theme']
+      attributeFilter: ['lang', 'data-lang', 'data-theme', 'data-sidebar-collapsed']
     });
 
     syncReportWidth();

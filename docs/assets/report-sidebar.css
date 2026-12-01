@@ -296,7 +296,44 @@ body.sidebar-collapsed #muiSidebar {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+#muiSidebar .co-series-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#muiSidebar .co-series-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--rs-border);
+  background: var(--rs-bg);
+  color: var(--rs-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+#muiSidebar .co-series-tab:hover {
+  border-color: var(--rs-accent, #2563eb);
+  color: var(--rs-text);
+}
+#muiSidebar .co-series-tab.is-active {
+  background: var(--rs-accent, #2563eb);
+  border-color: var(--rs-accent, #2563eb);
+  color: #ffffff;
+}
+#muiSidebar .co-series-tab .co-tab-cnt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  opacity: 0.78;
 }
 #muiSidebar .co-series-title {
   font-size: 0.78rem;

@@ -369,6 +369,8 @@
       </div>
     </section>
 
+    <div id="series-sections-mount"></div>
+
     <section class="section-band" id="all-reports-section">
       <div class="framed">
         <div class="group-inner">
@@ -446,9 +448,34 @@
           zhCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].zh) || id; }).join(' · '),
           enCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].en) || id; }).join(' · '),
           isNew: Boolean(r.isNew),
-          featured: Boolean(r.featured)
+          featured: Boolean(r.featured),
+          seriesId: r.seriesId || '',
+          seriesZh: r.seriesZh || '',
+          seriesEn: r.seriesEn || ''
         };
       });
+
+      function parseCnNum(s) {
+        var map = { '零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9 };
+        if (s === '十') return 10;
+        var idx = s.indexOf('十');
+        if (idx !== -1) {
+          var left = idx === 0 ? 1 : (map[s.slice(0, idx)] || 0);
+          var right = idx === s.length - 1 ? 0 : (map[s.slice(idx + 1)] || 0);
+          return left * 10 + right;
+        }
+        var n = 0;
+        for (var i = 0; i < s.length; i++) n = n * 10 + (map[s[i]] || 0);
+        return n;
+      }
+      function extractVolOrder(rep) {
+        var t = (rep.zhTitle || '') + ' ' + (rep.enTitle || '') + ' ' + (rep.file || '');
+        var m = t.match(/第\s*(\d+)\s*卷|Vol\.?\s*(\d+)/i);
+        if (m) return parseInt(m[1] || m[2], 10);
+        var cm = (rep.zhTitle || '').match(/第([一二三四五六七八九十零]+)卷/);
+        if (cm) return parseCnNum(cm[1]);
+        return 9999;
+      }
 
       if (state.company === 'apple' && !COMPANIES.some(function (c) { return c.id === 'apple'; })) {
         state.company = 'jobs';
@@ -528,24 +555,73 @@
           featSec.style.display = 'none';
         }
 
+        // Check if this company has multiple independent series themes (e.g. Duan Yongping: Xueqiu Shares vs Classic Quotes)
+        var seriesOrder = [];
+        var seriesGroups = {};
+        coAll.forEach(function (r) {
+          if (!r.seriesId) return;
+          if (!seriesGroups[r.seriesId]) {
+            seriesGroups[r.seriesId] = { id: r.seriesId, zh: r.seriesZh || r.seriesId, en: r.seriesEn || r.seriesId, items: [] };
+            seriesOrder.push(r.seriesId);
+          }
+        });
+        var hasMultiSeries = seriesOrder.length > 1;
+        var seriesMount = document.getElementById('series-sections-mount');
         var allSec = document.getElementById('all-reports-section');
-        if (restList.length > 0 || featList.length === 0) {
-          allSec.style.display = '';
-          document.getElementById('list-heading').textContent = featList.length > 0
-            ? (isEn ? 'More Uploaded Reports' : '更多已上传研报')
-            : (isEn ? 'Uploaded HTML Pages' : '已上传 HTML 研报页面');
-          document.getElementById('list-desc').textContent = isEn
-            ? 'Click any card to open the complete uploaded HTML report.'
-            : '点击任意卡片直接打开对应的完整 HTML 研报文件。';
-          document.getElementById('list-count').textContent = isEn
-            ? restList.length + (restList.length === 1 ? ' Report' : ' Reports')
-            : restList.length + ' 份研报';
-          document.getElementById('reports-grid').innerHTML = restList.length
-            ? restList.map(function (r) { return renderTile(r, isEn, false); }).join('')
-            : '<div style="grid-column:1/-1;padding:36px 12px;text-align:center;color:var(--text-soft-400);font-size:.9rem;">' +
-              (isEn ? 'No reports under this category for this company yet.' : '该分类下暂无此公司的已上传研报。') + '</div>';
-        } else {
+
+        if (hasMultiSeries && restList.length > 0) {
           allSec.style.display = 'none';
+          restList.forEach(function (r) {
+            var sid = r.seriesId || seriesOrder[0];
+            if (seriesGroups[sid]) seriesGroups[sid].items.push(r);
+          });
+          // Display themed topics cleanly (Xueqiu Shares first or natural order, volumes sorted 01..N)
+          var displayOrder = seriesOrder.slice().sort(function (a, b) {
+            if (a === 'duan-xueqiu') return -1;
+            if (b === 'duan-xueqiu') return 1;
+            return 0;
+          });
+          seriesMount.innerHTML = displayOrder.map(function (sid) {
+            var grp = seriesGroups[sid];
+            if (!grp || !grp.items.length) return '';
+            grp.items.sort(function (a, b) {
+              var oa = extractVolOrder(a), ob = extractVolOrder(b);
+              if (oa !== ob) return oa - ob;
+              return (a.file || '').localeCompare(b.file || '');
+            });
+            var desc = sid === 'duan-xueqiu'
+              ? (isEn ? 'Standalone Xueqiu dialogues, Q&A deep-dives, and portfolio breakdowns.' : '段永平雪球互动对话、案例深度拆解与持仓专题合集。')
+              : (isEn ? 'Chronological archive volumes sorted in series order.' : '按卷次整理收录的经典语录全集，点击卡片直达对应分卷。');
+            var cntTxt = isEn ? (grp.items.length + (grp.items.length === 1 ? ' Report' : ' Reports')) : (grp.items.length + ' 份研报');
+            return '<section class="section-band" data-series-section="' + sid + '">' +
+              '<div class="framed"><div class="group-inner">' +
+                '<div class="group-head">' +
+                  '<div><h2 class="group-title">' + (isEn ? grp.en : grp.zh) + '</h2><p class="group-desc">' + desc + '</p></div>' +
+                  '<span class="group-meta">' + cntTxt + '</span>' +
+                '</div>' +
+                '<div class="tiles-grid">' + grp.items.map(function (r) { return renderTile(r, isEn, false); }).join('') + '</div>' +
+              '</div></div></section>';
+          }).join('');
+        } else {
+          seriesMount.innerHTML = '';
+          if (restList.length > 0 || featList.length === 0) {
+            allSec.style.display = '';
+            document.getElementById('list-heading').textContent = featList.length > 0
+              ? (isEn ? 'More Uploaded Reports' : '更多已上传研报')
+              : (isEn ? 'Uploaded HTML Pages' : '已上传 HTML 研报页面');
+            document.getElementById('list-desc').textContent = isEn
+              ? 'Click any card to open the complete uploaded HTML report.'
+              : '点击任意卡片直接打开对应的完整 HTML 研报文件。';
+            document.getElementById('list-count').textContent = isEn
+              ? restList.length + (restList.length === 1 ? ' Report' : ' Reports')
+              : restList.length + ' 份研报';
+            document.getElementById('reports-grid').innerHTML = restList.length
+              ? restList.map(function (r) { return renderTile(r, isEn, false); }).join('')
+              : '<div style="grid-column:1/-1;padding:36px 12px;text-align:center;color:var(--text-soft-400);font-size:.9rem;">' +
+                (isEn ? 'No reports under this category for this company yet.' : '该分类下暂无此公司的已上传研报。') + '</div>';
+          } else {
+            allSec.style.display = 'none';
+          }
         }
       }
 

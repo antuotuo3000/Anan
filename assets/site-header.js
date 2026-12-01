@@ -559,16 +559,35 @@
       var catMap = {};
       (cat.cats || []).forEach(function (c) { catMap[c.id] = c; });
 
-      var list = cat.reports.filter(function (r) { return r.entity === curRep.entity; }).slice();
-      list.sort(function (a, b) {
-        var oa = extractVolOrder(a), ob = extractVolOrder(b);
-        if (oa !== ob) return oa - ob;
-        return (a.file || '').localeCompare(b.file || '');
+      var allList = cat.reports.filter(function (r) { return r.entity === curRep.entity; }).slice();
+      var seriesMap = {};
+      var seriesOrder = [];
+      allList.forEach(function (r) {
+        var sid = r.seriesId || '__default__';
+        if (!seriesMap[sid]) {
+          seriesMap[sid] = {
+            id: sid,
+            zh: r.seriesZh || '系列总览',
+            en: r.seriesEn || 'Series',
+            items: []
+          };
+          seriesOrder.push(sid);
+        }
+        seriesMap[sid].items.push(r);
+      });
+      seriesOrder.forEach(function (sid) {
+        seriesMap[sid].items.sort(function (a, b) {
+          var oa = extractVolOrder(a), ob = extractVolOrder(b);
+          if (oa !== ob) return oa - ob;
+          return (a.file || '').localeCompare(b.file || '');
+        });
       });
 
+      var hasMultiSeries = seriesOrder.length > 1;
+      var activeSeriesId = curRep.seriesId || seriesOrder[0] || '__default__';
       var en = isEn();
       var prefix = inReports ? './' : './reports/';
-      var total = list.length;
+      var allTotal = allList.length;
 
       function formatCaption(rep) {
         var title = en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle;
@@ -580,39 +599,71 @@
           : ('当前激活：' + title + (catNames ? '（' + catNames + '）。' : '。'));
       }
 
-      var activeCaption = formatCaption(curRep);
-      var tilesHtml = list.map(function (rep, idx) {
-        var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
-        var isAct = rep.file === curRep.file;
-        var href = isAct ? '#' : (prefix + rep.file);
-        var cap = formatCaption(rep).replace(/"/g, '&quot;');
-        var tip = (en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle).replace(/"/g, '&quot;');
-        return '<a class="co-series-num' + (isAct ? ' is-active' : '') + '" href="' + href + '" title="' + tip + '" data-cap="' + cap + '"' + (isAct ? ' aria-current="page"' : '') + '>' + num + '</a>';
-      }).join('');
+      function paintSeries(sid) {
+        var grp = seriesMap[sid] || seriesMap[seriesOrder[0]];
+        var list = grp ? grp.items : allList;
+        var total = list.length;
+        var isCurSeries = list.some(function (r) { return r.file === curRep.file; });
+        var defaultCaption = isCurSeries
+          ? formatCaption(curRep)
+          : (en
+            ? ('Theme: ' + grp.en + ' (' + total + ' reports) — hover or click a tile.')
+            : ('主题：' + grp.zh + '（共 ' + total + ' 篇）— 悬停预览，点击直达。'));
 
-      hub.innerHTML = '' +
-        '<div class="co-series-head">' +
-          '<span class="co-series-title">' + (en ? (ent.en + ' · Series') : (ent.zh + ' · 系列总览')) + '</span>' +
-          '<span class="co-series-pill">' + total + '/' + total + ' ALL LIVE</span>' +
-        '</div>' +
-        '<div class="co-series-grid">' + tilesHtml + '</div>' +
-        '<div class="co-series-caption" id="co-series-cap">' + activeCaption + '</div>' +
-        '<div class="co-series-foot">' +
-          '<a href="' + base + 'index.html" class="co-series-link">' + (en ? '← Home' : '← 首页') + '</a>' +
-          '<a href="' + base + 'google-executives.html?company=' + encodeURIComponent(ent.id) + '" class="co-series-link">' + (en ? ('All ' + total + ' Reports →') : ('全部 ' + total + ' 份目录 →')) + '</a>' +
-        '</div>';
+        var tilesHtml = list.map(function (rep, idx) {
+          var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          var isAct = rep.file === curRep.file;
+          var href = isAct ? '#' : (prefix + rep.file);
+          var cap = formatCaption(rep).replace(/"/g, '&quot;');
+          var tip = (en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle).replace(/"/g, '&quot;');
+          return '<a class="co-series-num' + (isAct ? ' is-active' : '') + '" href="' + href + '" title="' + tip + '" data-cap="' + cap + '"' + (isAct ? ' aria-current="page"' : '') + '>' + num + '</a>';
+        }).join('');
 
-      var capEl = document.getElementById('co-series-cap');
-      var gridEl = hub.querySelector('.co-series-grid');
-      if (gridEl && capEl) {
-        gridEl.addEventListener('mouseover', function (e) {
-          var a = e.target.closest('.co-series-num');
-          if (a && a.getAttribute('data-cap')) capEl.textContent = a.getAttribute('data-cap');
-        });
-        gridEl.addEventListener('mouseleave', function () {
-          capEl.textContent = activeCaption;
+        var tabsHtml = hasMultiSeries
+          ? ('<div class="co-series-tabs" role="tablist">' + seriesOrder.map(function (id) {
+              var g = seriesMap[id];
+              return '<button type="button" class="co-series-tab' + (id === sid ? ' is-active' : '') + '" data-series-tab="' + id + '">' +
+                (en ? g.en : g.zh) + ' <span class="co-tab-cnt">' + g.items.length + '</span></button>';
+            }).join('') + '</div>')
+          : '';
+
+        var headTitle = hasMultiSeries
+          ? (en ? (ent.en + ' · ' + grp.en) : (ent.zh + ' · ' + grp.zh))
+          : (en ? (ent.en + ' · Series') : (ent.zh + ' · 系列总览'));
+
+        hub.innerHTML = '' +
+          '<div class="co-series-head">' +
+            '<span class="co-series-title">' + headTitle + '</span>' +
+            '<span class="co-series-pill">' + total + '/' + total + ' ALL LIVE</span>' +
+          '</div>' +
+          tabsHtml +
+          '<div class="co-series-grid">' + tilesHtml + '</div>' +
+          '<div class="co-series-caption" id="co-series-cap">' + defaultCaption + '</div>' +
+          '<div class="co-series-foot">' +
+            '<a href="' + base + 'index.html" class="co-series-link">' + (en ? '← Home' : '← 首页') + '</a>' +
+            '<a href="' + base + 'google-executives.html?company=' + encodeURIComponent(ent.id) + '" class="co-series-link">' + (en ? ('All ' + allTotal + ' Reports →') : ('全部 ' + allTotal + ' 份目录 →')) + '</a>' +
+          '</div>';
+
+        var capEl = document.getElementById('co-series-cap');
+        var gridEl = hub.querySelector('.co-series-grid');
+        if (gridEl && capEl) {
+          gridEl.addEventListener('mouseover', function (e) {
+            var a = e.target.closest('.co-series-num');
+            if (a && a.getAttribute('data-cap')) capEl.textContent = a.getAttribute('data-cap');
+          });
+          gridEl.addEventListener('mouseleave', function () {
+            capEl.textContent = defaultCaption;
+          });
+        }
+        hub.querySelectorAll('[data-series-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeSeriesId = btn.getAttribute('data-series-tab');
+            paintSeries(activeSeriesId);
+          });
         });
       }
+
+      paintSeries(activeSeriesId);
     }
 
     window.addEventListener('scroll', function () {

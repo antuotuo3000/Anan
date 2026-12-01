@@ -1847,122 +1847,24 @@
     </div>
 
     <div class="fs-body">
-      <!-- Stagger 0: Quick Search -->
-      <button type="button" class="fs-search-bar fs-stagger" style="--i:0;" id="btn-fs-search">
-        <span style="display:inline-flex;align-items:center;gap:9px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span data-i18n="quickSearch">Quick search...</span>
-        </span>
-        <span class="kbd">/</span>
-      </button>
-
-      <nav class="fs-nav-list" aria-label="全屏导航">
-        <!-- Stagger 1: Research Accordion (Expanded by default like AlignUI Products) -->
-        <div class="fs-nav-row fs-accordion is-expanded fs-stagger" style="--i:1;">
-          <button type="button" class="fs-nav-trigger" data-fs-acc>
-            <span data-i18n="navResearch">研究专栏</span>
-            <svg class="fs-nav-arrow fs-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="fs-acc-panel">
-            <div class="fs-acc-inner">
-              <div class="fs-sub-grid">
-                <button type="button" class="fs-sub-card" data-jump-tab="company">
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
-                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCompanyT">公司与产品拆解</span></span><span class="nav-dd-desc" data-i18n="ddCompanyD">11 大爆款矩阵与 66.9% 毛利经济学</span></span>
-                </button>
-                <button type="button" class="fs-sub-card" data-jump-tab="executive">
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
-                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddExecT">高管全景图谱</span></span><span class="nav-dd-desc" data-i18n="ddExecD">20 大核心高管权力版图与资本配置</span></span>
-                </button>
-                <button type="button" class="fs-sub-card" data-jump-tab="culture">
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddCultureT">企业文化与组织</span></span><span class="nav-dd-desc" data-i18n="ddCultureD">5,900 人极简中台与 57 年股息复利</span></span>
-                </button>
-                <button type="button" class="fs-sub-card" data-jump-tab="framework">
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></span>
-                  <span style="min-width:0;flex:1;"><span style="display:flex;justify-content:space-between;gap:6px;"><span class="nav-dd-title" data-i18n="ddFrameT">领袖专论与框架</span></span><span class="nav-dd-desc" data-i18n="ddFrameD">乔布斯全栈闭环与自由现金流估值</span></span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Stagger 2: Pro Blocks Research Gallery -->
-        <div class="fs-nav-row fs-stagger" style="--i:2;">
-          <a href="./blocks.html" class="fs-nav-trigger">
-            <span style="display:inline-flex;align-items:center;gap:8px;"><span data-i18n="navBlocks">研报库</span></span>
-            <svg class="fs-nav-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-
-        <!-- Stagger 3: Coverage -->
-        <div class="fs-nav-row fs-stagger" style="--i:3;">
-          <a href="#coverage" class="fs-nav-trigger" data-close-drawer>
-            <span data-i18n="navCoverage">研究覆盖</span>
-            <svg class="fs-nav-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-
-        <!-- Stagger 3: Principles -->
-        <div class="fs-nav-row fs-stagger" style="--i:3;">
-          <a href="#principles" class="fs-nav-trigger" data-close-drawer>
-            <span data-i18n="navPrinciples">核查原则</span>
-            <svg class="fs-nav-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-
-        <!-- Stagger 4: Resources / Archive Accordion -->
-        <div class="fs-nav-row fs-accordion fs-stagger" style="--i:4;">
-          <button type="button" class="fs-nav-trigger" data-fs-acc>
-            <span data-i18n="navResources">更多档案</span>
-            <svg class="fs-nav-arrow fs-nav-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="fs-acc-panel">
-            <div class="fs-acc-inner">
-              <div class="fs-sub-grid">
-                <a href="#showcase" class="fs-sub-card" data-close-drawer>
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>
-                  <span><span class="nav-dd-title" data-i18n="resWorkT">公司拆解工作台</span><span class="nav-dd-desc" data-i18n="resWorkD">浏览 4 大专题的交互式研报卡片</span></span>
-                </a>
-                <a href="#customizer-section" class="fs-sub-card" data-close-drawer>
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-                  <span><span class="nav-dd-title" data-i18n="resSubT">订阅与外观定制</span><span class="nav-dd-desc" data-i18n="resSubD">订阅季度研究备忘录与主题切换</span></span>
-                </a>
-                <button type="button" class="fs-sub-card" data-open="framework-fcf-compounding">
-                  <span class="nav-dd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-                  <span><span class="nav-dd-title" data-i18n="resValT">估值与复利模型</span><span class="nav-dd-desc" data-i18n="resValD">自由现金流与安全边际保守情景矩阵</span></span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      <nav class="fs-nav-list fs-flat" aria-label="全屏导航">
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:0;" data-jump-tab="company"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="fs-row-label" data-i18n="ddCompanyT">公司与产品拆解</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:1;" data-jump-tab="executive"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="fs-row-label" data-i18n="ddExecT">高管全景图谱</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:2;" data-jump-tab="culture"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="fs-row-label" data-i18n="ddCultureT">企业文化与组织</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:3;" data-jump-tab="framework"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg><span class="fs-row-label" data-i18n="ddFrameT">领袖专论与框架</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
+        <a class="fs-flat-row fs-stagger" style="--i:4;" href="./blocks.html"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg><span class="fs-row-label" data-i18n="navBlocks">研报库</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a class="fs-flat-row fs-stagger" style="--i:5;" href="#showcase" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg><span class="fs-row-label" data-i18n="resWorkT">公司拆解工作台</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a class="fs-flat-row fs-stagger" style="--i:6;" href="#coverage" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span class="fs-row-label" data-i18n="navCoverage">研究覆盖</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <a class="fs-flat-row fs-stagger" style="--i:7;" href="#principles" data-close-drawer><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="fs-row-label" data-i18n="navPrinciples">核查原则</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+        <button type="button" class="fs-flat-row fs-stagger" style="--i:8;" data-open="framework-fcf-compounding"><svg class="fs-row-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="fs-row-label" data-i18n="resValT">估值与复利模型</span><svg class="fs-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
       </nav>
     </div>
 
-    <!-- Sticky Bottom Dock (Stagger 5) -->
-    <div class="fs-footer fs-stagger" style="--i:5;">
-      <div class="fs-footer-inner">
-        <div class="fs-appearance-bar">
-          <div class="fs-skin-pills" role="group" aria-label="肤色模式">
-            <button type="button" class="fs-skin-pill is-active" data-set-theme="light" data-i18n="skinLight">纯白</button>
-            <button type="button" class="fs-skin-pill" data-set-theme="paper" data-i18n="skinPaper">暖纸</button>
-            <button type="button" class="fs-skin-pill" data-set-theme="dark" data-i18n="skinDark">暗夜</button>
-          </div>
-          <div class="fs-accent-dots" role="group" aria-label="主题色">
-            <button type="button" class="skin-swatch-btn is-active" data-set-accent="blue" title="Align Blue"><span class="rail-color-dot" style="background:#335cff;"></span></button>
-            <button type="button" class="skin-swatch-btn" data-set-accent="orange" title="Signal Orange"><span class="rail-color-dot" style="background:#f2552c;"></span></button>
-            <button type="button" class="skin-swatch-btn" data-set-accent="green" title="Emerald Green"><span class="rail-color-dot" style="background:#1fc16b;"></span></button>
-            <button type="button" class="skin-swatch-btn" data-set-accent="teal" title="Stable Teal"><span class="rail-color-dot" style="background:#22d3bb;"></span></button>
-            <button type="button" class="skin-swatch-btn" data-set-accent="neutral" title="Monochrome"><span class="rail-color-dot" style="background:#7b7b7b;"></span></button>
-          </div>
-        </div>
-
-        <a href="#showcase" class="fs-cta-full" data-close-drawer>
-          <span data-i18n="heroCtaMain">开始阅读研报</span>
-          <span class="hero-cta-muted" data-i18n="heroCtaMuted">- 全部免费开源</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-        </a>
+    <div class="fs-flat-footer fs-stagger" style="--i:9;">
+      <div class="fs-socials">
+        <a href="https://github.com/antuotuo3000/Anan" target="_blank" rel="noopener" aria-label="GitHub" class="fs-social-btn"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1-.07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor" stroke="none"/></svg></a>
       </div>
+      <p class="fs-copy">© 2026 王安安数据中心.<br>All rights reserved.</p>
     </div>
   </div>
 
@@ -3889,6 +3791,21 @@ window.addEventListener('scroll',sc,{passive:true});sc();
 .command-input-bar .cmd-cancel-btn{display:inline-flex!important;align-items:center;justify-content:center;min-width:68px;height:100%;padding:0 18px!important;margin:0;border:none!important;border-left:1px solid var(--stroke-soft-200)!important;font-size:.9375rem!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;color:var(--text-strong-950)!important;white-space:nowrap}
 .command-input-bar .cmd-clear-btn{margin-right:10px}
 }
+</style>
+<style id="flatMobileMenu">
+.mobile-fullscreen-menu .fs-body{padding:4px 20px 0}
+.fs-flat{display:flex;flex-direction:column}
+.fs-flat-row{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0;background:transparent;border:none;border-bottom:1px dashed var(--stroke-sub-300);text-align:left;cursor:pointer;color:var(--text-sub-600);font:inherit;text-decoration:none}
+.fs-flat-row:last-child{border-bottom:none}
+.fs-flat-row .fs-row-icon{flex-shrink:0;color:var(--text-soft-400)}
+.fs-flat-row .fs-row-label{flex:1;font-size:1.0625rem;font-weight:500;color:var(--text-sub-600)}
+.fs-flat-row .fs-row-arrow{flex-shrink:0;color:var(--text-soft-400);transition:transform .2s,color .2s}
+.fs-flat-row:hover .fs-row-label,.fs-flat-row:hover .fs-row-icon,.fs-flat-row:hover .fs-row-arrow{color:var(--text-strong-950)}
+.fs-flat-row:hover .fs-row-arrow{transform:translate(2px,-2px)}
+.fs-flat-footer{flex-shrink:0;padding:16px 20px calc(24px + env(safe-area-inset-bottom,0px));text-align:center}
+.fs-socials{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
+.fs-social-btn{width:44px;height:44px;border-radius:12px;background:var(--bg-white-0);box-shadow:0 1px 3px rgba(14,18,27,.12),0 0 0 1px var(--stroke-soft-200);display:inline-flex;align-items:center;justify-content:center;color:var(--text-sub-600)}
+.fs-copy{margin:0;font-size:.8125rem;line-height:1.5;color:var(--text-soft-400)}
 </style>
 </body>
 </html>

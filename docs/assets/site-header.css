@@ -843,6 +843,146 @@ footer#anan-site-footer .sh-footer-wm-fade {
   footer#anan-site-footer .sh-footer-wm-svg { max-height: 120px; margin-bottom: -6px; }
 }
 
+/* ==========================================================================
+   AlignUI 5-Column External Links Footer Directory (Non-Report Portal Pages)
+   ========================================================================== */
+.anan-ext-links {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.anan-ext-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 26px 0 22px;
+  gap: 0;
+  box-sizing: border-box;
+}
+.anan-ext-col {
+  position: relative;
+  padding: 4px 20px 6px 28px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.anan-ext-col:first-child {
+  padding-left: 14px;
+}
+.anan-ext-col:last-child {
+  padding-right: 14px;
+}
+.anan-ext-vline {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: var(--stroke-soft-200, var(--sh-stroke, #ebebeb));
+  pointer-events: none;
+}
+.anan-ext-vline::before,
+.anan-ext-vline::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--bg-white-0, var(--sh-bg, #ffffff));
+  border: 1px solid var(--stroke-sub-300, var(--sh-stroke-sub, #d1d1d1));
+  border-radius: 1.5px;
+  box-sizing: border-box;
+}
+.anan-ext-vline::before { top: -3px; }
+.anan-ext-vline::after { bottom: -3px; }
+.anan-ext-title {
+  margin: 0 0 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.006em;
+  color: var(--text-strong-950, var(--sh-text, #171717));
+}
+.anan-ext-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.anan-ext-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.45;
+}
+.anan-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  color: var(--text-sub-600, var(--sh-text-sub, #5c5c5c));
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.anan-ext-link:hover {
+  color: var(--text-strong-950, var(--sh-text, #171717));
+}
+.anan-ext-arrow {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  color: var(--text-soft-400, var(--sh-text-soft, #8c8c8c));
+}
+.anan-ext-link:hover .anan-ext-arrow {
+  opacity: 0.85;
+  transform: translate(0, 0);
+}
+@media (max-width: 960px) and (min-width: 641px) {
+  .anan-ext-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 28px;
+    padding: 22px 0 18px;
+  }
+  .anan-ext-col:nth-child(4) {
+    padding-left: 14px;
+  }
+  .anan-ext-col:nth-child(4) .anan-ext-vline {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .anan-ext-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+    padding: 16px 2px 14px;
+  }
+  .anan-ext-col,
+  .anan-ext-col:first-child,
+  .anan-ext-col:last-child {
+    padding: 2px 4px;
+  }
+  .anan-ext-vline {
+    display: none;
+  }
+  .anan-ext-title {
+    margin-bottom: 12px;
+    font-size: 0.8125rem;
+  }
+  .anan-ext-list {
+    gap: 10px;
+  }
+  .anan-ext-link {
+    font-size: 0.8125rem;
+  }
+}
+
 /* Embedded preview mode (?preview=1): fixed viewport, zero scrollbars, left sidebar collapsed */
 html.sh-preview-mode,
 html.sh-preview-mode body {

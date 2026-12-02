@@ -731,18 +731,142 @@
       paintSeries(activeSeriesId);
     }
 
+    var ANAN_EXTERNAL_LINKS = [
+      {
+        zh: '财报与监管',
+        en: 'Filings & Data',
+        items: [
+          { zh: 'SEC EDGAR', en: 'SEC EDGAR', href: 'https://www.sec.gov/edgar/searchedgar/companysearch' },
+          { zh: '港交所披露易', en: 'HKEXnews', href: 'https://www.hkexnews.hk/' },
+          { zh: '巨潮资讯网', en: 'CNINFO', href: 'https://www.cninfo.com.cn/' },
+          { zh: 'FRED 宏观数据', en: 'FRED Macro Data', href: 'https://fred.stlouisfed.org/' }
+        ]
+      },
+      {
+        zh: '行情与研究',
+        en: 'Research & Markets',
+        items: [
+          { zh: 'Yahoo Finance', en: 'Yahoo Finance', href: 'https://finance.yahoo.com/' },
+          { zh: 'TradingView', en: 'TradingView', href: 'https://www.tradingview.com/' },
+          { zh: '雪球 Xueqiu', en: 'Xueqiu', href: 'https://xueqiu.com/' },
+          { zh: 'Seeking Alpha', en: 'Seeking Alpha', href: 'https://seekingalpha.com/' },
+          { zh: 'Macrotrends', en: 'Macrotrends', href: 'https://www.macrotrends.net/' }
+        ]
+      },
+      {
+        zh: '核心公司 IR',
+        en: 'Company IR',
+        items: [
+          { zh: 'Alphabet IR', en: 'Alphabet IR', href: 'https://abc.xyz/investor/' },
+          { zh: 'Apple IR', en: 'Apple IR', href: 'https://investor.apple.com/' },
+          { zh: 'Microsoft IR', en: 'Microsoft IR', href: 'https://www.microsoft.com/en-us/investor' },
+          { zh: 'NVIDIA IR', en: 'NVIDIA IR', href: 'https://investor.nvidia.com/' },
+          { zh: 'Tesla IR', en: 'Tesla IR', href: 'https://ir.tesla.com/' },
+          { zh: 'On Holding IR', en: 'On Holding IR', href: 'https://investors.on-running.com/' },
+          { zh: 'Altria IR', en: 'Altria IR', href: 'https://investor.altria.com/' }
+        ]
+      },
+      {
+        zh: '大师原典',
+        en: 'Masters & Letters',
+        items: [
+          { zh: '巴菲特致股东信', en: 'Buffett Letters', href: 'https://www.berkshirehathaway.com/letters/letters.html' },
+          { zh: '伯克希尔官网', en: 'Berkshire Hathaway', href: 'https://www.berkshirehathaway.com/' },
+          { zh: '喜马拉雅资本', en: 'Himalaya Capital', href: 'https://www.himcap.com/' },
+          { zh: '橡树资本备忘录', en: 'Oaktree Memos', href: 'https://www.oaktreecapital.com/insights' },
+          { zh: '亚马逊致股东信', en: 'Amazon Letters', href: 'https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx' },
+          { zh: '乔布斯档案', en: 'Steve Jobs Archive', href: 'https://stevejobsarchive.com/' }
+        ]
+      },
+      {
+        zh: '开源与设计',
+        en: 'Open & Design',
+        items: [
+          { zh: 'GitHub 仓库', en: 'GitHub Repo', href: 'https://github.com/antuotuo3000/Anan' },
+          { zh: 'AlignUI 设计体系', en: 'AlignUI Design', href: 'https://alignui.com/' },
+          { zh: 'Tailwind CSS', en: 'Tailwind CSS', href: 'https://tailwindcss.com/' }
+        ]
+      }
+    ];
+
+    var EXT_ARROW_SVG = '<svg class="anan-ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
+
+    function shouldMountExternalLinks() {
+      return !isReport && !inReports && !isPreview;
+    }
+
+    function buildExternalLinksNav(en) {
+      var colsHtml = ANAN_EXTERNAL_LINKS.map(function (col, idx) {
+        var vline = idx > 0 ? '<span class="anan-ext-vline" aria-hidden="true"></span>' : '';
+        var linksHtml = col.items.map(function (item) {
+          return '<li><a class="anan-ext-link" href="' + item.href + '" target="_blank" rel="noopener noreferrer">' +
+            '<span data-ext-zh="' + item.zh + '" data-ext-en="' + item.en + '">' + (en ? item.en : item.zh) + '</span>' +
+            EXT_ARROW_SVG +
+          '</a></li>';
+        }).join('');
+        return '<div class="anan-ext-col">' +
+          vline +
+          '<h3 class="anan-ext-title" data-ext-zh="' + col.zh + '" data-ext-en="' + col.en + '">' + (en ? col.en : col.zh) + '</h3>' +
+          '<ul class="anan-ext-list">' + linksHtml + '</ul>' +
+        '</div>';
+      }).join('');
+      return '<nav class="anan-ext-links" aria-label="' + (en ? 'External Research Links' : '研究外链导航') + '" data-ext-aria-zh="研究外链导航" data-ext-aria-en="External Research Links">' +
+        '<div class="anan-ext-grid">' + colsHtml + '</div>' +
+      '</nav>';
+    }
+
+    function mountPortalExternalLinks() {
+      if (!shouldMountExternalLinks()) return;
+      if (document.querySelector('.anan-ext-links')) return;
+      var en = isEn();
+      var mountSlot = document.getElementById('anan-ext-links-mount');
+      if (mountSlot) {
+        mountSlot.innerHTML = buildExternalLinksNav(en);
+        return;
+      }
+      var footerInner = document.querySelector('footer .footer-inner');
+      if (footerInner) {
+        var wrap = document.createElement('div');
+        wrap.innerHTML = '<div class="footer-ruler-line" aria-hidden="true"></div>' + buildExternalLinksNav(en);
+        while (wrap.lastChild) {
+          footerInner.insertBefore(wrap.lastChild, footerInner.firstChild);
+        }
+      }
+    }
+
+    function syncPortalExternalLinks() {
+      var nav = document.querySelector('.anan-ext-links');
+      if (!nav) return;
+      var en = isEn();
+      var aria = nav.getAttribute(en ? 'data-ext-aria-en' : 'data-ext-aria-zh');
+      if (aria) nav.setAttribute('aria-label', aria);
+      nav.querySelectorAll('[data-ext-zh]').forEach(function (el) {
+        var val = el.getAttribute(en ? 'data-ext-en' : 'data-ext-zh');
+        if (val) el.textContent = val;
+      });
+    }
+
     function mountUnifiedFooter() {
-      var isPreview = /[?&]preview=1\b/.test(window.location.search || '');
-      if (isPreview) return;
+      var isPreviewNow = /[?&]preview=1\b/.test(window.location.search || '');
+      if (isPreviewNow) return;
       var legacyFt = document.getElementById('anan-report-footer');
       if (legacyFt && legacyFt.parentNode) legacyFt.parentNode.removeChild(legacyFt);
-      if (document.querySelector('.footer-wordmark-stage') || document.getElementById('anan-site-footer')) return;
+      if (document.querySelector('.footer-wordmark-stage') || document.getElementById('anan-site-footer')) {
+        mountPortalExternalLinks();
+        return;
+      }
+      var includeExt = shouldMountExternalLinks();
       var ft = document.createElement('footer');
       ft.id = 'anan-site-footer';
       ft.innerHTML = '' +
         '<div class="sh-footer-framed">' +
-          '<div class="sh-footer-disclaimer" id="sh-footer-disclaimer"></div>' +
-          '<div class="sh-footer-ruler" aria-hidden="true"></div>' +
+          (includeExt
+            ? '<div class="sh-footer-ruler" aria-hidden="true"></div>' +
+              buildExternalLinksNav(isEn()) +
+              '<div class="sh-footer-ruler" aria-hidden="true"></div>' +
+              '<div class="sh-footer-disclaimer" id="sh-footer-disclaimer"></div>'
+            : '<div class="sh-footer-disclaimer" id="sh-footer-disclaimer"></div>' +
+              '<div class="sh-footer-ruler" aria-hidden="true"></div>') +
           '<div class="sh-footer-copy" id="sh-footer-copy"></div>' +
           '<div class="sh-footer-wm-stage" aria-hidden="true">' +
             '<svg class="sh-footer-wm-svg" viewBox="0 0 1000 235" preserveAspectRatio="xMidYMax meet">' +
@@ -755,6 +879,7 @@
     }
 
     function syncUnifiedFooter() {
+      syncPortalExternalLinks();
       var disc = document.getElementById('sh-footer-disclaimer');
       var copy = document.getElementById('sh-footer-copy');
       var wm = document.getElementById('sh-footer-wm-text');

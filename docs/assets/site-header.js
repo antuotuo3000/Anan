@@ -733,63 +733,72 @@
 
     var ANAN_EXTERNAL_LINKS = [
       {
-        zh: '财报与监管',
-        en: 'Filings & Data',
+        zh: '科技巨头',
+        en: 'Big Tech',
         items: [
-          { zh: 'SEC EDGAR', en: 'SEC EDGAR', href: 'https://www.sec.gov/edgar/searchedgar/companysearch' },
-          { zh: '港交所披露易', en: 'HKEXnews', href: 'https://www.hkexnews.hk/' },
-          { zh: '巨潮资讯网', en: 'CNINFO', href: 'https://www.cninfo.com.cn/' },
-          { zh: 'FRED 宏观数据', en: 'FRED Macro Data', href: 'https://fred.stlouisfed.org/' }
+          { zh: '谷歌 Google', en: 'Google', href: 'google-executives.html?company=google' },
+          { zh: '微软 Microsoft', en: 'Microsoft', href: 'google-executives.html?company=msft' },
+          { zh: 'Meta', en: 'Meta', href: 'google-executives.html?company=meta' },
+          { zh: '亚马逊 Amazon', en: 'Amazon', href: 'google-executives.html?company=amzn' },
+          { zh: '奈飞 Netflix', en: 'Netflix', href: 'google-executives.html?company=nflx' },
+          { zh: '特斯拉 Tesla', en: 'Tesla', href: 'google-executives.html?company=tsla' }
         ]
       },
       {
-        zh: '行情与研究',
-        en: 'Research & Markets',
+        zh: '芯片与硬科技',
+        en: 'Chips & Deep Tech',
         items: [
-          { zh: 'Yahoo Finance', en: 'Yahoo Finance', href: 'https://finance.yahoo.com/' },
-          { zh: 'TradingView', en: 'TradingView', href: 'https://www.tradingview.com/' },
-          { zh: '雪球 Xueqiu', en: 'Xueqiu', href: 'https://xueqiu.com/' },
-          { zh: 'Seeking Alpha', en: 'Seeking Alpha', href: 'https://seekingalpha.com/' },
-          { zh: 'Macrotrends', en: 'Macrotrends', href: 'https://www.macrotrends.net/' }
+          { zh: '英伟达 NVIDIA', en: 'NVIDIA', href: 'google-executives.html?company=nvda' },
+          { zh: '阿斯麦 ASML', en: 'ASML', href: 'google-executives.html?company=asml' },
+          { zh: '台积电 TSMC', en: 'TSMC', href: 'google-executives.html?company=tsmc' },
+          { zh: '博通 Broadcom', en: 'Broadcom', href: 'google-executives.html?company=avgo' },
+          { zh: 'Arm', en: 'Arm', href: 'google-executives.html?company=arm' },
+          { zh: 'SpaceX', en: 'SpaceX', href: 'google-executives.html?company=spcx' },
+          { zh: '火箭实验室', en: 'Rocket Lab', href: 'google-executives.html?company=rklb' }
         ]
       },
       {
-        zh: '核心公司 IR',
-        en: 'Company IR',
+        zh: '消费与互联网',
+        en: 'Consumer & Internet',
         items: [
-          { zh: 'Alphabet IR', en: 'Alphabet IR', href: 'https://abc.xyz/investor/' },
-          { zh: 'Apple IR', en: 'Apple IR', href: 'https://investor.apple.com/' },
-          { zh: 'Microsoft IR', en: 'Microsoft IR', href: 'https://www.microsoft.com/en-us/investor' },
-          { zh: 'NVIDIA IR', en: 'NVIDIA IR', href: 'https://investor.nvidia.com/' },
-          { zh: 'Tesla IR', en: 'Tesla IR', href: 'https://ir.tesla.com/' },
-          { zh: 'On Holding IR', en: 'On Holding IR', href: 'https://investors.on-running.com/' },
-          { zh: 'Altria IR', en: 'Altria IR', href: 'https://investor.altria.com/' }
+          { zh: '美团', en: 'Meituan', href: 'google-executives.html?company=meituan' },
+          { zh: '拼多多', en: 'PDD Holdings', href: 'google-executives.html?company=pdd' },
+          { zh: '贵州茅台', en: 'Kweichow Moutai', href: 'google-executives.html?company=moutai' },
+          { zh: '昂跑 On', en: 'On Holding', href: 'google-executives.html?company=on' },
+          { zh: '勃肯 Birkenstock', en: 'Birkenstock', href: 'google-executives.html?company=birk' },
+          { zh: '开市客 Costco', en: 'Costco', href: 'google-executives.html?company=cost' },
+          { zh: '奥驰亚 Altria', en: 'Altria', href: 'google-executives.html?company=altria' },
+          { zh: 'Take-Two', en: 'Take-Two', href: 'google-executives.html?company=ttwo' }
         ]
       },
       {
-        zh: '大师原典',
-        en: 'Masters & Letters',
+        zh: '投资大师与领袖',
+        en: 'Masters & Founders',
         items: [
-          { zh: '巴菲特致股东信', en: 'Buffett Letters', href: 'https://www.berkshirehathaway.com/letters/letters.html' },
-          { zh: '伯克希尔官网', en: 'Berkshire Hathaway', href: 'https://www.berkshirehathaway.com/' },
-          { zh: '喜马拉雅资本', en: 'Himalaya Capital', href: 'https://www.himcap.com/' },
-          { zh: '橡树资本备忘录', en: 'Oaktree Memos', href: 'https://www.oaktreecapital.com/insights' },
-          { zh: '亚马逊致股东信', en: 'Amazon Letters', href: 'https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx' },
-          { zh: '乔布斯档案', en: 'Steve Jobs Archive', href: 'https://stevejobsarchive.com/' }
+          { zh: '段永平', en: 'Duan Yongping', href: 'google-executives.html?company=duan' },
+          { zh: '沃伦·巴菲特', en: 'Warren Buffett', href: 'google-executives.html?company=buffett' },
+          { zh: '查理·芒格', en: 'Charlie Munger', href: 'google-executives.html?company=munger' },
+          { zh: '彼得·林奇', en: 'Peter Lynch', href: 'google-executives.html?company=lynch' },
+          { zh: '李录', en: 'Li Lu', href: 'google-executives.html?company=lilu' },
+          { zh: '本杰明·格雷厄姆', en: 'Benjamin Graham', href: 'google-executives.html?company=graham' },
+          { zh: '史蒂夫·乔布斯', en: 'Steve Jobs', href: 'google-executives.html?company=jobs' },
+          { zh: '埃隆·马斯克', en: 'Elon Musk', href: 'google-executives.html?company=musk' }
         ]
       },
       {
-        zh: '开源与设计',
-        en: 'Open & Design',
+        zh: '研究维度',
+        en: 'Research Hub',
         items: [
-          { zh: 'GitHub 仓库', en: 'GitHub Repo', href: 'https://github.com/antuotuo3000/Anan' },
-          { zh: 'AlignUI 设计体系', en: 'AlignUI Design', href: 'https://alignui.com/' },
-          { zh: 'Tailwind CSS', en: 'Tailwind CSS', href: 'https://tailwindcss.com/' }
+          { zh: '全部研报库', en: 'All Blocks', href: 'blocks.html' },
+          { zh: '商业模式', en: 'Business Model', href: 'blocks.html?cat=biz' },
+          { zh: '产品与服务', en: 'Products & Services', href: 'blocks.html?cat=prod' },
+          { zh: '高管与董事', en: 'Executives & Directors', href: 'blocks.html?cat=exec' },
+          { zh: '企业文化', en: 'Corporate Culture', href: 'blocks.html?cat=culture' },
+          { zh: '财报分析', en: 'Financial Analysis', href: 'blocks.html?cat=fin' },
+          { zh: '知名投资人', en: 'Famous Investors', href: 'blocks.html?cat=investor' }
         ]
       }
     ];
-
-    var EXT_ARROW_SVG = '<svg class="anan-ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
 
     function shouldMountExternalLinks() {
       return !isReport && !inReports && !isPreview;
@@ -799,9 +808,11 @@
       var colsHtml = ANAN_EXTERNAL_LINKS.map(function (col, idx) {
         var vline = idx > 0 ? '<span class="anan-ext-vline" aria-hidden="true"></span>' : '';
         var linksHtml = col.items.map(function (item) {
-          return '<li><a class="anan-ext-link" href="' + item.href + '" target="_blank" rel="noopener noreferrer">' +
+          var isExt = /^https?:\/\//.test(item.href);
+          var fullHref = isExt ? item.href : (base + item.href);
+          var extAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return '<li><a class="anan-ext-link" href="' + fullHref + '"' + extAttrs + '>' +
             '<span data-ext-zh="' + item.zh + '" data-ext-en="' + item.en + '">' + (en ? item.en : item.zh) + '</span>' +
-            EXT_ARROW_SVG +
           '</a></li>';
         }).join('');
         return '<div class="anan-ext-col">' +
@@ -810,7 +821,7 @@
           '<ul class="anan-ext-list">' + linksHtml + '</ul>' +
         '</div>';
       }).join('');
-      return '<nav class="anan-ext-links" aria-label="' + (en ? 'External Research Links' : '研究外链导航') + '" data-ext-aria-zh="研究外链导航" data-ext-aria-en="External Research Links">' +
+      return '<nav class="anan-ext-links" aria-label="' + (en ? 'Companies & Research Directory' : '公司与研究目录') + '" data-ext-aria-zh="公司与研究目录" data-ext-aria-en="Companies & Research Directory">' +
         '<div class="anan-ext-grid">' + colsHtml + '</div>' +
       '</nav>';
     }

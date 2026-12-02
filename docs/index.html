@@ -1046,10 +1046,21 @@
     }
     .anan-ext-vline::before { top: -3px; }
     .anan-ext-vline::after { bottom: -3px; }
-    .anan-ext-title {
-      margin: 0 0 18px; font-size: 0.875rem; font-weight: 600;
-      line-height: 1.4; letter-spacing: -0.006em; color: var(--text-strong-950);
+    .anan-ext-trigger {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      margin: 0 0 18px; padding: 0; border: none; background: transparent; font-family: inherit;
+      font-size: 0.875rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.006em;
+      color: var(--text-strong-950); text-align: left; cursor: default; pointer-events: none; box-sizing: border-box;
     }
+    .anan-ext-chev {
+      display: none; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200);
+      color: var(--text-sub-600); transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .anan-ext-chev svg { width: 14px; height: 14px; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .anan-ext-panel { display: block; }
+    .anan-ext-panel-inner { min-height: 0; }
     .anan-ext-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 13px; }
     .anan-ext-list li { margin: 0; padding: 0; line-height: 1.45; }
     .anan-ext-link {
@@ -1064,18 +1075,35 @@
       transition: opacity 150ms ease, transform 150ms ease;
     }
     .anan-ext-link:hover .anan-ext-arrow { opacity: 0.85; transform: translate(0, 0); }
-    @media (max-width: 960px) and (min-width: 641px) {
+    @media (max-width: 1024px) and (min-width: 721px) {
       .anan-ext-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; padding: 22px 0 18px; }
       .anan-ext-col:nth-child(4) { padding-left: 14px; }
       .anan-ext-col:nth-child(4) .anan-ext-vline { display: none; }
     }
-    @media (max-width: 640px) {
-      .anan-ext-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding: 16px 2px 14px; }
-      .anan-ext-col, .anan-ext-col:first-child, .anan-ext-col:last-child { padding: 2px 4px; }
+    @media (max-width: 720px) {
+      .footer-inner > .footer-ruler-line:first-child { display: none; }
+      .anan-ext-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 0 2px; }
+      .anan-ext-col, .anan-ext-col:first-child, .anan-ext-col:last-child {
+        padding: 0; border-bottom: 1px solid var(--stroke-soft-200);
+      }
+      .anan-ext-col:first-child { border-top: 1px solid var(--stroke-soft-200); }
+      .anan-ext-col:last-child { border-bottom: none; }
       .anan-ext-vline { display: none; }
-      .anan-ext-title { margin-bottom: 12px; font-size: 0.8125rem; }
-      .anan-ext-list { gap: 10px; }
-      .anan-ext-link { font-size: 0.8125rem; }
+      .anan-ext-trigger {
+        margin: 0; padding: 18px 2px; font-size: 1rem; font-weight: 500;
+        letter-spacing: -0.011em; cursor: pointer; pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .anan-ext-chev { display: inline-flex; }
+      .anan-ext-col.is-open .anan-ext-chev svg { transform: rotate(180deg); }
+      .anan-ext-panel {
+        display: grid; grid-template-rows: 0fr; opacity: 0;
+        transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+      }
+      .anan-ext-col.is-open .anan-ext-panel { grid-template-rows: 1fr; opacity: 1; }
+      .anan-ext-panel-inner { overflow: hidden; }
+      .anan-ext-list { gap: 15px; padding: 2px 2px 22px; }
+      .anan-ext-link { font-size: 0.9375rem; line-height: 1.45; }
     }
     .footer-copyright-center {
       text-align: center; font-size: 0.8125rem; color: var(--text-soft-400);
@@ -2522,74 +2550,99 @@
 
         <nav class="anan-ext-links" aria-label="公司与研究目录" data-ext-aria-zh="公司与研究目录" data-ext-aria-en="Companies &amp; Research Directory">
           <div class="anan-ext-grid">
-            <div class="anan-ext-col">
-              <h3 class="anan-ext-title" data-ext-zh="科技巨头" data-ext-en="Big Tech">科技巨头</h3>
-              <ul class="anan-ext-list">
-                <li><a class="anan-ext-link" href="./google-executives.html?company=google"><span data-ext-zh="谷歌 Google" data-ext-en="Google">谷歌 Google</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=msft"><span data-ext-zh="微软 Microsoft" data-ext-en="Microsoft">微软 Microsoft</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=meta"><span data-ext-zh="Meta" data-ext-en="Meta">Meta</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=amzn"><span data-ext-zh="亚马逊 Amazon" data-ext-en="Amazon">亚马逊 Amazon</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=nflx"><span data-ext-zh="奈飞 Netflix" data-ext-en="Netflix">奈飞 Netflix</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=tsla"><span data-ext-zh="特斯拉 Tesla" data-ext-en="Tesla">特斯拉 Tesla</span></a></li>
-              </ul>
+            <div class="anan-ext-col is-open">
+              <button type="button" class="anan-ext-trigger" aria-expanded="true">
+                <span data-ext-zh="科技巨头" data-ext-en="Big Tech">科技巨头</span>
+                <span class="anan-ext-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </button>
+              <div class="anan-ext-panel"><div class="anan-ext-panel-inner">
+                <ul class="anan-ext-list">
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=google"><span data-ext-zh="谷歌 Google" data-ext-en="Google">谷歌 Google</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=msft"><span data-ext-zh="微软 Microsoft" data-ext-en="Microsoft">微软 Microsoft</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=meta"><span data-ext-zh="Meta" data-ext-en="Meta">Meta</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=amzn"><span data-ext-zh="亚马逊 Amazon" data-ext-en="Amazon">亚马逊 Amazon</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=nflx"><span data-ext-zh="奈飞 Netflix" data-ext-en="Netflix">奈飞 Netflix</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=tsla"><span data-ext-zh="特斯拉 Tesla" data-ext-en="Tesla">特斯拉 Tesla</span></a></li>
+                </ul>
+              </div></div>
             </div>
 
             <div class="anan-ext-col">
               <span class="anan-ext-vline" aria-hidden="true"></span>
-              <h3 class="anan-ext-title" data-ext-zh="芯片与硬科技" data-ext-en="Chips &amp; Deep Tech">芯片与硬科技</h3>
-              <ul class="anan-ext-list">
-                <li><a class="anan-ext-link" href="./google-executives.html?company=nvda"><span data-ext-zh="英伟达 NVIDIA" data-ext-en="NVIDIA">英伟达 NVIDIA</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=asml"><span data-ext-zh="阿斯麦 ASML" data-ext-en="ASML">阿斯麦 ASML</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=tsmc"><span data-ext-zh="台积电 TSMC" data-ext-en="TSMC">台积电 TSMC</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=avgo"><span data-ext-zh="博通 Broadcom" data-ext-en="Broadcom">博通 Broadcom</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=arm"><span data-ext-zh="Arm" data-ext-en="Arm">Arm</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=spcx"><span data-ext-zh="SpaceX" data-ext-en="SpaceX">SpaceX</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=rklb"><span data-ext-zh="火箭实验室" data-ext-en="Rocket Lab">火箭实验室</span></a></li>
-              </ul>
+              <button type="button" class="anan-ext-trigger" aria-expanded="false">
+                <span data-ext-zh="芯片与硬科技" data-ext-en="Chips &amp; Deep Tech">芯片与硬科技</span>
+                <span class="anan-ext-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </button>
+              <div class="anan-ext-panel"><div class="anan-ext-panel-inner">
+                <ul class="anan-ext-list">
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=nvda"><span data-ext-zh="英伟达 NVIDIA" data-ext-en="NVIDIA">英伟达 NVIDIA</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=asml"><span data-ext-zh="阿斯麦 ASML" data-ext-en="ASML">阿斯麦 ASML</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=tsmc"><span data-ext-zh="台积电 TSMC" data-ext-en="TSMC">台积电 TSMC</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=avgo"><span data-ext-zh="博通 Broadcom" data-ext-en="Broadcom">博通 Broadcom</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=arm"><span data-ext-zh="Arm" data-ext-en="Arm">Arm</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=spcx"><span data-ext-zh="SpaceX" data-ext-en="SpaceX">SpaceX</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=rklb"><span data-ext-zh="火箭实验室" data-ext-en="Rocket Lab">火箭实验室</span></a></li>
+                </ul>
+              </div></div>
             </div>
 
             <div class="anan-ext-col">
               <span class="anan-ext-vline" aria-hidden="true"></span>
-              <h3 class="anan-ext-title" data-ext-zh="消费与互联网" data-ext-en="Consumer &amp; Internet">消费与互联网</h3>
-              <ul class="anan-ext-list">
-                <li><a class="anan-ext-link" href="./google-executives.html?company=meituan"><span data-ext-zh="美团" data-ext-en="Meituan">美团</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=pdd"><span data-ext-zh="拼多多" data-ext-en="PDD Holdings">拼多多</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=moutai"><span data-ext-zh="贵州茅台" data-ext-en="Kweichow Moutai">贵州茅台</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=on"><span data-ext-zh="昂跑 On" data-ext-en="On Holding">昂跑 On</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=birk"><span data-ext-zh="勃肯 Birkenstock" data-ext-en="Birkenstock">勃肯 Birkenstock</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=cost"><span data-ext-zh="开市客 Costco" data-ext-en="Costco">开市客 Costco</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=altria"><span data-ext-zh="奥驰亚 Altria" data-ext-en="Altria">奥驰亚 Altria</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=ttwo"><span data-ext-zh="Take-Two" data-ext-en="Take-Two">Take-Two</span></a></li>
-              </ul>
+              <button type="button" class="anan-ext-trigger" aria-expanded="false">
+                <span data-ext-zh="消费与互联网" data-ext-en="Consumer &amp; Internet">消费与互联网</span>
+                <span class="anan-ext-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </button>
+              <div class="anan-ext-panel"><div class="anan-ext-panel-inner">
+                <ul class="anan-ext-list">
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=meituan"><span data-ext-zh="美团" data-ext-en="Meituan">美团</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=pdd"><span data-ext-zh="拼多多" data-ext-en="PDD Holdings">拼多多</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=moutai"><span data-ext-zh="贵州茅台" data-ext-en="Kweichow Moutai">贵州茅台</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=on"><span data-ext-zh="昂跑 On" data-ext-en="On Holding">昂跑 On</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=birk"><span data-ext-zh="勃肯 Birkenstock" data-ext-en="Birkenstock">勃肯 Birkenstock</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=cost"><span data-ext-zh="开市客 Costco" data-ext-en="Costco">开市客 Costco</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=altria"><span data-ext-zh="奥驰亚 Altria" data-ext-en="Altria">奥驰亚 Altria</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=ttwo"><span data-ext-zh="Take-Two" data-ext-en="Take-Two">Take-Two</span></a></li>
+                </ul>
+              </div></div>
             </div>
 
             <div class="anan-ext-col">
               <span class="anan-ext-vline" aria-hidden="true"></span>
-              <h3 class="anan-ext-title" data-ext-zh="投资大师与领袖" data-ext-en="Masters &amp; Founders">投资大师与领袖</h3>
-              <ul class="anan-ext-list">
-                <li><a class="anan-ext-link" href="./google-executives.html?company=duan"><span data-ext-zh="段永平" data-ext-en="Duan Yongping">段永平</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=buffett"><span data-ext-zh="沃伦·巴菲特" data-ext-en="Warren Buffett">沃伦·巴菲特</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=munger"><span data-ext-zh="查理·芒格" data-ext-en="Charlie Munger">查理·芒格</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=lynch"><span data-ext-zh="彼得·林奇" data-ext-en="Peter Lynch">彼得·林奇</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=lilu"><span data-ext-zh="李录" data-ext-en="Li Lu">李录</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=graham"><span data-ext-zh="本杰明·格雷厄姆" data-ext-en="Benjamin Graham">本杰明·格雷厄姆</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=jobs"><span data-ext-zh="史蒂夫·乔布斯" data-ext-en="Steve Jobs">史蒂夫·乔布斯</span></a></li>
-                <li><a class="anan-ext-link" href="./google-executives.html?company=musk"><span data-ext-zh="埃隆·马斯克" data-ext-en="Elon Musk">埃隆·马斯克</span></a></li>
-              </ul>
+              <button type="button" class="anan-ext-trigger" aria-expanded="false">
+                <span data-ext-zh="投资大师与领袖" data-ext-en="Masters &amp; Founders">投资大师与领袖</span>
+                <span class="anan-ext-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </button>
+              <div class="anan-ext-panel"><div class="anan-ext-panel-inner">
+                <ul class="anan-ext-list">
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=duan"><span data-ext-zh="段永平" data-ext-en="Duan Yongping">段永平</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=buffett"><span data-ext-zh="沃伦·巴菲特" data-ext-en="Warren Buffett">沃伦·巴菲特</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=munger"><span data-ext-zh="查理·芒格" data-ext-en="Charlie Munger">查理·芒格</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=lynch"><span data-ext-zh="彼得·林奇" data-ext-en="Peter Lynch">彼得·林奇</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=lilu"><span data-ext-zh="李录" data-ext-en="Li Lu">李录</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=graham"><span data-ext-zh="本杰明·格雷厄姆" data-ext-en="Benjamin Graham">本杰明·格雷厄姆</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=jobs"><span data-ext-zh="史蒂夫·乔布斯" data-ext-en="Steve Jobs">史蒂夫·乔布斯</span></a></li>
+                  <li><a class="anan-ext-link" href="./google-executives.html?company=musk"><span data-ext-zh="埃隆·马斯克" data-ext-en="Elon Musk">埃隆·马斯克</span></a></li>
+                </ul>
+              </div></div>
             </div>
 
             <div class="anan-ext-col">
               <span class="anan-ext-vline" aria-hidden="true"></span>
-              <h3 class="anan-ext-title" data-ext-zh="研究维度" data-ext-en="Research Hub">研究维度</h3>
-              <ul class="anan-ext-list">
-                <li><a class="anan-ext-link" href="./blocks.html"><span data-ext-zh="全部研报库" data-ext-en="All Blocks">全部研报库</span></a></li>
-                <li><a class="anan-ext-link" href="./blocks.html?cat=biz"><span data-ext-zh="商业模式" data-ext-en="Business Model">商业模式</span></a></li>
-                <li><a class="anan-ext-link" href="./blocks.html?cat=prod"><span data-ext-zh="产品与服务" data-ext-en="Products &amp; Services">产品与服务</span></a></li>
-                <li><a class="anan-ext-link" href="./blocks.html?cat=exec"><span data-ext-zh="高管与董事" data-ext-en="Executives &amp; Directors">高管与董事</span></a></li>
-                <li><a class="anan-ext-link" href="./blocks.html?cat=culture"><span data-ext-zh="企业文化" data-ext-en="Corporate Culture">企业文化</span></a></li>
-                <li><a class="anan-ext-link" href="./blocks.html?cat=fin"><span data-ext-zh="财报分析" data-ext-en="Financial Analysis">财报分析</span></a></li>
-                <li><a class="anan-ext-link" href="./blocks.html?cat=investor"><span data-ext-zh="知名投资人" data-ext-en="Famous Investors">知名投资人</span></a></li>
-              </ul>
+              <button type="button" class="anan-ext-trigger" aria-expanded="false">
+                <span data-ext-zh="研究维度" data-ext-en="Research Hub">研究维度</span>
+                <span class="anan-ext-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </button>
+              <div class="anan-ext-panel"><div class="anan-ext-panel-inner">
+                <ul class="anan-ext-list">
+                  <li><a class="anan-ext-link" href="./blocks.html"><span data-ext-zh="全部研报库" data-ext-en="All Blocks">全部研报库</span></a></li>
+                  <li><a class="anan-ext-link" href="./blocks.html?cat=biz"><span data-ext-zh="商业模式" data-ext-en="Business Model">商业模式</span></a></li>
+                  <li><a class="anan-ext-link" href="./blocks.html?cat=prod"><span data-ext-zh="产品与服务" data-ext-en="Products &amp; Services">产品与服务</span></a></li>
+                  <li><a class="anan-ext-link" href="./blocks.html?cat=exec"><span data-ext-zh="高管与董事" data-ext-en="Executives &amp; Directors">高管与董事</span></a></li>
+                  <li><a class="anan-ext-link" href="./blocks.html?cat=culture"><span data-ext-zh="企业文化" data-ext-en="Corporate Culture">企业文化</span></a></li>
+                  <li><a class="anan-ext-link" href="./blocks.html?cat=fin"><span data-ext-zh="财报分析" data-ext-en="Financial Analysis">财报分析</span></a></li>
+                  <li><a class="anan-ext-link" href="./blocks.html?cat=investor"><span data-ext-zh="知名投资人" data-ext-en="Famous Investors">知名投资人</span></a></li>
+                </ul>
+              </div></div>
             </div>
           </div>
         </nav>
@@ -4296,6 +4349,26 @@
           }
         }
       });
+
+      const footerExtNav = document.querySelector('.anan-ext-links');
+      if (footerExtNav) {
+        footerExtNav.addEventListener('click', (ev) => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest('.anan-ext-trigger') : null;
+          if (!btn || !footerExtNav.contains(btn) || window.innerWidth > 720) return;
+          const col = btn.closest('.anan-ext-col');
+          if (!col) return;
+          const willOpen = !col.classList.contains('is-open');
+          footerExtNav.querySelectorAll('.anan-ext-col').forEach((c) => {
+            c.classList.remove('is-open');
+            const t = c.querySelector('.anan-ext-trigger');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            col.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
 
       applyAppearance();
       applyLanguage();

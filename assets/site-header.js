@@ -804,8 +804,11 @@
       return !isReport && !inReports && !isPreview;
     }
 
+    var EXT_CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
     function buildExternalLinksNav(en) {
       var colsHtml = ANAN_EXTERNAL_LINKS.map(function (col, idx) {
+        var isOpen = idx === 0;
         var vline = idx > 0 ? '<span class="anan-ext-vline" aria-hidden="true"></span>' : '';
         var linksHtml = col.items.map(function (item) {
           var isExt = /^https?:\/\//.test(item.href);
@@ -815,10 +818,15 @@
             '<span data-ext-zh="' + item.zh + '" data-ext-en="' + item.en + '">' + (en ? item.en : item.zh) + '</span>' +
           '</a></li>';
         }).join('');
-        return '<div class="anan-ext-col">' +
+        return '<div class="anan-ext-col' + (isOpen ? ' is-open' : '') + '">' +
           vline +
-          '<h3 class="anan-ext-title" data-ext-zh="' + col.zh + '" data-ext-en="' + col.en + '">' + (en ? col.en : col.zh) + '</h3>' +
-          '<ul class="anan-ext-list">' + linksHtml + '</ul>' +
+          '<button type="button" class="anan-ext-trigger" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+            '<span data-ext-zh="' + col.zh + '" data-ext-en="' + col.en + '">' + (en ? col.en : col.zh) + '</span>' +
+            '<span class="anan-ext-chev" aria-hidden="true">' + EXT_CHEV_SVG + '</span>' +
+          '</button>' +
+          '<div class="anan-ext-panel"><div class="anan-ext-panel-inner">' +
+            '<ul class="anan-ext-list">' + linksHtml + '</ul>' +
+          '</div></div>' +
         '</div>';
       }).join('');
       return '<nav class="anan-ext-links" aria-label="' + (en ? 'Companies & Research Directory' : '公司与研究目录') + '" data-ext-aria-zh="公司与研究目录" data-ext-aria-en="Companies & Research Directory">' +
@@ -826,13 +834,40 @@
       '</nav>';
     }
 
+    function bindExternalLinksAccordion() {
+      var nav = document.querySelector('.anan-ext-links');
+      if (!nav || nav.getAttribute('data-acc-bound') === '1') return;
+      nav.setAttribute('data-acc-bound', '1');
+      nav.addEventListener('click', function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest('.anan-ext-trigger') : null;
+        if (!btn || !nav.contains(btn)) return;
+        if (window.innerWidth > 720) return;
+        var col = btn.closest('.anan-ext-col');
+        if (!col) return;
+        var willOpen = !col.classList.contains('is-open');
+        nav.querySelectorAll('.anan-ext-col').forEach(function (c) {
+          c.classList.remove('is-open');
+          var t = c.querySelector('.anan-ext-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          col.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+
     function mountPortalExternalLinks() {
       if (!shouldMountExternalLinks()) return;
-      if (document.querySelector('.anan-ext-links')) return;
+      if (document.querySelector('.anan-ext-links')) {
+        bindExternalLinksAccordion();
+        return;
+      }
       var en = isEn();
       var mountSlot = document.getElementById('anan-ext-links-mount');
       if (mountSlot) {
         mountSlot.innerHTML = buildExternalLinksNav(en);
+        bindExternalLinksAccordion();
         return;
       }
       var footerInner = document.querySelector('footer .footer-inner');
@@ -842,6 +877,7 @@
         while (wrap.lastChild) {
           footerInner.insertBefore(wrap.lastChild, footerInner.firstChild);
         }
+        bindExternalLinksAccordion();
       }
     }
 
@@ -887,6 +923,7 @@
           '</div>' +
         '</div>';
       document.body.appendChild(ft);
+      if (includeExt) bindExternalLinksAccordion();
     }
 
     function syncUnifiedFooter() {

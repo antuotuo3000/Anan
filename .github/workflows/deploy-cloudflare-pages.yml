@@ -36,10 +36,45 @@ jobs:
         if: steps.check.outputs.configured == 'true'
         uses: actions/checkout@v4
 
+      - name: Ensure Cloudflare Pages project exists
+        if: steps.check.outputs.configured == 'true'
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          API_BASE="https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/pages/projects"
+          STATUS=$(curl -sS -o /tmp/cf_proj.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            "${API_BASE}/anan")
+          if [ "$STATUS" = "404" ]; then
+            echo "Project 'anan' not found; creating Cloudflare Pages project..."
+            CREATE_STATUS=$(curl -sS -o /tmp/cf_proj.json -w "%{http_code}" \
+              -X POST \
+              -H "Authorization: Bearer ${CF_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d '{"name":"anan","production_branch":"main"}' \
+              "${API_BASE}")
+            if [ "$CREATE_STATUS" != "200" ] && [ "$CREATE_STATUS" != "201" ]; then
+              echo "Failed to create Cloudflare Pages project (HTTP $CREATE_STATUS):"
+              cat /tmp/cf_proj.json
+              exit 1
+            fi
+          elif [ "$STATUS" != "200" ]; then
+            echo "Failed to check Cloudflare Pages project (HTTP $STATUS):"
+            cat /tmp/cf_proj.json
+            exit 1
+          fi
+          SUBDOMAIN=$(jq -r '.result.subdomain // empty' /tmp/cf_proj.json)
+          if [ -n "$SUBDOMAIN" ]; then
+            echo "Cloudflare Pages URL: https://${SUBDOMAIN}"
+          fi
+
       - name: Publish to Cloudflare Pages
         if: steps.check.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy docs --project-name=anan --branch=main
+          command: pages deploy docs --project-name=anan --branch=main --commit-dirty=true
+

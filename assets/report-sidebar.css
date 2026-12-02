@@ -201,6 +201,8 @@ body.sidebar-collapsed #muiSidebar {
   background: color-mix(in srgb, var(--rs-blue) 18%, transparent);
 }
 
+#muiSidebar #companySubfolderHub .co-side-head,
+#muiSidebar #companySubfolderHub .co-side-list,
 #muiSidebar .co-hub-pills,
 #muiSidebar .co-side-actions {
   display: none !important;
@@ -395,7 +397,12 @@ body.sidebar-collapsed #muiSidebar {
   font-size: 0.76rem;
   line-height: 1.55;
   color: var(--rs-text-sub);
-  min-height: 2.3em;
+  height: calc(1.55em * 3);
+  min-height: calc(1.55em * 3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 #muiSidebar .co-series-foot {
   margin-top: 8px;

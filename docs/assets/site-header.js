@@ -610,6 +610,16 @@
       return 9999;
     }
 
+    function escapeSeriesHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    var currentSeriesId = null;
+
     function renderSeriesCollection() {
       if (!isReport) return;
       var hub = document.getElementById('companySubfolderHub');
@@ -644,12 +654,14 @@
         seriesMap[sid].items.sort(function (a, b) {
           var oa = extractVolOrder(a), ob = extractVolOrder(b);
           if (oa !== ob) return oa - ob;
-          return (a.file || '').localeCompare(b.file || '');
+          return (a.file || '').toLowerCase().localeCompare((b.file || '').toLowerCase(), 'en');
         });
       });
 
       var hasMultiSeries = seriesOrder.length > 1;
-      var activeSeriesId = curRep.seriesId || seriesOrder[0] || '__default__';
+      if (!currentSeriesId || !seriesMap[currentSeriesId]) {
+        currentSeriesId = curRep.seriesId || seriesOrder[0] || '__default__';
+      }
       var en = isEn();
       var prefix = inReports ? './' : './reports/';
       var allTotal = allList.length;
@@ -664,7 +676,7 @@
           : ('当前激活：' + title + (catNames ? '（' + catNames + '）。' : '。'));
       }
 
-      function paintSeries(sid) {
+      function paintSeries(sid, force) {
         var grp = seriesMap[sid] || seriesMap[seriesOrder[0]];
         var list = grp ? grp.items : allList;
         var total = list.length;
@@ -675,20 +687,26 @@
             ? ('Theme: ' + grp.en + ' (' + total + ' reports) — hover or click a tile.')
             : ('主题：' + grp.zh + '（共 ' + total + ' 篇）— 悬停预览，点击直达。'));
 
+        var renderKey = (en ? 'en' : 'zh') + '|' + (grp ? grp.id : sid);
+        hub.setAttribute('data-default-cap', defaultCaption);
+        if (!force && hub.getAttribute('data-series-rendered') === renderKey && hub.querySelector('.co-series-grid')) {
+          return;
+        }
+
         var tilesHtml = list.map(function (rep, idx) {
           var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
           var isAct = rep.file === curRep.file;
           var href = isAct ? '#' : (prefix + rep.file);
-          var cap = formatCaption(rep).replace(/"/g, '&quot;');
-          var tip = (en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle).replace(/"/g, '&quot;');
+          var cap = escapeSeriesHtml(formatCaption(rep));
+          var tip = escapeSeriesHtml(en ? (rep.enTitle || rep.zhTitle) : rep.zhTitle);
           return '<a class="co-series-num' + (isAct ? ' is-active' : '') + '" href="' + href + '" title="' + tip + '" data-cap="' + cap + '"' + (isAct ? ' aria-current="page"' : '') + '>' + num + '</a>';
         }).join('');
 
         var tabsHtml = hasMultiSeries
           ? ('<div class="co-series-tabs" role="tablist">' + seriesOrder.map(function (id) {
               var g = seriesMap[id];
-              return '<button type="button" class="co-series-tab' + (id === sid ? ' is-active' : '') + '" data-series-tab="' + id + '">' +
-                (en ? g.en : g.zh) + ' <span class="co-tab-cnt">' + g.items.length + '</span></button>';
+              return '<button type="button" class="co-series-tab' + (id === sid ? ' is-active' : '') + '" data-series-tab="' + escapeSeriesHtml(id) + '">' +
+                escapeSeriesHtml(en ? g.en : g.zh) + ' <span class="co-tab-cnt">' + g.items.length + '</span></button>';
             }).join('') + '</div>')
           : '';
 
@@ -698,37 +716,46 @@
 
         hub.innerHTML = '' +
           '<div class="co-series-head">' +
-            '<span class="co-series-title">' + headTitle + '</span>' +
+            '<span class="co-series-title">' + escapeSeriesHtml(headTitle) + '</span>' +
             '<span class="co-series-pill">' + total + '/' + total + ' ALL LIVE</span>' +
           '</div>' +
           tabsHtml +
           '<div class="co-series-grid">' + tilesHtml + '</div>' +
-          '<div class="co-series-caption" id="co-series-cap">' + defaultCaption + '</div>' +
+          '<div class="co-series-caption" id="co-series-cap">' + escapeSeriesHtml(defaultCaption) + '</div>' +
           '<div class="co-series-foot">' +
             '<a href="' + base + 'index.html" class="co-series-link">' + (en ? '← Home' : '← 首页') + '</a>' +
             '<a href="' + base + 'google-executives.html?company=' + encodeURIComponent(ent.id) + '" class="co-series-link">' + (en ? ('All ' + allTotal + ' Reports →') : ('全部 ' + allTotal + ' 份目录 →')) + '</a>' +
           '</div>';
+        hub.setAttribute('data-series-rendered', renderKey);
+      }
 
-        var capEl = document.getElementById('co-series-cap');
-        var gridEl = hub.querySelector('.co-series-grid');
-        if (gridEl && capEl) {
-          gridEl.addEventListener('mouseover', function (e) {
-            var a = e.target.closest('.co-series-num');
-            if (a && a.getAttribute('data-cap')) capEl.textContent = a.getAttribute('data-cap');
-          });
-          gridEl.addEventListener('mouseleave', function () {
-            capEl.textContent = defaultCaption;
-          });
-        }
-        hub.querySelectorAll('[data-series-tab]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            activeSeriesId = btn.getAttribute('data-series-tab');
-            paintSeries(activeSeriesId);
-          });
+      if (hub.getAttribute('data-series-bound') !== '1') {
+        hub.setAttribute('data-series-bound', '1');
+        hub.addEventListener('mouseover', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('.co-series-num') : null;
+          var capEl = document.getElementById('co-series-cap');
+          if (a && capEl && a.getAttribute('data-cap')) {
+            capEl.textContent = a.getAttribute('data-cap');
+          }
+        });
+        hub.addEventListener('mouseout', function (e) {
+          var fromGrid = e.target && e.target.closest ? e.target.closest('.co-series-grid') : null;
+          var toGrid = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.co-series-grid') : null;
+          if (fromGrid && !toGrid) {
+            var capEl = document.getElementById('co-series-cap');
+            var defCap = hub.getAttribute('data-default-cap');
+            if (capEl && defCap) capEl.textContent = defCap;
+          }
+        });
+        hub.addEventListener('click', function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest('[data-series-tab]') : null;
+          if (!btn || !hub.contains(btn)) return;
+          currentSeriesId = btn.getAttribute('data-series-tab');
+          paintSeries(currentSeriesId, true);
         });
       }
 
-      paintSeries(activeSeriesId);
+      paintSeries(currentSeriesId, false);
     }
 
     var ANAN_EXTERNAL_LINKS = [
@@ -953,10 +980,15 @@
     }, { passive: true });
     window.addEventListener('resize', syncReportWidth, { passive: true });
 
-    new MutationObserver(function () {
+    new MutationObserver(function (mutations) {
+      var langChanged = false;
+      for (var i = 0; i < mutations.length; i++) {
+        var an = mutations[i].attributeName;
+        if (an === 'lang' || an === 'data-lang') { langChanged = true; break; }
+      }
       syncUI();
       syncReportWidth();
-      renderSeriesCollection();
+      if (langChanged) renderSeriesCollection();
       syncUnifiedFooter();
     }).observe(document.documentElement, {
       attributes: true,

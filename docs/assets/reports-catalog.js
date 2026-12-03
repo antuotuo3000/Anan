@@ -4007,16 +4007,6 @@ window.ANAN_REPORTS_CATALOG = {
     },
     {
       "entity": "buffett",
-      "file": "drv_buffett_05.html",
-      "zhTitle": "巴菲特经典语录 · 第十一卷（并购艺术、经济商誉与三类储蓄账户）",
-      "enTitle": "Acquisitions, Economic Goodwill & Savings Accounts",
-      "cats": [
-        "investor"
-      ],
-      "isNew": true
-    },
-    {
-      "entity": "buffett",
       "file": "drv_buffett_06.html",
       "zhTitle": "巴菲特经典语录 · 第一卷（价值投资总纲、护城河与安全边际）",
       "enTitle": "Core Value Principles, Moats & Safety",

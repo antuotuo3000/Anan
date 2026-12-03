@@ -2,7 +2,7 @@
 
 基于 **AlignUI v1.2** 设计体系构建的纯静态个人价值投资博客与研究档案库，专注于**商业模式拆解**、**产品与服务矩阵**、**高管与董事图谱**、**企业文化与组织架构**、**财报与自由现金流估值**以及**投资大师思想档案**。
 
-全站零后端、零打包构建依赖，共收录 **456 份**交互式深度研报，覆盖 **87 家公司与投资大师 / 行业领袖**。
+全站零后端、零打包构建依赖，共收录 **455 份**交互式深度研报，覆盖 **87 家公司与投资大师 / 行业领袖**。
 
 ---
 
@@ -20,9 +20,9 @@
 | 页面入口 | 用途与核心交互 |
 | --- | --- |
 | `index.html` | **站点首页**：悬浮导航栏、快捷搜索（`⌘K` / `/`）、全站中英双语切换（`中 \| EN`）与明暗主题跨页持久化、研究覆盖预览、买入前核查清单、5 栏外链目录页脚（移动端手风琴折叠）与巨型描边字标。 |
-| `blocks.html` | **研报与研究模块库**：全量 456 份研报的分类浏览与检索中枢，支持 URL 参数按维度直达（如 `blocks.html?cat=fin`）。 |
+| `blocks.html` | **研报与研究模块库**：全量 455 份研报的分类浏览与检索中枢，支持 URL 参数按维度直达（如 `blocks.html?cat=fin`）。 |
 | `google-executives.html` | **公司 / 人物档案目录页**：通过 `?company=<id>`（如 `?company=google`、`?company=duan`、`?company=buffett`）动态展示对应公司或大师的全部研报集合。 |
-| `reports/*.html` & `steve-jobs.html` | **456 份交互式研报详情页**：统一挂载顶部导航栏（`assets/site-header.js`）、默认静态预渲染的 **5 列编号系列导航网格**（零加载跳动、悬停预览标题、支持多系列页签切换）与左侧章节目录自动高亮（Scroll-spy）。 |
+| `reports/*.html` & `steve-jobs.html` | **455 份交互式研报详情页**：统一挂载顶部导航栏（`assets/site-header.js`）、默认静态预渲染的 **5 列编号系列导航网格**（零加载跳动、悬停预览标题、支持多系列页签切换）与左侧章节目录自动高亮（Scroll-spy）。 |
 
 ---
 
@@ -33,13 +33,13 @@
 | 维度 ID | 中文分类 | 英文分类 | 研报数量 | 直达入口 |
 | --- | --- | --- | ---: | --- |
 | `biz` | 商业模式 | Business Model | 153 | `blocks.html?cat=biz` |
-| `investor` | 知名投资人 | Famous Investors | 159 | `blocks.html?cat=investor` |
+| `investor` | 知名投资人 | Famous Investors | 158 | `blocks.html?cat=investor` |
 | `prod` | 产品与服务 | Products & Services | 99 | `blocks.html?cat=prod` |
 | `culture` | 企业文化 | Corporate Culture | 87 | `blocks.html?cat=culture` |
 | `fin` | 财报分析 | Financial Analysis | 95 | `blocks.html?cat=fin` |
 | `exec` | 高管与董事 | Executives & Directors | 59 | `blocks.html?cat=exec` |
 
-核心覆盖主体包括：段永平（49）、沃伦·巴菲特（27）、查理·芒格（22）、本杰明·格雷厄姆（22）、彼得·林奇（17）、美团（17）、李录（16）、Take-Two（15）、史蒂夫·乔布斯（11）、Meta（11）、谷歌（10）、奈飞（10）、拼多多（10）、火箭实验室（10）、微软（9）等共 **87 个公司与人物档案**。
+核心覆盖主体包括：段永平（49）、沃伦·巴菲特（26）、查理·芒格（22）、本杰明·格雷厄姆（22）、彼得·林奇（17）、美团（17）、李录（16）、Take-Two（15）、史蒂夫·乔布斯（11）、Meta（11）、谷歌（10）、奈飞（10）、拼多多（10）、火箭实验室（10）、微软（9）等共 **87 个公司与人物档案**。
 
 ---
 
@@ -51,9 +51,9 @@ Anan/
 ├── blocks.html                                   # 全站研报库（支持 ?cat= 筛选）
 ├── google-executives.html                        # 公司/人物档案目录页（支持 ?company= 筛选）
 ├── steve-jobs.html                               # 史蒂夫·乔布斯专论根路径入口
-├── reports/                                      # 456 份交互式深度研报 HTML
+├── reports/                                      # 455 份交互式深度研报 HTML
 ├── assets/                                       # 全站共享脚本、样式、索引与视觉素材
-│   ├── reports-catalog.js                        # 全站 456 份研报与 87 个主体的统一数据索引
+│   ├── reports-catalog.js                        # 全站 455 份研报与 87 个主体的统一数据索引
 │   ├── site-header.js                            # 统一顶栏、快捷搜索、中英/主题同步、系列菜单与页脚
 │   ├── site-header.css                           # 顶栏、搜索弹窗与统一页脚样式
 │   ├── report-sidebar.css                        # 研报详情页左侧 5 列网格菜单与章节目录样式

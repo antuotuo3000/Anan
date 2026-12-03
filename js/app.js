@@ -12,13 +12,16 @@
   const DATA = window.ANAN_DATA;
   if (!DATA) return;
 
+  const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const getSystemTheme = () => (darkMql && darkMql.matches) ? 'dark' : 'light';
+
   // ---- Application State ----
   const state = {
     activeCategory: 'all',
     inlineQuery: '',
     coverageFilter: 'all',
     savedIds: loadJSON('anan_saved_ids', []),
-    theme: localStorage.getItem('anan_theme') || 'light',
+    theme: getSystemTheme(),
     accent: localStorage.getItem('anan_accent') || 'blue',
     radius: localStorage.getItem('anan_radius') || 'medium',
     largeFont: false,
@@ -111,8 +114,13 @@
 
   function setTheme(theme) {
     state.theme = theme;
-    localStorage.setItem('anan_theme', theme);
     applyAppearance();
+  }
+
+  if (darkMql) {
+    const onSysTheme = () => setTheme(getSystemTheme());
+    if (typeof darkMql.addEventListener === 'function') darkMql.addEventListener('change', onSysTheme);
+    else if (typeof darkMql.addListener === 'function') darkMql.addListener(onSysTheme);
   }
 
   function setAccent(accent) {

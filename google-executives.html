@@ -553,12 +553,16 @@
       function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
       function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
+      var darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function getSystemTheme() { return (darkMql && darkMql.matches) ? 'dark' : 'light'; }
+      try { window.localStorage.removeItem('anan_theme'); } catch (e) {}
+
       var params = new URLSearchParams(window.location.search);
       var state = {
         company: (params.get('company') || 'google').toLowerCase(),
         cat: (params.get('cat') || 'all').toLowerCase(),
         lang: params.get('lang') || safeGet('anan_lang', 'zh'),
-        theme: params.get('theme') || safeGet('anan_theme', 'light')
+        theme: getSystemTheme()
       };
 
       var CATS_LIST = [
@@ -631,7 +635,6 @@
         document.documentElement.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-CN');
         document.documentElement.setAttribute('data-lang', state.lang);
         safeSet('anan_lang', state.lang);
-        safeSet('anan_theme', state.theme);
       }
 
       function renderTile(r, isEn, isFeatured) {

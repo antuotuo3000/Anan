@@ -61,8 +61,6 @@
 
     if (next.theme && VALID_THEMES.includes(next.theme)) {
       html.setAttribute('data-theme', next.theme);
-      safeSet('anan_theme', next.theme);
-      safeSet('mui_portal_theme_v4', next.theme === 'dark' ? 'dark' : 'light');
       updateThemeButtonLabel(next.theme);
     }
 
@@ -157,7 +155,9 @@
     try { if (window.self !== window.top) isFramed = true; } catch (e) { isFramed = true; }
     if (isFramed) document.documentElement.classList.add('is-embedded');
 
-    const initialTheme = VALID_THEMES.includes(q.theme) ? q.theme : safeGet('anan_theme', 'light');
+    const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const getSystemTheme = () => (darkMql && darkMql.matches) ? 'dark' : 'light';
+    const initialTheme = (isFramed && VALID_THEMES.includes(q.theme)) ? q.theme : getSystemTheme();
     const initialAccent = VALID_ACCENTS.includes(q.accent) ? q.accent : safeGet('anan_accent', 'blue');
     const initialRadius = VALID_RADII.includes(q.radius) ? q.radius : safeGet('anan_radius', 'medium');
     const initialLang = (q.lang === 'zh' || q.lang === 'en') ? q.lang : safeGet('anan_lang', 'zh');
@@ -166,28 +166,17 @@
 
     applyAlignState({ theme: initialTheme, accent: initialAccent, radius: initialRadius, lang: initialLang }, { skipRedraw: true });
     setTimeout(() => {
-      applyAlignState({ theme: initialTheme, accent: initialAccent, radius: initialRadius, lang: initialLang });
+      applyAlignState({ theme: isFramed && VALID_THEMES.includes(q.theme) ? q.theme : getSystemTheme(), accent: initialAccent, radius: initialRadius, lang: initialLang });
     }, 60);
+    if (darkMql && !isFramed) {
+      const onSysTheme = () => applyAlignState({ theme: getSystemTheme() });
+      if (typeof darkMql.addEventListener === 'function') darkMql.addEventListener('change', onSysTheme);
+      else if (typeof darkMql.addListener === 'function') darkMql.addListener(onSysTheme);
+    }
 
     document.querySelectorAll('a[href$="index.html"]').forEach(a => {
       if (a.getAttribute('href').includes('../')) a.setAttribute('href', '../index.html');
     });
-
-    const themeBtn = document.getElementById('appbarThemeBtn');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        ev.stopImmediatePropagation();
-        const curr = document.documentElement.getAttribute('data-theme') || 'light';
-        const nextTheme = VALID_THEMES[(VALID_THEMES.indexOf(curr) + 1) % VALID_THEMES.length];
-        applyAlignState({ theme: nextTheme });
-        try {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: 'anan-report-theme', theme: nextTheme }, '*');
-          }
-        } catch (e) {}
-      }, true);
-    }
 
     const langZh = document.getElementById('langZhBtn');
     const langEn = document.getElementById('langEnBtn');

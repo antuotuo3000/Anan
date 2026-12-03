@@ -28,18 +28,23 @@
   var urlParams = (function () {
     try { return new URLSearchParams(window.location.search || ''); } catch (e) { return null; }
   })();
+  var darkMql = (typeof window.matchMedia === 'function')
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null;
+  function getSystemTheme() {
+    return (darkMql && darkMql.matches) ? 'dark' : 'light';
+  }
+  try { window.localStorage.removeItem('anan_theme'); } catch (e) {}
   var qTheme = urlParams ? urlParams.get('theme') : null;
   var qLang = urlParams ? urlParams.get('lang') : null;
-  var desiredTheme = (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper')
+  var desiredTheme = (isPreview && (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper'))
     ? qTheme
-    : safeGet('anan_theme', '');
+    : getSystemTheme();
   var desiredLang = (qLang === 'en' || qLang === 'zh')
     ? qLang
     : safeGet('anan_lang', '');
 
-  if (desiredTheme === 'dark' || desiredTheme === 'light' || desiredTheme === 'paper') {
-    document.documentElement.setAttribute('data-theme', desiredTheme);
-  }
+  document.documentElement.setAttribute('data-theme', desiredTheme);
   if (desiredLang === 'en' || desiredLang === 'zh') {
     document.documentElement.setAttribute('lang', desiredLang === 'en' ? 'en' : 'zh-CN');
     document.documentElement.setAttribute('data-lang', desiredLang);
@@ -57,8 +62,6 @@
     return (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
   }
 
-  var MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  var SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   var LOGO_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor"/><rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72"/><circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff"/></svg>';
   var CHEV_SVG = '<svg class="sh-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>';
   var ARROW_NE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
@@ -162,7 +165,6 @@
       '<div class="sh-actions">' +
         searchHtml +
         langHtml +
-        '<button type="button" class="sh-theme-btn" id="sh-theme-toggle" aria-label="切换白天/夜晚模式" title="切换白天 / 夜晚模式">' + MOON_SVG + '</button>' +
         '<button type="button" class="sh-mobile-btn" id="sh-mobile-search" aria-label="搜索研报">' + SEARCH_SVG + '</button>' +
         '<button type="button" class="sh-mobile-btn" id="sh-menu-open" aria-label="打开导航菜单">' + MENU_SVG + '</button>' +
       '</div>' +
@@ -195,7 +197,6 @@
         '</a>' +
         '<div class="sh-fs-top-right">' +
           '<button type="button" class="sh-lang-btn" id="sh-fs-lang-toggle">EN</button>' +
-          '<button type="button" class="sh-theme-btn" id="sh-fs-theme-toggle" aria-label="切换白天/夜晚模式" title="切换白天 / 夜晚模式">' + MOON_SVG + '</button>' +
           '<button type="button" class="sh-fs-close" id="sh-menu-close" aria-label="关闭导航菜单">' +
             '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
           '</button>' +
@@ -350,12 +351,6 @@
       var fsLBtn = document.getElementById('sh-fs-lang-toggle');
       if (lBtn) lBtn.textContent = label;
       if (fsLBtn) fsLBtn.textContent = label;
-
-      var tBtn = document.getElementById('sh-theme-toggle');
-      var fsTBtn = document.getElementById('sh-fs-theme-toggle');
-      var themeIcon = isDark() ? SUN_SVG : MOON_SVG;
-      if (tBtn) tBtn.innerHTML = themeIcon;
-      if (fsTBtn) fsTBtn.innerHTML = themeIcon;
     }
 
     var userInteracted = false;
@@ -425,7 +420,7 @@
       });
     }
 
-    function applyThemeState(next, persist) {
+    function applyThemeState(next) {
       if (next !== 'dark' && next !== 'light' && next !== 'paper') return;
       var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('sideLightBtn');
       var darkB = document.getElementById('sideThemeDarkBtn') || document.getElementById('sideDarkBtn');
@@ -438,7 +433,6 @@
         }
       }
       document.documentElement.setAttribute('data-theme', next);
-      if (persist !== false && !isPreview) safeSet('anan_theme', next);
       setTimeout(function () {
         if ((document.documentElement.getAttribute('data-theme') || 'light') !== next) {
           document.documentElement.setAttribute('data-theme', next);
@@ -447,11 +441,6 @@
         syncUI();
         syncUnifiedFooter();
       }, 20);
-    }
-
-    function toggleTheme() {
-      userInteracted = true;
-      applyThemeState(isDark() ? 'light' : 'dark', true);
     }
 
     // Unified Sidebar Toggle: handles Template B natively + desktop collapse fallback for templates that only toggle mobile .open
@@ -503,11 +492,6 @@
     if (lBtn) lBtn.addEventListener('click', toggleLang);
     var fsLBtn = document.getElementById('sh-fs-lang-toggle');
     if (fsLBtn) fsLBtn.addEventListener('click', toggleLang);
-
-    var tBtn = document.getElementById('sh-theme-toggle');
-    if (tBtn) tBtn.addEventListener('click', toggleTheme);
-    var fsTBtn = document.getElementById('sh-fs-theme-toggle');
-    if (fsTBtn) fsTBtn.addEventListener('click', toggleTheme);
 
     var openSearch = document.getElementById('sh-open-search');
     if (openSearch) openSearch.addEventListener('click', function () { setSearch(true); });
@@ -1009,13 +993,15 @@
         }
         syncReportWidth();
       }
-      if (userInteracted) return;
+      var targetTheme = (isPreview && (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper'))
+        ? qTheme
+        : getSystemTheme();
+      desiredTheme = targetTheme;
       var curTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      if (desiredTheme === 'dark' || desiredTheme === 'light' || desiredTheme === 'paper') {
-        if (curTheme !== desiredTheme || (isReport && desiredTheme === 'dark')) {
-          applyThemeState(desiredTheme, false);
-        }
+      if (curTheme !== targetTheme || (isReport && phase === 'tick0')) {
+        applyThemeState(targetTheme);
       }
+      if (userInteracted) return;
       var curLang = isEn() ? 'en' : 'zh';
       var enB = document.getElementById('langEnBtn');
       var zhB = document.getElementById('langZhBtn');
@@ -1030,11 +1016,21 @@
       }
     }
 
+    function handleSystemThemeChange() {
+      if (isPreview && (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper')) return;
+      desiredTheme = getSystemTheme();
+      applyThemeState(desiredTheme);
+    }
+    if (darkMql) {
+      if (typeof darkMql.addEventListener === 'function') {
+        darkMql.addEventListener('change', handleSystemThemeChange);
+      } else if (typeof darkMql.addListener === 'function') {
+        darkMql.addListener(handleSystemThemeChange);
+      }
+    }
+
     window.addEventListener('storage', function (ev) {
       if (!ev || isPreview) return;
-      if (ev.key === 'anan_theme' && (ev.newValue === 'dark' || ev.newValue === 'light' || ev.newValue === 'paper')) {
-        applyThemeState(ev.newValue, false);
-      }
       if (ev.key === 'anan_lang' && (ev.newValue === 'en' || ev.newValue === 'zh')) {
         applyLangState(ev.newValue, false);
       }
@@ -1043,7 +1039,7 @@
     window.addEventListener('message', function (ev) {
       var d = ev && ev.data;
       if (!d || d.type !== 'anan-sync') return;
-      if (d.theme === 'dark' || d.theme === 'light' || d.theme === 'paper') applyThemeState(d.theme, false);
+      if (d.theme === 'dark' || d.theme === 'light' || d.theme === 'paper') applyThemeState(d.theme);
       if (d.lang === 'en' || d.lang === 'zh') applyLangState(d.lang, false);
     });
 

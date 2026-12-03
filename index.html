@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>王安安数据中心 · Anan Research — AlignUI 价值投资博客</title>
+  <script>(function(){try{var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');localStorage.removeItem('anan_theme');}catch(e){}})();</script>
   <script src="./assets/reports-catalog.js"></script>
   <style>
     /* ==========================================================================
@@ -2055,14 +2056,6 @@
           <button type="button" class="lang-btn" data-set-lang="en">EN</button>
         </div>
 
-        <!-- Day / Night Quick Toggle -->
-        <button type="button" class="day-night-btn" id="btn-day-night" aria-label="切换白天/夜晚模式" title="切换白天 / 夜晚模式">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-
-        <!-- Header Skin & Theme Switcher -->
-        
-
         <!-- Mobile & iPad Portrait Quick Search + Morphing Hamburger Menu -->
         <button type="button" class="mobile-icon-btn" id="btn-mobile-search" aria-label="搜索研报" title="搜索研报">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -3178,16 +3171,17 @@
         }
       }
 
+      const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      const getSystemTheme = () => (darkMql && darkMql.matches) ? 'dark' : 'light';
       const initParams = (() => { try { return new URLSearchParams(window.location.search || ''); } catch (e) { return null; } })();
       const initLangParam = initParams && initParams.get('lang');
-      const initThemeParam = initParams && initParams.get('theme');
       const state = {
         lang: (initLangParam === 'zh' || initLangParam === 'en') ? initLangParam : safeGet('anan_lang', 'zh'),
         activeTab: 'company',
         deckCompany: 'biz',
         deckPageIdx: 0,
         codeTab: 'globals',
-        theme: ['light', 'paper', 'dark'].includes(initThemeParam) ? initThemeParam : safeGet('anan_theme', 'light'),
+        theme: getSystemTheme(),
         accent: safeGet('anan_accent', 'blue'),
         radius: safeGet('anan_radius', 'medium'),
         largeFont: false,
@@ -3195,6 +3189,20 @@
         cmdOpen: false,
         cmdItems: []
       };
+
+      if (darkMql) {
+        const onSysTheme = () => {
+          const next = getSystemTheme();
+          if (next !== state.theme) {
+            state.theme = next;
+            applyAppearance();
+            renderStackedDeck();
+            renderPrinciples();
+          }
+        };
+        if (typeof darkMql.addEventListener === 'function') darkMql.addEventListener('change', onSysTheme);
+        else if (typeof darkMql.addListener === 'function') darkMql.addListener(onSysTheme);
+      }
 
       let heroTypeTimer = null;
 
@@ -3330,12 +3338,6 @@
         });
         window.addEventListener('storage', ev => {
           if (!ev) return;
-          if (ev.key === 'anan_theme' && ['light', 'paper', 'dark'].includes(ev.newValue) && ev.newValue !== state.theme) {
-            state.theme = ev.newValue;
-            applyAppearance();
-            renderStackedDeck();
-            renderPrinciples();
-          }
           if (ev.key === 'anan_lang' && (ev.newValue === 'zh' || ev.newValue === 'en') && ev.newValue !== state.lang) {
             state.lang = ev.newValue;
             applyLanguage();
@@ -3356,21 +3358,12 @@
         document.documentElement.dataset.theme = state.theme;
         document.documentElement.dataset.accent = state.accent;
         document.documentElement.dataset.radius = state.radius;
-        safeSet('anan_theme', state.theme);
         safeSet('anan_accent', state.accent);
         safeSet('anan_radius', state.radius);
         document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('is-active', b.dataset.setTheme === state.theme));
         document.querySelectorAll('[data-set-accent]').forEach(b => b.classList.toggle('is-active', b.dataset.setAccent === state.accent));
         document.querySelectorAll('[data-set-radius]').forEach(b => b.classList.toggle('is-active', b.dataset.setRadius === state.radius));
         updateSkinLabel();
-        const dnBtn = document.getElementById('btn-day-night');
-        if (dnBtn) {
-          const isDark = state.theme === 'dark';
-          dnBtn.innerHTML = isDark
-            ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-            : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-          dnBtn.title = isDark ? (state.lang === 'en' ? 'Switch to Light Mode' : '切换到白天模式') : (state.lang === 'en' ? 'Switch to Dark Mode' : '切换到夜晚模式');
-        }
         renderLiveCode();
         syncReportIframe();
       }
@@ -4259,8 +4252,6 @@
       }
 
       document.querySelectorAll('[data-set-theme]').forEach(b => b.onclick = () => { state.theme = b.dataset.setTheme; applyAppearance(); renderStackedDeck(); renderPrinciples(); });
-      const dayNightBtn = document.getElementById('btn-day-night');
-      if (dayNightBtn) dayNightBtn.onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); renderStackedDeck(); renderPrinciples(); };
       document.querySelectorAll('[data-set-accent]').forEach(b => b.onclick = () => { state.accent = b.dataset.setAccent; applyAppearance(); });
       document.querySelectorAll('[data-set-radius]').forEach(b => b.onclick = () => { state.radius = b.dataset.setRadius; applyAppearance(); });
       document.getElementById('btn-open-search').onclick = openCmd;

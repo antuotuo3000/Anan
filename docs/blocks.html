@@ -706,10 +706,14 @@
       function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
       function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
+      const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      const getSystemTheme = () => (darkMql && darkMql.matches) ? 'dark' : 'light';
+      try { window.localStorage.removeItem('anan_theme'); } catch (e) {}
+
       const urlParams = new URLSearchParams(window.location.search);
       const state = {
         lang: urlParams.get('lang') || safeGet('anan_lang', 'zh'),
-        theme: urlParams.get('theme') || safeGet('anan_theme', 'light'),
+        theme: getSystemTheme(),
         accent: urlParams.get('accent') || safeGet('anan_accent', 'blue'),
         radius: urlParams.get('radius') || safeGet('anan_radius', 'medium'),
         cat: urlParams.get('cat') || 'all',
@@ -943,7 +947,6 @@
         document.documentElement.dataset.accent = state.accent;
         document.documentElement.dataset.radius = state.radius;
         safeSet('anan_lang', state.lang);
-        safeSet('anan_theme', state.theme);
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.dataset.i18n;

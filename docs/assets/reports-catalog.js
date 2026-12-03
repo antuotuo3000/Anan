@@ -732,6 +732,116 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "graham",
+      "file": "graham_vol_13.html",
+      "zhTitle": "第 13 卷 · EPS陷阱与四公司实战",
+      "enTitle": "Benjamin Graham · Vol. 13 · EPS Traps & 4-Firm Lab",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_14.html",
+      "zhTitle": "第 14 卷 · 优先证券、顾问基金与回忆录",
+      "enTitle": "Benjamin Graham · Vol. 14 · Senior Issues, Partnerships & Memoirs",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_15.html",
+      "zhTitle": "第 15 卷 · 1914入行与1932福布斯三部曲",
+      "enTitle": "Benjamin Graham · Vol. 15 · 1914 Origins & 1932 Forbes Trilogy",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_16.html",
+      "zhTitle": "第 16 卷 · 第18章对子、中心价值与1976告别",
+      "enTitle": "Benjamin Graham · Vol. 16 · Ch. 18 Pairs, Central Value & 1976 Farewell",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_17.html",
+      "zhTitle": "第 17 卷 · IRT套利、希波克拉底法与百年史",
+      "enTitle": "Benjamin Graham · Vol. 17 · IRT Arbitrage & Hippocratic Method",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_18.html",
+      "zhTitle": "第 18 卷 · 特殊情况公式与普通股未来",
+      "enTitle": "Benjamin Graham · Vol. 18 · Special Situations & Future of Common Stocks",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_19.html",
+      "zhTitle": "第 19 卷 · 1958新投机与1976最简选股法",
+      "enTitle": "Benjamin Graham · Vol. 19 · 1958 New Speculation & 1976 Simplest Way",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_20.html",
+      "zhTitle": "第 20 卷 · 商品货币、消极清单与二十卷收官",
+      "enTitle": "Benjamin Graham · Vol. 20 · Storage & Stability, Inflation & Finale",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_21.html",
+      "zhTitle": "第 21 卷 · 固收抵押、1929生存与防御七律",
+      "enTitle": "Benjamin Graham · Vol. 21 · Fixed-Income Collateral, 1929 Survival & 7 Rules",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "graham",
+      "file": "graham_vol_22.html",
+      "zhTitle": "第 22 卷 · 1919教训、表外租赁与门徒传承",
+      "enTitle": "Benjamin Graham · Vol. 22 · 1919 Lesson, Off-Balance Leases & Disciples",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
       "entity": "duan",
       "file": "duan_vol_23.html",
       "zhTitle": "第 23 卷 · 临别五十思、GE反思与低PE陷阱",
@@ -792,6 +902,146 @@ window.ANAN_REPORTS_CATALOG = {
       "file": "duan_vol_27.html",
       "zhTitle": "第 27 卷 · 清仓神华换泡泡、反加班与高球观",
       "enTitle": "Duan Yongping · Vol. 27 · 2026 Shift, Culture & Golf Odds",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_28.html",
+      "zhTitle": "第 28 卷 · 雅虎复盘、62万午餐与 95% 身教育儿",
+      "enTitle": "Duan Yongping · Vol. 28 · Yahoo, Lunch & 95% Role Model",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_29.html",
+      "zhTitle": "第 29 卷 · 西方石油抄作业、四方文化与真懂 1%",
+      "enTitle": "Duan Yongping · Vol. 29 · OXY, 4-Party Culture & 1% Truth",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_30.html",
+      "zhTitle": "第 30 卷 · 回购分红、苹果可乐对比与小天才品控",
+      "enTitle": "Duan Yongping · Vol. 30 · Buybacks, Apple vs. Coke & Imoo",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_31.html",
+      "zhTitle": "第 31 卷 · 创维举牌、DCF直觉与错题财富",
+      "enTitle": "Duan Yongping · Vol. 31 · Skyworth, DCF Math & Mistakes",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_32.html",
+      "zhTitle": "第 32 卷 · 步步高鸡肋选品、伯克希尔与极速纠错",
+      "enTitle": "Duan Yongping · Vol. 32 · BBK Niche, BRK & Fast Correction",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_33.html",
+      "zhTitle": "第 33 卷 · AI护城河、餐饮现金流与熬炼哲学",
+      "enTitle": "Duan Yongping · Vol. 33 · AI Moats, Food & Endurance",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_34.html",
+      "zhTitle": "第 34 卷 · 茅台微信、无代工与高尔夫哲学",
+      "enTitle": "Duan Yongping · Vol. 34 · Moutai, No-OEM & Golf",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_35.html",
+      "zhTitle": "第 35 卷 · 期权建仓、特斯拉与不为清单",
+      "enTitle": "Duan Yongping · Vol. 35 · Options, Tesla & Stop-Doing",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_36.html",
+      "zhTitle": "第 36 卷 · 安全边际、UNG学费与概率宿命",
+      "enTitle": "Duan Yongping · Vol. 36 · Safety as Clarity, UNG & Odds",
+      "cats": [
+        "investor",
+        "biz"
+      ],
+      "isNew": true,
+      "seriesId": "duan-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "duan",
+      "file": "duan_vol_37.html",
+      "zhTitle": "第 37 卷 · 乌沙起步、拒绝并购与反内卷哲学",
+      "enTitle": "Duan Yongping · Vol. 37 · Wusha Roots, No-M&A & Calm",
       "cats": [
         "investor",
         "biz"
@@ -1038,6 +1288,83 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "munger",
+      "file": "munger_vol_16.html",
+      "zhTitle": "查理·芒格经典语录 · 第十六卷（冲浪规模、投行祛魅与迅捷出手）",
+      "enTitle": "Charlie Munger · Vol. 16 · Surfing Waves, Advisor Skepticism & Prepared Speed",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "munger",
+      "file": "munger_vol_17.html",
+      "zhTitle": "查理·芒格经典语录 · 第十七卷（普朗克真知、期权真相与Costco功绩制）",
+      "enTitle": "Charlie Munger · Vol. 17 · Planck Knowledge, Stock Options & Costco Meritocracy",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "munger",
+      "file": "munger_vol_18.html",
+      "zhTitle": "查理·芒格经典语录 · 第十八卷（双轨分析、后果担当与简朴长寿）",
+      "enTitle": "Charlie Munger · Vol. 18 · Two-Track Analysis, Skin in the Game & Modest Living",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "munger",
+      "file": "munger_vol_19.html",
+      "zhTitle": "查理·芒格经典语录 · 第十九卷（气象逆向、达尔文反证与耐错商业）",
+      "enTitle": "Charlie Munger · Vol. 19 · Air Corps Inversion, Darwin & Resilient Moats",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "munger",
+      "file": "munger_vol_20.html",
+      "zhTitle": "查理·芒格经典语录 · 第二十卷（合流操纵、吞金陷阱与心智免疫）",
+      "enTitle": "Charlie Munger · Vol. 20 · Lollapalooza Traps, Cash-Drowners & Mental Immunity",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "munger",
+      "file": "munger_vol_21.html",
+      "zhTitle": "查理·芒格经典语录 · 第二十一卷（估值祛魅、瘦身反官僚与十股集中）",
+      "enTitle": "Charlie Munger · Vol. 21 · DCF Skepticism, Anti-Bureaucracy & 10-Stock Focus",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "munger",
+      "file": "munger_vol_22.html",
+      "zhTitle": "查理·芒格经典语录 · 第二十二卷（商业兴衰、资本自律、延迟满足与逆境胆识）",
+      "enTitle": "Charlie Munger · Vol. 22 · Corporate Mortality, Capital Discipline & Stoic Boldness",
+      "cats": [
+        "investor",
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
       "entity": "buffett",
       "file": "buffett_vol_11.html",
       "zhTitle": "第 11 卷 · 并购艺术、经济商誉与三类储蓄账户",
@@ -1102,6 +1429,126 @@ window.ANAN_REPORTS_CATALOG = {
       "file": "buffett_vol_16.html",
       "zhTitle": "第 16 卷 · 静坐思考、机会旱季、零杠杆与历史乐观",
       "enTitle": "Warren Buffett · Vol. 16 · Sit & Think, Dry Spells, Zero Leverage & Rational Optimism",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_17.html",
+      "zhTitle": "第 17 卷 · 理性纪律、缺乏变化、球场中央与时间非卖品",
+      "enTitle": "Warren Buffett · Vol. 17 · Sound Intellect, Center Court & Time",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_18.html",
+      "zhTitle": "第 18 卷 · 两门必修课、避开恶龙、黄金立方体与卵巢彩票",
+      "enTitle": "Warren Buffett · Vol. 18 · Two Courses, Dragons & Ovarian Lottery",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_19.html",
+      "zhTitle": "第 19 卷 · 300+ 里程碑：参考价、帮手费、Mrs. B 与桥牌",
+      "enTitle": "Warren Buffett · Vol. 19 · Reference Price, Helpers & 304 Milestone",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_20.html",
+      "zhTitle": "第 20 卷 · 320 条典藏：遗漏之错、放权与挑选英雄",
+      "enTitle": "Warren Buffett · Vol. 20 · Errors of Omission, Trust & Choosing Heroes",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_21.html",
+      "zhTitle": "第 21 卷 · 336 条典藏：GEICO 敲门、收费桥与薪酬棘轮",
+      "enTitle": "Warren Buffett · Vol. 21 · GEICO Door, Toll Bridge & Comp Ratchet",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_22.html",
+      "zhTitle": "第 22 卷 · 352 条典藏：千亿可乐、循环浮存与总设计师",
+      "enTitle": "Warren Buffett · Vol. 22 · $100B Coke, Float & Chief Architect",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_23.html",
+      "zhTitle": "第 23 卷 · 368 条典藏：苹果、日本 50 年与所有者手册",
+      "enTitle": "Warren Buffett · Vol. 23 · Apple, Japan 50 Years & Owner's Manual",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_24.html",
+      "zhTitle": "第 24 卷 · 384 条典藏：阿吉特、现金勇气与六岁食谱",
+      "enTitle": "Warren Buffett · Vol. 24 · Ajit, Cash Courage & Six-Year-Old Diet",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_25.html",
+      "zhTitle": "第 25 卷 · 400 条里程碑：定价、森林与零争吵",
+      "enTitle": "Warren Buffett · Vol. 25 · 400 Milestone: Pricing Power & Forest",
+      "cats": [
+        "investor",
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "buffett",
+      "file": "buffett_vol_26.html",
+      "zhTitle": "第 26 卷 · 特许权、浮存金与股东文化",
+      "enTitle": "Warren Buffett · Vol. 26 · Economic Franchise, Float & Shareholder Culture",
       "cats": [
         "investor",
         "biz",

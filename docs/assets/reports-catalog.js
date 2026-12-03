@@ -1115,10 +1115,228 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "musk",
+      "file": "musk_vol_09.html",
+      "zhTitle": "第 09 卷 · 蠢货指数、反官僚沟通、科技魔法与人生价值观",
+      "enTitle": "Elon Musk · Vol. 09 · Idiot Index, Anti-Bureaucracy, Tech Magic & Life Values",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_10.html",
+      "zhTitle": "第 10 卷 · 向量组织、实体制造、算力电力与卡尔达肖夫文明",
+      "enTitle": "Elon Musk · Vol. 10 · Vector Alignment, Real Making, AI Power & Kardashev Scale",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_11.html",
+      "zhTitle": "第 11 卷 · 超回路交通、开源治理、费米悖论与极客效能",
+      "enTitle": "Elon Musk · Vol. 11 · Future Transit, Open-Source Governance, Fermi Paradox & Habits",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_12.html",
+      "zhTitle": "第 12 卷 · 脑机接口、自研芯片、上市博弈与火星引擎",
+      "enTitle": "Elon Musk · Vol. 12 · Neuralink, Custom Silicon, Public Markets & Rocket Physics",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_13.html",
+      "zhTitle": "第 13 卷 · 一体压铸、超级应用、合成数据与月火远征",
+      "enTitle": "Elon Musk · Vol. 13 · Gigacasting, Everything App, Synthetic Data & Moonbase",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_14.html",
+      "zhTitle": "第 14 卷 · 材料化学、教育重构、极简创业与机器人纪元",
+      "enTitle": "Elon Musk · Vol. 14 · Materials, Education, Bootstrapping & Humanoid Era",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_15.html",
+      "zhTitle": "第 15 卷 · 隔热复飞、物理AI、一线领导与文明周期",
+      "enTitle": "Elon Musk · Vol. 15 · Orbital Reuse, Physical AI, Frontline Leadership & Cycles",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_16.html",
+      "zhTitle": "第 16 卷 · 电池化学、反MBA文化、端到端智驾与科幻成真",
+      "enTitle": "Elon Musk · Vol. 16 · Battery Chemistry, Anti-MBA, End-to-End FSD & Science Fact",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "musk",
+      "file": "musk_vol_17.html",
+      "zhTitle": "第 17 卷 · 火箭立帚、直营安全、极简资产与反直觉自白",
+      "enTitle": "Elon Musk · Vol. 17 · Orbital Landing, EV Safety, Minimalism & Candid Wit",
+      "cats": [
+        "biz",
+        "prod",
+        "exec"
+      ],
+      "isNew": true
+    },
+    {
       "entity": "lynch",
       "file": "lynch_vol_17.html",
       "zhTitle": "第 17 卷 · 飞虎初战、未来先生与周六风筝",
       "enTitle": "Peter Lynch · Vol. 17 · Flying Tiger, Future Man & Kites",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_18.html",
+      "zhTitle": "第 18 卷 · 周期律、零债券革命与《Worth》退休专栏",
+      "enTitle": "Peter Lynch · Vol. 18 · Cyclicals, Zero Bonds & Worth Columns",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_19.html",
+      "zhTitle": "第 19 卷 · 麦哲伦编年史、球童启蒙与304条里程碑",
+      "enTitle": "Peter Lynch · Vol. 19 · Magellan Chronicles & 304 Milestone",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_20.html",
+      "zhTitle": "第 20 卷 · 买你所知澄清、64年股债胜率与320条典藏",
+      "enTitle": "Peter Lynch · Vol. 20 · Buy What You Know Clarified, 64-Yr Odds & Legacy",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_21.html",
+      "zhTitle": "第 21 卷 · 2015反思、鸡尾酒会与多元恶化",
+      "enTitle": "Peter Lynch · Vol. 21 · 2015 WSJ, Cocktail Party & Diworsification",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_22.html",
+      "zhTitle": "第 22 卷 · 十三过滤器与七年级奇迹",
+      "enTitle": "Peter Lynch · Vol. 22 · 13 Filters & St. Agnes Kids",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_23.html",
+      "zhTitle": "第 23 卷 · 消防员富翁、一月暴风雪与早年复利",
+      "enTitle": "Peter Lynch · Vol. 23 · Fireman Millionaire & January Blizzards",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_24.html",
+      "zhTitle": "第 24 卷 · 账面陷阱、1998急跌与384条典藏",
+      "enTitle": "Peter Lynch · Vol. 24 · Book Value Trap, 1998 Dip & Mobility",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_25.html",
+      "zhTitle": "第 25 卷 · 宏观噪音免疫、蜡笔法则与400条大关",
+      "enTitle": "Peter Lynch · Vol. 25 · Macro Immunity, Crayon Test & 400 Milestone",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_26.html",
+      "zhTitle": "第 26 卷 · 十大谬误、库存信号与416条典藏",
+      "enTitle": "Peter Lynch · Vol. 26 · 10 Traps, Inventories & Principles #4–#10",
+      "cats": [
+        "investor",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "lynch",
+      "file": "lynch_vol_27.html",
+      "zhTitle": "第 27 卷 · 原则补遗、俱乐部胜率与432条典藏",
+      "enTitle": "Peter Lynch · Vol. 27 · Principles #5–#18, 69.4% Clubs & 2:1 Floor",
       "cats": [
         "investor",
         "fin"
@@ -1186,6 +1404,90 @@ window.ANAN_REPORTS_CATALOG = {
       "file": "jobs_vol_10.html",
       "zhTitle": "第 10 卷 · 产品矩阵、空间美学与十年复利",
       "enTitle": "Apple · Vol. 10 · Product Matrix, Space & Compounding",
+      "cats": [
+        "biz",
+        "prod"
+      ],
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "jobs",
+      "file": "jobs_vol_11.html",
+      "zhTitle": "第 11 卷 · 品牌叙事、隐私信任、人才密度与开放标准",
+      "enTitle": "Steve Jobs · Vol. 11 · Brand Values, Privacy, Org & Open Standards",
+      "cats": [
+        "biz",
+        "prod"
+      ],
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "jobs",
+      "file": "jobs_vol_12.html",
+      "zhTitle": "第 12 卷 · 自研芯片、工业材质、交互细节与供应链纪律",
+      "enTitle": "Steve Jobs · Vol. 12 · Custom Silicon, Materials, Interaction & Supply Chain",
+      "cats": [
+        "biz",
+        "prod"
+      ],
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "jobs",
+      "file": "jobs_vol_13.html",
+      "zhTitle": "第 13 卷 · 皮克斯智囊、桌面出版、自研工具与营销根基",
+      "enTitle": "Steve Jobs · Vol. 13 · Pixar Braintrust, DTP, Tools & Roots",
+      "cats": [
+        "biz",
+        "prod"
+      ],
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "jobs",
+      "file": "jobs_vol_14.html",
+      "zhTitle": "第 14 卷 · 云端转型、危机直面、定价并购与极简习惯",
+      "enTitle": "Steve Jobs · Vol. 14 · Cloud, Crisis Candor, Pricing & Daily Rituals",
+      "cats": [
+        "biz",
+        "prod"
+      ],
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "jobs",
+      "file": "jobs_vol_15.html",
+      "zhTitle": "第 15 卷 · 败笔反思、审美谱系、文化符号与灵魂搭档",
+      "enTitle": "Steve Jobs · Vol. 15 · Failure Lessons, Design Lineage & Partnerships",
+      "cats": [
+        "biz",
+        "prod"
+      ],
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
+    },
+    {
+      "entity": "jobs",
+      "file": "jobs_vol_16.html",
+      "zhTitle": "第 16 卷 · 313项专利、技术春天、内容破冰与人类感恩",
+      "enTitle": "Steve Jobs · Vol. 16 · Patents, Tech Springs, Media & Reflections",
       "cats": [
         "biz",
         "prod"

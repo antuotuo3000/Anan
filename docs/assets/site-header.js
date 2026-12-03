@@ -66,6 +66,7 @@
   var MENU_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
 
   var curFile = path.split('/').pop() || 'index.html';
+  var activeHome = (!inReports && (curFile === 'index.html' || curFile === '')) ? ' is-active' : '';
   var activeBlocks = (curFile === 'blocks.html' || curFile === 'google-executives.html') ? ' is-active' : '';
 
   // 详情页左侧 PC 端菜单按钮：三横图标 (☰)
@@ -108,6 +109,7 @@
       '</div>' +
 
       '<nav class="sh-nav" aria-label="主导航">' +
+        '<a href="' + base + 'index.html" class="sh-nav-link' + activeHome + '" data-sh-zh="首页" data-sh-en="Home">首页</a>' +
         '<div class="sh-nav-item">' +
           '<button type="button" class="sh-nav-link" data-sh-dd>' +
             '<span data-sh-zh="研究专栏" data-sh-en="Research">研究专栏</span>' + CHEV_SVG +
@@ -169,6 +171,7 @@
 
   function mountOverlays() {
     var rows = [
+      [base + 'index.html', '首页', 'Home', '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/>'],
       [base + 'blocks.html', '研报库', 'Blocks', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/>'],
       [base + 'reports/drv_google_09.html', '谷歌 12 款核心产品中枢', 'Google 12 Products Hub', '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/>'],
       [base + 'reports/Google_20_Senior_Executives.single.html', '谷歌 20 大高管图谱', 'Google 20 Executives', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],

@@ -653,7 +653,10 @@ window.ANAN_REPORTS_CATALOG = {
         "prod",
         "fin"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-monograph",
+      "seriesZh": "独立专论",
+      "seriesEn": "Monograph"
     },
     {
       "entity": "google",
@@ -1131,7 +1134,10 @@ window.ANAN_REPORTS_CATALOG = {
         "biz",
         "prod"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -1142,7 +1148,10 @@ window.ANAN_REPORTS_CATALOG = {
         "biz",
         "prod"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -1153,7 +1162,10 @@ window.ANAN_REPORTS_CATALOG = {
         "biz",
         "prod"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -1164,7 +1176,10 @@ window.ANAN_REPORTS_CATALOG = {
         "biz",
         "prod"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -1175,7 +1190,10 @@ window.ANAN_REPORTS_CATALOG = {
         "biz",
         "prod"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "lilu",
@@ -3923,7 +3941,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "prod"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -3933,7 +3954,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "investor"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -3943,7 +3967,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -3953,7 +3980,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "investor"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "jobs",
@@ -3963,7 +3993,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "investor"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "jobs-quotes",
+      "seriesZh": "经典语录",
+      "seriesEn": "Classic Quotes"
     },
     {
       "entity": "buffett",
